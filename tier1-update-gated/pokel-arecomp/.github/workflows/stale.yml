@@ -1,0 +1,39 @@
+# Issues waiting on the reporter: an issue labelled "needs info" with no reply for 4 days gets a reminder and the
+# "stale" label, and is closed 3 days later if still nobody answers. Any comment removes the label and resets the clock.
+# Only "needs info" issues are touched; pull requests never.
+name: Close issues waiting for information
+
+on:
+  schedule:
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          only-labels: "needs info"
+          days-before-stale: 4
+          days-before-close: 3
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: "stale"
+          close-issue-reason: "not_planned"
+          stale-issue-message: >
+            We're still waiting for the information asked above (`larecomp.ini`, the newest log from the `logs` folder,
+            what you were doing). If there's no reply within **3 days**, this issue will be closed automatically. You can
+            always reopen it, or open a new one, with the files.
+            🇧🇷 Ainda estamos esperando as informações pedidas acima. Se não houver resposta em **3 dias**, esta issue
+            será fechada automaticamente. Você pode reabrir quando quiser, com os arquivos.
+          close-issue-message: >
+            Closing for lack of information. Please try the
+            [latest version](https://github.com/fabioschmidt01/PokeL-ARecomp/releases/latest) first; if it still happens,
+            reply here (we'll reopen it) or open a new issue with `larecomp.ini` and the newest log from the `logs` folder.
+            Thanks for reporting!
+            🇧🇷 Fechada por falta de informações. Teste a versão mais recente; se ainda acontecer, responda aqui ou abra uma
+            issue nova com o `larecomp.ini` e o log mais recente da pasta `logs`. Obrigado!

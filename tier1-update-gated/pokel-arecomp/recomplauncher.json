@@ -1,0 +1,161 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "PokeL-ARecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Pokémon Legends: Arceus base game (.nsp or .xci, title 01001F5010DFA000).",
+      "formats": [{ "type": "file", "extensions": ["nsp", "xci"], "requires": ["keys"] }]
+    },
+    {
+      "id": "update",
+      "label": "The 1.1.1 update for it (.nsp, v262144).",
+      "role": "update",
+      "formats": [{ "type": "file", "extensions": ["nsp"], "requires": ["keys"] }]
+    },
+    {
+      "id": "keys",
+      "label": "Your Nintendo Switch prod.keys",
+      "role": "key",
+      "shared": "switch.prod-keys"
+    }
+  ],
+  "start": {
+    "program": ["PokeL-ARecomp.exe", "PokeL-ARecomp-linux-x86_64.AppImage", "AppRun"],
+    "args": ["--play"]
+  },
+  "prepare": {
+    "program": ["PokeL-ARecomp.exe", "PokeL-ARecomp-linux-x86_64.AppImage", "AppRun"],
+    "args": ["--prepare", "--game={input:game}", "--update={input:update}", "--keys={input:keys}"],
+    "label": "Reading your game files and compiling the game code for your PC",
+    "done": ["{data}/extracted/.recomplauncher-prepared"]
+  },
+  "saves": ["{data}/save"],
+  "system": {
+    "windows": { "version": "10", "graphics": { "vulkan": "1.2" } },
+    "linux": { "glibc": "2.35", "graphics": { "vulkan": "1.2" } }
+  },
+  "config": [
+    { "id": "main", "format": "ini", "file": [{ "path": "{data}/larecomp.ini" }] }
+  ],
+  "groups": [ { "id": "Advanced", "advanced": true } ],
+  "settings": [
+    {
+      "id": "fullscreen", "label": "Window Mode", "group": "Display",
+      "help": "Full screen or a window you can resize.",
+      "choices": [
+        { "label": "Window", "set": { "fullscreen": "0" } },
+        { "label": "Full Screen", "set": { "fullscreen": "1" } }
+      ],
+      "defaults": { "fullscreen": "0" }
+    },
+    {
+      "id": "aspect", "label": "Aspect Ratio", "group": "Display",
+      "help": "Fill the window shows more of the world on ultrawide (21:9, 32:9) and tall screens.",
+      "choices": [
+        { "label": "Original 16:9", "set": { "aspect": "original" } },
+        { "label": "Fill the Window", "set": { "aspect": "unlocked" } }
+      ],
+      "defaults": { "aspect": "original" }
+    },
+    {
+      "id": "resolution", "label": "Resolution", "group": "Display",
+      "help": "What the game draws at. 1x is 1080p, the Switch's docked target.",
+      "choices": [
+        { "label": "Auto (for your graphics card)", "set": { "resolution": "auto" } },
+        { "label": "Match the Window", "set": { "resolution": "match" } },
+        { "label": "720p", "set": { "resolution": "720p" } },
+        { "label": "1x (1080p)", "set": { "resolution": "1x" } },
+        { "label": "1.5x", "set": { "resolution": "1.5x" } },
+        { "label": "2x (4K)", "set": { "resolution": "2x" } },
+        { "label": "Dynamic", "set": { "resolution": "dynamic" } }
+      ],
+      "defaults": { "resolution": "auto" }
+    },
+    {
+      "id": "fps", "label": "Frame Rate", "group": "Display",
+      "help": "60 fps is built in and keeps the game's speed right; 30 fps is the Switch's own.",
+      "choices": [
+        { "label": "30 fps (Switch)", "set": { "fps60": "0" } },
+        { "label": "60 fps", "set": { "fps60": "1" } }
+      ],
+      "defaults": { "fps60": "0" }
+    },
+    {
+      "id": "vsync", "label": "V-Sync", "group": "Display",
+      "help": "On stops tearing; Off lowers input latency.",
+      "choices": [
+        { "label": "Off", "set": { "vsync": "0", "present_mode": "mailbox" } },
+        { "label": "On", "set": { "vsync": "1", "present_mode": "fifo" } },
+        { "label": "Off (Allow Tearing)", "set": { "vsync": "2", "present_mode": "immediate" } }
+      ],
+      "defaults": { "vsync": "0", "present_mode": "mailbox" }
+    },
+    {
+      "id": "upscaler", "label": "Upscaling", "group": "Graphics",
+      "help": "How a lower resolution is scaled to the window. XeSS works best on Intel Arc.",
+      "choices": [
+        { "label": "Auto (for your graphics card)", "set": { "upscaler": "auto" } },
+        { "label": "AMD FSR 1", "set": { "upscaler": "fsr1" } },
+        { "label": "Intel XeSS", "set": { "upscaler": "xess" } },
+        { "label": "Bilinear", "set": { "upscaler": "bilinear" } }
+      ],
+      "defaults": { "upscaler": "auto" }
+    },
+    {
+      "id": "antialias", "label": "Anti-Aliasing", "group": "Graphics",
+      "help": "Smooths jagged edges.",
+      "choices": [
+        { "label": "Off", "set": { "antialias": "off" } },
+        { "label": "SMAA", "set": { "antialias": "smaa" } }
+      ],
+      "defaults": { "antialias": "smaa" }
+    },
+    {
+      "id": "taa", "label": "Temporal Anti-Aliasing", "group": "Graphics",
+      "help": "Replaces the game's own TAA. FSR 3.1 is experimental.",
+      "choices": [
+        { "label": "The Game's Own", "set": { "temporal_aa": "game" } },
+        { "label": "AMD FSR 2", "set": { "temporal_aa": "fsr2" } },
+        { "label": "AMD FSR 3.1 (Experimental)", "set": { "temporal_aa": "fsr3" } }
+      ],
+      "defaults": { "temporal_aa": "game" }
+    },
+    {
+      "id": "framegen", "label": "Frame Generation", "group": "Graphics",
+      "help": "Adds in-between frames for smoother motion; menus can flicker with it on.",
+      "choices": [
+        { "label": "Off", "set": { "framegen": "0" } },
+        { "label": "On", "set": { "framegen": "1" } }
+      ],
+      "defaults": { "framegen": "0" }
+    },
+    {
+      "id": "volume", "label": "Volume", "group": "Audio",
+      "help": "The game's mix comes out quiet, so 300% is the default (a limiter keeps loud moments clean).",
+      "slider": { "key": "volume", "min": 0, "max": 8, "step": 0.1, "format": "%.2f" },
+      "defaults": { "volume": "3.00" }
+    },
+    {
+      "id": "discord", "label": "Discord Status", "group": "Advanced",
+      "help": "Shows Playing PokeL-ARecomp on your Discord profile while you play.",
+      "choices": [
+        { "label": "Off", "set": { "discord_presence": "0" } },
+        { "label": "On", "set": { "discord_presence": "1" } }
+      ],
+      "defaults": { "discord_presence": "1" }
+    }
+  ],
+  "folders": {
+    "data": [{ "path": "{data}" }],
+    "saves": [{ "path": "{data}/save" }],
+    "logs": [{ "path": "{data}/logs", "if": "{data}/logs" }, { "path": "{install}/logs" }],
+    "mods": [{ "path": "{data}/mods" }]
+  },
+  "actions": [
+    { "id": "open_logs", "label": "Open the Logs Folder", "help": "The logs to attach to a bug report.", "open": "logs" },
+    { "id": "open_mods", "label": "Open the Mods Folder", "help": "Each mod goes in its own folder here (mods/<name>/romfs).", "open": "mods" },
+    { "id": "clear_cache", "label": "Clear the Shader Cache", "help": "Shaders are prepared again on the next start. Try this after a graphics driver update if the game crashes.", "clear": "data/cache" }
+  ]
+}

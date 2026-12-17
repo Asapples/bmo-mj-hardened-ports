@@ -1,0 +1,25 @@
+Removed by security rectification: third_party/renhdrum/renhdrum.dll
+
+Original file: third_party/renhdrum/renhdrum.dll
+Component: RenHDrum 0.8.0 (Windows x86-64 PE32+ DLL)
+Original size: 1053696 bytes
+Original SHA-256: cbacf4eae2527bda6835b155c5d03da519723dfef4aa0b61d61ac796645c7338
+
+Reason for removal:
+Precompiled binary blobs are excluded from the hardened source tree to eliminate
+unverifiable supply-chain binaries. SuperWonders loads renhdrum.dll dynamically
+at runtime only on Windows for DualSense HD rumble haptics; when absent, the
+runtime builds normally and falls back cleanly to standard controller rumble
+(see runtime/src/dualsense_haptics.cpp).
+
+Official upstream fetch and verification instructions (optional, Windows only):
+1. Download the official RenHDrum 0.8.0 (or compatible 0.7.0+ 0.x ABI) Windows
+   release from:
+   https://github.com/trzz1214/RenHDrum/releases
+2. Verify the SHA-256 checksum before copying it into the tree or next to the
+   compiled executable:
+   PowerShell: Get-FileHash .\renhdrum.dll -Algorithm SHA256
+   Expected for 0.8.0:
+   cbacf4eae2527bda6835b155c5d03da519723dfef4aa0b61d61ac796645c7338
+3. Place the verified DLL at third_party/renhdrum/renhdrum.dll (CMake will copy
+   it on Windows builds if present) or directly beside wonder.exe.

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/Extremelyd1/HKMP.git",
+  "commit_sha": "b20abb3ee3b129c5033222a4e9265687eb3917e4",
+  "tree_sha256": "998dd40d280f491013804baaaadbf92ebb0e8363ee1567746240894565fcaff0",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "passed",
+      "version": "8.30.1",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "passed",
+      "version": "1.172.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/extremelyd1-hkmp/audit/yara.sarif"
+  },
+  "findings": [],
+  "allowlisted": [],
+  "verdict": "PASS"
+}

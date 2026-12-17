@@ -1,0 +1,45 @@
+{
+  "version": "1.25.0",
+  "matches": [
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/build/crossbeam-deque/dee634e85a72dcd3/out/build_script_build"
+    },
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/build/crossbeam-epoch/6b40ce63b2c6ed52/out/build_script_build"
+    },
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/build/crossbeam-utils/7dfb130c1d37ade4/out/build_script_build"
+    },
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/build/rayon-core/7ae0ab60df235b73/out/build_script_build"
+    },
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/build/serde_core/213c3adecedcf436/out/build_script_build"
+    },
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/build/serde_json/7bb00419f4f8e9b1/out/build_script_build"
+    },
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/build/wtbuild/97ecf255ab1329da/out/wtbuild-97ecf255ab1329da"
+    },
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/build/zmij/5ce20b3a9171ebfa/out/build_script_build"
+    },
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/build/wtbuild/5f0ad465ac0c8311/out/wtbuild"
+    },
+    {
+      "rule": "security_gate_elf_binary_magic",
+      "file": "/private/tmp/sg-audit-runs/zexyen-moon-river/staging/tools/wtbuild/target/release/wtbuild"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Blank issues stay on: the crash window's "Report on GitHub" opens one already filled in (runtime/crash_report.c).
+blank_issues_enabled: true
+contact_links:
+  - name: ARM64 / Android (GameHub) / Windows on ARM
+    url: https://github.com/olivergrosche/PokeL-ARecomp-ARM64/issues
+    about: Those builds are an unofficial fork, maintained separately. Report ARM problems there.

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/MultiplayerMods/totk-pc-recomp-online.git",
+  "commit_sha": "0114ba496c0eceeb0b5c66dd416ac4c1e1b490aa",
+  "entries": [
+    {
+      "id": "allow-win32-open-folder",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "runtime/platform/win32.c",
+      "pattern": "ShellExecuteW(NULL, L\"open\", arg, NULL, NULL, SW_SHOWNORMAL);",
+      "reason": "Verified inherited upstream plat_open_folder() helper opens a verified local directory in Windows Explorer.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-gitleaks-fp-imgui-keys",
+      "rule_id": "generic-api-key",
+      "file": "runtime/third_party/imgui/imgui.cpp",
+      "pattern": "imgui.cpp",
+      "reason": "Verified inherited upstream Gitleaks false positive on line 4162 standard Dear ImGui keyboard enum loop (ImGuiKey_0..ImGuiKey_9); not a secret.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+/*
+ * Export nothing. Default-visibility symbols are resolved by rtld through a global
+ * lookup across every loaded module, so exporting exlaunch's generic symbols
+ * (__module_start, __end__, ...) would let them be bound to another exlaunch
+ * module's copy (e.g. RosalinaPlayableExlaunch in subsdk9), or vice versa.
+ */
+{
+    local: *;
+};

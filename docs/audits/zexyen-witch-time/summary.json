@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/Zexyen/Witch-Time.git",
+  "commit_sha": "61390d29a07931c96e5119e503530ebd71a1a3bb",
+  "tree_sha256": "076407f16d22f6a035f6224512377874d2c98ea99224951fc4ef9f8900d76d67",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [
+    {
+      "url": "https://github.com/mikke89/RmlUi.git",
+      "domain": "github.com",
+      "file": "launcher/CMakeLists.txt",
+      "line": 33
+    }
+  ],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 4,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 1,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/zexyen-witch-time/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "launcher/CMakeLists.txt",
+      "line": 31,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(rmlui SOURCE_DIR \"${RMLUI_SOURCE_DIR}\")"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "launcher/CMakeLists.txt",
+      "line": 33,
+      "message": "External URL in CMake build file (github.com): https://github.com/mikke89/RmlUi.git",
+      "snippet": "https://github.com/mikke89/RmlUi.git",
+      "urls": [
+        "https://github.com/mikke89/RmlUi.git"
+      ],
+      "domains": [
+        "github.com"
+      ]
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "launcher/CMakeLists.txt",
+      "line": 33,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(rmlui GIT_REPOSITORY https://github.com/mikke89/RmlUi.git GIT_TAG ${RMLUI_TAG} GIT_SHALLOW TRUE)",
+      "urls": [
+        "https://github.com/mikke89/RmlUi.git"
+      ],
+      "domains": [
+        "github.com"
+      ]
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "launcher/CMakeLists.txt",
+      "line": 35,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(rmlui)"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "runtime/nnpl.c",
+      "line": 116,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "FILE *fc = popen(cmd, \"r\");"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/nvn_vk_draw.c",
+      "line": 5575,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/zexyen-witch-time/staging/runtime/nvn_vk_draw.c.",
+      "snippet": "REDACTED"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

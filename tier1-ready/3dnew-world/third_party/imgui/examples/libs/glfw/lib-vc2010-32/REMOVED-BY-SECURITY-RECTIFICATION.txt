@@ -1,0 +1,12 @@
+This precompiled binary archive was removed during security rectification.
+
+Original file: third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib
+Original SHA-256: 2e00d21cfb87d1a390d8e31237b1cc7dd6aeb00ff7eaade82640412496259b9c
+Reason: Unverified precompiled Windows static library (.lib) bundled inside
+Dear ImGui's standalone examples directory. 3dnew-world builds exclusively with
+SDL3 and Vulkan and does not use GLFW or third_party/imgui/examples/.
+
+If you specifically need to build Dear ImGui's standalone GLFW example on
+Windows, obtain the official precompiled GLFW binaries or build from source via:
+  https://www.glfw.org/download.html
+  https://github.com/glfw/glfw/releases

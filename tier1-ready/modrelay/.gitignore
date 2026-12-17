@@ -1,0 +1,12 @@
+/build/
+/Release/
+__pycache__/
+
+# Traces gdb de recherche, gardées en local.
+tools/traces/
+
+# SDK Steamworks, copie locale (licence Valve, non redistribuable).
+/third_party/steamworks/
+
+# Notes locales (non publiees).
+README.local.md

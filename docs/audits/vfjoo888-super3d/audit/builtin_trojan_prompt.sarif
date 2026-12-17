@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-TrojanPrompt",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "unicode-bidi-control",
+              "shortDescription": {
+                "text": "unicode-bidi-control"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "runtime/src/launcher/launcher.cpp"
+                },
+                "region": {
+                  "startLine": 2283,
+                  "snippet": {
+                    "text": "'         \"\\u064a\\u0633\\u062a\\u0639\\u064a\\u062f \\u0633\\u0631\\u0639\\u0629 \\u0627\\u0644\\u062d\\u0631\\u0643\\u0629 \\u0648\\u0627\\u0644\\u0641\\u064a\\u0632\\u064a\\u0627\\u0621 \\u0627\\u0644\\u0623\\u0635\\u0644\\u064a\\u0629 \\u0644\\u062c\\u0647\\u0627\\u0632 Wii U \\u200f(PlayerConstOld) \\u0628\\u062f\\u0644\\u0627\\u064b \\u0645\\u0646 \\u0627\\u0644\\u0636\\u0628\\u0637 \\u0627\\u0644\\u0623\\u0633\\u0631\\u0639 \\u0641\\u064a Switch "
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        }
+      ]
+    }
+  ]
+}

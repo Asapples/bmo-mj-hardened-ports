@@ -1,0 +1,1230 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/MaxLastBreath/nx-optimizer.git",
+  "commit_sha": "bd98bb3c9ee7eb16c2dd3c51a8c6ecf168330cf3",
+  "tree_sha256": "4ecce29ae02c1dc25b50d19bb1f4cda75a24437b7d687c2137e1aaecdac29ff0",
+  "commit_metadata": {
+    "sha": "bd98bb3c9ee7eb16c2dd3c51a8c6ecf168330cf3",
+    "author_name": "MaxLastBreath",
+    "author_email": "136052075+MaxLastBreath@users.noreply.github.com",
+    "author_date": "2026-10-16T08:41:59+03:00",
+    "subject": "Merge pull request #335 from MaxLastBreath/res-index-fix-and-cleanup"
+  },
+  "submodules": [],
+  "git_ls_files": [
+    "100644 fb303d6ecbec642a4f93c2cbff5765534a8f06d7 0\t.github/ISSUE_TEMPLATE/bug_report.yaml",
+    "100644 4fe86d5ec8e226dbb1aa32157d2d30544d70e48f 0\t.github/ISSUE_TEMPLATE/feature_request.md",
+    "100644 93b08cb91e12ecf4c8e48ae5baeed0c035cc8e79 0\t.github/workflows/build-multiplatform.yml",
+    "100644 3b0e8ebf0be5050d266cfe12021f354de6f20dd6 0\t.gitignore",
+    "100644 26d33521af10bcc7fd8cea344038eaaeb78d0ef5 0\t.idea/.gitignore",
+    "100644 a0e149e0f64eb58f39ab93f460b99d0a53220cbe 0\t.idea/.name",
+    "100644 229f0ae6077a0523cb250a99b36830001d63e311 0\tGitIcons/Discord.png",
+    "100644 6c14c99231d7b22ebd3f63c8ba22f15662458b43 0\tGitIcons/Discord2.png",
+    "100644 31714e8851be42a785f4d307f48bbf9a00a6746a 0\tGitIcons/Support.png",
+    "100644 7215182b4a7f919f9ad30b539a1d760d5beb128d 0\tGitIcons/optimizer_logo.png",
+    "100644 e8fcf0a3f5f7a92a7658725e1b36b6b599138c76 0\tLICENSE.md",
+    "100644 a12e4f3e9cd2506646069bce13c2d9cd905054a1 0\tREADME.md",
+    "100644 86831da59851d17464069e5e16c39f386deec50e 0\tscripts/Announcements/Announcement Window.txt",
+    "100644 f3bd0850266bf3801c4ca2aa2e4bc7431ab90b38 0\tscripts/DFPS/main.npdm",
+    "100644 40296d4c4fff428f9e46f4e53ed3984084b3bd20 0\tscripts/DFPS/subsdk9",
+    "100644 65b208b307fad0c814294a828418f2b89dd22caf 0\tscripts/Mods/DFPS/DFPS 1.2.0.zip",
+    "100644 d471fc4c5581d6670bf1d1fb079232348883d69f 0\tscripts/Mods/DFPS/DFPS 1.3.0.zip",
+    "100644 47b655bcbbc3fe0cccea256402e14d88aa3a2ad3 0\tscripts/Mods/DFPS/DFPS 1.3.1.zip",
+    "100644 540862e849d0f9a62a2cc215775b28da6bc0206e 0\tscripts/Mods/DFPS/DFPS 1.5.4.zip",
+    "100644 84cb5894cc46a8b78e196501370722da2e14df6d 0\tscripts/Mods/DFPS/DFPS 1.5.5 (Beta 1).zip",
+    "100644 3f55c50f19aebbdc128f07c98e2e8b694859685d 0\tscripts/Mods/DFPS/DFPS 1.5.5 (Beta 3).zip",
+    "100644 3bdb7731c4d403050fd019b9eba99c1cf8aff99f 0\tscripts/Mods/Max DFPS/Max DFPS++.zip",
+    "100644 7fa7efbe649de7321539fb5aa051869c857ddddf 0\tscripts/Mods/UltraCam/UltraCam.zip",
+    "100644 463a8c1a5cbebb4ac97ec8d7d53b719dd2e923e8 0\tscripts/Mods/UltraCam/UltraCamBeyond.zip",
+    "100644 593fbeb873cf1d01361d8d76d1a04b3401dad0ed 0\tscripts/git_ignore.txt",
+    "100644 20b2df7ca7d47606afbbd8ec001204490661cfc5 0\tscripts/settings/Applied Settings/AMD/0100F2C0115B6000.ini",
+    "100644 4a7fb82a09e94ca28187543883f12c9bde1c33ca 0\tscripts/settings/Applied Settings/High End Nvidia/0100F2C0115B6000.ini",
+    "100644 f51710dc4caa7a5d7d75fcf0742ebcc6fc723c27 0\tscripts/settings/Applied Settings/Nvidia/0100F2C0115B6000.ini",
+    "100644 da7819978c98a15dd1e38b3833221d50caa23e70 0\tscripts/settings/Applied Settings/Steamdeck/0100F2C0115B6000.ini",
+    "100644 be5fadce8d274ba2065451ac445d9095692a416d 0\tscripts/settings/Cheats.json",
+    "100644 b5660cdc1f358affdaf25ffcd6948e7774d0a125 0\tscripts/settings/DFPS.json",
+    "100644 57ef17990ce9d41b35e575212db7cc6b1a5c4831 0\tscripts/settings/Description.json",
+    "100644 feed802c5163cfcb98eaaef280cd72f31d7c25f9 0\tscripts/settings/Legacy_presets.json",
+    "100644 0d53fdded363c4fd4aafa10498393effaa3c3bb6 0\tscripts/settings/New_Upscale.json",
+    "100644 61ca53ed2826eaa3f08a9a48ea809a1931e20877 0\tscripts/settings/UltraCam.json",
+    "100644 bb7e919dee5b3dd127fc747ea50a0a9d4f6e4f49 0\tscripts/settings/UltraCam_Template.json",
+    "100644 963b74863a2583ba69c8d7de07088f1604dfd87f 0\tscripts/settings/Version.json",
+    "100644 17e8ce7718582414384100b813e9816abacc32c9 0\tscripts/settings/VersionNew.json",
+    "100644 bb4d3cd3935ada309d1142cb76d3f67a33361dfe 0\tscripts/settings/api.json",
+    "100644 3be642e89d5515e1acc17e6da38246267cd7dca3 0\tscripts/settings/beyond_presets.json",
+    "100644 fa0d99b8d4058e4693070778f5f9079af1e0d39a 0\tscripts/settings/presets.json",
+    "100644 cd0a37972f4464f96ff0086aa4c6fb0d822343e0 0\tscripts/zip.py",
+    "100644 f7a32c13ad0c9e6d14b3fc49ec0361580a48503b 0\tsrc/GUI/BG_ASK.jpg",
+    "100644 c84fd760e41e574d691a534ee5e4a48f529b413d 0\tsrc/GUI/BG_Left.png",
+    "100644 fe4758eb84e0f82ab8c355507bde5ce2c841649a 0\tsrc/GUI/BG_Left_2.png",
+    "100644 ef786bc5f9bb95334f33ae990e9b67f61742412b 0\tsrc/GUI/BG_Left_Cheats.png",
+    "100644 85478181b18f3d6c41300bb650ad102209c7d82d 0\tsrc/GUI/BG_Right_UI.png",
+    "100644 9edef121a61040a73faaa380f9699b4336aad0ad 0\tsrc/GUI/Hylian_Shield.png",
+    "100644 d6a44e704f4ecce1558afa02340914daca8648f4 0\tsrc/GUI/Hylian_Shield_Active.png",
+    "100644 7085cf1ebe737cafb2d215c9ca28c7ca071a95cb 0\tsrc/GUI/LOGO.icns",
+    "100644 e45b373a0c88fb5a3d9b2b7edee51d77bfba1f31 0\tsrc/GUI/LOGO.ico",
+    "100644 32b03ed5fa9bcc19af7659bcffb5dc3d06c9ca1f 0\tsrc/GUI/LOGO.png",
+    "100644 46333a195d3ec6d5b93ddeffd219f49c072976b3 0\tsrc/GUI/Legacy_BG.png",
+    "100644 a7c75e25de0ab47989033e22c062061af04c57ff 0\tsrc/GUI/LogoAnimation/Logo_Active_1.png",
+    "100644 407f183909d591f4db4310407926ecb9a6d7d8f3 0\tsrc/GUI/LogoAnimation/Logo_Active_2.png",
+    "100644 c8476690537058d40effea5df7a08de8811a0cbd 0\tsrc/GUI/LogoAnimation/Logo_Active_3.png",
+    "100644 b45db2e0bb22c31ccd6ab95a72f5e0d79a911a4e 0\tsrc/GUI/LogoAnimation/Logo_Active_4.png",
+    "100644 06e86c02d1c7f5f66144382e16bb54525cb315d0 0\tsrc/GUI/LogoAnimation/Logo_Active_5.png",
+    "100644 7aa025259ccc1c78f935b6a6db5fc843e7aa9124 0\tsrc/GUI/LogoAnimation/Logo_Active_6.png",
+    "100644 1258fc1b8132f24168ff8d91581e56dee1d399c3 0\tsrc/GUI/Master_Sword.png",
+    "100644 19b10aaee989b08c9d89923fa67e52f49aae40c8 0\tsrc/GUI/Master_Sword2.png",
+    "100644 502d1c3b80ea1f58757305f04e04536353c16a6c 0\tsrc/GUI/Master_Sword_active.png",
+    "100644 973837d4b06b9e579174053f7f5bc211c4f5ada3 0\tsrc/GUI/Master_Sword_active2.png",
+    "100644 cfb077f73e0b114593af8be3343e5deea6893c97 0\tsrc/GUI/Ryujinx_BG.png",
+    "100644 b6a811b92137ea3f2b392ab7965fe63f4750a261 0\tsrc/GUI/Switch_Button.png",
+    "100644 1b81f9a17fbb6dba3d3e18124fa6adb3507f204e 0\tsrc/GUI/Switch_Button_2.png",
+    "100644 6be517816433bd1f0c5cf582c466b53e2228098e 0\tsrc/GUI/Switch_Button_2_active.png",
+    "100644 f0935bcd09587ddf3b559413a61790f4a732ef97 0\tsrc/GUI/Switch_Button_3.png",
+    "100644 88b9e72cfa1bc91c6092053d59580c1d1a5cfe68 0\tsrc/GUI/Switch_Button_active.png",
+    "100644 e0c266d10aca50c3f674daea984ede10efbd7dc3 0\tsrc/GUI/apply.png",
+    "100644 750606b047dfcc63f24267f19f316ee6436f0909 0\tsrc/GUI/apply_active.png",
+    "100644 969dc241f98d4f0a87618d1f8604e72ddeaa8491 0\tsrc/GUI/autosearch.png",
+    "100644 ff94978466dc95a40d3d9ad13c26e1ebbfe93992 0\tsrc/GUI/autosearch_a.png",
+    "100644 87056e6692a0a6258ab54f24e9a57bdb0a961a43 0\tsrc/GUI/backup.png",
+    "100644 e454643b626a15443736e2ae085c9ca52f906972 0\tsrc/GUI/backup_a.png",
+    "100644 dd73752bd9f238cae19087cc5f0f516e4d09600c 0\tsrc/GUI/benchmark_copy.png",
+    "100644 54a535f9b9dc047d337c6fa525ea8e8080eed4ea 0\tsrc/GUI/benchmark_copy_active.png",
+    "100644 a399ba9f05945f913d61f4ceb3957ed5bc1849a2 0\tsrc/GUI/benchmark_cycle.png",
+    "100644 5663a71a7296cb021827f62d0db6b8b950d12641 0\tsrc/GUI/benchmark_cycle_active.png",
+    "100644 b39915400bb2e60672cb1121d3e818aa1930d6c4 0\tsrc/GUI/benchmark_loading.png",
+    "100644 efeb397cb91de100531c1ffed3bcc1f2b9c6f03e 0\tsrc/GUI/benchmark_loading_active.png",
+    "100644 bb6cc0260be5e02e550a1015208d72b11d623974 0\tsrc/GUI/browse.png",
+    "100644 e59f67666fcf41b94453d04ce3dd3e78c68bb0aa 0\tsrc/GUI/browse_a.png",
+    "100644 b0c3f674bd7d8f41b76c119177c72f0002166f21 0\tsrc/GUI/cheats.png",
+    "100644 26be3bdc99058ae3916a93f92540233bd0ab2746 0\tsrc/GUI/cheats_a.png",
+    "100644 98c1ad2a743f1ac0d58df658e57bbf91032cccd5 0\tsrc/GUI/extra.png",
+    "100644 869418e6fbb400605deb1477985a2652263f90d7 0\tsrc/GUI/extra_active.png",
+    "100644 e62f930b824bd978c696a8a3fe2222bf9b3bf3dc 0\tsrc/GUI/extract.png",
+    "100644 401551daf42b3d564a11f44469b70093aa711873 0\tsrc/GUI/extract_active.png",
+    "100644 cc66653915b5326a8cf60ad373d85e391fe07381 0\tsrc/GUI/graphics.png",
+    "100644 931038b47604c7c678ab0351d685471437b98d65 0\tsrc/GUI/graphics_active.png",
+    "100644 1a696d99709a3744711a41c59729168945bbcb0b 0\tsrc/GUI/image.jpg",
+    "100644 6a80ee2f802ef2ef49833f0e308d7a140351da20 0\tsrc/GUI/launch.png",
+    "100644 eaf7522f19006c584cf99054dab811751991789d 0\tsrc/GUI/launch_active.png",
+    "100644 7aaf61615d6cec229a2ec2a32bf4d05ed3482d94 0\tsrc/GUI/main.png",
+    "100644 bfc586b04d521c0b4c8b626509077649ed078344 0\tsrc/GUI/main_a.png",
+    "100644 2efb6818f961ff99a96fbcdd47c795781bd0ad38 0\tsrc/GUI/no_thanks.png",
+    "100644 984e2728742475c6ddbfa1f76e9b94eda6d2b915 0\tsrc/GUI/no_thanks_active.png",
+    "100644 3e32340a259c652395d8e057ff9530a74ed18fbd 0\tsrc/GUI/optimizer_logo.png",
+    "100644 37e8db8e062c0ac54f3fc329fe59e72451bf1448 0\tsrc/GUI/optimizer_logo_active.png",
+    "100644 42b24387188bf542ab6165a445c8f0f2a18dc0f5 0\tsrc/GUI/settings.png",
+    "100644 5462301b0408677878f1b85a02fd07ccdb48ce2c 0\tsrc/GUI/shaders.png",
+    "100644 09b07aceb70d2a99b26d7216c3ce9664601afbf8 0\tsrc/GUI/shaders_a.png",
+    "100644 203d0b1715bda0f3ff27c4df41a29ab6ba849fd6 0\tsrc/GUI/support.png",
+    "100644 fa50dc62d03bdac11cb27b19504ad1d0bd9fa30f 0\tsrc/GUI/support_active.png",
+    "100644 669799dcf9d85b71a5bb20555fbb7d620dd974f7 0\tsrc/How to Compile.txt",
+    "100644 77da8bda0711454cc9d0e67ebb07ee3ad9e74a89 0\tsrc/Localization/en.json",
+    "100644 b3b90c333e5eb320b4c70eee3a11c5d0b3e85cb2 0\tsrc/Localization/zh_CN.json",
+    "100644 90c6d1e0ecd93ade5ec60569fc209bc50a7f1375 0\tsrc/Localization/zh_TW.json",
+    "100644 670c1257660afd8512bd2cdd598052b0a4693b78 0\tsrc/PatchInfo/Breath Of The Wild/Cheats.json",
+    "100644 47092fbf1d1aaf6e47a29147625c905f06bf3685 0\tsrc/PatchInfo/Breath Of The Wild/Options.json",
+    "100644 9a937ae762d1178439856b6c300cdc1eb13bee0c 0\tsrc/PatchInfo/Breath Of The Wild/PatchInfo.json",
+    "100644 284ffbc34c1936c80e3f6852f1e552ca74d961ea 0\tsrc/PatchInfo/Breath Of The Wild/Presets.json",
+    "100644 a09fe367863f30d74d9f62eabc3ee4323292933c 0\tsrc/PatchInfo/Breath Of The Wild/UltraCam/exefs/main.npdm",
+    "100644 41b34b5ce7da414ece922d89fb7c6bf364d6c7a1 0\tsrc/PatchInfo/Breath Of The Wild/UltraCam/exefs/subsdk3",
+    "100644 b5e63c4800fcb1c406874c47a3cb904a935f448b 0\tsrc/PatchInfo/Breath Of The Wild/UltraCam/romfs/UltraCam/maxlastbreath.ini",
+    "100644 4d05fcdb69f76d6789affb8f725601091cb88da3 0\tsrc/PatchInfo/Breath Of The Wild/image.jpg",
+    "100644 7dbe06986d8d4ae745a9ccb213164ab814f66b07 0\tsrc/PatchInfo/Echoes of Wisdom/Cheats.json",
+    "100644 7680d0ccfd8dcc1f97706f111fa705a9903b0dd2 0\tsrc/PatchInfo/Echoes of Wisdom/Options.json",
+    "100644 f97aea1847c6fb0c6ed2eaa19200de7059c92f91 0\tsrc/PatchInfo/Echoes of Wisdom/PatchInfo.json",
+    "100644 8cbb014b875c9d1b37b7818b94262b121c492cbc 0\tsrc/PatchInfo/Echoes of Wisdom/Presets.json",
+    "100644 862ca641ea667b44ecbe97ea214049da538e4a0d 0\tsrc/PatchInfo/Echoes of Wisdom/UltraCam/exefs/main.npdm",
+    "100644 07dee2c405e3cfc26448d66f90143ea9916d52ac 0\tsrc/PatchInfo/Echoes of Wisdom/UltraCam/exefs/subsdk3",
+    "100644 013dda10e20c73fa43334fc1f1fc566ba001fb8e 0\tsrc/PatchInfo/Echoes of Wisdom/UltraCam/romfs/UltraCam/maxlastbreath.ini",
+    "100644 f37dbb7aad618fcd1e379c61b55e55fd89553bac 0\tsrc/PatchInfo/Echoes of Wisdom/image.jpg",
+    "100644 74d84cb0b20c3645f786651a93dfa055efc30335 0\tsrc/PatchInfo/Pokemon Scarlet/DynamicFPS/exefs/main.npdm",
+    "100644 4691e80853e3a8149d930989f26d8d0ded9ce123 0\tsrc/PatchInfo/Pokemon Scarlet/DynamicFPS/exefs/subsdk3",
+    "100644 f16aa702eaf3df9b0b8e73bb1ac0f8f250bcb97a 0\tsrc/PatchInfo/Pokemon Scarlet/DynamicFPS/romfs/MaxFl4shBreath.ini",
+    "100644 885a95e9cf6a94ca3d249fc2c57503cef75185c7 0\tsrc/PatchInfo/Pokemon Scarlet/Options.json",
+    "100644 f472fc1a876a792d64711de66b83391fdbe09d16 0\tsrc/PatchInfo/Pokemon Scarlet/PatchInfo.json",
+    "100644 8cbb014b875c9d1b37b7818b94262b121c492cbc 0\tsrc/PatchInfo/Pokemon Scarlet/Presets.json",
+    "100644 5e752325187a8546972c3fa7ae8bba8777201b27 0\tsrc/PatchInfo/Pokemon Scarlet/image.jpg",
+    "100644 17cfb1b1cf0a41e889fcb414a15d07e0183fe539 0\tsrc/PatchInfo/Pokemon Violet/DynamicFPS/exefs/main.npdm",
+    "100644 4691e80853e3a8149d930989f26d8d0ded9ce123 0\tsrc/PatchInfo/Pokemon Violet/DynamicFPS/exefs/subsdk3",
+    "100644 f16aa702eaf3df9b0b8e73bb1ac0f8f250bcb97a 0\tsrc/PatchInfo/Pokemon Violet/DynamicFPS/romfs/MaxFl4shBreath.ini",
+    "100644 885a95e9cf6a94ca3d249fc2c57503cef75185c7 0\tsrc/PatchInfo/Pokemon Violet/Options.json",
+    "100644 945c035b195f4a448816c1bc6dcc73d899a0b9ad 0\tsrc/PatchInfo/Pokemon Violet/PatchInfo.json",
+    "100644 8cbb014b875c9d1b37b7818b94262b121c492cbc 0\tsrc/PatchInfo/Pokemon Violet/Presets.json",
+    "100644 5e752325187a8546972c3fa7ae8bba8777201b27 0\tsrc/PatchInfo/Pokemon Violet/image.jpg",
+    "100644 c250802336b531066de62dcc92c18d0defd1e1b6 0\tsrc/PatchInfo/Tears Of The Kingdom OLD/Cheats.json",
+    "100644 8807e000a3ba57652df721fc21ca666dc5d96175 0\tsrc/PatchInfo/Tears Of The Kingdom OLD/Options.json",
+    "100644 a60474d7885b734095f411a28f1ccaaeabe97159 0\tsrc/PatchInfo/Tears Of The Kingdom OLD/PatchInfo.json",
+    "100644 3be642e89d5515e1acc17e6da38246267cd7dca3 0\tsrc/PatchInfo/Tears Of The Kingdom OLD/Presets.json",
+    "100644 27a5cd21a43fac1e0aa48fbb940ff555f14a3f78 0\tsrc/PatchInfo/Tears Of The Kingdom OLD/UltraCam/exefs/main.npdm",
+    "100644 cecbbb19b3e86e7bcf03fb68241979bdbde62c14 0\tsrc/PatchInfo/Tears Of The Kingdom OLD/UltraCam/exefs/subsdk3",
+    "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\tsrc/PatchInfo/Tears Of The Kingdom OLD/UltraCam/romfs/UltraCam/maxlastbreath.ini",
+    "100644 b3da343fa77256d519b7b724565cbc75e302e19d 0\tsrc/PatchInfo/Tears Of The Kingdom OLD/image.jpg",
+    "100644 c250802336b531066de62dcc92c18d0defd1e1b6 0\tsrc/PatchInfo/Tears Of The Kingdom/Cheats.json",
+    "100644 bbb8344573261942b558e6d61d77bdfdb2fb71d8 0\tsrc/PatchInfo/Tears Of The Kingdom/Options.json",
+    "100644 b25d5484efc097d078d9ae59ef373aaf70648ae7 0\tsrc/PatchInfo/Tears Of The Kingdom/PatchInfo.json",
+    "100644 3be642e89d5515e1acc17e6da38246267cd7dca3 0\tsrc/PatchInfo/Tears Of The Kingdom/Presets.json",
+    "100644 27a5cd21a43fac1e0aa48fbb940ff555f14a3f78 0\tsrc/PatchInfo/Tears Of The Kingdom/UltraCam/exefs/main.npdm",
+    "100644 35e76ee8ca38ab220c0874494170ce9e4a07bcb4 0\tsrc/PatchInfo/Tears Of The Kingdom/UltraCam/exefs/subsdk3",
+    "100644 b11783d6ad1502507dc5a87aa69c447575a1fb03 0\tsrc/PatchInfo/Tears Of The Kingdom/image.jpg",
+    "100644 9fa8ec504502db8a86b0dbc3794ef5bfafda0405 0\tsrc/PatchInfo/Xenoblade Chronicles X/Options.json",
+    "100644 89825e3be773bc5e1a3db601f6f911201f7f7fe3 0\tsrc/PatchInfo/Xenoblade Chronicles X/PatchInfo.json",
+    "100644 272d089491842e8566749ea82244da53dae6df13 0\tsrc/PatchInfo/Xenoblade Chronicles X/Presets.json",
+    "100644 ff01ee363f4588eadf30b5f96a19ba2b04fb989d 0\tsrc/PatchInfo/Xenoblade Chronicles X/UltraCam/exefs/main.npdm",
+    "100644 b3c5177b5a9cbdb4d222a1705dd1d70b0672b5b8 0\tsrc/PatchInfo/Xenoblade Chronicles X/UltraCam/exefs/subsdk3",
+    "100644 631caf05868e6af5832375352b1cc179d927cd32 0\tsrc/PatchInfo/Xenoblade Chronicles X/image.jpg",
+    "100644 34c7b39301351eb89bf96c5a5e5bc321b3816401 0\tsrc/compile-nuitka.py",
+    "100644 596be196e9672efdb216cdbe114947f41eba8abc 0\tsrc/compile.py",
+    "100644 72a202432c227dd515b40f5a02192e46949d47ef 0\tsrc/compile_onedir.py",
+    "100644 d6dab5d32499e5b625ed6e9ae2e91025c18bfe6e 0\tsrc/configuration/settings.py",
+    "100644 a8c745afdb828cc8818ee1be99659fdb86f37544 0\tsrc/configuration/settings_config.py",
+    "100644 77dd3b5d9103f3dd5ad30766ea5f46206dad0b21 0\tsrc/dependencies.py",
+    "100644 446aee5c9f4a82ccf56935a234f6d90dc57a5d7b 0\tsrc/how_many_downloads.py",
+    "100644 0ceb09f9418f954235f6ac49d256f40d2d212641 0\tsrc/modules/FrontEnd/AnimationMgr.py",
+    "100644 c9e1294d2708b57701b3179886215fb1b1528519 0\tsrc/modules/FrontEnd/CanvasMgr.py",
+    "100644 d81f9fa340704211e76ea7a6703ef52c268c864f 0\tsrc/modules/FrontEnd/CustomDialogue.py",
+    "100644 6ce8e437fccc8ad005c31c9d90b70b676867db15 0\tsrc/modules/FrontEnd/FrontEnd.py",
+    "100644 41d480fc523700b8da2c3f68ba2da2df31a817d4 0\tsrc/modules/FrontEnd/FrontEndMode.py",
+    "100644 26cb02dddc5351f08854ddef398b7535577fb0c0 0\tsrc/modules/FrontEnd/ImageButton.py",
+    "100644 6745836629515af99978b02d626cfb9c170830a9 0\tsrc/modules/FrontEnd/Localization.py",
+    "100644 9820ba32a50614f35138624f52824aeb6648e38c 0\tsrc/modules/FrontEnd/ProgressBar.py",
+    "100644 472317866965f141cb7bb96048aef05baff64dda 0\tsrc/modules/FrontEnd/ScrollableCanvas.py",
+    "100644 d13643d18a5c45d2ff8c6313488ddb217b8c92d4 0\tsrc/modules/FrontEnd/TextureMgr.py",
+    "100644 8251545be261cbc182b03bc040ab98d49c378f68 0\tsrc/modules/FrontEnd/WidgetStates.py",
+    "100644 0fccc6c895ef7a879daae3720dfe6307ebfcb29e 0\tsrc/modules/GameManager/Benchmarks.py",
+    "100644 7671ae0dea8ccb4d1f208a1ecc97c2008022e31a 0\tsrc/modules/GameManager/CheatManager.py",
+    "100644 d8ef4f34c15976e08baa7a10affc0db5593e5c62 0\tsrc/modules/GameManager/DragFile.py",
+    "100644 0d2b20b8d7d19ec67a53163f3a28a8cede3f0c52 0\tsrc/modules/GameManager/FileManager.py",
+    "100644 e32710868ed2386337b9dbd93249fcf6e4a17d85 0\tsrc/modules/GameManager/GameManager.py",
+    "100644 892d33234d23849eb3beba504760f1189e254250 0\tsrc/modules/GameManager/LaunchManager.py",
+    "100644 b2473d6bc3aa5f8c3e2d72c0e5813a5c687ae655 0\tsrc/modules/GameManager/ModCreator.py",
+    "100644 020c92f6cdf9cbedf722ea6c0a0d22115789d5ba 0\tsrc/modules/GameManager/PatchInfo.py",
+    "100644 11bf768f72df61fa63eba1ad8977e63cb65a8a0d 0\tsrc/modules/TOTK_Optimizer_Modules.py",
+    "100644 6a2f9c6fb009ba32ea9d90e8c01aa180cc58abc0 0\tsrc/modules/colors.py",
+    "100644 1993bbe8d7b9c0c306f94810cde5afe883b40dd4 0\tsrc/modules/config.py",
+    "100644 30e4cf3d322838fa088132bd7c97178d12246f76 0\tsrc/modules/download.py",
+    "100644 91c8d5e17dab4bd53351aa0d0ddcea3490373121 0\tsrc/modules/hwinfo.py",
+    "100644 8ac0b8074e9cb50c6fecfe8726aaa6739093a1a1 0\tsrc/modules/load_elements.py",
+    "100644 278d13ca06cb4c27f9e1c664c6ea697e66362bb2 0\tsrc/modules/logger.py",
+    "100644 fe3694888f4956bd614a72eb1647ec290c93b0d8 0\tsrc/modules/macos.py",
+    "100644 9b02f5920e3bbf596f2757072dffb591c0884df6 0\tsrc/modules/patches.py",
+    "100644 9866886f2724d2bc0ab95974c6976f138404fc5c 0\tsrc/modules/qt_config.py",
+    "100644 4f6e22b02f189947d3b3b66e3033cf768ae9aef2 0\tsrc/modules/scaling.py",
+    "100644 b3868fdf0bef3812884e9311ae40649f76bba764 0\tsrc/modules/update.py",
+    "100644 e7df0674a5922e9c11f99d405adaea002c759409 0\tsrc/requirements.in",
+    "100644 c86a3dbe3a05064d06c3b53d245307569341c9ec 0\tsrc/requirements.txt",
+    "100644 4614a867f54f1272811e8d849a1c6e0c90f0c498 0\tsrc/run.py",
+    "100644 8eb3d37a4c69111eb477d1b02d035daba4b86c27 0\tsrc/run_config.py"
+  ],
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yaml",
+      "size": 1207,
+      "sha256": "647ce3cddff9feb97a85c21beeddbc5cd015459de867fdf09288cd3dde5ee3b7"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "size": 600,
+      "sha256": "aa20f06cc398fde7b9ce6be01f4d39f7c5b6e8efbaf40b229983f994d5f5e49e"
+    },
+    {
+      "path": ".github/workflows/build-multiplatform.yml",
+      "size": 1987,
+      "sha256": "9e5427d11c8b2ef6d74c50c10bced31387c869dea143406b71b28fbcec845fbd"
+    },
+    {
+      "path": ".gitignore",
+      "size": 1158,
+      "sha256": "8a5aa742d5d426374dad9111441c51b348f2e8426864b7f0d5187fd2fc48b703"
+    },
+    {
+      "path": ".idea/.gitignore",
+      "size": 47,
+      "sha256": "a9e54fc4f08bc97d82c04bd86ff37d3af84ba9ef4ad87fcfcb438dab622e8aaa"
+    },
+    {
+      "path": ".idea/.name",
+      "size": 9,
+      "sha256": "cc636c1b90d8799419902fca7cadc64a32239b0e3157e3c4a44f320c298adc84"
+    },
+    {
+      "path": "GitIcons/Discord.png",
+      "size": 124481,
+      "sha256": "ebd3a30a1b37967115ad2ebeae4e4cb0c6b83b88596ecabcf9855db361053808"
+    },
+    {
+      "path": "GitIcons/Discord2.png",
+      "size": 150479,
+      "sha256": "aa26a3f0af4804f4e5a3505c46bec1af36d781ff34aa29bda9cfbb863b463f62"
+    },
+    {
+      "path": "GitIcons/Support.png",
+      "size": 113778,
+      "sha256": "2d579c39e6db0f0bb4a2b26421c96439d8eb0898c3222b47ecc5ef8fd110973f"
+    },
+    {
+      "path": "GitIcons/optimizer_logo.png",
+      "size": 1373990,
+      "sha256": "312d3edd9db4ad92d965eb0ed966418cbfd074f2d613fa0d65946fe792b21061"
+    },
+    {
+      "path": "LICENSE.md",
+      "size": 262,
+      "sha256": "e8ac2e104a8bbabd4a56c67d9eaac923a1531c64adeee79763ba468d1012161e"
+    },
+    {
+      "path": "README.md",
+      "size": 14104,
+      "sha256": "deb047edb1e55b7c58dd4649982543ecce8260e74ed02056498d50493fcc8b89"
+    },
+    {
+      "path": "scripts/Announcements/Announcement Window.txt",
+      "size": 157,
+      "sha256": "876debb7a69687c3a8d02bf0e841416ba35fb9e94522577afd08b710dc7febcd"
+    },
+    {
+      "path": "scripts/DFPS/main.npdm",
+      "size": 972,
+      "sha256": "16f19dbc86690344f8cc7fefdb1a51a9c1ee31cfe061f2f241c9d97e7cfbb3d9"
+    },
+    {
+      "path": "scripts/DFPS/subsdk9",
+      "size": 625483,
+      "sha256": "c61b159919ede9a50a929d61b13e63a4b8b91deef6b07a2f5006d1c95d9a6730"
+    },
+    {
+      "path": "scripts/Mods/DFPS/DFPS 1.2.0.zip",
+      "size": 787,
+      "sha256": "faab6a1b0f253637c3fc1e042c3c4801b8a500700fe37f104af90a7eb124f4cf"
+    },
+    {
+      "path": "scripts/Mods/DFPS/DFPS 1.3.0.zip",
+      "size": 809,
+      "sha256": "30d0b0e51bd80995521d177cd5f0dffbd6bfbfe7ae1841cfc087d305e2a592a4"
+    },
+    {
+      "path": "scripts/Mods/DFPS/DFPS 1.3.1.zip",
+      "size": 785,
+      "sha256": "82064443e626d60aac120ddb520516fc0ef5fdf329e1bd9813a07a4bb744d389"
+    },
+    {
+      "path": "scripts/Mods/DFPS/DFPS 1.5.4.zip",
+      "size": 475398,
+      "sha256": "a4c5ed846a373261a401cc2630a9ddcbb2f1d8590a30511486caf0c35baf303d"
+    },
+    {
+      "path": "scripts/Mods/DFPS/DFPS 1.5.5 (Beta 1).zip",
+      "size": 477112,
+      "sha256": "94f92bbb54e05dc1ca134723ffd41547c897716d2c102566fe8a88a86e1a9f85"
+    },
+    {
+      "path": "scripts/Mods/DFPS/DFPS 1.5.5 (Beta 3).zip",
+      "size": 477992,
+      "sha256": "79af828c1d0747db622fa5e199bcab169e60fcd965d39d290eea05a4b81ce1df"
+    },
+    {
+      "path": "scripts/Mods/Max DFPS/Max DFPS++.zip",
+      "size": 41949,
+      "sha256": "1c8807be2474780cf860b24c791e8b656c444a8c0a908eb9aa506fade4e4021c"
+    },
+    {
+      "path": "scripts/Mods/UltraCam/UltraCam.zip",
+      "size": 85455,
+      "sha256": "d80eb4d8224bb62f9627ab2ab29966eb1491dcb0a41fd314512b9201aa3238d4"
+    },
+    {
+      "path": "scripts/Mods/UltraCam/UltraCamBeyond.zip",
+      "size": 127980,
+      "sha256": "69166ea16caf3bebcf2e451beecb92579060f9f5021a5d7c889f78dc88f2f15f"
+    },
+    {
+      "path": "scripts/git_ignore.txt",
+      "size": 851,
+      "sha256": "c23a1b037395f3a29a020ec83dd1ef6273d8816001ede0f75c0abdb9f64dd771"
+    },
+    {
+      "path": "scripts/settings/Applied Settings/AMD/0100F2C0115B6000.ini",
+      "size": 3129,
+      "sha256": "b3a2fe7ac80315058198c8cfb704784c26fcb2563b75348e989d5382f6493928"
+    },
+    {
+      "path": "scripts/settings/Applied Settings/High End Nvidia/0100F2C0115B6000.ini",
+      "size": 3130,
+      "sha256": "d0dc85f5d76d4fc4588b94fb55831a62efaebf767af184a355cdbc9fc21fd9d7"
+    },
+    {
+      "path": "scripts/settings/Applied Settings/Nvidia/0100F2C0115B6000.ini",
+      "size": 3130,
+      "sha256": "90c76772ea17cdc886f115d1c5958808c955e5b6f28d861fd8d79780749b3b8b"
+    },
+    {
+      "path": "scripts/settings/Applied Settings/Steamdeck/0100F2C0115B6000.ini",
+      "size": 3132,
+      "sha256": "bebbdbb91e5201705035ccc4d08f8c724b45f6e84cb30f46c78b0d205bba99c6"
+    },
+    {
+      "path": "scripts/settings/Cheats.json",
+      "size": 26748,
+      "sha256": "4f788bf4819667d6a20119c0fb3b54a83a7351d3872f695ed505b2c37e9a162f"
+    },
+    {
+      "path": "scripts/settings/DFPS.json",
+      "size": 645,
+      "sha256": "e4233ac05811040daf69b40a95a1872d0a46d333177f320fe877f321d2b69bbc"
+    },
+    {
+      "path": "scripts/settings/Description.json",
+      "size": 5280,
+      "sha256": "4e08cb34da527196dba7df192f71948ffa6e3ef84e71f337c3215f15197da9c8"
+    },
+    {
+      "path": "scripts/settings/Legacy_presets.json",
+      "size": 3332,
+      "sha256": "5e2c33736cfbdd8ae1d080cebca183a93a62e4274e64c9d44da09f1d5f57748a"
+    },
+    {
+      "path": "scripts/settings/New_Upscale.json",
+      "size": 1993,
+      "sha256": "0318ec0e14b285eb1ba66c641a85fadadfbd54df0f82c69c729f880e6db4dd20"
+    },
+    {
+      "path": "scripts/settings/UltraCam.json",
+      "size": 699,
+      "sha256": "cba09481a073ca068a4d79295a897f2b8b4614f0cda20ac098266ead71345d1d"
+    },
+    {
+      "path": "scripts/settings/UltraCam_Template.json",
+      "size": 11269,
+      "sha256": "cf74f2939f8363c59e3e079b3435bb360c22fe6c9cf90620b4b19c2fcfc23487"
+    },
+    {
+      "path": "scripts/settings/Version.json",
+      "size": 3910,
+      "sha256": "01a715a3741748f082859ba61fae6c4a5325f78ec48a7a10cb5a475dfc1c1181"
+    },
+    {
+      "path": "scripts/settings/VersionNew.json",
+      "size": 4370,
+      "sha256": "85e352d3758f08cb0f1985de5582830cbe16978ea9c03603e69f116e0c2286a2"
+    },
+    {
+      "path": "scripts/settings/api.json",
+      "size": 4661,
+      "sha256": "c95b09926301662ffb7ea5334c514dea8b8d5150f99d7e4841c304d4891b46e4"
+    },
+    {
+      "path": "scripts/settings/beyond_presets.json",
+      "size": 2450,
+      "sha256": "96d626e5de9c63832a8efad9a0754956e11366566bd2e999b6eae02780d807ff"
+    },
+    {
+      "path": "scripts/settings/presets.json",
+      "size": 2829,
+      "sha256": "c1ef45890f73a269431bc17898cb7213ba6467fbdcf2efa00d829acabf182865"
+    },
+    {
+      "path": "scripts/zip.py",
+      "size": 699,
+      "sha256": "626aa68d98eb46e60b03a1a15bc28662f43c4f3990445ef081054d1b7011f454"
+    },
+    {
+      "path": "src/GUI/BG_ASK.jpg",
+      "size": 121284,
+      "sha256": "a4426be35071db5845abf400cde341be5a1e488be48f699503c5dd18e9811491"
+    },
+    {
+      "path": "src/GUI/BG_Left.png",
+      "size": 534349,
+      "sha256": "33d5414fec4685fc901c1570cc5d5e3776afd3f0483c7383eb365f6badb0984d"
+    },
+    {
+      "path": "src/GUI/BG_Left_2.png",
+      "size": 4859,
+      "sha256": "fb757504ef56cc8e9135c7651a4dac6f96ddf3748ddf65d9aa1051017e6d4925"
+    },
+    {
+      "path": "src/GUI/BG_Left_Cheats.png",
+      "size": 441389,
+      "sha256": "587cbea395fa5cbcf14f8707d8c18dca1919f944293350bbb55083c437cbaa3f"
+    },
+    {
+      "path": "src/GUI/BG_Right_UI.png",
+      "size": 19247,
+      "sha256": "027336c5c5ff193cd4fde7756cf46db6e0977f77bcfb6c7247c127ac1d606e4e"
+    },
+    {
+      "path": "src/GUI/Hylian_Shield.png",
+      "size": 82205,
+      "sha256": "5907630bbd55cd662d3da76619d16828a623b4742223fa323e9af0d571c34877"
+    },
+    {
+      "path": "src/GUI/Hylian_Shield_Active.png",
+      "size": 77992,
+      "sha256": "a87ca0caeb2e0de527c657b56d4fc1978602ec88714a554be32f259ddc0901b4"
+    },
+    {
+      "path": "src/GUI/LOGO.icns",
+      "size": 458981,
+      "sha256": "66ab31ede4f4f63e4b6db9e602553587cc366d2af03aeb154d3b7a98b76b72d3"
+    },
+    {
+      "path": "src/GUI/LOGO.ico",
+      "size": 496043,
+      "sha256": "d52cd1899347bb3b18ea20c9b1d853fa20cd1b59098d40471a372b67a952157a"
+    },
+    {
+      "path": "src/GUI/LOGO.png",
+      "size": 38300,
+      "sha256": "73c6ae8487798d63e470de0a7d8158a186bf6d386deeeae07cca031a4c432b18"
+    },
+    {
+      "path": "src/GUI/Legacy_BG.png",
+      "size": 490674,
+      "sha256": "f6891913344c329f587e6622963f4ac074a5a71560365ec3e14a44fb30e50eb3"
+    },
+    {
+      "path": "src/GUI/LogoAnimation/Logo_Active_1.png",
+      "size": 953273,
+      "sha256": "79856ef5b31983c741dd61d94f0cf1bf6b851b49dcb605d208667f8ad965dfd7"
+    },
+    {
+      "path": "src/GUI/LogoAnimation/Logo_Active_2.png",
+      "size": 916505,
+      "sha256": "0afeedb5ece2ef66ba32ce4eabf69c7a56c9acb505abb91ba4bf4ffc9f50d5ae"
+    },
+    {
+      "path": "src/GUI/LogoAnimation/Logo_Active_3.png",
+      "size": 927327,
+      "sha256": "0a4c07e2bf40b34b2bfb74ec4573eeb571163e95473816b844d8e23341f5ce3a"
+    },
+    {
+      "path": "src/GUI/LogoAnimation/Logo_Active_4.png",
+      "size": 952061,
+      "sha256": "57b3e95a694914202c43a39f83938932ac96a36c0f3eef2bc7a5aac34e67be79"
+    },
+    {
+      "path": "src/GUI/LogoAnimation/Logo_Active_5.png",
+      "size": 934949,
+      "sha256": "d9287c1467da70d0ee01fc381b4937a3c10eda3acd189ba4ac4d57ed2ff6adc1"
+    },
+    {
+      "path": "src/GUI/LogoAnimation/Logo_Active_6.png",
+      "size": 894550,
+      "sha256": "12ec1211fdc8c3e4fbdf54835f375897f98333112755e8e8b3e8d25bb60e2927"
+    },
+    {
+      "path": "src/GUI/Master_Sword.png",
+      "size": 271356,
+      "sha256": "b1bbbc4cd3ddb373997a5a55ed3fb915a541e54a9c838ed449e9c250a9e205d2"
+    },
+    {
+      "path": "src/GUI/Master_Sword2.png",
+      "size": 224396,
+      "sha256": "b03334f58ea8bd55d2a460c4a8090e9de43976b7ca433664cb6e5899c7254593"
+    },
+    {
+      "path": "src/GUI/Master_Sword_active.png",
+      "size": 274997,
+      "sha256": "da8ecddf7586892ccf02e29d0f70ede17a974e2b04757853e5c3acfeba8bf8ce"
+    },
+    {
+      "path": "src/GUI/Master_Sword_active2.png",
+      "size": 207054,
+      "sha256": "3605c76c7c690997d53eb9c5cdad21a96aaa845655082c7039472d6c2314f5fc"
+    },
+    {
+      "path": "src/GUI/Ryujinx_BG.png",
+      "size": 453046,
+      "sha256": "a20c551b908ca27ad53488d633c14c018bb19fc23c795c9e1bf0789fe2bc4b8a"
+    },
+    {
+      "path": "src/GUI/Switch_Button.png",
+      "size": 187969,
+      "sha256": "45236984f66746d5935a1384d471d324da92310f0c0b86ef1e00248aa968d766"
+    },
+    {
+      "path": "src/GUI/Switch_Button_2.png",
+      "size": 173737,
+      "sha256": "43222675ce82ad13e09634c96ebb844ae994c5e0b4b03415b3f8cafcc53bea0a"
+    },
+    {
+      "path": "src/GUI/Switch_Button_2_active.png",
+      "size": 173188,
+      "sha256": "944c07ff2ba89b68f846235c1738f3d8e96b9b526225ea358b478a72f4675120"
+    },
+    {
+      "path": "src/GUI/Switch_Button_3.png",
+      "size": 194244,
+      "sha256": "aac270076d0cbdfce74b8af04105eb49411bb088f58967b8fdadc059e5a621fb"
+    },
+    {
+      "path": "src/GUI/Switch_Button_active.png",
+      "size": 178389,
+      "sha256": "7626ef71dd75e1a5191f021c660dec5e9a35680923d064da824546318d801cc0"
+    },
+    {
+      "path": "src/GUI/apply.png",
+      "size": 89399,
+      "sha256": "540e0af2e3e8ed9cc96f87e77ac78259c5688267720ee7b207d9c380e8e12215"
+    },
+    {
+      "path": "src/GUI/apply_active.png",
+      "size": 85663,
+      "sha256": "b978da9fc1a5c204b1d04f30df4c97ec4b550d29d8e867fc1d5fb24319b4caca"
+    },
+    {
+      "path": "src/GUI/autosearch.png",
+      "size": 209378,
+      "sha256": "9153ef3deb39bd70f86c3cf0e50ab7c5c3d8a917b07fd7e5c6c87155a315232f"
+    },
+    {
+      "path": "src/GUI/autosearch_a.png",
+      "size": 183879,
+      "sha256": "28d1297ce18611f212ac515d4b9c6825dd501feca5675231f360b32136bbcfec"
+    },
+    {
+      "path": "src/GUI/backup.png",
+      "size": 194436,
+      "sha256": "fabe8a3048e0ef6d31ebd55c9faee2eeb66442793b67c68785d9e6fd98954e85"
+    },
+    {
+      "path": "src/GUI/backup_a.png",
+      "size": 174444,
+      "sha256": "abdfcc554cff3fc831e58212f5a44c13d04f48f16020deb6e90887299bc420b2"
+    },
+    {
+      "path": "src/GUI/benchmark_copy.png",
+      "size": 108333,
+      "sha256": "88e5908afeece651360bbd691e7fc21517fde8a628fc3b335b5c1ee004d36419"
+    },
+    {
+      "path": "src/GUI/benchmark_copy_active.png",
+      "size": 104379,
+      "sha256": "f26d0e781802829b2724a93cfdf2d0651df6aa530256fc1aa80a2b5eafa02044"
+    },
+    {
+      "path": "src/GUI/benchmark_cycle.png",
+      "size": 102815,
+      "sha256": "4fe5591dc5c1a273d12e21f4befb70ac56dd37955d316c3a3a68ffce33000307"
+    },
+    {
+      "path": "src/GUI/benchmark_cycle_active.png",
+      "size": 100685,
+      "sha256": "85b3e7f7ae0cfb630f58e8316a44e97e1cec4f07d3307d0a76a834f03ab8d26e"
+    },
+    {
+      "path": "src/GUI/benchmark_loading.png",
+      "size": 134561,
+      "sha256": "a1214c9bca9fd670118c3c086e3f9ed2f33abbec68e1acded61b74f9f6886926"
+    },
+    {
+      "path": "src/GUI/benchmark_loading_active.png",
+      "size": 130082,
+      "sha256": "7222eb802c630ce441c7f222207aa4b38a9d1ef2431505841080ce132908fe71"
+    },
+    {
+      "path": "src/GUI/browse.png",
+      "size": 174380,
+      "sha256": "ef7dd1947cae0c95eec65ea43032089181fb9b66395f616646f4f24aec4e4e5b"
+    },
+    {
+      "path": "src/GUI/browse_a.png",
+      "size": 154706,
+      "sha256": "e9370f7c7f047065f9aefb313820d3da8f87f26c8d0b631a41dd56722b52ddfa"
+    },
+    {
+      "path": "src/GUI/cheats.png",
+      "size": 176948,
+      "sha256": "669294881b0ff9d84bb5b37ce959ce61b9a5208ba0dc7418383cae74fd665fbd"
+    },
+    {
+      "path": "src/GUI/cheats_a.png",
+      "size": 170636,
+      "sha256": "f78bacfaf18c84b3e31bd74e9793f3d12cc5b2bba853c225b1db256784f31200"
+    },
+    {
+      "path": "src/GUI/extra.png",
+      "size": 397344,
+      "sha256": "c82bc3dfe1e37e2e18262b619f61b7f8c2165f7d139b088cc9ae70d1f88688ba"
+    },
+    {
+      "path": "src/GUI/extra_active.png",
+      "size": 265744,
+      "sha256": "54fa0abcd81853c7a86cfddc1927d8d2b44f438dff613bea581f80af9bee4da1"
+    },
+    {
+      "path": "src/GUI/extract.png",
+      "size": 800945,
+      "sha256": "0e71ee030593acb530124ead1406f43b48169fe99406fe36f96a4a74544a0c79"
+    },
+    {
+      "path": "src/GUI/extract_active.png",
+      "size": 829292,
+      "sha256": "00e3dcb2e887fe7d8f635a3ecc989fc522e488c394beefc932e46de8e0440578"
+    },
+    {
+      "path": "src/GUI/graphics.png",
+      "size": 144462,
+      "sha256": "addfdff3a583f95fb3d89bc7662d439f2678cbff731f4897b94b2b1bc5426a52"
+    },
+    {
+      "path": "src/GUI/graphics_active.png",
+      "size": 258267,
+      "sha256": "78832467222c4d1b135ae1f5943e2f48ab06002f3ba3f227db64302867a03fd5"
+    },
+    {
+      "path": "src/GUI/image.jpg",
+      "size": 189615,
+      "sha256": "af760eef0122735eb5e46c491cb774dcf222c37fec48c027943fcfc050b27412"
+    },
+    {
+      "path": "src/GUI/launch.png",
+      "size": 82520,
+      "sha256": "9d14b06259740e9830af86ae8714fc790e4eaa02e228d5017483826365d175dd"
+    },
+    {
+      "path": "src/GUI/launch_active.png",
+      "size": 90955,
+      "sha256": "afaeb02b2e4423f25aa4749ec9ea23af49b2bf207f033366db51f1191a790ede"
+    },
+    {
+      "path": "src/GUI/main.png",
+      "size": 170290,
+      "sha256": "a9bf6d9162a4f34c88813a92897f409fa24f222638c75677ee4062e4f4adb86b"
+    },
+    {
+      "path": "src/GUI/main_a.png",
+      "size": 164740,
+      "sha256": "14585c776b7f9b0b91479495dbca4b6fb959f889dc864a5a9aa6b26f4d6016e5"
+    },
+    {
+      "path": "src/GUI/no_thanks.png",
+      "size": 20967,
+      "sha256": "bb74d6a106aa47b98894df6d17b72065c0041716487f3a3cc4fbefef9b361e82"
+    },
+    {
+      "path": "src/GUI/no_thanks_active.png",
+      "size": 21484,
+      "sha256": "64a57286acb4f5826eb1daaf8fbb32c8095c22e8c6dc6d1d55bed0dbd7701588"
+    },
+    {
+      "path": "src/GUI/optimizer_logo.png",
+      "size": 937546,
+      "sha256": "3eb0916aeb03f575ef237f0b1da550148666e2faf1119ed2e48c204291fecf1e"
+    },
+    {
+      "path": "src/GUI/optimizer_logo_active.png",
+      "size": 817375,
+      "sha256": "bff698e55d52755572aca836e0ea993f18c7a28799df507be1cea24725f89829"
+    },
+    {
+      "path": "src/GUI/settings.png",
+      "size": 200991,
+      "sha256": "9eada5f689ae2ac7f83af228bfc66551af4d5f4b76d163116b69e9e340e1486d"
+    },
+    {
+      "path": "src/GUI/shaders.png",
+      "size": 221663,
+      "sha256": "10d8597fec4c560c411211ff8a3eb6eebe076923911233812b6e585eb5253f68"
+    },
+    {
+      "path": "src/GUI/shaders_a.png",
+      "size": 198888,
+      "sha256": "2440b12c3407fe8044c26c43e3d62c2bb21b43cb45f889198dd4a633317e3e4e"
+    },
+    {
+      "path": "src/GUI/support.png",
+      "size": 37024,
+      "sha256": "997a70c9a5c1f7ec3a61577d4067fb7b2bb431d1fc41318cbc3852692630a213"
+    },
+    {
+      "path": "src/GUI/support_active.png",
+      "size": 38169,
+      "sha256": "b8531ccd636069228f73d3b71f0f7ca874f568278ace74b3a34851deea2a0eef"
+    },
+    {
+      "path": "src/How to Compile.txt",
+      "size": 860,
+      "sha256": "6037df11ca7ec1e444c392b627e2a21f379ace1e9d177aa54d459c133c993ed7"
+    },
+    {
+      "path": "src/Localization/en.json",
+      "size": 6560,
+      "sha256": "576fc6b8d979a6d0a052038decd9b8341123a95e7f7f56df3a8312d7d6edd735"
+    },
+    {
+      "path": "src/Localization/zh_CN.json",
+      "size": 11894,
+      "sha256": "4e22e78a9c8cd65f55121c8d1935fd9031a74295139078d24e578e26c01d9979"
+    },
+    {
+      "path": "src/Localization/zh_TW.json",
+      "size": 11903,
+      "sha256": "c7f2c16858a09ec00d59f384376fd999ff43ad58d780e3d6d50df8974299f3c3"
+    },
+    {
+      "path": "src/PatchInfo/Breath Of The Wild/Cheats.json",
+      "size": 3984,
+      "sha256": "d30904a2bfedde6ecad4ff0eecbeeec4a8b692f5e8a1feb2b94f123af98e5253"
+    },
+    {
+      "path": "src/PatchInfo/Breath Of The Wild/Options.json",
+      "size": 7135,
+      "sha256": "43286779325dea4c137f02e69febf09dc1a6049cc871d9ada113c7652e0ece18"
+    },
+    {
+      "path": "src/PatchInfo/Breath Of The Wild/PatchInfo.json",
+      "size": 445,
+      "sha256": "c91b2666391a8384664138f306961601e6f561346e70c100f351b03fe31a1d3c"
+    },
+    {
+      "path": "src/PatchInfo/Breath Of The Wild/Presets.json",
+      "size": 42,
+      "sha256": "a7c9fcbd705c87ddf89f6fd2e9756fa36b26191e49b66aa223ba1b1472bd94d3"
+    },
+    {
+      "path": "src/PatchInfo/Breath Of The Wild/UltraCam/exefs/main.npdm",
+      "size": 1612,
+      "sha256": "7cedbb57ba93e3ab6e660490a0a7b932716854004786a2ac42d39dbf8b85e678"
+    },
+    {
+      "path": "src/PatchInfo/Breath Of The Wild/UltraCam/exefs/subsdk3",
+      "size": 138431,
+      "sha256": "1216d58cb3eb8028a905a3c88b104a1338b48cff2b1dfeac571bff7b9826dac6"
+    },
+    {
+      "path": "src/PatchInfo/Breath Of The Wild/UltraCam/romfs/UltraCam/maxlastbreath.ini",
+      "size": 1122,
+      "sha256": "8ff291f955068298d1210212ace9787f9701f3cf7a8f704f7531b59b0f37f80a"
+    },
+    {
+      "path": "src/PatchInfo/Breath Of The Wild/image.jpg",
+      "size": 228746,
+      "sha256": "0259655b7e0e8aefddd14fddacbeb4d32a83af94cd67dac0f9944802cf269eeb"
+    },
+    {
+      "path": "src/PatchInfo/Echoes of Wisdom/Cheats.json",
+      "size": 2380,
+      "sha256": "676613ffbb2cb6cedc118d3644c06df4efff4b5df647867ab86488ac3b7e6d39"
+    },
+    {
+      "path": "src/PatchInfo/Echoes of Wisdom/Options.json",
+      "size": 7066,
+      "sha256": "114fd43b317aee85bc7c66aa77be3f2144efc712f5d03cdd659933eead513e60"
+    },
+    {
+      "path": "src/PatchInfo/Echoes of Wisdom/PatchInfo.json",
+      "size": 341,
+      "sha256": "fd5fe11ee3689b2f5789c406ffb68dbe330e6d2c180456ad35b06050fcda71d6"
+    },
+    {
+      "path": "src/PatchInfo/Echoes of Wisdom/Presets.json",
+      "size": 41,
+      "sha256": "5a729fd6a6024746458d7b1cee9a2f441302f711d4a65a4f1b7bc41263a649ca"
+    },
+    {
+      "path": "src/PatchInfo/Echoes of Wisdom/UltraCam/exefs/main.npdm",
+      "size": 1580,
+      "sha256": "bb1b55876b2f04a3ef7c4d998ac5fff789ddf1843a9115da24ca46ae54b0e46d"
+    },
+    {
+      "path": "src/PatchInfo/Echoes of Wisdom/UltraCam/exefs/subsdk3",
+      "size": 682191,
+      "sha256": "381826f7204e3b403d15122319c88801602c093d81121348c9abbb044d9d687b"
+    },
+    {
+      "path": "src/PatchInfo/Echoes of Wisdom/UltraCam/romfs/UltraCam/maxlastbreath.ini",
+      "size": 1043,
+      "sha256": "4fd6421ffdfa7a167cc5882a170b3a475f0f691f0ccca4dd19cf03e466ad669d"
+    },
+    {
+      "path": "src/PatchInfo/Echoes of Wisdom/image.jpg",
+      "size": 134448,
+      "sha256": "e362c4a20e82add50509f211ca8dcf4dac02049dec393b3825be6ab881c4d8e3"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Scarlet/DynamicFPS/exefs/main.npdm",
+      "size": 972,
+      "sha256": "0c60c11890e5ce2fcf08f0d100ec52d1dfdb25a3659e30cee3a9994142a9db37"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Scarlet/DynamicFPS/exefs/subsdk3",
+      "size": 83958,
+      "sha256": "487bb16be46a7fa89b17e32b71041ee605c270cb555ab704296f4eb6e418c059"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Scarlet/DynamicFPS/romfs/MaxFl4shBreath.ini",
+      "size": 21,
+      "sha256": "026993610c4523b4cb2238cf8b4f8b55099faadda5e437bd72211925b3f55a9a"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Scarlet/Options.json",
+      "size": 601,
+      "sha256": "d8a43253c2bbce3944e918017b0c57c0a52ccb644ef000ecbf317de898dce708"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Scarlet/PatchInfo.json",
+      "size": 359,
+      "sha256": "88250baa0b1c8617b1fcd05492bf3cbe119867d7c93104b8476c41124a54f078"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Scarlet/Presets.json",
+      "size": 41,
+      "sha256": "5a729fd6a6024746458d7b1cee9a2f441302f711d4a65a4f1b7bc41263a649ca"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Scarlet/image.jpg",
+      "size": 132523,
+      "sha256": "5331dca289ef4ed857791e527ae902d98767720ce46d2bd0f6a76f1e71084d8b"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Violet/DynamicFPS/exefs/main.npdm",
+      "size": 972,
+      "sha256": "9239eefb09619e06b05553cbce7ba86bbdabd435f5cd257d4f057b8f256cb750"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Violet/DynamicFPS/exefs/subsdk3",
+      "size": 83958,
+      "sha256": "487bb16be46a7fa89b17e32b71041ee605c270cb555ab704296f4eb6e418c059"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Violet/DynamicFPS/romfs/MaxFl4shBreath.ini",
+      "size": 21,
+      "sha256": "026993610c4523b4cb2238cf8b4f8b55099faadda5e437bd72211925b3f55a9a"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Violet/Options.json",
+      "size": 601,
+      "sha256": "d8a43253c2bbce3944e918017b0c57c0a52ccb644ef000ecbf317de898dce708"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Violet/PatchInfo.json",
+      "size": 358,
+      "sha256": "a116923131b5ff3cd64fbb4a94426a74a4809f704b0374e4c20a3e685644cca2"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Violet/Presets.json",
+      "size": 41,
+      "sha256": "5a729fd6a6024746458d7b1cee9a2f441302f711d4a65a4f1b7bc41263a649ca"
+    },
+    {
+      "path": "src/PatchInfo/Pokemon Violet/image.jpg",
+      "size": 132523,
+      "sha256": "5331dca289ef4ed857791e527ae902d98767720ce46d2bd0f6a76f1e71084d8b"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom OLD/Cheats.json",
+      "size": 36041,
+      "sha256": "9a8be89e92b6c90b9d891689ea4aa054c0f25e5e73003da8d19412d2881efa09"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom OLD/Options.json",
+      "size": 11270,
+      "sha256": "34acee90af4d745422dc312a047a38f76b05515b4fa56e05bcf3d324bb30909c"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom OLD/PatchInfo.json",
+      "size": 490,
+      "sha256": "b4d6e147b2d40d072275bc24d5a27abbe24e2da289d236409fa7184200963282"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom OLD/Presets.json",
+      "size": 2450,
+      "sha256": "96d626e5de9c63832a8efad9a0754956e11366566bd2e999b6eae02780d807ff"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom OLD/UltraCam/exefs/main.npdm",
+      "size": 1580,
+      "sha256": "d593a80e5e53f8603afab0655af31bac0aa37ebf8ab8e205017e38b581d9a006"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom OLD/UltraCam/exefs/subsdk3",
+      "size": 167243,
+      "sha256": "930e4e995239bb40a4f68fb1a237bcf1b28aa9ce0a581533f8a02a92f76472a6"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom OLD/UltraCam/romfs/UltraCam/maxlastbreath.ini",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom OLD/image.jpg",
+      "size": 149232,
+      "sha256": "2f273d7c15221aa23ebed59db423d46ef1965221c45a382240df78e9cca22067"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom/Cheats.json",
+      "size": 36041,
+      "sha256": "9a8be89e92b6c90b9d891689ea4aa054c0f25e5e73003da8d19412d2881efa09"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom/Options.json",
+      "size": 39398,
+      "sha256": "6fd4afdbd39904c45ad9ddbb5f2710fce4ffd94f93288eca38053b1cd6dda0d3"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom/PatchInfo.json",
+      "size": 528,
+      "sha256": "3134b5edc128b8931d850b028bc59fba16d4494816a6c1995938ddadc0741509"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom/Presets.json",
+      "size": 2450,
+      "sha256": "96d626e5de9c63832a8efad9a0754956e11366566bd2e999b6eae02780d807ff"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom/UltraCam/exefs/main.npdm",
+      "size": 1580,
+      "sha256": "d593a80e5e53f8603afab0655af31bac0aa37ebf8ab8e205017e38b581d9a006"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom/UltraCam/exefs/subsdk3",
+      "size": 1251511,
+      "sha256": "3273a1f6cf5af36a5135da74ced66e292e4655174807e883ab4408b73a636fb9"
+    },
+    {
+      "path": "src/PatchInfo/Tears Of The Kingdom/image.jpg",
+      "size": 154347,
+      "sha256": "3d72bbfe3c13b0b022d492ef7fbb649774dad5a28dcadec1ddf7ed8f55417b43"
+    },
+    {
+      "path": "src/PatchInfo/Xenoblade Chronicles X/Options.json",
+      "size": 10142,
+      "sha256": "fb70f81de612668ff05e57267811e8ef9f65851097d4323acdce0f244218c465"
+    },
+    {
+      "path": "src/PatchInfo/Xenoblade Chronicles X/PatchInfo.json",
+      "size": 479,
+      "sha256": "55c54cb4050fdc4c4954c0061e67d7d934882ea4be5809cff7ea86748990e618"
+    },
+    {
+      "path": "src/PatchInfo/Xenoblade Chronicles X/Presets.json",
+      "size": 246,
+      "sha256": "0124b291b20832665e1c1c937a633ee3dc6f62375bdb473372b228d191a7b367"
+    },
+    {
+      "path": "src/PatchInfo/Xenoblade Chronicles X/UltraCam/exefs/main.npdm",
+      "size": 1612,
+      "sha256": "574d40a6a5a1766c4b99091fcf49c1ad7c9758bc8bec93dc42ac0e2ba2086a30"
+    },
+    {
+      "path": "src/PatchInfo/Xenoblade Chronicles X/UltraCam/exefs/subsdk3",
+      "size": 672014,
+      "sha256": "154fa4ab3aeb4548fee95c33823380a43af7a8b241955004675aabce31086aa4"
+    },
+    {
+      "path": "src/PatchInfo/Xenoblade Chronicles X/image.jpg",
+      "size": 130230,
+      "sha256": "fc311ca3175f99812a5bb6ee75769ac428b1418d2f8386aae46c639f5816eef3"
+    },
+    {
+      "path": "src/compile-nuitka.py",
+      "size": 1533,
+      "sha256": "f209255d34824b5b18d10224847fce5deb29dcc0a1a8cb8a626db5c6a2e675b1"
+    },
+    {
+      "path": "src/compile.py",
+      "size": 3584,
+      "sha256": "11f49e8fe5a79da05e11e672ff624380dc229a6efeb73e62bda42ccaaaa59344"
+    },
+    {
+      "path": "src/compile_onedir.py",
+      "size": 4266,
+      "sha256": "10c29de4c3596fa4c34c2a19d1a70d9e8a3f88a4c44dd6ef2ca94a81d890c49b"
+    },
+    {
+      "path": "src/configuration/settings.py",
+      "size": 3905,
+      "sha256": "ce36b65db787b32faecbb1afd706f1059f678cafb9cfccbe22d84046fb8c717a"
+    },
+    {
+      "path": "src/configuration/settings_config.py",
+      "size": 10742,
+      "sha256": "e4e557ba784d36758254358c8bfb3c545c52153285dbb0acdf5b931655900f69"
+    },
+    {
+      "path": "src/dependencies.py",
+      "size": 466,
+      "sha256": "c9f81d59193d5018852b32730a4826c4d420711b63b7d249bc79d76c82e80fa7"
+    },
+    {
+      "path": "src/how_many_downloads.py",
+      "size": 2967,
+      "sha256": "e133685e3f85f52153dd2d45a6bf0c810b4fc8d93aacb3ad9235e601c58d1454"
+    },
+    {
+      "path": "src/modules/FrontEnd/AnimationMgr.py",
+      "size": 939,
+      "sha256": "df58bc23484c38a6bebafff8848d9934fef5d466cdb3956a230efbc21c2db022"
+    },
+    {
+      "path": "src/modules/FrontEnd/CanvasMgr.py",
+      "size": 19116,
+      "sha256": "1d02cb1a8d0e5fc641669795151aac0d12de2bf0e3c30fa4f077844ae888f4c1"
+    },
+    {
+      "path": "src/modules/FrontEnd/CustomDialogue.py",
+      "size": 2916,
+      "sha256": "b27e238a2f439b125951824981321caf7a34b8cbd778730bde3537a348e9f183"
+    },
+    {
+      "path": "src/modules/FrontEnd/FrontEnd.py",
+      "size": 26492,
+      "sha256": "d647ae87e393afeb45b2b690951fbf437fbb1bfffc041fb9acaa9312c1d92eaa"
+    },
+    {
+      "path": "src/modules/FrontEnd/FrontEndMode.py",
+      "size": 1905,
+      "sha256": "946058312e3cfad45799e6d1c3063e981f79922fbd94500cdb85a6560e9c57c4"
+    },
+    {
+      "path": "src/modules/FrontEnd/ImageButton.py",
+      "size": 4300,
+      "sha256": "9a4f91e99cc85a27772d41ecf611c7b482abd3229f295505ff164782e0827be2"
+    },
+    {
+      "path": "src/modules/FrontEnd/Localization.py",
+      "size": 1363,
+      "sha256": "263e5fe437cb908f1a94d5cefcb880c3abf74c7a2b7eb1e4134f8cc2ba3f33c7"
+    },
+    {
+      "path": "src/modules/FrontEnd/ProgressBar.py",
+      "size": 2837,
+      "sha256": "c089eab94fcf56c73d87cce5c26a62af4edcbdde6ac6e06e181e1e6440c3c74c"
+    },
+    {
+      "path": "src/modules/FrontEnd/ScrollableCanvas.py",
+      "size": 15153,
+      "sha256": "76a9c3a0f7345b534eea3aba6ea488c498d498dfd1eff516317d7a88980b096a"
+    },
+    {
+      "path": "src/modules/FrontEnd/TextureMgr.py",
+      "size": 8245,
+      "sha256": "3597e356eb98d255966297cd6db7f40bb4387568ff8df6fa6f816a532bd4f689"
+    },
+    {
+      "path": "src/modules/FrontEnd/WidgetStates.py",
+      "size": 354,
+      "sha256": "d3a4e97bb95c08c4ff8c7bf8a3f6235836565b3e1c66f8a32b965d18eab93356"
+    },
+    {
+      "path": "src/modules/GameManager/Benchmarks.py",
+      "size": 10141,
+      "sha256": "b2067e7e99848cc059f17f6c1f7a5cd8d3e82e43b503d7daaf9b985dfee8eae8"
+    },
+    {
+      "path": "src/modules/GameManager/CheatManager.py",
+      "size": 12966,
+      "sha256": "3b7f2feac787975aeeacd102ecda032657547a6e260cd5ca7278131588659f91"
+    },
+    {
+      "path": "src/modules/GameManager/DragFile.py",
+      "size": 1900,
+      "sha256": "1396051c871a167fb0aca356a3a5b0a6de8fb5ae889a1bb085e72931512d823f"
+    },
+    {
+      "path": "src/modules/GameManager/FileManager.py",
+      "size": 24414,
+      "sha256": "8e1f010fa1bd78066c58034373145f8672d791c4699d6e8346473f336199e604"
+    },
+    {
+      "path": "src/modules/GameManager/GameManager.py",
+      "size": 2697,
+      "sha256": "f0351060fb5006003c28faf9ade29d3dbd1f2e0c2e9ff2471b6b4a96191309b9"
+    },
+    {
+      "path": "src/modules/GameManager/LaunchManager.py",
+      "size": 3654,
+      "sha256": "555c1d6212cd356694bd7feb50ac702030326ec00ff399cfe33f43252cc6d23d"
+    },
+    {
+      "path": "src/modules/GameManager/ModCreator.py",
+      "size": 12354,
+      "sha256": "ae53eabf56eeae2768fefac35c0f64cf08f12709d1b8b4b50c8a7b46f75e1b08"
+    },
+    {
+      "path": "src/modules/GameManager/PatchInfo.py",
+      "size": 2867,
+      "sha256": "9335a6418b83a88e43067f22577bc1c6f97e7915912ef8f14119ad643af3f779"
+    },
+    {
+      "path": "src/modules/TOTK_Optimizer_Modules.py",
+      "size": 325,
+      "sha256": "48835d822526e1f85a690206e414bab339f0bfdec83e938ad95d07320894a2cb"
+    },
+    {
+      "path": "src/modules/colors.py",
+      "size": 1142,
+      "sha256": "53803784e20836c59e01334097278277df08fa9c14b05ebde018830a0739ee60"
+    },
+    {
+      "path": "src/modules/config.py",
+      "size": 13933,
+      "sha256": "c47620f80cef2394f23d631019f0bce83b1321b9ca8f8957d91c901ff0ba6421"
+    },
+    {
+      "path": "src/modules/download.py",
+      "size": 3349,
+      "sha256": "f57060dd0bd7fb88c35d8835e88a6a529f22b61b2f25b31859690b1656e43c96"
+    },
+    {
+      "path": "src/modules/hwinfo.py",
+      "size": 1986,
+      "sha256": "6d949a7fabc7ed6858782478b6f169d9d7ce625297fab3276197a67b43e40e3e"
+    },
+    {
+      "path": "src/modules/load_elements.py",
+      "size": 7274,
+      "sha256": "58db198000835b6852195186d1c6bc724f2837521af002ebb35a9da1fb4d5fe0"
+    },
+    {
+      "path": "src/modules/logger.py",
+      "size": 2857,
+      "sha256": "11b1ce9459a6e4e1565d6e652fa1593efc968e8e564a199c3a094d4bcf2147a1"
+    },
+    {
+      "path": "src/modules/macos.py",
+      "size": 108,
+      "sha256": "9b08969868b0bc8e45a37e635d97887b70d3dddf4956fa0be5f59e6d8d226f4d"
+    },
+    {
+      "path": "src/modules/patches.py",
+      "size": 2559,
+      "sha256": "3655a09ecda7cc0b095b6568288cd19af8dbd0830ddda325a98ba7d862f19bbd"
+    },
+    {
+      "path": "src/modules/qt_config.py",
+      "size": 5895,
+      "sha256": "91a243b8d0a7df25c29062982682afa3382bbb12070b65f1ad7cf3b465e9da9e"
+    },
+    {
+      "path": "src/modules/scaling.py",
+      "size": 1550,
+      "sha256": "4f57f854b628f3c519e67bb4725e98ffccc60168fcdcdaed995957ca2750919d"
+    },
+    {
+      "path": "src/modules/update.py",
+      "size": 5364,
+      "sha256": "b326dc6f4ed62f33b764c357921b70736fb6c69af03d68e458daf1fcc4dbe744"
+    },
+    {
+      "path": "src/requirements.in",
+      "size": 84,
+      "sha256": "472d30ca6bf4812f58d7d5031d43ea7ed6e4175bc7a53d3488bf345eacf81351"
+    },
+    {
+      "path": "src/requirements.txt",
+      "size": 416,
+      "sha256": "7ec9daa9cc4d1c75273ea992288d72cdbe186dc97c0557a24c7a8fde22c95c36"
+    },
+    {
+      "path": "src/run.py",
+      "size": 1636,
+      "sha256": "e7d2ef5acc0906c6ce1886131a839fca7e5779bc977f5586f0ad81f9551d6c77"
+    },
+    {
+      "path": "src/run_config.py",
+      "size": 322,
+      "sha256": "1980281ada2fe92eff90c0b287553e6689e51f0aa082ec01d2b96f74dd7c8c59"
+    }
+  ]
+}

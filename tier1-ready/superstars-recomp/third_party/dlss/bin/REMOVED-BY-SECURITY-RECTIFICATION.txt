@@ -1,0 +1,17 @@
+Removed by security rectification: unverified precompiled binary blob stripped from source tree.
+
+Original file: third_party/dlss/bin/nvngx_dlss.dll
+Original size: 58956912 bytes
+Original SHA-256: d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e
+
+Impact:
+Not required for compilation or gameplay. On non-RTX GPUs or when absent,
+runtime/src/nvn/nvn_temporal.cpp automatically falls back to FSR 3 / Temporal AA.
+On Windows systems with an NVIDIA RTX driver installed, the runtime dynamically
+loads _nvngx.dll from the system driver when NX_HAVE_DLSS_DYN=1.
+
+Official upstream fetch instructions:
+Obtain nvngx_dlss.dll from the official NVIDIA DLSS SDK repository:
+  https://github.com/NVIDIA/DLSS (lib/Windows_x86_64/rel/nvngx_dlss.dll)
+Verify its digital signature / SHA-256 and place it in this directory if you
+wish CMakeLists.txt to copy it next to the built Windows executable.

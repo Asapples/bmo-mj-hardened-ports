@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-TrojanPrompt",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "llm-prompt-injection",
+              "shortDescription": {
+                "text": "llm-prompt-injection"
+              }
+            },
+            {
+              "id": "unicode-bidi-control",
+              "shortDescription": {
+                "text": "unicode-bidi-control"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/icon/icon.icns"
+                },
+                "region": {
+                  "startLine": 1538,
+                  "snippet": {
+                    "text": "'\\ufffd\\ufffdK6z\\ufffde\\x11\\ufffdS\\ufffd\\ufffd\\ufffdc\\ufffdjt 3\\ufffd\\ufffd\\ufffd]]Q\\ufffd\\ufffd3N\\ufffdR\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd5\\ufffd\\ufffd\\ufffd\\ufffdu/\\x03:B\\x00\\x00m0\\ufffd\\ufffd\\ufffd\\u200f\\ufffdy\\ufffd{\\ufffd\\ufffdP\\ufffd\\ufffd\\ufffd\\ufffd@_\\ufffd3\\ufffd\\ufffd\\ufffd\\u03c7\\\\\\ufffd'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/icon/icon_1024.png"
+                },
+                "region": {
+                  "startLine": 194,
+                  "snippet": {
+                    "text": "'\\ufffd\\ufffdK6z\\ufffde\\x11\\ufffdS\\ufffd\\ufffd\\ufffdc\\ufffdjt 3\\ufffd\\ufffd\\ufffd]]Q\\ufffd\\ufffd3N\\ufffdR\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd5\\ufffd\\ufffd\\ufffd\\ufffdu/\\x03:B\\x00\\x00m0\\ufffd\\ufffd\\ufffd\\u200f\\ufffdy\\ufffd{\\ufffd\\ufffdP\\ufffd\\ufffd\\ufffd\\ufffd@_\\ufffd3\\ufffd\\ufffd\\ufffd\\u03c7\\\\\\ufffd'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "llm-prompt-injection",
+          "level": "error",
+          "message": {
+            "text": "Potential LLM prompt-injection directive (hidden-system-tag)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "runtime/sysinfo.c"
+                },
+                "region": {
+                  "startLine": 269,
+                  "snippet": {
+                    "text": "LOG(\"[system] %s%s%s, CPU %s, %d threads%s, RAM %.1f GB (%.1f GB free)\\n\", os, *dev ? \", \" : \"\", dev, *cpu ? cpu : \"?\","
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt"
+          }
+        }
+      ]
+    }
+  ]
+}

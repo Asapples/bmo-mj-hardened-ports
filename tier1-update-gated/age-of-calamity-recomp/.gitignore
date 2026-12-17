@@ -1,0 +1,64 @@
+# --- Game content and anything derived from it: NEVER commit ---
+/Game Files/
+/dumps/
+/build/
+/generated/
+/dist/
+/refs/
+/toolchain/
+config.local.toml
+*.nsp
+*.xci
+*.nsz
+*.xcz
+*.nca
+*.ncz
+*.tik
+*.cert
+*.keys
+prod.keys
+title.keys
+*.nso
+*.npdm
+*.rdb
+*.rdb.bin*
+*.file
+*.g1t
+*.g1m
+*.bk2
+*.webm
+*.spv
+*.metallib
+romfs/
+exefs/
+shader-cache/
+pipeline-cache/
+mesa-cache/
+saves/
+logs/
+*.bin
+*.dmp
+*.log
+screenshots/
+*.png.local
+
+# --- Environment ---
+.venv*/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Pieces only the release packages carry (tools/make_release.py)
+/prebuilt/
+/python/
+/AgeOfCalamityRecomp-report.zip
+
+# The setup's own files (setup/setup.py) and the pieces the Windows package puts beside AgeOfCalamityRecomp.exe
+/setup.ini
+/launcher.ini
+/setup-error.txt
+/AgeOfCalamityRecomp Setup.exe

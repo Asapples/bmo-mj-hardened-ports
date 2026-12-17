@@ -1,0 +1,3546 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/gminustwo/3dnew-world.git",
+  "commit_sha": "75ee1e0d9c45c911234dfc501f85c9e1bc7c8738",
+  "tree_sha256": "85f3cbe84ac772173f3d46bd0c305bb7dc89f89035f873492d41b6decb929fae",
+  "commit_metadata": {
+    "sha": "75ee1e0d9c45c911234dfc501f85c9e1bc7c8738",
+    "author_name": "rengar",
+    "author_email": "347583180+rengar-91948@users.noreply.github.com",
+    "author_date": "2026-12-13T01:01:10-08:00",
+    "subject": "Comment filter: removes malware comments and stars out foul language"
+  },
+  "submodules": [],
+  "git_ls_files": [
+    "100644 681d9d12d8d15bad231f41703b88b2fd7df9b24d 0\t.gitattributes",
+    "100644 ade98edb22d3f97c3a518272fb6998496cc0e275 0\t.github/DISCUSSION_TEMPLATE/feature-requests.yml",
+    "100644 32cf82386dab66946c7b91515334adb0fbe7a0b7 0\t.github/ISSUE_TEMPLATE/bug_report.yml",
+    "100644 e2c82f1b9b2d31afbc43caca33beb6cc760517b2 0\t.github/ISSUE_TEMPLATE/config.yml",
+    "100644 68c8130a0ff13e91fd4b1fc511532e0f1fb3f321 0\t.github/workflows/comment-filter.yml",
+    "100644 d46c8aa8ca70121d81a92f94b961af542b4fc758 0\t.gitignore",
+    "100644 4ba98f47dd83bc89748483414d80371bfd26e5bb 0\tLICENSE",
+    "100644 25e2360aa147a7508222864c0d48c4b5d94bf67d 0\tMakefile",
+    "100644 bff97e6d824d7bb08c83418ce7417ba8803754d6 0\tREADME.md",
+    "100644 ccacde5858f0bb73abc1041e4e8a27aac3fffd10 0\tandroid/app/build.gradle",
+    "100644 ea47f92e9881a82e38cf521d1730320b3bc902ce 0\tandroid/app/src/main/AndroidManifest.xml",
+    "100644 355a3f5c9b4f0276c94c61b3a2e904cd3c244ae5 0\tandroid/app/src/main/java/io/github/sm3dwrecomp/RecompActivity.java",
+    "100644 571a65802d451a93ac25f49d5fb8279f8c0aaa67 0\tandroid/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "100644 159694d076fd70bb289179001debd902aa03a053 0\tandroid/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+    "100644 2dc4e3326eb2fc7ed01abde1fdbe334b137b0121 0\tandroid/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+    "100644 fbd08389d67d36c5fcd26209ff6de9dd7cc5a0e4 0\tandroid/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+    "100644 4479e1913ea43519bdb77767da514a7de6d5c4c9 0\tandroid/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+    "100644 f49ee45a263950f576e3f1cf800dc6fbcf56f22b 0\tandroid/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+    "100644 a1093ad6c03d393f1c09a0e67d12641199bc71b0 0\tandroid/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+    "100644 cda50bc21ed8b46fd4e56ce2a4cdab4ce3f648f4 0\tandroid/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+    "100644 53f5f52cb138e4aa3f3567010c9da74a00b0b8ee 0\tandroid/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+    "100644 0c83d580ad3b26ecb1bf17d701b90dfb9469a113 0\tandroid/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "100644 e053536f61b70d505bcfbefa418baf04e8a7550a 0\tandroid/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+    "100644 347fcba1b03ac13dd2ebb7b1d0ea9f9143333334 0\tandroid/app/src/main/res/values/ic_launcher_background.xml",
+    "100644 83b4f79a8cf2205a10804eff3d4caa87a52b09e7 0\tandroid/app/src/main/res/values/strings.xml",
+    "100644 54dd8cb8ce0cfbcd7d36235df25a2c896a33e302 0\tandroid/build.gradle",
+    "100644 5ab792cb61570f71e00c588ffca8b7f3c5d9a611 0\tandroid/gradle.properties",
+    "100644 9fa7f288283f81eec4952784c271abd7e0938dee 0\tandroid/gradle/wrapper/gradle-wrapper.jar",
+    "100644 5907d39c37e5c2459269d48fa629f6e761fef763 0\tandroid/gradle/wrapper/gradle-wrapper.properties",
+    "100755 249efbb032ce46a80c687c0723eb172e85f6a136 0\tandroid/gradlew",
+    "100644 03754c4c3d9206f5c9ef69e41990dfe26a05251e 0\tandroid/gradlew.bat",
+    "100644 8ab79c467f97b577d7713acebde0e76d01b68a17 0\tandroid/settings.gradle",
+    "100644 612f10740b3300b6ae8a2cfc6f2b4eef557f57f7 0\tdocs/BUILD-windows.md",
+    "100644 f3ab8e5748ca7214d8c88229a71b877d6c9f194f 0\tdocs/android.md",
+    "100644 d08affc52cfd003741edefc155890e0376435c76 0\tdocs/icon/icon.icns",
+    "100644 34efc60f0b534ce02e3a2cd723ceefdf60eef6e7 0\tdocs/icon/icon.ico",
+    "100644 b2a78a29e6674293c29f590a79dfc3a8b7d6ac23 0\tdocs/icon/icon_1024.png",
+    "100644 736782646b6fd5d5ab71c143260222f9400d64bf 0\tdocs/linux.md",
+    "100644 db8c3afa0d4066cf37ed67311e8aa0a8c7ec7f93 0\tdocs/macos.md",
+    "100644 4e765cebdfe5513a0614fd2bf79d9e641ab4dbb6 0\tdocs/recomplauncher.md",
+    "100644 a95fcddc23708f58ed0703f15425a4892757cc25 0\tfonts/README.md",
+    "100644 d0846371341a71bcac1a7fda20a23bc6a865a272 0\trecomplauncher.json",
+    "100644 089099c9b8e3c2ceae5406c907872f8223cddeaf 0\truntime/achievements.h",
+    "100644 02c63bb2bf9c93482be522db7b108f72ff58046e 0\truntime/cpu.h",
+    "100644 8c52191a468c028b5cd3b9ade560b666ac4d8c3b 0\truntime/dbgheap.c",
+    "100644 6ff7c9bc0f3908f3674a04bbf9c4f57091a49bb8 0\truntime/dbgheap.h",
+    "100644 965ca2eabe5d2139ea0fb674c7a1b423177ee93a 0\truntime/discord.c",
+    "100644 8100de31389ffb3fe072326a350e812581778404 0\truntime/discord.h",
+    "100644 080f3fb8bb7f3b2c5255657555e7e98d3dba246c 0\truntime/dispatch.c",
+    "100644 4ca93d666d150c6a57750a37d3f5e5c97e239f18 0\truntime/fnprof.c",
+    "100644 63a3642e1dfb6da233295889e0dae7ce798339f9 0\truntime/gamebuild.c",
+    "100644 ea3531c8245d1c435b41f7104d6191ca968ba7db 0\truntime/gamebuild.h",
+    "100644 4acc02089d152520b64d9a352f5323f05b2c8543 0\truntime/gamelib.c",
+    "100644 6d75ce1e9771141389d1561bf230b42534e3f7ac 0\truntime/gamelib.h",
+    "100644 4d3c3ae2871969d362b5ddd1e52a4f0a73e428f7 0\truntime/gamever.c",
+    "100644 d7f1cc27e1cbd5289ce451855af1a8cdbb6a755b 0\truntime/gamever.h",
+    "100644 d59c3c2cc39e51c0981528e6106ac3d92163797f 0\truntime/glyphs.h",
+    "100644 5779b5731263b717eeb2d80b805b9cb1637be68b 0\truntime/hle.h",
+    "100644 026ea899e30494a3c9b9bf83c1965a90c7f8b3f4 0\truntime/hle/achievements.c",
+    "100644 999aa7ca208cca44e1a09c2679d1a304a1fd5dbc 0\truntime/hle/amiibo.c",
+    "100644 fc0eb298619575337dce72f79b1dd32ad1b031aa 0\truntime/hle/applets.c",
+    "100644 1a4e345d80829c16711e05f2cd732b63c7afb1b1 0\truntime/hle/atmocheats.c",
+    "100644 dc2fc8b487944ede1405e0c534f07bc8634c0a51 0\truntime/hle/atmocheats.h",
+    "100644 50b6a4cf635a996b67e3da371b96640def90d092 0\truntime/hle/bindings.c",
+    "100644 529e334e1138b887d3a772e668a12822f2046575 0\truntime/hle/cheats.c",
+    "100644 68b1f5ad631d77246a1c4f8145add208fcf4db51 0\truntime/hle/game.c",
+    "100644 d835ca8bedef92ccab583d20c339eda334fa6f8d 0\truntime/hle/glyphs.c",
+    "100644 3b74d904103dc0053687582a0363f32f768984d6 0\truntime/hle/heaps.c",
+    "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\truntime/hle/hle_symbols.txt",
+    "100644 c8b58474cfb46c1cd7c3bff58586dbe19388a994 0\truntime/hle/hostnet.c",
+    "100644 e2f652b281f7120dbd2973580efb99f6defd467e 0\truntime/hle/input.c",
+    "100644 b9bed579fd5b53e368d57065bb27d863e97c4af6 0\truntime/hle/layout.c",
+    "100644 33398d54862b9c8e7ac3e24220311be12825da28 0\truntime/hle/menumouse.c",
+    "100644 d9f02b84be0cc5b2b70e4efb86838b6bdc83724b 0\truntime/hle/motion.c",
+    "100644 dfe45969e9ed2eb22ba3212d52db6999941cd960 0\truntime/hle/movie.c",
+    "100644 383236c7290a79f410a1b8b9470b128041a1a22a 0\truntime/hle/netplay.c",
+    "100644 ff93330695dcb4e291c9fd0ecfb96b3f33e7572e 0\truntime/hle/netplay.h",
+    "100644 d6fee002e7b864e219f4e7132197a04a4a1103ba 0\truntime/hle/netrelay.cpp",
+    "100644 3878fa37b9333a7e77dde89195f1c2a1c5da3eb1 0\truntime/hle/netrelay.h",
+    "100644 2079b67060faf8bfbd9bf2fb4650e70f95d5e925 0\truntime/hle/nextendo.c",
+    "100644 ca6c070d79f7243141f4b19c2ee13e8b9818d255 0\truntime/hle/nextendo.h",
+    "100644 eaa89a2c39a0dc3fc5ce8151a715a2e41efa5441 0\truntime/hle/nvn_boot.c",
+    "100644 ff3432f66a1dc2e582a0af62ba7d422d5a913926 0\truntime/hle/nxtls.c",
+    "100644 3cd47470c55a110194d4c1320c290537d8c6c584 0\truntime/hle/pl.c",
+    "100644 3ee0394c0c256b25286c5993d21f7ae6cf493826 0\truntime/hle/playlog.c",
+    "100644 5687fb9e0408cc24f7661183799e2afdbee5db13 0\truntime/hle/presence.c",
+    "100644 80e79011c80c6246b8454c37bf414a53faf366a6 0\truntime/hle/rumble.c",
+    "100644 745f986dd4f0b7f803276ff4879ce0bfa1f31c6f 0\truntime/hle/smooth.c",
+    "100644 5a94728c9470710c04f0bd26f5603e89fe1e989f 0\truntime/hle/swkbd.c",
+    "100644 d56d0c98d5b5fc3655d19d60f9161758d770755a 0\truntime/hle/upnp.c",
+    "100644 39e0d5b4fab44961bc42d9e9d8af88cd54e8ac71 0\truntime/hle/vi.c",
+    "100644 9a0143b7639992c348c477d5f740d54a12b7d44e 0\truntime/hle/wiimote.c",
+    "100644 1a3b0357154aea3cbb1e4c955615e7aea0c63c11 0\truntime/hle/wiimote.h",
+    "100644 99d57f3c8150cf2a4835d4efa6fa1baf32a5c067 0\truntime/input_bind.h",
+    "100644 63a7251d313d8dcd80726099fc9cf676932b54e2 0\truntime/ipc.c",
+    "100644 0ed9773c89509bdad1e61b06497cf30f59045b0b 0\truntime/ipc.h",
+    "100644 5ca60444a57d6443e62e9b854fda397643da3468 0\truntime/kernel.c",
+    "100644 1c8d2348bf7226f232b8c6f8e3b42fb2cdf08741 0\truntime/kernel.h",
+    "100644 919381bcf96f4fd93b3b5210ad9723dfc8800073 0\truntime/launcher_cli.c",
+    "100644 24fb83bbbaa2a42eb517b5167737da99af509b3e 0\truntime/launcher_cli.h",
+    "100644 383dd2ea641a815fa3ac5ac0aaf3df072bffa6b2 0\truntime/loader.c",
+    "100644 9661ad5f6cfb61942a9f3e21c143e16ea9a41a63 0\truntime/log.c",
+    "100644 b823ad185d0323ae7790cae9a3634dc22d90abb6 0\truntime/log.h",
+    "100644 b06506999fd06c331dc4280f8953f27d0f89905c 0\truntime/main.c",
+    "100644 54b4e0153960f3b0f5391b3fca41d3814c499c26 0\truntime/mods.c",
+    "100644 325c23ee77fb213f502e7b3f842f77fb2878db76 0\truntime/mods.h",
+    "100644 fb1c2672fa813e14feb0332802bf1974ccc9e4ae 0\truntime/nup.c",
+    "100644 ddc05b25b321ec6168c459f779f824b6807ef891 0\truntime/nup.h",
+    "100644 b9d15770fe32ea05c2b13584be8daff228f4d822 0\truntime/nvn/astc.c",
+    "100644 1586590ecf9ecd6cd223ce62b2e72a625e7ce07d 0\truntime/nvn/astc.h",
+    "100644 9474a1e616f6bbfab063258c9eec3be0c0d70377 0\truntime/nvn/bc.c",
+    "100644 7e1addff8c69ca0b92cf3e166fae4f336eb5b6ba 0\truntime/nvn/bc.h",
+    "100644 d96cd155b73cda6e0806fa807b351ff380c60613 0\truntime/nvn/cmdbuf.c",
+    "100644 d1a966972fd6bfdcf224eedb49c98322df5fbc76 0\truntime/nvn/dlss.h",
+    "100644 b463483eec707b08c07e674f298aaae090a27d5c 0\truntime/nvn/formats.c",
+    "100644 e9dc8ea8df7d9468116c56e38eba50c35dc0f11d 0\truntime/nvn/fsr.h",
+    "100644 916767cc8634695377e317fc63ba1c7fffddc3a9 0\truntime/nvn/glyph_art.c",
+    "100644 f60679cb8f0e2b6aaf5c4b96e001b9fc8a5c427d 0\truntime/nvn/glyph_art.h",
+    "100644 e44443c32eced039e44f42219b6cb56319d76841 0\truntime/nvn/inflate.c",
+    "100644 65f2b01b368add6c9a0409940d77bf1deb1fe61a 0\truntime/nvn/inflate.h",
+    "100644 cc66c5f74900056d739f2a46ebec7377b90f226b 0\truntime/nvn/maxwell/shader.h",
+    "100644 72ab08e291ebb2e94b43e726822a2c428b226798 0\truntime/nvn/maxwell/translate.c",
+    "100644 b934a725006384ac5c512f22874426ff6fce8469 0\truntime/nvn/maxwell/vsim.c",
+    "100644 058946e443bf3d8e263e35c709e710f05b23f7ea 0\truntime/nvn/ngx/dlss_ngx.cpp",
+    "100644 b614e87bdad46fa008288455f649794a60bb1b17 0\truntime/nvn/nvn.h",
+    "100644 95fecb7ca2045af2104cc2a2956635db09b00f90 0\truntime/nvn/objects.c",
+    "100644 46daee9f2e40a6ea4029f0234ebc49a7f5b18245 0\truntime/nvn/output_scale.c",
+    "100644 9c2f8b3769b5e74f2fd8b33f81cc5ef761ce4a9f 0\truntime/nvn/output_scale.h",
+    "100644 944d2d186ca736550be0ac681eb7e86ee9d94ca9 0\truntime/nvn/renderer.h",
+    "100644 b479f4482217da95e02ab7e1f4715548022eb569 0\truntime/nvn/shader_list.inc",
+    "100644 a294f6a22ee9d8b51c2c33af608907eb2edb02a0 0\truntime/nvn/smaa_data.c",
+    "100644 790b15c375c0c7c90751217491275468e1bfb6d3 0\truntime/nvn/tegra.c",
+    "100644 a69abcf027518e053dc3b649e990d22499f3ef7d 0\truntime/nvn/tegra.h",
+    "100644 113b77b479cea2affb7e7953985d699007a3ed85 0\truntime/nvn/vulkan/astc_gpu.c",
+    "100644 ffd5c08ae9141be01425e055af8e19430ac14625 0\truntime/nvn/vulkan/device.c",
+    "100644 91d1b155aa3cfea6a8e543882cd604c694817fe7 0\truntime/nvn/vulkan/dlss.cpp",
+    "100644 24917fd1816763fcb31a3d2465393f54b8cba2b4 0\truntime/nvn/vulkan/exec.c",
+    "100644 a6cc0413cf482d58e84d2592d14cc3f52ff07d9f 0\truntime/nvn/vulkan/fsr.cpp",
+    "100644 f143e0aa649f8f35a2cb70690003d33e7eadff5b 0\truntime/nvn/vulkan/hdr.c",
+    "100644 385c1f35f53697293cc9212d7ea988aba486b152 0\truntime/nvn/vulkan/imgui_glue.cpp",
+    "100644 d1970233a93df9d8da71a782e91b2c03d40d3236 0\truntime/nvn/vulkan/shaders.c",
+    "100644 6135e58de3ca1f2bece215848f91b9a323066f8a 0\truntime/nvn/vulkan/shaders.h",
+    "100644 24adf4bbac27e3f33eacaa50216ef376ec1d9cef 0\truntime/nvn/vulkan/suitmods.c",
+    "100644 0a167e9b3ce57afd52f8d88d373eb8733ba8a51c 0\truntime/nvn/vulkan/suitmods.h",
+    "100644 575280e2576f47c05ebfc6c1bcc780f8bac9390f 0\truntime/nvn/vulkan/texmods.c",
+    "100644 2965d20b7a0f5815118062b3b8aa8b610fc6983e 0\truntime/nvn/vulkan/texmods.h",
+    "100644 7523b5ffd6596565ab65b361a627b2f1a697eae1 0\truntime/nvn/vulkan/textures.c",
+    "100644 55bb6a89c65111ce525134c53982115aa5d01a4d 0\truntime/nvn/vulkan/turbo.c",
+    "100644 15e7364150e97ec88d21699cc6aa524ebafe8b20 0\truntime/nvn/vulkan/vk.h",
+    "100644 687dd1b0fa709553a4572f551e7aef8d47136daa 0\truntime/nvn/vulkan/vma.cpp",
+    "100644 cf313710843350cfa325a3d270d634d5d16c2f19 0\truntime/paths.c",
+    "100644 a3188306409ec6bfd73e2dd8ba421669eb51f756 0\truntime/paths.h",
+    "100644 3fa824342bf295cd8a391abe727bddd5583a7a5e 0\truntime/platform.h",
+    "100644 2115819e0af77ae68f65d9e2c8fb3c6bdc724b38 0\truntime/platform/linux.c",
+    "100644 1549c9120ab1c705b58b49fc725ca7199978d828 0\truntime/platform/linux_compat.h",
+    "100644 70f23be2c8764718420a0f27677f15afcad05c58 0\truntime/platform/macos.c",
+    "100644 31acc54f6a2741721f544e99645b07984cbd1d58 0\truntime/platform/posix.c",
+    "100644 53e696b9e031f729e043c20b4a6ea826541c85d5 0\truntime/platform/posix.h",
+    "100644 3b44e876d6ad69e7ae1829ce44737ca373205c3c 0\truntime/platform/win_compat.h",
+    "100644 2072ff8d1db078b0716c770e279cafac0b9d60bc 0\truntime/platform/windows.c",
+    "100644 1b8e6dd88404481b4878a7fb98c08c923c5d2355 0\truntime/platform/windows.manifest",
+    "100644 4b65f115245ef6275f62bfec90265be482c65ff6 0\truntime/platform/windows.rc",
+    "100644 b7b010a2e205ed550e967cc97631a712ffe8ef3b 0\truntime/platform/windows_threads.h",
+    "100644 5b21565929b3cf2896065bf5b7676220067254d4 0\truntime/qrcode.c",
+    "100644 9c558a54f9061c46ac825fe43fa4ac654d0e29ea 0\truntime/report.c",
+    "100644 cdc101cfbc1da84b90ec4d1b4be028533bb956b2 0\truntime/report.h",
+    "100644 a6503ebe041affcd53497b1a9f45beb2e2b56978 0\truntime/romfs_build.c",
+    "100644 2973af15d814a35cddf1eef03b3b83b4434f6ad9 0\truntime/romfs_build.h",
+    "100644 130c31433095ca6c7eecfd0660d27749b952be1f 0\truntime/romfs_files.h",
+    "100644 af4543ce22a47b2fe4d06d94b2193528e00350a3 0\truntime/rt.h",
+    "100644 c9f85d1a160b7be953e849b13cff7fb79dcbb690 0\truntime/saveimport.c",
+    "100644 abc45b3746a87e5a04520d856a4a9a866bc7d98f 0\truntime/saveimport.h",
+    "100644 f1cfa2377ea5ccc21300ac6962903013030b5c82 0\truntime/savesync.c",
+    "100644 7ac403dc58f9e0dd875b8bcb46f130d6ff038098 0\truntime/savesync.h",
+    "100644 ffd64e632b57cdae3355572a6fe6f5424bbe95c8 0\truntime/services/acc.c",
+    "100644 5cf97da028533f85aa2cfdcbc1bb60c5344c75a5 0\truntime/services/am.c",
+    "100644 bce946c527955bd1944651b2094ed2521e37d9c0 0\truntime/services/audio.c",
+    "100644 4056d19e896bc6d2cc204d80bc7d17f1783249c8 0\truntime/services/fs.c",
+    "100644 dfdff2ad648a496fc2339347e281a5d6ef209ab4 0\truntime/services/hid_set.c",
+    "100644 d9533b874e3404802c69aa4d0c2fb3784027c826 0\truntime/services/misc.c",
+    "100644 0e70e5c7fbbb110b68379044bad73e8365b6634e 0\truntime/services/prepo.c",
+    "100644 e847128c77bedfc8cb833ad33c364342e6800f15 0\truntime/services/time.c",
+    "100644 be97e71aef4dc11376afc634e09798976fc28572 0\truntime/settings.c",
+    "100644 041a3210b5b9aafc726ef8b99b6d2c58ed3c1f65 0\truntime/settings.h",
+    "100644 4e0dc6d324e3fba89f1c705fa27994704e8f8433 0\truntime/simd.h",
+    "100644 b6a408b2ae77ccb59b5c2d5cf20e4bd38058982d 0\truntime/simd_fp.h",
+    "100644 96257857529836b40bb1e8a57d40824e70008ce0 0\truntime/sync/recomp_saves_c.h",
+    "100644 69ea61d515958b30efb11fb03116ab68b6b8f3bd 0\truntime/sync/recomp_saves_client.cpp",
+    "100644 ce733409dcdf17529f5806fa872406af4035e6c4 0\truntime/sync/recomp_saves_client.h",
+    "100644 f522356a870180afe464e64b34991492a077123d 0\truntime/sync/recomp_saves_sync.cpp",
+    "100644 91c8bb79ccaa1fea4001d1223971a22c31db7efe 0\truntime/sync/recomp_saves_sync.h",
+    "100644 33a4a43b03f28ba9230206378e78280de3e4c8a3 0\truntime/sysinfo.c",
+    "100644 084adf451bfccfd75487a8432e6adc9d5c9f2120 0\truntime/sysinfo.h",
+    "100644 c18f8ad18fd8d633a72ce075b492deba7a68e5ee 0\truntime/ui/achievements_ui.mm",
+    "100644 027d043cf79da9049904025f4494802a113e1118 0\truntime/ui/controls_ui.mm",
+    "100644 ce58e747a0c089feda8974053b00140fe4cb9fb1 0\truntime/ui/launcher.mm",
+    "100644 87012589d149ad2cb25a9ffddd29c49b8860c3a2 0\truntime/ui/menu.h",
+    "100644 753b81bb5c1f48749c46b3a229f3bfb8d28b89b5 0\truntime/ui/menu.mm",
+    "100644 1bb7cc43e8e43dc209dda3775a30836e9f6f311b 0\truntime/ui/option_rows.h",
+    "100644 30d0b180ad3d4fc17b9ef2a82f1271a425503331 0\truntime/ui/option_rows.mm",
+    "100644 e85dc3df66f53536655c653473a06ae274ba7f45 0\truntime/ui/osk.h",
+    "100644 2e7d22352cbfabcf9b26b383cf49024694560de3 0\truntime/ui/osk.mm",
+    "100644 e5fa1bf0da4ccd4bf7eb6069d45c52e6a44f8dc1 0\truntime/ui/theme.h",
+    "100644 4851542d7c88fb4ef07db150aae1820951be5452 0\truntime/update.c",
+    "100644 11168bbdeab3f0d5ca200793bd9b2ccd35edf191 0\truntime/update.h",
+    "100644 0a1a5c168e3e9a27842b56466476b3f66a3b647d 0\truntime/zstd_decoder.c",
+    "100644 a933f108fe0db19435611a2eaf52e80afdada10f 0\tservice/nxauth/.gitignore",
+    "100644 8c44b9c4c19e4634b51c6d575b819edcdbcd3e50 0\tservice/nxauth/README.md",
+    "100644 ce2033d47843cf79ebe019a3b06e04856882ee62 0\tservice/nxauth/package-lock.json",
+    "100644 2d60fbc3e0e4a93f98d3492c45773cc6b2984aa8 0\tservice/nxauth/package.json",
+    "100644 103cbd2229a199486f239157cb176d5196d5a9e3 0\tservice/nxauth/src/index.js",
+    "100644 1358d0c6ab8fc28bef8c9b58f168630fe3726836 0\tservice/nxauth/test/nxauth.test.js",
+    "100644 399c0239710a9658af900426b584993d628a6674 0\tservice/nxauth/vitest.config.mjs",
+    "100644 5264fae847bec773e1b2b76c3ea4dc797390e25b 0\tservice/nxauth/wrangler.jsonc",
+    "100644 a933f108fe0db19435611a2eaf52e80afdada10f 0\tservice/relay/.gitignore",
+    "100644 8ddc4b1571d35e2ec66365396d13c42c239117bf 0\tservice/relay/README.md",
+    "100644 f22bac7f538b42493881c29abc1a2b5741a57138 0\tservice/relay/package-lock.json",
+    "100644 7dbfbb3b699454550bf76f9c3829b8072d0b6015 0\tservice/relay/package.json",
+    "100644 d3840c29f9ad109607febd834db4126588169c35 0\tservice/relay/src/budget.js",
+    "100644 c48051b67c9ab75d3ef4bfb628d65bcef9da6e51 0\tservice/relay/src/directory.js",
+    "100644 8782fd84d2e7bcf44e4fff3a1bee7b965804807a 0\tservice/relay/src/index.js",
+    "100644 4ac844ed8ebad4ccc67d914554331b9c19154f4f 0\tservice/relay/src/room.js",
+    "100644 ab76e3c857cfe4fb5820c876989bc654be3b5a5e 0\tservice/relay/test/relay.test.js",
+    "100644 c96bcf07b4a0633d2e65370507b03c52c9abb4d6 0\tservice/relay/vitest.config.mjs",
+    "100644 d27b39af9e2c8a0042ea2905b302442a7a3716ee 0\tservice/relay/wrangler.jsonc",
+    "100644 78e53f197c01c91da1c2564eb45ea29e40177606 0\tthird_party/bcdec/LICENSE",
+    "100644 553c3ec5a8b99082956f6b2118d508ae384feb23 0\tthird_party/bcdec/bcdec.h",
+    "100644 2b127439540d46da90c443639e49d012a7dbd532 0\tthird_party/ffx-api/LICENSE.txt",
+    "100644 d351c168edad86d0f7851bfd8ff5eb77be3667f0 0\tthird_party/ffx-api/api/include/ffx_api.h",
+    "100644 380c4c0a1bcc7eb9bb4097f1046de886f9f4c587 0\tthird_party/ffx-api/api/include/ffx_api_types.h",
+    "100644 1bbe1d9e4c6ce1d5253399ced757a9104ea4ac9b 0\tthird_party/ffx-api/api/include/vk/ffx_api_vk.h",
+    "100644 9d4a3e5f6c60cf601c42bfb9953c6e1a1a481891 0\tthird_party/ffx-api/upscalers/include/ffx_upscale.h",
+    "100644 517d498cc91fe917168b1456f97560168f07952f 0\tthird_party/fonts/Baloo2/Baloo2-SemiBold.ttf",
+    "100644 72adb492d4f0ede2a9dbdefed607f33ad3a6fc68 0\tthird_party/fonts/Baloo2/OFL.txt",
+    "100644 5adfefa20d8ed8288d2485486c3a21775da68cb1 0\tthird_party/imgui/.editorconfig",
+    "100644 d48470eeff11532332505d3e73aab440bb0f170b 0\tthird_party/imgui/.gitattributes",
+    "100644 df7d70914bebfb969697993265165166ed48015a 0\tthird_party/imgui/.github/FUNDING.yml",
+    "100644 3ba13e0cec6cbbfd462e9ebf529dd2093148cd69 0\tthird_party/imgui/.github/ISSUE_TEMPLATE/config.yml",
+    "100644 46ed826d520a7a6b0115e8904c1880f3b2052a4a 0\tthird_party/imgui/.github/ISSUE_TEMPLATE/issue_template.yml",
+    "100644 638545bd6d3f82560bbe76b7ef6ca5b7c74e4c01 0\tthird_party/imgui/.github/pull_request_template.md",
+    "100644 f95ff43c8a9cbdf369548267a67daf931651a1bd 0\tthird_party/imgui/.github/workflows/build.yml",
+    "100644 3c472f1bf78d73e6539228d23e0764f4898b626a 0\tthird_party/imgui/.github/workflows/manual.yml",
+    "100644 2a08578fb65194a6ea6d4351939d21f06bcbe70d 0\tthird_party/imgui/.github/workflows/scheduled.yml",
+    "100644 69df5cdf80317df6f1b706ff0657148558371eb5 0\tthird_party/imgui/.github/workflows/static-analysis.yml",
+    "100644 15a908273eae16587e0ba64ac26d9255525f3d50 0\tthird_party/imgui/.gitignore",
+    "100644 00ae473abe62bf1c53b333613bd9e05aa72e2ca0 0\tthird_party/imgui/LICENSE.txt",
+    "100644 9db3e51981b46f52a8b3688cf68185c2fde42dac 0\tthird_party/imgui/backends/imgui_impl_allegro5.cpp",
+    "100644 356ec7d0a9f4ac4601a81e6543d325192d81d156 0\tthird_party/imgui/backends/imgui_impl_allegro5.h",
+    "100644 1c2d62476002274d0d56222bdf31b6812e6e6acc 0\tthird_party/imgui/backends/imgui_impl_android.cpp",
+    "100644 3eaeca7253ae3ec4568742192988db0c693591a6 0\tthird_party/imgui/backends/imgui_impl_android.h",
+    "100644 801983211aba0d45d9f52eef02ae5dd546f5da35 0\tthird_party/imgui/backends/imgui_impl_dx10.cpp",
+    "100644 d9f29987d7ee01da8c3895a0d1c7b8a272c59791 0\tthird_party/imgui/backends/imgui_impl_dx10.h",
+    "100644 9f39588810eb648a5c4569a5f157cb94903642f5 0\tthird_party/imgui/backends/imgui_impl_dx11.cpp",
+    "100644 772c1b920c0546be02657f2812258cc8e2b6bd17 0\tthird_party/imgui/backends/imgui_impl_dx11.h",
+    "100644 202bac3b09d9bf02faaa3938525467902010ea71 0\tthird_party/imgui/backends/imgui_impl_dx12.cpp",
+    "100644 a79de7b135656f80c12bdf5a897bfc7af6985918 0\tthird_party/imgui/backends/imgui_impl_dx12.h",
+    "100644 2cc8681a6d065899c522c4d0395ab2ce084330a0 0\tthird_party/imgui/backends/imgui_impl_dx9.cpp",
+    "100644 b693054d9b6b85c4e1ea88a3d5ba7ff1ab57a803 0\tthird_party/imgui/backends/imgui_impl_dx9.h",
+    "100644 baa8541b0af06fdfa2fa3de60500e8af480c3871 0\tthird_party/imgui/backends/imgui_impl_glfw.cpp",
+    "100644 e203b556fe956350adf310b2f4a2e393a8c6f4fb 0\tthird_party/imgui/backends/imgui_impl_glfw.h",
+    "100644 a68f9dbc8ed71182cfbb123987a213837ef5ae5a 0\tthird_party/imgui/backends/imgui_impl_glut.cpp",
+    "100644 20e77dbceb7010da1fc16fe498f9e41ef40b308e 0\tthird_party/imgui/backends/imgui_impl_glut.h",
+    "100644 d46998269ceaa5ddab8ad73d86e1ad5c65103d82 0\tthird_party/imgui/backends/imgui_impl_metal.h",
+    "100644 1cd2308d144d8382baf844e05e6e35dd865476e6 0\tthird_party/imgui/backends/imgui_impl_metal.mm",
+    "100644 2a255be4c7f7f1beba7f2054072224a272a95726 0\tthird_party/imgui/backends/imgui_impl_opengl2.cpp",
+    "100644 5832a176599f1cf72815c99a8967d9d748748f9d 0\tthird_party/imgui/backends/imgui_impl_opengl2.h",
+    "100644 7d0b53621960d4f86f54077f7fdc8dda88bbece7 0\tthird_party/imgui/backends/imgui_impl_opengl3.cpp",
+    "100644 5de51cfddaf9d2c5bfff965f70009b36c134c518 0\tthird_party/imgui/backends/imgui_impl_opengl3.h",
+    "100644 d6ffa5a2d427ca9bf2d512162c97cdbb931b8097 0\tthird_party/imgui/backends/imgui_impl_opengl3_loader.h",
+    "100644 5d4dd8d41b7f2b903f131a315154f68dd2e697a0 0\tthird_party/imgui/backends/imgui_impl_osx.h",
+    "100644 2d72d413ebdec57190da7d79eff3050eeb1eeb00 0\tthird_party/imgui/backends/imgui_impl_osx.mm",
+    "100644 0be2f2c6e360859c0157f32fe2444899cd07590b 0\tthird_party/imgui/backends/imgui_impl_sdl2.cpp",
+    "100644 3c477569777c716ae3b9721fc560a5c708d6cd54 0\tthird_party/imgui/backends/imgui_impl_sdl2.h",
+    "100644 cfe8bbd4e8b14ce8f6a36ee1be63def0446c0366 0\tthird_party/imgui/backends/imgui_impl_sdl3.cpp",
+    "100644 5b897373820108de6011997f249fda10d4ab49be 0\tthird_party/imgui/backends/imgui_impl_sdl3.h",
+    "100644 74b966227ddde72cc8aa667148f3970b13f67a8c 0\tthird_party/imgui/backends/imgui_impl_sdlgpu3.cpp",
+    "100644 865139e26a0fa99e432749283f23d9a9704c12dd 0\tthird_party/imgui/backends/imgui_impl_sdlgpu3.h",
+    "100644 f792aa6abd772719e8990bb8e64517c939602816 0\tthird_party/imgui/backends/imgui_impl_sdlgpu3_shaders.h",
+    "100644 bfaeb913816176e655eba315b0eb904d30e59877 0\tthird_party/imgui/backends/imgui_impl_sdlrenderer2.cpp",
+    "100644 a0337d314753f0aebe06b528631006b6fbf85580 0\tthird_party/imgui/backends/imgui_impl_sdlrenderer2.h",
+    "100644 42fefa0cd8f336d3aff6f75b874ba117bafa9d82 0\tthird_party/imgui/backends/imgui_impl_sdlrenderer3.cpp",
+    "100644 3473bcc77e001bf734127ce740d471f95692ebd6 0\tthird_party/imgui/backends/imgui_impl_sdlrenderer3.h",
+    "100644 e67b74c014557ac5cbdd36e7d5869db3ba84f6fe 0\tthird_party/imgui/backends/imgui_impl_vulkan.cpp",
+    "100644 c3f40e138ae96569d6600b2b64baabda2bde5f57 0\tthird_party/imgui/backends/imgui_impl_vulkan.h",
+    "100644 3187be29a39f6fe25e385b02435d46632170d5fc 0\tthird_party/imgui/backends/imgui_impl_wgpu.cpp",
+    "100644 7efb02afe109bdaf3f5fb3669c366d225bb6f493 0\tthird_party/imgui/backends/imgui_impl_wgpu.h",
+    "100644 2c749515d221fcb2916833a5efda095ff684f6ea 0\tthird_party/imgui/backends/imgui_impl_win32.cpp",
+    "100644 083fe385f6fa0738ecb43756e7e97a007082e235 0\tthird_party/imgui/backends/imgui_impl_win32.h",
+    "100644 25f4a5d2831816139f850ff76ca17f52a235f3af 0\tthird_party/imgui/backends/sdlgpu3/build_instructions.txt",
+    "100644 ab9ce184e0fa47816734bea7acceee2fb161299c 0\tthird_party/imgui/backends/sdlgpu3/shader.frag",
+    "100644 3a85a90381929f621bd0ba0630594064fc243741 0\tthird_party/imgui/backends/sdlgpu3/shader.vert",
+    "100644 1f028d96f53e14d367280da749be343868009d66 0\tthird_party/imgui/backends/vulkan/build_instructions.txt",
+    "100644 948ef773d6e13625b19c94b565ac605052b216f0 0\tthird_party/imgui/backends/vulkan/generate_spv.sh",
+    "100644 ce7e6f72b25d097377dce5ed8ba2de151205bc1c 0\tthird_party/imgui/backends/vulkan/glsl_shader.frag",
+    "100644 9425365a53c3ec5b8dd6356c990472395d79eeec 0\tthird_party/imgui/backends/vulkan/glsl_shader.vert",
+    "100644 de5cd6697bad589837b7d48c4272a175f3bfc4e0 0\tthird_party/imgui/docs/BACKENDS.md",
+    "100644 c9a68c7b2cf1b9091fe7e0dcf9d3e7dbf9579360 0\tthird_party/imgui/docs/CHANGELOG.txt",
+    "100644 fb946c4b3db4f2d2712fc1a21bbed34225ad70c2 0\tthird_party/imgui/docs/CONTRIBUTING.md",
+    "100644 0df73059bda282c7a67ae596f076a48d9abf2108 0\tthird_party/imgui/docs/EXAMPLES.md",
+    "100644 8c08b4dd7873dc0ad5c997c8e57ee90fc0389e1a 0\tthird_party/imgui/docs/FAQ.md",
+    "100644 e9fbcbe427122f84ff24970b9c899de88fdcbff1 0\tthird_party/imgui/docs/FONTS.md",
+    "100644 9b437311af1256d6fbc4066f7eef2a28fcec8ce3 0\tthird_party/imgui/docs/README.md",
+    "100644 aeef175925755953828be02fd9be26080db0cf68 0\tthird_party/imgui/docs/TODO.txt",
+    "100644 6db2f3c48c4e6f94451bf299a922b7022edb2dd3 0\tthird_party/imgui/examples/README.txt",
+    "100644 940b47fdb22da115c2b2c8a54eeb2829ca7dda12 0\tthird_party/imgui/examples/example_allegro5/README.md",
+    "100644 02f6a4741239a14b977df0f08c826e99d72037f7 0\tthird_party/imgui/examples/example_allegro5/example_allegro5.vcxproj",
+    "100644 84881d3715815067341b7465a81abc2cb684766d 0\tthird_party/imgui/examples/example_allegro5/example_allegro5.vcxproj.filters",
+    "100644 35afa67fd7d54e3dcf269c1a99b2f1ab56c9eb10 0\tthird_party/imgui/examples/example_allegro5/imconfig_allegro5.h",
+    "100644 3ca061cc697139180a3d39ee56fbc10c1a500333 0\tthird_party/imgui/examples/example_allegro5/main.cpp",
+    "100644 63531f4dc48b4fdb8b9a41772d052fa58c82ed3a 0\tthird_party/imgui/examples/example_android_opengl3/CMakeLists.txt",
+    "100644 3c7a61910b0041ab13d80275e94c08425f6b66d0 0\tthird_party/imgui/examples/example_android_opengl3/android/.gitignore",
+    "100644 3a68c83718dfd7adffa27ddf85b20228f76ef1f2 0\tthird_party/imgui/examples/example_android_opengl3/android/app/build.gradle",
+    "100644 5a1e2d9e59f99d9cba0ce55ca01658e7163135c1 0\tthird_party/imgui/examples/example_android_opengl3/android/app/src/main/AndroidManifest.xml",
+    "100644 896a88c8bc592f9700a4f8fbe34b377f9e403f44 0\tthird_party/imgui/examples/example_android_opengl3/android/app/src/main/java/MainActivity.kt",
+    "100644 ccd218524cb4b9779d885a0052c13c675992c9c9 0\tthird_party/imgui/examples/example_android_opengl3/android/build.gradle",
+    "100644 e7b4def49cb53d9aa04228dd3edb14c9e635e003 0\tthird_party/imgui/examples/example_android_opengl3/android/settings.gradle",
+    "100644 42aa622f762f1d2a4bd46bf2a3c228653768c7c2 0\tthird_party/imgui/examples/example_android_opengl3/main.cpp",
+    "100644 48a2b5702948418d70607ce9b1bc0a97909cc276 0\tthird_party/imgui/examples/example_apple_metal/README.md",
+    "100644 5f657eab94952303aa9d58c71cb9e7b5fd43ba43 0\tthird_party/imgui/examples/example_apple_metal/example_apple_metal.xcodeproj/project.pbxproj",
+    "100644 93ef078d0738e421a488c9e1f96f9fd67a9ba8ad 0\tthird_party/imgui/examples/example_apple_metal/iOS/Info-iOS.plist",
+    "100644 12c52cfbf59b63f13a0a5a87e6f99c8b549738ed 0\tthird_party/imgui/examples/example_apple_metal/iOS/LaunchScreen.storyboard",
+    "100644 6f4a2b2366ea1f137d653d7eaed973f1d3e085dc 0\tthird_party/imgui/examples/example_apple_metal/macOS/Info-macOS.plist",
+    "100644 38ad432b0f52482ed83880bac55d3d46860dcb42 0\tthird_party/imgui/examples/example_apple_metal/macOS/MainMenu.storyboard",
+    "100644 830f1aed33b65e5d6b74670dad01ba1269a214bd 0\tthird_party/imgui/examples/example_apple_metal/main.mm",
+    "100644 a168373d49e0a05c62e6ba40c76c49e98579f37a 0\tthird_party/imgui/examples/example_apple_opengl2/example_apple_opengl2.xcodeproj/project.pbxproj",
+    "100644 815c0f72e14b19989a0f57e3dbd33cecca2ee9f5 0\tthird_party/imgui/examples/example_apple_opengl2/main.mm",
+    "100644 32a7aeca239597e1eefd754a0864045610296162 0\tthird_party/imgui/examples/example_glfw_metal/Makefile",
+    "100644 e9bc63acb1c09a91ca363f804df6451fdb0948c2 0\tthird_party/imgui/examples/example_glfw_metal/main.mm",
+    "100644 1f15c15c06837ba3239d3fcfdc0c798d3562af91 0\tthird_party/imgui/examples/example_glfw_opengl2/Makefile",
+    "100644 24c0e08fda73fb303394bc539e53fa591f06e6a6 0\tthird_party/imgui/examples/example_glfw_opengl2/build_win32.bat",
+    "100644 2aa25506e2f349d85c87265d8187b1bf7ebaa5a7 0\tthird_party/imgui/examples/example_glfw_opengl2/example_glfw_opengl2.vcxproj",
+    "100644 049b0b1a312229dee3b66f2130ea02482d2d6a7d 0\tthird_party/imgui/examples/example_glfw_opengl2/example_glfw_opengl2.vcxproj.filters",
+    "100644 1fcec2b2a7bbdfb8a40ee3ba05bafe463555de4c 0\tthird_party/imgui/examples/example_glfw_opengl2/main.cpp",
+    "100644 252ce571442129db088550f9ebfb5d156baba69c 0\tthird_party/imgui/examples/example_glfw_opengl3/Makefile",
+    "100644 bba4ac9dc579dd26946ed5f154bc0f6da786f4bc 0\tthird_party/imgui/examples/example_glfw_opengl3/Makefile.emscripten",
+    "100644 b5979ad493918816e6506d13b60d21a3e6793681 0\tthird_party/imgui/examples/example_glfw_opengl3/build_win32.bat",
+    "100644 4bd503afe3356b893e243cf24afc90dc6b6c14a8 0\tthird_party/imgui/examples/example_glfw_opengl3/example_glfw_opengl3.vcxproj",
+    "100644 bc79bb197d4245a9037a4df5f670074382f359f0 0\tthird_party/imgui/examples/example_glfw_opengl3/example_glfw_opengl3.vcxproj.filters",
+    "100644 e5f29d40578d6364cdeaeadf322e7bde3bd1353e 0\tthird_party/imgui/examples/example_glfw_opengl3/main.cpp",
+    "100644 75475dbae873eafcb12e93386858fd38256c646b 0\tthird_party/imgui/examples/example_glfw_vulkan/CMakeLists.txt",
+    "100644 bb54a4210d17d8d7de2e66a08382091cbd9906a9 0\tthird_party/imgui/examples/example_glfw_vulkan/build_win32.bat",
+    "100644 ca9b788d8eef666bc8975584961f09b36d1a717f 0\tthird_party/imgui/examples/example_glfw_vulkan/build_win64.bat",
+    "100644 a81d328df976fd4abd75849b22f19f710e5a8ba7 0\tthird_party/imgui/examples/example_glfw_vulkan/example_glfw_vulkan.vcxproj",
+    "100644 510fc8547a3075373ff67f6704335dfb1bcd5931 0\tthird_party/imgui/examples/example_glfw_vulkan/example_glfw_vulkan.vcxproj.filters",
+    "100644 ce7fcde5e12759480e7b4a7d792f357feffb56e1 0\tthird_party/imgui/examples/example_glfw_vulkan/main.cpp",
+    "100644 8e164e48847ff7d8582ee223c9e9a9f15f8220dc 0\tthird_party/imgui/examples/example_glfw_wgpu/CMakeLists.txt",
+    "100644 78d64b4d317955bc8e9b4651c06050d3847ee23a 0\tthird_party/imgui/examples/example_glfw_wgpu/Makefile.emscripten",
+    "100644 399d431ffaa1dfa3d0c0e6d68925bbf054d2411c 0\tthird_party/imgui/examples/example_glfw_wgpu/README.md",
+    "100644 f510987ed82984946548469547b81f4d00444b69 0\tthird_party/imgui/examples/example_glfw_wgpu/main.cpp",
+    "100644 7af289dc492d6aa877aacf920f79876f06561131 0\tthird_party/imgui/examples/example_glut_opengl2/Makefile",
+    "100644 c56452b26c5a26abf1cab8e753fed393aeaddb1b 0\tthird_party/imgui/examples/example_glut_opengl2/example_glut_opengl2.vcxproj",
+    "100644 0ac4a0b2ed0e7f3b0420a2140be42f3953387d63 0\tthird_party/imgui/examples/example_glut_opengl2/example_glut_opengl2.vcxproj.filters",
+    "100644 58539ca5f91dbb7def16f0bc5240b4fe2c2d6166 0\tthird_party/imgui/examples/example_glut_opengl2/main.cpp",
+    "100644 4a67cecd85fcf3686b9422f393b9a29209ae8f96 0\tthird_party/imgui/examples/example_null/Makefile",
+    "100644 be81d80936fbec705c733936f783acda8e181086 0\tthird_party/imgui/examples/example_null/build_win32.bat",
+    "100644 f7153cc48889a2a4afbeab08f4b7766115006f4b 0\tthird_party/imgui/examples/example_null/main.cpp",
+    "100644 f0b485ca68b2be40c37492064fefd7a6f31c6ced 0\tthird_party/imgui/examples/example_sdl2_directx11/build_win32.bat",
+    "100644 c23800c9e4a4be4dd14f380623b12d4eec227322 0\tthird_party/imgui/examples/example_sdl2_directx11/example_sdl2_directx11.vcxproj",
+    "100644 92d11f88e91e79055c1b791ec4e97802d19655d6 0\tthird_party/imgui/examples/example_sdl2_directx11/example_sdl2_directx11.vcxproj.filters",
+    "100644 47c852d273a28204521c7f84d3aa34f03da2c4a9 0\tthird_party/imgui/examples/example_sdl2_directx11/main.cpp",
+    "100644 53c5f75db376ba8716383484a8a12d2dc2281fc7 0\tthird_party/imgui/examples/example_sdl2_metal/Makefile",
+    "100644 d54812710c552db0f86257eb0778954a0763dcf2 0\tthird_party/imgui/examples/example_sdl2_metal/main.mm",
+    "100644 a85ced0232aef217d226f03343cbcfbaa2623806 0\tthird_party/imgui/examples/example_sdl2_opengl2/Makefile",
+    "100644 40a49e691bb0b953448a0973324fa6e88f3b26f3 0\tthird_party/imgui/examples/example_sdl2_opengl2/README.md",
+    "100644 7543edafc3de4d7aa5f0a0a562a4d85798a1f39a 0\tthird_party/imgui/examples/example_sdl2_opengl2/build_win32.bat",
+    "100644 036463f96bf13cae6ad2ee09db32895aff30578c 0\tthird_party/imgui/examples/example_sdl2_opengl2/example_sdl2_opengl2.vcxproj",
+    "100644 752a1965d9fe4ca6da11eccd1554c75dda16f1dc 0\tthird_party/imgui/examples/example_sdl2_opengl2/example_sdl2_opengl2.vcxproj.filters",
+    "100644 a70edd2258fad13cb5e5b699c387d1cd1236089c 0\tthird_party/imgui/examples/example_sdl2_opengl2/main.cpp",
+    "100644 5b4f9419c08cace50b267ba2a3ccb3d7215ee17f 0\tthird_party/imgui/examples/example_sdl2_opengl3/Makefile",
+    "100644 bc06adeb74b6a3d28c430887869b0cf74799a2df 0\tthird_party/imgui/examples/example_sdl2_opengl3/Makefile.emscripten",
+    "100644 81fd9fe7b7d6dbf7325af01ff7f732f83cee3321 0\tthird_party/imgui/examples/example_sdl2_opengl3/README.md",
+    "100644 7b2fac9223f1181f669747597a831d519c072f6c 0\tthird_party/imgui/examples/example_sdl2_opengl3/build_win32.bat",
+    "100644 6a81c67704bc95300f99ea9138d6d18980c78be1 0\tthird_party/imgui/examples/example_sdl2_opengl3/example_sdl2_opengl3.vcxproj",
+    "100644 846d5575957dc5cb2a9d09a445fb340689d3d61d 0\tthird_party/imgui/examples/example_sdl2_opengl3/example_sdl2_opengl3.vcxproj.filters",
+    "100644 51add5c1ffaae18cddbbed59bd16d8e2ac1363a5 0\tthird_party/imgui/examples/example_sdl2_opengl3/main.cpp",
+    "100644 5820d9bc718ca1d3ae42a791546b10cda4843d4f 0\tthird_party/imgui/examples/example_sdl2_sdlrenderer2/Makefile",
+    "100644 ef6fe85a53bdc1e5de9a156554ce2c2b55b3651e 0\tthird_party/imgui/examples/example_sdl2_sdlrenderer2/README.md",
+    "100644 e311bfcd0fa9d31431d5677d5fee7d3fa7323047 0\tthird_party/imgui/examples/example_sdl2_sdlrenderer2/build_win32.bat",
+    "100644 cf2c890bba17d985971233f1bf10ecde294f7f75 0\tthird_party/imgui/examples/example_sdl2_sdlrenderer2/example_sdl2_sdlrenderer2.vcxproj",
+    "100644 5c6da42e3373b02c0a116cdd2b26e199f2b006e5 0\tthird_party/imgui/examples/example_sdl2_sdlrenderer2/example_sdl2_sdlrenderer2.vcxproj.filters",
+    "100644 31fa3f9bf7b6bd04d8acf548108a77713aa2ff81 0\tthird_party/imgui/examples/example_sdl2_sdlrenderer2/main.cpp",
+    "100644 f634aba00679506bf7994da6f7070e2f5cdeecf7 0\tthird_party/imgui/examples/example_sdl2_vulkan/build_win32.bat",
+    "100644 5d315cca21df37ba5f5e86efdc85938f529afb08 0\tthird_party/imgui/examples/example_sdl2_vulkan/build_win64.bat",
+    "100644 bcf99a46c00287ace3bb18593f90d3cabfbb72cb 0\tthird_party/imgui/examples/example_sdl2_vulkan/example_sdl2_vulkan.vcxproj",
+    "100644 ab4248515400e36de00cb8ad58c6b91745c12b04 0\tthird_party/imgui/examples/example_sdl2_vulkan/example_sdl2_vulkan.vcxproj.filters",
+    "100644 0c29154bcabb029687ca847401312da624452a73 0\tthird_party/imgui/examples/example_sdl2_vulkan/main.cpp",
+    "100644 c2ef3ba556c39ae6121641be0cbbc9d0e0d0976e 0\tthird_party/imgui/examples/example_sdl3_opengl3/Makefile",
+    "100644 57247ff21265a89c64e75374d020a46d4b9bc6e9 0\tthird_party/imgui/examples/example_sdl3_opengl3/Makefile.emscripten",
+    "100644 a032f875213b4c7881d096b0fe47df173326eeb4 0\tthird_party/imgui/examples/example_sdl3_opengl3/README.md",
+    "100644 5bed40ac17912aac9db17cdf2533388d5bb4d99c 0\tthird_party/imgui/examples/example_sdl3_opengl3/build_win32.bat",
+    "100644 87c6bb8b520fa7f7e04c2af6d0fb4c4ce1fed550 0\tthird_party/imgui/examples/example_sdl3_opengl3/build_win64.bat",
+    "100644 051f87d764fcf18b3104f22d387ec31d4e9afb08 0\tthird_party/imgui/examples/example_sdl3_opengl3/example_sdl3_opengl3.vcxproj",
+    "100644 f365473c4a63e4a33b0558bafdbd6dec76c70f09 0\tthird_party/imgui/examples/example_sdl3_opengl3/example_sdl3_opengl3.vcxproj.filters",
+    "100644 d8666061dac65dc6cb26223eff52d044ee00f2f7 0\tthird_party/imgui/examples/example_sdl3_opengl3/main.cpp",
+    "100644 c3159d88804e8cd931b4f0fc594de3a17c9c17e0 0\tthird_party/imgui/examples/example_sdl3_sdlgpu3/Makefile",
+    "100644 ad7a2d603ae72a95707ca9497ebcf09d3d7be679 0\tthird_party/imgui/examples/example_sdl3_sdlgpu3/build_win64.bat",
+    "100644 3d034f52c0a5a6922f08f809d84d937485aef499 0\tthird_party/imgui/examples/example_sdl3_sdlgpu3/example_sdl3_sdlgpu3.vcxproj",
+    "100644 4710b550cc0ff85ed6aef41eb6bad71170d80c6c 0\tthird_party/imgui/examples/example_sdl3_sdlgpu3/example_sdl3_sdlgpu3.vcxproj.filters",
+    "100644 630639f3fefb2ef6c03c96a1f4a5a687be798586 0\tthird_party/imgui/examples/example_sdl3_sdlgpu3/main.cpp",
+    "100644 1976fa924c0f9eeb520d0bc5d45cea98fd3765e8 0\tthird_party/imgui/examples/example_sdl3_sdlrenderer3/Makefile",
+    "100644 7bc131a6af4007e81d9d2efdb1e410d15badb9a7 0\tthird_party/imgui/examples/example_sdl3_sdlrenderer3/build_win32.bat",
+    "100644 8b71324cc750b69f30cd92f2deab9e4e97b2d021 0\tthird_party/imgui/examples/example_sdl3_sdlrenderer3/example_sdl3_sdlrenderer3.vcxproj",
+    "100644 c41210d677a8dc880013222c79f31ce4ba1429c6 0\tthird_party/imgui/examples/example_sdl3_sdlrenderer3/example_sdl3_sdlrenderer3.vcxproj.filters",
+    "100644 ad05a0f919c2000133b4ae3503da3b0be2760823 0\tthird_party/imgui/examples/example_sdl3_sdlrenderer3/main.cpp",
+    "100644 3e26d30882118eabdefef7cfc1723c98ab643f31 0\tthird_party/imgui/examples/example_sdl3_vulkan/build_win32.bat",
+    "100644 5d038d1ee69f3d80be5f657aa66fc7c3a7987c20 0\tthird_party/imgui/examples/example_sdl3_vulkan/build_win64.bat",
+    "100644 d48e4aff305190967f4583024d552738776132df 0\tthird_party/imgui/examples/example_sdl3_vulkan/example_sdl3_vulkan.vcxproj",
+    "100644 46ebb58290a7ae7189df4b51f59fbdc0a694e7e7 0\tthird_party/imgui/examples/example_sdl3_vulkan/example_sdl3_vulkan.vcxproj.filters",
+    "100644 170eae45b01b2ec6db3e9ad346dbcd7609592a39 0\tthird_party/imgui/examples/example_sdl3_vulkan/main.cpp",
+    "100644 78a6e374d5709c5fb6911839650b87d01cea3c08 0\tthird_party/imgui/examples/example_win32_directx10/build_win32.bat",
+    "100644 d11aed88387a59888aa24196b84ceb44045a254b 0\tthird_party/imgui/examples/example_win32_directx10/example_win32_directx10.vcxproj",
+    "100644 33ab99b5189b7784454066f97c41e9f7d3cb01f8 0\tthird_party/imgui/examples/example_win32_directx10/example_win32_directx10.vcxproj.filters",
+    "100644 21198da9ae5b3d550aec432b6cf77ccaf498d939 0\tthird_party/imgui/examples/example_win32_directx10/main.cpp",
+    "100644 c9a717c60a61ca161266b959397dc75bcf12f2a4 0\tthird_party/imgui/examples/example_win32_directx11/build_win32.bat",
+    "100644 bace6a2c836168ca153de95632de63ed2ce597a7 0\tthird_party/imgui/examples/example_win32_directx11/example_win32_directx11.vcxproj",
+    "100644 63032a6aa5855094023fdc5aff9c9b2149d28e7b 0\tthird_party/imgui/examples/example_win32_directx11/example_win32_directx11.vcxproj.filters",
+    "100644 5285df10225f52c647605742290884148bd22859 0\tthird_party/imgui/examples/example_win32_directx11/main.cpp",
+    "100644 cb5e8e273771e3982b19625dacf9db48d4c1c12d 0\tthird_party/imgui/examples/example_win32_directx12/build_win32.bat",
+    "100644 bb98c4141ca1b5abf8b22fc93e70ca7ff5e8ce73 0\tthird_party/imgui/examples/example_win32_directx12/example_win32_directx12.vcxproj",
+    "100644 23a99526f7d0398270434684c75b9222374aab1f 0\tthird_party/imgui/examples/example_win32_directx12/example_win32_directx12.vcxproj.filters",
+    "100644 5f6cd51dd8456139c62ebaa359d63bc68361884d 0\tthird_party/imgui/examples/example_win32_directx12/main.cpp",
+    "100644 ece5ea1ba0aa327c58b4e2bda655ec5c1cb90ebf 0\tthird_party/imgui/examples/example_win32_directx9/build_win32.bat",
+    "100644 8c3f99589bb091a18f6d2145368371bcc52eb121 0\tthird_party/imgui/examples/example_win32_directx9/example_win32_directx9.vcxproj",
+    "100644 5ed89d6fde4880c192994bc4e47c37740d6d6707 0\tthird_party/imgui/examples/example_win32_directx9/example_win32_directx9.vcxproj.filters",
+    "100644 422248bcbf637051ff26224cb77613fa6fecfb0c 0\tthird_party/imgui/examples/example_win32_directx9/main.cpp",
+    "100644 e9f804f5d00ae8c5e4b9e172a08a7e4fac65d5d0 0\tthird_party/imgui/examples/example_win32_opengl3/build_mingw.bat",
+    "100644 48df08087082c1982ba11da005998a7ecbdc926f 0\tthird_party/imgui/examples/example_win32_opengl3/build_win32.bat",
+    "100644 98fc38fd34d9b4bbb0797042836adda5b34357bd 0\tthird_party/imgui/examples/example_win32_opengl3/example_win32_opengl3.vcxproj",
+    "100644 47ed299bc7050f485f22c82094da9b00676c6345 0\tthird_party/imgui/examples/example_win32_opengl3/example_win32_opengl3.vcxproj.filters",
+    "100644 8ecd27a2064295d6bc4df79bd79b99f1a51ff984 0\tthird_party/imgui/examples/example_win32_opengl3/main.cpp",
+    "100644 4bfb7cafc68b9b45b713b9354607c39ff597287a 0\tthird_party/imgui/examples/example_win32_vulkan/build_win32.bat",
+    "100644 f8c66f799531c9fb2f5b03804a7dabfe0f72ce37 0\tthird_party/imgui/examples/example_win32_vulkan/build_win64.bat",
+    "100644 dab8afd4ed717ea58c32043047c94dce8d4a9312 0\tthird_party/imgui/examples/example_win32_vulkan/example_win32_vulkan.vcxproj",
+    "100644 c91a95810cc177dda80fdee5ae690df8b2d00bee 0\tthird_party/imgui/examples/example_win32_vulkan/example_win32_vulkan.vcxproj.filters",
+    "100644 427a2494a43bdbf092564c08fcdb51f56bbe7690 0\tthird_party/imgui/examples/example_win32_vulkan/main.cpp",
+    "100644 cf1c5ad50f63a2c0900388f137aa452babdab907 0\tthird_party/imgui/examples/imgui_examples.sln",
+    "100644 8c4c48ecf0a9373cfd77ce8924865542348bc83f 0\tthird_party/imgui/examples/libs/emscripten/emscripten_mainloop_stub.h",
+    "100644 bcf626261f52cc00b47c616b672e82c797c2ff4f 0\tthird_party/imgui/examples/libs/emscripten/shell_minimal.html",
+    "100644 b30c701580eba08dfd4470568ac360810a7c21c6 0\tthird_party/imgui/examples/libs/glfw/COPYING.txt",
+    "100644 f8ca3d61a2865f766f8db6ecc100b1377097eddb 0\tthird_party/imgui/examples/libs/glfw/include/GLFW/glfw3.h",
+    "100644 9fa955e942f886140878abb025a030381068ccb2 0\tthird_party/imgui/examples/libs/glfw/include/GLFW/glfw3native.h",
+    "100644 348abecfa98d6cfad9db67127eab8d5c72473539 0\tthird_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+    "100644 768f3083660f35ca37ce0d02a2541e92eb5cdade 0\tthird_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+    "100644 c86b90965bee9dce6189c02c0a8a01b008720ed7 0\tthird_party/imgui/examples/libs/usynergy/README.txt",
+    "100644 8dce47b8ab87ca4f74dd88185772c8079b6cb66c 0\tthird_party/imgui/examples/libs/usynergy/uSynergy.c",
+    "100644 2d7f9fa155438740540d2fa87bcd5ea5b151c710 0\tthird_party/imgui/examples/libs/usynergy/uSynergy.h",
+    "100644 a1e29e849bc8c6125a0c567fa6cb528a293025cb 0\tthird_party/imgui/imconfig.h",
+    "100644 8ec001178734e137aa67dd3133c596c458be7df3 0\tthird_party/imgui/imgui.cpp",
+    "100644 4ca9c83724dcac2bc61741ed924fd1152add0ed7 0\tthird_party/imgui/imgui.h",
+    "100644 ead800f4b639626f989ffdd1daea149ea58551a6 0\tthird_party/imgui/imgui_demo.cpp",
+    "100644 aa0a7feec1bd8236ea6e22bbf1c53851ed84f800 0\tthird_party/imgui/imgui_draw.cpp",
+    "100644 6cb9be406c32ea282393ba39fa4d74a1ce246ae2 0\tthird_party/imgui/imgui_internal.h",
+    "100644 e67a8364978a9ff6caef5cada73e4913bc84ce17 0\tthird_party/imgui/imgui_tables.cpp",
+    "100644 fc358534eaa85915b3b31223a0e527a38507b45d 0\tthird_party/imgui/imgui_widgets.cpp",
+    "100644 f6917e7a6e56a03dcee169bf4e08c32611b761c9 0\tthird_party/imgui/imstb_rectpack.h",
+    "100644 b7a761c85381993be0f4cd78539f277c06eb407e 0\tthird_party/imgui/imstb_textedit.h",
+    "100644 976f09cb92780b0d0db6fdfa3b2714df2567b320 0\tthird_party/imgui/imstb_truetype.h",
+    "100644 b4ce89f0384d8973e46588cc3a4d4210f08f7d05 0\tthird_party/imgui/misc/README.txt",
+    "100644 17f0a3cd32417da68cd0638e53551ecccf61f9c4 0\tthird_party/imgui/misc/cpp/README.txt",
+    "100644 c04d487cc77abd223a872421fea2877490d2fc70 0\tthird_party/imgui/misc/cpp/imgui_stdlib.cpp",
+    "100644 697fc34ad2d31f8acb970bc72692c2bfa124dac2 0\tthird_party/imgui/misc/cpp/imgui_stdlib.h",
+    "100644 3f4ba83e3c15cea9954f0c240ee1a01873d8522e 0\tthird_party/imgui/misc/debuggers/README.txt",
+    "100644 000ff6eb915bdb38a2e77f7e06041439ce3d580f 0\tthird_party/imgui/misc/debuggers/imgui.gdb",
+    "100644 6825c9346c8a28bf3cebde1a773d07433c7daf08 0\tthird_party/imgui/misc/debuggers/imgui.natstepfilter",
+    "100644 13b636008546bd2cbf5c835806d9c0c45811bdf8 0\tthird_party/imgui/misc/debuggers/imgui.natvis",
+    "100644 70a0bf902e1482724d7706f7a0f40d94fe51f4c3 0\tthird_party/imgui/misc/fonts/Cousine-Regular.ttf",
+    "100644 767c63ad000e3eea20f3cb7a43ba9f4154ed7a5d 0\tthird_party/imgui/misc/fonts/DroidSans.ttf",
+    "100644 81b3de6eb12d7da48b307dfcb754d6595cd09a3f 0\tthird_party/imgui/misc/fonts/Karla-Regular.ttf",
+    "100644 0270cdfe3caa811e1b252cdcc5b179989c1b8ad6 0\tthird_party/imgui/misc/fonts/ProggyClean.ttf",
+    "100644 1c4312c3dbaa81babf38bac992e3722e15eedb73 0\tthird_party/imgui/misc/fonts/ProggyTiny.ttf",
+    "100644 39c63d7461796094c0b8889ee8fe2706d344a99a 0\tthird_party/imgui/misc/fonts/Roboto-Medium.ttf",
+    "100644 b0a243a710df4b9982a3fc943767a5160dcdd2ca 0\tthird_party/imgui/misc/fonts/binary_to_compressed_c.cpp",
+    "100644 e1bd0198bb110f8ebf1945ae97cd1fefaefb321c 0\tthird_party/imgui/misc/freetype/README.md",
+    "100644 73b9862bcfb943b27247873db747f5c09b9f6da5 0\tthird_party/imgui/misc/freetype/imgui_freetype.cpp",
+    "100644 6572b1547bf8484c0ae1fe7241df799d41ebcfdd 0\tthird_party/imgui/misc/freetype/imgui_freetype.h",
+    "100644 7ca31e0feb6e4216d5adf348342f5ca1fd0c4d8c 0\tthird_party/imgui/misc/single_file/imgui_single_file.h",
+    "100644 1982f4bb8f4afa3dcbe803887fb4af7573430e51 0\tthird_party/miniz/LICENSE",
+    "100644 13039622197035610d37eba545d4508eab5a62f3 0\tthird_party/miniz/miniz.h",
+    "100644 6f07f0b45f19b0107e64620f0c4e28d8cf21af31 0\tthird_party/miniz/miniz_common.h",
+    "100644 d7c8798a5eaeb4cb1c3037d60b2071d5f170881d 0\tthird_party/miniz/miniz_export.h",
+    "100644 d1f3215611ee24529722b1f15b794a10015a5717 0\tthird_party/miniz/miniz_tinfl.c",
+    "100644 c130451f2d46d4d609dc36a0c75448ca79561704 0\tthird_party/miniz/miniz_tinfl.h",
+    "100644 c55dbeeaadc8d3bb32f6b4d6ab9b29b69d7a0d43 0\tthird_party/qrcodegen/LICENSE",
+    "100644 861704426a9ed38723b7089de8579c6f332ab600 0\tthird_party/qrcodegen/qrcodegen.c",
+    "100644 6bbc15762a8af18c792a344632e2e538974df1a0 0\tthird_party/qrcodegen/qrcodegen.h",
+    "100644 dbce0e6bc8574fd9c8e3eb0500b04243bc1a42d6 0\tthird_party/smaa/LICENSE.txt",
+    "100644 2c8d4979edb78d7ca9a8c251e01ae6518f48789f 0\tthird_party/smaa/SMAA.hlsl",
+    "100644 6c8a00b65cf797083b50407646c5a2598c827bc6 0\tthird_party/smaa/Textures/AreaTex.h",
+    "100644 9a65bba90d378d3d4bc43a746d142935c8f28fb0 0\tthird_party/smaa/Textures/SearchTex.h",
+    "100644 d19785a2dbc0c9a086eb09d669b2c27451414019 0\tthird_party/super3d/LICENSE",
+    "100644 75800288cc243f164b9d130f125e2ffae28f8e39 0\tthird_party/zstd/LICENSE",
+    "100644 e9389c5970847aac3f2d6534ae255e7622b8b4a0 0\tthird_party/zstd/README",
+    "100644 5e8995501090fd631c0773e2c5ec233e7acc05e6 0\tthird_party/zstd/common/allocations.h",
+    "100644 f452f0889142cb0db6c4db8b74dfc34f5343a22e 0\tthird_party/zstd/common/bits.h",
+    "100644 3b7ad483d9e978537679e8b00796ba169295dfe7 0\tthird_party/zstd/common/bitstream.h",
+    "100644 1f7da50e6da9fb6269cb56550a12271938759dc1 0\tthird_party/zstd/common/compiler.h",
+    "100644 3f15d560f0ccf9b9aa259a4c080bb04e6359d4aa 0\tthird_party/zstd/common/cpu.h",
+    "100644 9d0b7d229c14ca63dc365c53b2089570ae958e43 0\tthird_party/zstd/common/debug.c",
+    "100644 4b60ddf7f51e779fb17b843ffeca41579664d4ae 0\tthird_party/zstd/common/debug.h",
+    "100644 e2173afb0a8b0c8c070033ac404f830157c27c6a 0\tthird_party/zstd/common/entropy_common.c",
+    "100644 7e7f24f6756535cf379251987e49421a2341df5e 0\tthird_party/zstd/common/error_private.c",
+    "100644 9dcc8595123cd70c8e3a7808ab36da8402141d08 0\tthird_party/zstd/common/error_private.h",
+    "100644 b6c2a3e9ccc762ebdcb8986ffeb5ce46e77a1c80 0\tthird_party/zstd/common/fse.h",
+    "100644 c8f1bb0cf23363354af1cf3b33bb46e1993cbe0a 0\tthird_party/zstd/common/fse_decompress.c",
+    "100644 4b142c4f996c1f9cc77d38270091f5948d049aa2 0\tthird_party/zstd/common/huf.h",
+    "100644 e66a2eaeb27c7ec80def54bd4dee50c48ecf308d 0\tthird_party/zstd/common/mem.h",
+    "100644 f39b7f1eb99e7f90485746df68275acfb93c959e 0\tthird_party/zstd/common/pool.h",
+    "100644 860734141dfbd934ea104aae98b6e7675e8b8ffb 0\tthird_party/zstd/common/portability_macros.h",
+    "100644 e123cdf14a3344a3d9e1c14f2cae9063c4b6f96f 0\tthird_party/zstd/common/threading.h",
+    "100644 b6af402fdf4c9a39207974448a0525e20631c115 0\tthird_party/zstd/common/xxhash.h",
+    "100644 3f04c22abf6cc331c63e7ea926a456b74b205e3e 0\tthird_party/zstd/common/zstd_common.c",
+    "100644 8a9c7cc5313ad8c507f456e43f2b3afaad374673 0\tthird_party/zstd/common/zstd_deps.h",
+    "100644 2789a359122ca704c7c60f826a4147426980bc16 0\tthird_party/zstd/common/zstd_internal.h",
+    "100644 d8eec100758fa4ade9e502e77c1e1a8c58026304 0\tthird_party/zstd/common/zstd_trace.h",
+    "100644 f85dd0beea060e3358099b94e5bd39d480e3a2cd 0\tthird_party/zstd/decompress/huf_decompress.c",
+    "100644 309ec0d03642a1372aa9130eed51bc56d9d67ab5 0\tthird_party/zstd/decompress/zstd_ddict.c",
+    "100644 c4ca8877a077c84d97c095481175f12de03860db 0\tthird_party/zstd/decompress/zstd_ddict.h",
+    "100644 9eb98327ef3b3d177c2137be5d3d10a372bc10d9 0\tthird_party/zstd/decompress/zstd_decompress.c",
+    "100644 862785a49c6853024d17df57c658c18566e56029 0\tthird_party/zstd/decompress/zstd_decompress_block.c",
+    "100644 ab152404ba057a2e22abd669951a435e6b3fddc9 0\tthird_party/zstd/decompress/zstd_decompress_block.h",
+    "100644 e4bffdbc6cf219c0cf1f205bd80328e8cbc5138c 0\tthird_party/zstd/decompress/zstd_decompress_internal.h",
+    "100644 b8c0644a7ec6533916e06aa8392a2727cbe55573 0\tthird_party/zstd/zstd.h",
+    "100644 8ebc95cbb2ab882027a3e6cc92cdd5abc1a0dee4 0\tthird_party/zstd/zstd_errors.h",
+    "100644 994a1964dbb984abcb08987fa74bfe4978b7ae6e 0\ttools/3dwgen.spec",
+    "100644 b9091ede3ebf4d4758d024710a236f1a2cac290a 0\ttools/analyze.py",
+    "100755 bc9f8272a65fa100a27da18df0c7ad919de02e94 0\ttools/android/apk.sh",
+    "100755 5d2ef020112b9abfeb40106e8171f65107dd3b1e 0\ttools/android/build_deps.sh",
+    "100755 9fa000ed7b13a4913cd17d4597089b2ccef37c41 0\ttools/android/deploy.sh",
+    "100755 93427f6dec25f6dcd103e42fdbcdd03a3810d92d 0\ttools/android/emulator.sh",
+    "100755 a73486d40328886f85b2c181679d519efc61f674 0\ttools/android/env.sh",
+    "100644 043b0dc51574e4b00a1ac7d9e6d4eb44b5904a8a 0\ttools/android/make_icon.py",
+    "100755 ad3132d3460e2a0e9e898323e4f2b4c1056821ff 0\ttools/android/setup_sdk.sh",
+    "100644 6e957cd09dc5adaa0c2716a29236d38ca1dcdcb6 0\ttools/bandmetric.py",
+    "100755 b75bc80fa95667aa6b9055e1e386eaeaf388dac9 0\ttools/build_deps_macos.sh",
+    "100755 ac1d953fb905a176f1e766281076a25400da2909 0\ttools/build_deps_windows.sh",
+    "100755 53a4e807fff80d2f26d9e593b6078d8eea199092 0\ttools/build_netdeps.sh",
+    "100644 ece1b52ba38d8f939ed78030027ead32de93e8bf 0\ttools/build_ngx_bridge_windows.bat",
+    "100755 d90addb36133be457949e4e1a916a25605c16100 0\ttools/bundle_macos.sh",
+    "100755 930f20dc627e2881a47d13db758782bb6b9e73fc 0\ttools/fetch_ffx.sh",
+    "100755 1cca328383c0a1005025f7ca1bde927b03115fb9 0\ttools/fetch_zig.sh",
+    "100755 a8d2c1c8f531396c3aaa5c3d32b926829d52fcc1 0\ttools/frames.sh",
+    "100755 69f7e95535629d1d3a22ad0370529a56165f7477 0\ttools/game_slot.sh",
+    "100644 33bf132188a0f499acfd2ccd4369e0b247c4fc44 0\ttools/gamelib_entry.c",
+    "100644 94c990e7fa8db08e32864ff0d44609f3ac1edc20 0\ttools/gen.py",
+    "100644 5d4b2985012dbcf98b86bbe020fa0c07d855ebb8 0\ttools/gen_window.py",
+    "100644 ab9987e5012cd8d966be2b2e8cb2df111920c91b 0\ttools/lifter.py",
+    "100644 30dd32e1ba1e337a3845f57caf699ba609255424 0\ttools/linux/3dnewworld.desktop",
+    "100755 bc858e3ca5f9f4bae4836a6c82e54876b5018c44 0\ttools/linux/AppRun",
+    "100644 111d6bb87e338793b1c4bcbb87cff94533c0ee9e 0\ttools/linux/Containerfile",
+    "100755 dca7cabf09cd7011de9a8b48c9b1c3cc3b493cc6 0\ttools/linux/appimage.sh",
+    "100755 b9b3cb08bae9e58bdd9a537d133168021638eaa9 0\ttools/linux/build_deps.sh",
+    "100755 8b97b7f6737c482ef4ebf257e2915b8f63c58f68 0\ttools/linux/gen_helper.sh",
+    "100755 b769e0bfb46bc0cd88e1b838d12fed2d5d0a3cb2 0\ttools/linux/package.sh",
+    "100644 4e8162f39dc9a5e00bc30d25c9de6dff64be870b 0\ttools/log_triage.py",
+    "100755 da75d6092ee655f710d1e1ac53dea47f3f522701 0\ttools/make_dmg.sh",
+    "100644 5c88bb08094c0c19ddc2c6948267753af72c3e7c 0\ttools/maxwell_peek.py",
+    "100644 fce6324a9e00c3a2a4579dffc325947f73563274 0\ttools/montage.py",
+    "100755 d9e7b96c69975459c4d53e2198407afbbd3e66a6 0\ttools/montage.sh",
+    "100644 2820096444d641d5e5aa0491d5dc9c76e3e8a6c1 0\ttools/mprdis.py",
+    "100644 0ed06840cefac6c89976e2d0d14a78dc35f7c969 0\ttools/mprsym.py",
+    "100644 a4c81abbadeaf771af61a57d0ceb2f1bf7a0e02c 0\ttools/nso.py",
+    "100644 dd2daa3b38234abbf89de68d4b8c4337fefee50b 0\ttools/passes.py",
+    "100644 45cee4bfba8fe41daffdc6413125567fefbeb401 0\ttools/patches.py",
+    "100644 e056d2ebff172ece710a5dff3bfd08b6c1a0844a 0\ttools/pe_no_cfg.py",
+    "100644 dba73095f1ffbe3c165dfde33299e193c80f748d 0\ttools/run_game.ps1",
+    "100644 0bc082cf33ee58f1c89e6054e580e06f4783632a 0\ttools/sampletree.py",
+    "100644 93d6c9851702c1fe1f5feb8ecbf14a0b24b44001 0\ttools/setup_windows.ps1",
+    "100644 e907e37ccee41a2f874f4a27eae6eaf3806f78fa 0\ttools/shader_list.py",
+    "100755 e0f4fb686034f73abb8f7edfd10f8336b7285304 0\ttools/shot.sh",
+    "100644 ab82f3826f68d6eda8e7b651391def8515343a95 0\ttools/simd_c.py",
+    "100644 307e80e577c75c19493bd894325416d5457ed27c 0\ttools/sym.py",
+    "100644 46e4088c8b0b3bd85e41d88f0e8ea3ae4296953a 0\ttools/test_astc.c",
+    "100755 5d305abff4b8f4889654191a77e05b4f80e61453 0\ttools/test_astc.sh",
+    "100644 84a93adfd13c81a772785d52818c85c83a91b571 0\ttools/test_astc_ref.cpp",
+    "100644 85ef271725d4d5bce1720b75069e52986f198404 0\ttools/test_condvar.c",
+    "100644 7101780399683926cba8b8030c1bd8096c81b2ad 0\ttools/test_harness.c",
+    "100644 4805e8e83017f287004e9c1fbc89a44740e733f0 0\ttools/test_launcher_cli.c",
+    "100644 28005393b863b76bdfc63482b22c8726477f0d26 0\ttools/test_lift.py",
+    "100644 0a5e27779705917f830342d4140df7583185077a 0\ttools/test_recomplauncher.py",
+    "100644 da8de5c8cc3978e66fb47b95a640b4bb9c280315 0\ttools/test_simd.py",
+    "100644 24182c41edaae76cafc9d50ee4c86e04f8862831 0\ttools/test_simd_harness.c",
+    "100644 e1fc12280b47fa5cc9c8d9d3fc566b6127d0e72b 0\ttools/test_translate.c",
+    "100755 612bfe6b9133f362799686c7b229d690d0eb1302 0\ttools/test_translate.sh",
+    "100644 38452ddb0f7f1cd7445414b2007a70d0c400c5ad 0\ttools/test_vk_pipelines.c",
+    "100755 ecadd8d0aaf359ce29815b564fb34de90fff219a 0\ttools/test_vk_pipelines.sh",
+    "100644 5768f435ef468b9a3919a7822eefc71159f16024 0\ttools/transients.py",
+    "100644 9ebc3750ae3b3837005c5b9fd9c74213e82ea8a3 0\ttools/wav_stats.py",
+    "100755 fbb76d65a2d82a9c284588daae9b4e3277bf5d77 0\ttools/zig_slim.sh"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size": 223,
+      "sha256": "a2eeaa3b02efc31f740a69e015db56872560f31cda77a9b0323f4dbe3c5e4be7"
+    },
+    {
+      "path": ".github/DISCUSSION_TEMPLATE/feature-requests.yml",
+      "size": 1209,
+      "sha256": "55a37244951ca8839961e315c8a1cf816ae92653e231a6e58587b8e0ac99740c"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "size": 5191,
+      "sha256": "d4cc23a46ca78b1a9205789333d95b30719b6186f0afb01dd5b9212a46f8e3df"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "size": 457,
+      "sha256": "b0d1b10d599b17215541e61edf7125ca3a3b01ae84c981e83d620895374a234e"
+    },
+    {
+      "path": ".github/workflows/comment-filter.yml",
+      "size": 981,
+      "sha256": "c6832955155972af15cba5e5974d26d4cc38c5adab01df974db46a44969a3e11"
+    },
+    {
+      "path": ".gitignore",
+      "size": 1043,
+      "sha256": "b374b54fff9c74f804ea96877adb1f71007bd004ba2fc53b5a9c077aef8d92fb"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1509,
+      "sha256": "4ab4e2a633d4fb06510d39645d47667b7a29e5bf96def48782ef5c64e43a1fce"
+    },
+    {
+      "path": "Makefile",
+      "size": 27449,
+      "sha256": "dbc7edceded7cdeec86146c27c55d907095f09558c4a78f1a7547c86d08a29a6"
+    },
+    {
+      "path": "README.md",
+      "size": 30461,
+      "sha256": "9de9125f50d3fea7d10a5d8e81a7ec0973436dc1fa4c9b8b05dd17ab38594360"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "size": 1476,
+      "sha256": "b44f804e948a8a08784bb88acd01e285b5d2704fe77301da6da9b12b3670c3ec"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "size": 2336,
+      "sha256": "b3ded25e473a6daed770e3d9a6740ac197548b54c6b53a6ccde163932024fe41"
+    },
+    {
+      "path": "android/app/src/main/java/io/github/sm3dwrecomp/RecompActivity.java",
+      "size": 388,
+      "sha256": "c22d22a57aa4446c9a23d3b535113e19682c9f81348caeb4aad360042aa67226"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "size": 403,
+      "sha256": "7b4ee770b507329c9ffa9b3cd38d4b545ccb89c102f3ba65e8561913668f6b78"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "size": 4748,
+      "sha256": "16ffc56c75913818fde4fd45fe7d39b42b1820ff2baae9cc1bc473ea9a90ad58"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "size": 3920,
+      "sha256": "3d4db2a2249636b4e914dfd318560f36530339359da864912abbf85a1f2b6bd4"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "size": 2932,
+      "sha256": "eb04955f255a6fff536ea177f43a3bbc9e8006a4f4468492c7289283cf5b97fa"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "size": 2309,
+      "sha256": "374e8172da0d99c286cb16594f8777ebc948f877176006315d3f43c9d6cd4ca0"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "size": 6657,
+      "sha256": "ad2fd66f8080fa221c9574b3f9f07ec02a628a21918d20c789333cfc7b059b5f"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "size": 5476,
+      "sha256": "e4ae0aa9e8003486bfc193f8f99ca25702fdbe14a42772ce401c15757a50daf4"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "size": 10551,
+      "sha256": "ef4a39ff96b36dd94792fff3e290705663b3386aa48f493bde99dd7e68da252f"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "size": 8859,
+      "sha256": "332866ba183509a09f43d4235c2539acc80d7dab0f901ea63a2fbeed54b36ee4"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "size": 14426,
+      "sha256": "dda2e2d72248c434545480e04fc9bfc6c25be084ec30dfeeb0802652d47e0f74"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "size": 12061,
+      "sha256": "90775b9f1b49178dcd6f6498128b89d472f8287f34536c955ec2b95bb7f366c4"
+    },
+    {
+      "path": "android/app/src/main/res/values/ic_launcher_background.xml",
+      "size": 177,
+      "sha256": "74c0858eae0fcba68c5287400730d5e581b1d56dbb5c964415f0ec063a0d562c"
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "size": 112,
+      "sha256": "5d3855807b3e87bee17ae68fd3214ab93601e8584713e298ba38bcf6b3657510"
+    },
+    {
+      "path": "android/build.gradle",
+      "size": 73,
+      "sha256": "0d52f65a589e553d8946d7e2dfc7a3bbfe3261b51ecfdbd22f61bfb21cc628ad"
+    },
+    {
+      "path": "android/gradle.properties",
+      "size": 74,
+      "sha256": "494530cddd47127f4c088553276897b6a3c939110f6e32095bede90f34abe6a6"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "size": 48749,
+      "sha256": "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "size": 368,
+      "sha256": "62779c1edca4389b50577428c5cab724a2ddd3ea4cac0685ce48bab709cce6c6"
+    },
+    {
+      "path": "android/gradlew",
+      "size": 8656,
+      "sha256": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59"
+    },
+    {
+      "path": "android/gradlew.bat",
+      "size": 4888,
+      "sha256": "f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16"
+    },
+    {
+      "path": "android/settings.gradle",
+      "size": 332,
+      "sha256": "e1c02ff052c2255fbf11f0efce2e9c651ea4ed93cc5031094644c86d96d77a5c"
+    },
+    {
+      "path": "docs/BUILD-windows.md",
+      "size": 3389,
+      "sha256": "f9fc99d4154bb3788fb027afdafe15877271263fb058638d15e1b43c90bf25a3"
+    },
+    {
+      "path": "docs/android.md",
+      "size": 7217,
+      "sha256": "56bb92352a16d69521140cb5fca377426eca9a50e97f7c65f0d0458a09af1360"
+    },
+    {
+      "path": "docs/icon/icon.icns",
+      "size": 124202,
+      "sha256": "049682397d1533bfa51a8cd750d4183fe438b422c23b53c1b69be4c82f5076dc"
+    },
+    {
+      "path": "docs/icon/icon.ico",
+      "size": 39437,
+      "sha256": "cceaf4fcb4c3dbcf15c2809ffc5e5ba58532dca05e5108a65d85901376410bf9"
+    },
+    {
+      "path": "docs/icon/icon_1024.png",
+      "size": 29045,
+      "sha256": "1bbccaf5b8fefc54858e8e8cef2a014fa3c28d2e82a399d0dc04c1379e263b91"
+    },
+    {
+      "path": "docs/linux.md",
+      "size": 13199,
+      "sha256": "43bcacd394bb9850f75882300ad76a067bd0bd8e03256c5f00ce2a3031195abc"
+    },
+    {
+      "path": "docs/macos.md",
+      "size": 5987,
+      "sha256": "b5d27999912a7b18da0b669edefaeb0589e79018934016c074ee78f3a05a7fee"
+    },
+    {
+      "path": "docs/recomplauncher.md",
+      "size": 5408,
+      "sha256": "8b162bf60ff1eb4b5aeef2adf39d6cf94cb95e39a04386b04193b72ec620b2f8"
+    },
+    {
+      "path": "fonts/README.md",
+      "size": 586,
+      "sha256": "4bdd3743dd403de51abe2fe4346f03e0ede53b99739b56564c7e4b7545e9df58"
+    },
+    {
+      "path": "recomplauncher.json",
+      "size": 30364,
+      "sha256": "3ac3b4ec57d26f4d407b9cd56ba425090af17dcc989e543de52ca838cf753c1c"
+    },
+    {
+      "path": "runtime/achievements.h",
+      "size": 2434,
+      "sha256": "246ccfd7e222f2679a8993f3b9f77327e33f6ee2d7511d31b69cf23bfcf67177"
+    },
+    {
+      "path": "runtime/cpu.h",
+      "size": 10603,
+      "sha256": "dfedcec80049775bda52b19e45198dcc0637bffcd8e0518920983ea9de129cfb"
+    },
+    {
+      "path": "runtime/dbgheap.c",
+      "size": 814,
+      "sha256": "8b65c6d12cad1c82c7edaa8fdbadace0ee1e78dc60f406f1e92a8598cb49ed6e"
+    },
+    {
+      "path": "runtime/dbgheap.h",
+      "size": 674,
+      "sha256": "64dcd76012560442e1a1031b04e94fb94c8fe69fa0284e24ee46fc9f9dcd3664"
+    },
+    {
+      "path": "runtime/discord.c",
+      "size": 16685,
+      "sha256": "e76bb06ac90254f17997eca28e15032b5456f5943028464667f0adadeb11765f"
+    },
+    {
+      "path": "runtime/discord.h",
+      "size": 421,
+      "sha256": "bbc46afa7a56abfaad2d18761233be6b0466a512dcaf1c0eaa5089323a3e5e19"
+    },
+    {
+      "path": "runtime/dispatch.c",
+      "size": 16837,
+      "sha256": "7d65e2a72bd61aa1df490e1943e523791a1fcb38fc828bb8cb38fd9b60d63410"
+    },
+    {
+      "path": "runtime/fnprof.c",
+      "size": 5098,
+      "sha256": "56c39de2a07f07cf9a082bc1e509138fafb7a44526f0dc19f8473fb7e46b6827"
+    },
+    {
+      "path": "runtime/gamebuild.c",
+      "size": 33119,
+      "sha256": "b9735075726e647410958f130d443fc2d76c4b4ee2ac2bdcb434e92e9d1a362c"
+    },
+    {
+      "path": "runtime/gamebuild.h",
+      "size": 2801,
+      "sha256": "9863b482941d25857fe8fc5e96cc3acbbfbdb73d53f72fbb71cf761d0f800e66"
+    },
+    {
+      "path": "runtime/gamelib.c",
+      "size": 12790,
+      "sha256": "d91f5fa9212d8830c59b4b986f09e33e5066847beee52cc3e61a13224c75d0fa"
+    },
+    {
+      "path": "runtime/gamelib.h",
+      "size": 2191,
+      "sha256": "53d355a5141c6385f33a4c168a808d286cc45f0164e837181f6703099a31b643"
+    },
+    {
+      "path": "runtime/gamever.c",
+      "size": 2093,
+      "sha256": "622b8fd2c440a48ed169be186d30702fea7ea7219bf5ffa971451746bca8044b"
+    },
+    {
+      "path": "runtime/gamever.h",
+      "size": 2087,
+      "sha256": "3a6df086a53d46cae2bb7ec9c4dafc1aa008e2389203c8bb65bdf8106ed30f57"
+    },
+    {
+      "path": "runtime/glyphs.h",
+      "size": 1993,
+      "sha256": "d42815e8308b52778615cdd695a5b76b6fa3e3fb0ca053718193eb1111862f84"
+    },
+    {
+      "path": "runtime/hle.h",
+      "size": 2525,
+      "sha256": "b6dfe3b647cdcc5aa25a1956a8a3072124cc5c427394466a3a62a3ca1f215911"
+    },
+    {
+      "path": "runtime/hle/achievements.c",
+      "size": 32432,
+      "sha256": "7f33f20f65a9573be0a5a158302b19445f041b9ef624ff492ab725cae07f4c4d"
+    },
+    {
+      "path": "runtime/hle/amiibo.c",
+      "size": 12431,
+      "sha256": "1dbcc19f8be155e3e052f90dc974ec26244a0ce6d763e5ae0b38d8b0b0f3e80b"
+    },
+    {
+      "path": "runtime/hle/applets.c",
+      "size": 4210,
+      "sha256": "9e1f7b54b8ee7abb571f686c5c37784a9c65e0d512057f3d5f62160d24e341f6"
+    },
+    {
+      "path": "runtime/hle/atmocheats.c",
+      "size": 18187,
+      "sha256": "a87992b8e3004c47589efa2ebfd97173a03f9cdd9781e404faad93f9272276c6"
+    },
+    {
+      "path": "runtime/hle/atmocheats.h",
+      "size": 1068,
+      "sha256": "5c01f5dddc9d92587adea570cc2ec995a46f3ab4740d375a376b6aa2c7d56c6f"
+    },
+    {
+      "path": "runtime/hle/bindings.c",
+      "size": 35028,
+      "sha256": "2039cffa012fda51618a5c6ee69ef3969cfaf8143e7bdb611e55a793e62e56aa"
+    },
+    {
+      "path": "runtime/hle/cheats.c",
+      "size": 24219,
+      "sha256": "340bd20e564c994bec93224661c1f14fb4e4e639b7cd1eb9b19a07b427c3ca77"
+    },
+    {
+      "path": "runtime/hle/game.c",
+      "size": 17437,
+      "sha256": "bb7d9298997e880fc777671adc33c563a2f6a8b80bdeb7ae422872c9031ed3f6"
+    },
+    {
+      "path": "runtime/hle/glyphs.c",
+      "size": 46598,
+      "sha256": "da6e8dca9718a7b626574c33371f9ecd33af932b1b1a78dc672f0c4e0cb43330"
+    },
+    {
+      "path": "runtime/hle/heaps.c",
+      "size": 6728,
+      "sha256": "53f1069d8ff4d35f5fb754ecae61c8f9ad0bd384e2f129dc381ed3a0b404c5c9"
+    },
+    {
+      "path": "runtime/hle/hle_symbols.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/hle/hostnet.c",
+      "size": 28733,
+      "sha256": "2ddc646f476613aa639b9f332dffd36dc2f7c5662a1ba29a9b7cd1cdad704f48"
+    },
+    {
+      "path": "runtime/hle/input.c",
+      "size": 78736,
+      "sha256": "00e319393bd3fa56b5b9673b6e159b026354cd37623ec7f141ab473fee51cd9e"
+    },
+    {
+      "path": "runtime/hle/layout.c",
+      "size": 35457,
+      "sha256": "80c38478da9b45b9902ec2c59a2ef02d82d682ac15ed1907a1b97af8def92f0c"
+    },
+    {
+      "path": "runtime/hle/menumouse.c",
+      "size": 9519,
+      "sha256": "7084a0557598469ab95f70e460cfde89e833ce8cf66b54613aae745a574e9fac"
+    },
+    {
+      "path": "runtime/hle/motion.c",
+      "size": 55002,
+      "sha256": "bab342e13427831083cba9a3e3f74411405a8b3d6c1a171b3e9a59074c20e738"
+    },
+    {
+      "path": "runtime/hle/movie.c",
+      "size": 47241,
+      "sha256": "9f3c32a2ab6484d8d584fda9cbcbe2e26b7798b7e6e57d0e4f1f75f603e909e0"
+    },
+    {
+      "path": "runtime/hle/netplay.c",
+      "size": 132887,
+      "sha256": "0e0bad4ae86acae1e18961c0654e86c9a7d6e37ec186d0cac5fb1999305effd4"
+    },
+    {
+      "path": "runtime/hle/netplay.h",
+      "size": 1615,
+      "sha256": "30263c65749434d2b627299d9cc9edde9553c015977dff11bf2e1d172cba0ae7"
+    },
+    {
+      "path": "runtime/hle/netrelay.cpp",
+      "size": 17243,
+      "sha256": "5c5816360271f42323932ac9ef3bbe558399a66db0077628d3059a9012edc263"
+    },
+    {
+      "path": "runtime/hle/netrelay.h",
+      "size": 2864,
+      "sha256": "c82aba01f0811a2b5395418c47d2ab7a80602346fe49226d0b55368bb04c2423"
+    },
+    {
+      "path": "runtime/hle/nextendo.c",
+      "size": 53606,
+      "sha256": "6daa6af9eebc6dc07b4687c8d598b6d5ec319a64da5752ebc1bf49691244f8fd"
+    },
+    {
+      "path": "runtime/hle/nextendo.h",
+      "size": 7140,
+      "sha256": "b69d80591554159f23eb5ca3afb4ef88af67a36c928d8f6ccee4e296549f236f"
+    },
+    {
+      "path": "runtime/hle/nvn_boot.c",
+      "size": 631,
+      "sha256": "dda8f213ee62fce809e527fb7608d19397942652dc44ef1684842defe65f10b5"
+    },
+    {
+      "path": "runtime/hle/nxtls.c",
+      "size": 42538,
+      "sha256": "f15beabaca76e2e7e45a6cb593bb9df653941cddef0027daa053ac5a4de84e5d"
+    },
+    {
+      "path": "runtime/hle/pl.c",
+      "size": 9072,
+      "sha256": "c2ddb07d62826ca45834171e26dee87a4a190fed7400ad25cd361133fc4ee446"
+    },
+    {
+      "path": "runtime/hle/playlog.c",
+      "size": 16858,
+      "sha256": "269581edaf583272e4fc52f57dab129a0511eb42fc1cd32ad6e3fb80ef5a7bca"
+    },
+    {
+      "path": "runtime/hle/presence.c",
+      "size": 16193,
+      "sha256": "a4b772ae09e1d8ba9a9278ab767055ac4556df4851201fcb5aae121830271924"
+    },
+    {
+      "path": "runtime/hle/rumble.c",
+      "size": 16178,
+      "sha256": "ddc918cf847c80cde0fc41c68790787d5c36ffc30b69fe57a96c03a7d02d02e9"
+    },
+    {
+      "path": "runtime/hle/smooth.c",
+      "size": 24445,
+      "sha256": "6f888d60ff776dcecac9068bff71e5ff37bce54997120f371d62de2d68829aff"
+    },
+    {
+      "path": "runtime/hle/swkbd.c",
+      "size": 2041,
+      "sha256": "3ae29647fb3514d30d899c9b6cccf118a06e19bf8d09a08cc649b0355041d52a"
+    },
+    {
+      "path": "runtime/hle/upnp.c",
+      "size": 22039,
+      "sha256": "4b5b74ca02051142e9129cf219d1f903fef51040190e75a4260e98fdcaa8894a"
+    },
+    {
+      "path": "runtime/hle/vi.c",
+      "size": 3390,
+      "sha256": "d17b37f8b544f5e663dfa4e102be6445d1f18ba1f2026915efeb8d6efa1488b4"
+    },
+    {
+      "path": "runtime/hle/wiimote.c",
+      "size": 18913,
+      "sha256": "8125707d9a9776668c263556b47cda7c5891a3f3846a3e095ef1cf7f63612092"
+    },
+    {
+      "path": "runtime/hle/wiimote.h",
+      "size": 1619,
+      "sha256": "06c62fc89f667f0345746c1d7069185081537cdbb00d546c9b8c5c9e3c4ea02f"
+    },
+    {
+      "path": "runtime/input_bind.h",
+      "size": 8376,
+      "sha256": "eaec4816279c72cfbdb8558e97569ad44c409fbccf4ccb4c7b6ea2d098b2a69a"
+    },
+    {
+      "path": "runtime/ipc.c",
+      "size": 11263,
+      "sha256": "59c1c2eab4d836c70a34c4358aa0ecfca6baaca9c42f19c6c3010519c3e8a72b"
+    },
+    {
+      "path": "runtime/ipc.h",
+      "size": 3198,
+      "sha256": "84d97ee9408e38c82a7e64c4e4aa4b6f50d0779c0600347be28b1f1b601b962a"
+    },
+    {
+      "path": "runtime/kernel.c",
+      "size": 45264,
+      "sha256": "799c2fde9a315f0ce98824336e832e5be9c8a0fcddee53db89a1bd1a53688a16"
+    },
+    {
+      "path": "runtime/kernel.h",
+      "size": 2286,
+      "sha256": "c6e6a5ffe6babbc5c8c6824c77df39f7a36569c8e63322f0cd0992cf93e6cb90"
+    },
+    {
+      "path": "runtime/launcher_cli.c",
+      "size": 4563,
+      "sha256": "5f2f2c6899c257bf7815f6a14be3cb9fbd23919c2ecd773a811635cdfe0c095d"
+    },
+    {
+      "path": "runtime/launcher_cli.h",
+      "size": 1286,
+      "sha256": "7c269c913a44f8afbc4bbecebc72234b3a70fd49225c1f2af463752dbaa78947"
+    },
+    {
+      "path": "runtime/loader.c",
+      "size": 8148,
+      "sha256": "f66c99b179dedb41204b30776f355a2a07af80a5f47212bd9f84724732aab4ce"
+    },
+    {
+      "path": "runtime/log.c",
+      "size": 28143,
+      "sha256": "4ad87c0ca1e85917f2a4c6455d9a878da33c09aee24bee630e79c6bc10385336"
+    },
+    {
+      "path": "runtime/log.h",
+      "size": 2283,
+      "sha256": "c5b28bc043bf869f2d35d546ec4fc6bd0dde37fd8b4a67e5d97411f7dd8c090a"
+    },
+    {
+      "path": "runtime/main.c",
+      "size": 13845,
+      "sha256": "cac6b2bc978b9f1d74560c3229d4af676b76dd5641286ddc225e2ab9137c453f"
+    },
+    {
+      "path": "runtime/mods.c",
+      "size": 11250,
+      "sha256": "a34e330132c6c80b8a36562e1aab1543dd1da2babc91e8aadb89c0582a889e19"
+    },
+    {
+      "path": "runtime/mods.h",
+      "size": 1396,
+      "sha256": "8f3cf8e979768658271cd7a74ee825d58d56e30bab479fd61ad2c64cffae2575"
+    },
+    {
+      "path": "runtime/nup.c",
+      "size": 20053,
+      "sha256": "3eb3af3ba60fd3b0a72c3744dc91274cb591b905c58ab70ba6e3b003cddb8d65"
+    },
+    {
+      "path": "runtime/nup.h",
+      "size": 1539,
+      "sha256": "b1a907f4e7ec1c564adc5745ce02e38590458196b0d6b188af8a1d9b93d9557b"
+    },
+    {
+      "path": "runtime/nvn/astc.c",
+      "size": 22792,
+      "sha256": "3c8a5b97f709864433a0f88eece8e998463f58b4912cdea9cb6d0cccc5a2f739"
+    },
+    {
+      "path": "runtime/nvn/astc.h",
+      "size": 1324,
+      "sha256": "723ccc04a68f1dab2348a42a2b836024f002045efbdad9ad1882f2c759d21db4"
+    },
+    {
+      "path": "runtime/nvn/bc.c",
+      "size": 3205,
+      "sha256": "64f0d139eb9e08555fa181f50b1743c58acfc90bc51eac55fa030ac9849c7c52"
+    },
+    {
+      "path": "runtime/nvn/bc.h",
+      "size": 1277,
+      "sha256": "179339728e98f1e464c6f89643b4dfee68f2d542028feec768b20ef24c69d8b3"
+    },
+    {
+      "path": "runtime/nvn/cmdbuf.c",
+      "size": 29258,
+      "sha256": "783ee49735da48b7e434110e0a5f3f7d21426007ef3efcbbd45fd305844dcf99"
+    },
+    {
+      "path": "runtime/nvn/dlss.h",
+      "size": 3166,
+      "sha256": "d2174c59d6eb90fda87dfdfd71011fe5e6e1974c40253edd51fb266376002932"
+    },
+    {
+      "path": "runtime/nvn/formats.c",
+      "size": 4083,
+      "sha256": "09347467c76e9e448e3a580eaf89091e8a884c84350625d5c6cbfbeef8c56801"
+    },
+    {
+      "path": "runtime/nvn/fsr.h",
+      "size": 2459,
+      "sha256": "7cf609e0817fbf2110fb52719787719e22e14f31c7259b2421d0a7b5df51ef4c"
+    },
+    {
+      "path": "runtime/nvn/glyph_art.c",
+      "size": 39722,
+      "sha256": "b0ae802387a804c411836326b4f763993c3d128cd0dc651aa0a07cedbee6dee9"
+    },
+    {
+      "path": "runtime/nvn/glyph_art.h",
+      "size": 2500,
+      "sha256": "7f36fbf4bdc080a0481f86c167b4636b1e66fb672da8222e8f17a33100f4333a"
+    },
+    {
+      "path": "runtime/nvn/inflate.c",
+      "size": 1701,
+      "sha256": "a08ac0ec86335e04130ffc39e35fb4f9446b0b2b418d2d0e2b592a3814d5c0bb"
+    },
+    {
+      "path": "runtime/nvn/inflate.h",
+      "size": 567,
+      "sha256": "695dfe28360bfbf0563b363c8bf1ee1b60464fe4aef3f6828aee58f0f23dfb5d"
+    },
+    {
+      "path": "runtime/nvn/maxwell/shader.h",
+      "size": 13299,
+      "sha256": "8b56992a34a814086469244918d46d72be241d4aa21eccde119ed9cf60ac3aeb"
+    },
+    {
+      "path": "runtime/nvn/maxwell/translate.c",
+      "size": 208349,
+      "sha256": "19e6f2edf44f614194ef66a55abb0dae64f9113e9a9ca72d8a8e5bb76ae215c0"
+    },
+    {
+      "path": "runtime/nvn/maxwell/vsim.c",
+      "size": 9842,
+      "sha256": "2f83a1471c0a9795e9918a4460204652621533e385b5d46e213bc7abf7eacc22"
+    },
+    {
+      "path": "runtime/nvn/ngx/dlss_ngx.cpp",
+      "size": 12091,
+      "sha256": "ec400bea83f5fc3f781a0d431b0ba7a53e2311783d8fa9c7d3d83360ea4e78e9"
+    },
+    {
+      "path": "runtime/nvn/nvn.h",
+      "size": 7473,
+      "sha256": "57e703ebb08b445921eba6d118c360061a129e87599e4b14ba5ae7e4caddc3b7"
+    },
+    {
+      "path": "runtime/nvn/objects.c",
+      "size": 63743,
+      "sha256": "c2f92ff2259157db808a715e92bf98c286211c94f787f4407be3cdf74f6f8ef6"
+    },
+    {
+      "path": "runtime/nvn/output_scale.c",
+      "size": 5862,
+      "sha256": "10f2a42e2844bd2da519ebd05bca954a7a99f6571773980fe7bbc030ce3939cb"
+    },
+    {
+      "path": "runtime/nvn/output_scale.h",
+      "size": 1087,
+      "sha256": "59d64ee898ec9ac5adf461c75132fa925b51e8db4625c5f2e06e1f29c1e530d2"
+    },
+    {
+      "path": "runtime/nvn/renderer.h",
+      "size": 541,
+      "sha256": "2e7d9f71de26d5df3044e77fe3b476e781a159982a58a76f3c2a47484eb280d4"
+    },
+    {
+      "path": "runtime/nvn/shader_list.inc",
+      "size": 163584,
+      "sha256": "9802225e9dbee52e39f5a28a22194005b5f0c4fdc65a37e8fc5cecfb35f2c306"
+    },
+    {
+      "path": "runtime/nvn/smaa_data.c",
+      "size": 663,
+      "sha256": "6b13dc9732b9c8660737e5da515dc519c954b1712ac02459c72f0599b19ea802"
+    },
+    {
+      "path": "runtime/nvn/tegra.c",
+      "size": 8101,
+      "sha256": "1fbe4a3b0fb82331b60b2143929527da2e82570b01e0e6d4a6fbd30eb545c0ce"
+    },
+    {
+      "path": "runtime/nvn/tegra.h",
+      "size": 2393,
+      "sha256": "91aed3d1e6af75ca249250b448f741e999001e696ff125d0384e799519ce17ce"
+    },
+    {
+      "path": "runtime/nvn/vulkan/astc_gpu.c",
+      "size": 30043,
+      "sha256": "3221e2657473bc06b983d9e3c702cf80f8a05aade1372762b773d61495de1528"
+    },
+    {
+      "path": "runtime/nvn/vulkan/device.c",
+      "size": 93111,
+      "sha256": "280df75c392b882314f2b7cceb35d529ac8fd36416c246876a010851efdc753b"
+    },
+    {
+      "path": "runtime/nvn/vulkan/dlss.cpp",
+      "size": 4188,
+      "sha256": "ae7b6b75021c66f682be40534dfe0a800ee503b8769e629affa188bea5ac99a5"
+    },
+    {
+      "path": "runtime/nvn/vulkan/exec.c",
+      "size": 464577,
+      "sha256": "4f0621fa184ba1dda5048095e9dc7a7b696d9ade510edab8e4ef8c86af8c56a9"
+    },
+    {
+      "path": "runtime/nvn/vulkan/fsr.cpp",
+      "size": 14968,
+      "sha256": "a2d979dc760c43da81c3f9babad8a3e7868b87d812ff676b9e8a87cd4c61951f"
+    },
+    {
+      "path": "runtime/nvn/vulkan/hdr.c",
+      "size": 27523,
+      "sha256": "30a9930145cbbe84cd96d50f12d736fb59a7348b144837157dda825caefc9b7d"
+    },
+    {
+      "path": "runtime/nvn/vulkan/imgui_glue.cpp",
+      "size": 5456,
+      "sha256": "17ddda5fdf4047f85fe994a6c956ed1001a6e14d898086c4d1d51a4f27deabc4"
+    },
+    {
+      "path": "runtime/nvn/vulkan/shaders.c",
+      "size": 46597,
+      "sha256": "aa36bbba7f5239aa599ff1824c7f107ef907c6e4c642526f19931fc2f010f5e1"
+    },
+    {
+      "path": "runtime/nvn/vulkan/shaders.h",
+      "size": 695,
+      "sha256": "90bc1728e548c46a35009cbcb4988248e8c240867863cea3c1930b431a2237c1"
+    },
+    {
+      "path": "runtime/nvn/vulkan/suitmods.c",
+      "size": 14668,
+      "sha256": "11ed278cf311b4e7ba1017f5cabfabd99926b564dc5b820bf13d408cd112b86c"
+    },
+    {
+      "path": "runtime/nvn/vulkan/suitmods.h",
+      "size": 1147,
+      "sha256": "35d376c99511c1965855447fbce626a394f590010982baeaa6fbd73a6205d6d1"
+    },
+    {
+      "path": "runtime/nvn/vulkan/texmods.c",
+      "size": 15970,
+      "sha256": "46bc27c6879762fae8774b277365aeb41d39bf1a890c1d2c57ae7186ddf68152"
+    },
+    {
+      "path": "runtime/nvn/vulkan/texmods.h",
+      "size": 1813,
+      "sha256": "405ab86389f62a47818b14ab88b2248f1d3ee79f60d2d22de3730156a66413a0"
+    },
+    {
+      "path": "runtime/nvn/vulkan/textures.c",
+      "size": 109802,
+      "sha256": "0cf5d295328a6c366cd4f57f8309897ded2460f72125ceb4bd2a30e116c6d068"
+    },
+    {
+      "path": "runtime/nvn/vulkan/turbo.c",
+      "size": 11082,
+      "sha256": "d0e35d8fdfe715a53b665d4be976f916c73137250f3c1bd181717a8b22462ef3"
+    },
+    {
+      "path": "runtime/nvn/vulkan/vk.h",
+      "size": 13804,
+      "sha256": "5492f1a4770b1e28963776e693a445fe14a516b2f7713fa9129253d42f0796c4"
+    },
+    {
+      "path": "runtime/nvn/vulkan/vma.cpp",
+      "size": 370,
+      "sha256": "e56cd9b637627afc72ec96080bca6ee9929f7099e591df2806edb620903abf37"
+    },
+    {
+      "path": "runtime/paths.c",
+      "size": 15856,
+      "sha256": "1dac5f372d1698da93c34655982703a0d7333ec5665bd6bcf9934b880c0fb84d"
+    },
+    {
+      "path": "runtime/paths.h",
+      "size": 4335,
+      "sha256": "c56c2ba5734e212adb7ad4de4ed1973a2912990fb15b9a726d3573b09e8725cd"
+    },
+    {
+      "path": "runtime/platform.h",
+      "size": 6717,
+      "sha256": "007cf824677637ee0c9223b029a1ae2ffd546edce14627ce8f76c59c3df0469c"
+    },
+    {
+      "path": "runtime/platform/linux.c",
+      "size": 21363,
+      "sha256": "68ed8d9e81cfd2bdb4c57f1b6d8aac0d4c08f08d9644f65dd75eb72d2f106df5"
+    },
+    {
+      "path": "runtime/platform/linux_compat.h",
+      "size": 1271,
+      "sha256": "957047464fa639a3b8a7d18c6ab47667a3e3dfe2889abb2a7506ed79632e2e5e"
+    },
+    {
+      "path": "runtime/platform/macos.c",
+      "size": 4880,
+      "sha256": "794166362da4d0c43d073a551736720545c4a3f1b2162dd14b92f791d2e2711e"
+    },
+    {
+      "path": "runtime/platform/posix.c",
+      "size": 6035,
+      "sha256": "2c7df9ca19910c55a7c9640e29c5c02ae4d3deee5d5052d243000afd2f6e8519"
+    },
+    {
+      "path": "runtime/platform/posix.h",
+      "size": 308,
+      "sha256": "2d33d2e814e6ab814a4a682231416283c704cfabf15a1b1727e21e306481835e"
+    },
+    {
+      "path": "runtime/platform/win_compat.h",
+      "size": 2352,
+      "sha256": "65370b87853893c3066b766e9c8cbf5bb42f9b091759aa66e75af0199ee8cfa0"
+    },
+    {
+      "path": "runtime/platform/windows.c",
+      "size": 35328,
+      "sha256": "cedb562629409660a7dbdcbdb111fc489594b50f74fc35dc464c3fa9101578c2"
+    },
+    {
+      "path": "runtime/platform/windows.manifest",
+      "size": 1061,
+      "sha256": "aefca67cb835092b07a60fec6bda410ae4bb243176389ea1254f4da377810148"
+    },
+    {
+      "path": "runtime/platform/windows.rc",
+      "size": 437,
+      "sha256": "a42216364ef609e904da18d416fd2630174bc730564c60a1a619fbbb3cfe3cd4"
+    },
+    {
+      "path": "runtime/platform/windows_threads.h",
+      "size": 1654,
+      "sha256": "25a75b67e060a2b47c14d19447063a8e71faf739f7819b4ec1414ba8c5bdecd1"
+    },
+    {
+      "path": "runtime/qrcode.c",
+      "size": 229,
+      "sha256": "2cb23b0b0cee4522077a4801d40e210329caee55038853461a93f18ce3fc2b49"
+    },
+    {
+      "path": "runtime/report.c",
+      "size": 29799,
+      "sha256": "5cab0461fb7db4fc9043a9024aa02ac1ef09dad7a0e05e656be792eed2fd5eee"
+    },
+    {
+      "path": "runtime/report.h",
+      "size": 3346,
+      "sha256": "980a8a5e5efe78dc0f911d9f61f0e69dbff24b90f192f284bb81a093d9ec24f1"
+    },
+    {
+      "path": "runtime/romfs_build.c",
+      "size": 14309,
+      "sha256": "56562e82d9292a634254b83075638cc3ae1405d512d30fc0b0f31b18e7e02eca"
+    },
+    {
+      "path": "runtime/romfs_build.h",
+      "size": 2972,
+      "sha256": "ea3524cdd4004271653c2f607e9271a0b42cdab60dfad82aee21aa69e72ad18e"
+    },
+    {
+      "path": "runtime/romfs_files.h",
+      "size": 259470,
+      "sha256": "b683974d1239fd2e65889efa6eebe31c0c14a627790b9e9a73b698dc54776488"
+    },
+    {
+      "path": "runtime/rt.h",
+      "size": 5851,
+      "sha256": "5a6f1468b6bf5a7c7e720f1042be34f7cc6ad3d1a9e4b69f093f05c3e8e6e1ff"
+    },
+    {
+      "path": "runtime/saveimport.c",
+      "size": 18587,
+      "sha256": "c4698c010ff33e187ce95735f925873da118686af4ecfc7a73e7eea01e2a9d54"
+    },
+    {
+      "path": "runtime/saveimport.h",
+      "size": 1717,
+      "sha256": "497e56ee767d8cf5cdbf2b07edfad8b22965d52f7211aa70aaf353c69e5a82b2"
+    },
+    {
+      "path": "runtime/savesync.c",
+      "size": 3757,
+      "sha256": "e23cd11e5659693869145276cd7a7957136d4b0982c3a11705aaff71757927d9"
+    },
+    {
+      "path": "runtime/savesync.h",
+      "size": 1028,
+      "sha256": "3e15c4217cd65a4031b15dced26432f3efb768dcc5b5d0a48ba634d5785a1d91"
+    },
+    {
+      "path": "runtime/services/acc.c",
+      "size": 3223,
+      "sha256": "97a5cf8075300b331c0625555659c7737b5243692a43a4b87df733a78fc4574f"
+    },
+    {
+      "path": "runtime/services/am.c",
+      "size": 9400,
+      "sha256": "7c88a23809451502b6106d18f795d1829be10c3e5b1a7531ef8c7d8c6de4fd45"
+    },
+    {
+      "path": "runtime/services/audio.c",
+      "size": 91479,
+      "sha256": "e8009e1f9a507403885be31f5312d2c16ee64ffc7721c30ff126c06f929c4778"
+    },
+    {
+      "path": "runtime/services/fs.c",
+      "size": 45563,
+      "sha256": "598662ac0693255612833d9493cb264fd53a9d7a7ed4b62e0c80cf93afc64d7f"
+    },
+    {
+      "path": "runtime/services/hid_set.c",
+      "size": 5251,
+      "sha256": "b1460cf75ba4d459fc1103d83e798f54928aabad54ff45bf010767ce71c2c1f7"
+    },
+    {
+      "path": "runtime/services/misc.c",
+      "size": 3403,
+      "sha256": "bfd6277cb23d1744bf2fe72f3cf2affcf25ba488546ae7420775c6455bdf59dc"
+    },
+    {
+      "path": "runtime/services/prepo.c",
+      "size": 5885,
+      "sha256": "2820b691fc8ba92c0c175fe0c90a6e7b439ea1cfcd8a35a8cbfb737e900a8836"
+    },
+    {
+      "path": "runtime/services/time.c",
+      "size": 5867,
+      "sha256": "f2d8b5a5b7bd7be8534c89a846956f503ad11eb073cee626de77e731e3a61e4c"
+    },
+    {
+      "path": "runtime/settings.c",
+      "size": 39060,
+      "sha256": "681c30371b014815f9394fc47dc1bfec9d7743455280045716df44ffbd85ed9d"
+    },
+    {
+      "path": "runtime/settings.h",
+      "size": 19144,
+      "sha256": "51bac53480c77941e6c1069746250e383d5632ead383747e27fac53e020720e4"
+    },
+    {
+      "path": "runtime/simd.h",
+      "size": 41985,
+      "sha256": "30557d1c7e2cc087a7870d1bc88fa0a2158e4d9ed8987e5351951d463b8e3548"
+    },
+    {
+      "path": "runtime/simd_fp.h",
+      "size": 14175,
+      "sha256": "8377933589bb1c6f15ee877d773e2ba1de861ef4a2df711ddb1261666604504d"
+    },
+    {
+      "path": "runtime/sync/recomp_saves_c.h",
+      "size": 2346,
+      "sha256": "6dec901e63bccdbea749a0480a8e1fcee3cc897028887637204004ba8c877455"
+    },
+    {
+      "path": "runtime/sync/recomp_saves_client.cpp",
+      "size": 35110,
+      "sha256": "d669045d5a1a97ae472c0ed1dbfb73191bccc047fce9053925f5c80a3723a137"
+    },
+    {
+      "path": "runtime/sync/recomp_saves_client.h",
+      "size": 5747,
+      "sha256": "9be2347dc4df7ef187425891bc1ee8620d8c78766a4a91dc8e444b4b45c342b3"
+    },
+    {
+      "path": "runtime/sync/recomp_saves_sync.cpp",
+      "size": 35330,
+      "sha256": "fb7cc7ed5db51eb02079572d87325b42ace1f90784082e3c26d131565178b33d"
+    },
+    {
+      "path": "runtime/sync/recomp_saves_sync.h",
+      "size": 6816,
+      "sha256": "d374a8374e8fd7f0e5f65568d9e85a684aa025e671c98029af0173f8b69ac814"
+    },
+    {
+      "path": "runtime/sysinfo.c",
+      "size": 13188,
+      "sha256": "7a13dbdc91642406f5d666c34d1abccd19dda67d8d7df0c6e9b076d3e57a8089"
+    },
+    {
+      "path": "runtime/sysinfo.h",
+      "size": 484,
+      "sha256": "5c5f7afa2ee01a1a89e1d1744fb9c7f81be8d4c7622b2b291fcbe9bce91bda8a"
+    },
+    {
+      "path": "runtime/ui/achievements_ui.mm",
+      "size": 9989,
+      "sha256": "0e68a14cc32ec9bb7afbc5af94f83cd4d1e53c9cbc7441fdecc9d6acbb70ddd8"
+    },
+    {
+      "path": "runtime/ui/controls_ui.mm",
+      "size": 15907,
+      "sha256": "bed8c50ba60146e98ccfa86ae9722f55113cd4226e3c13ce8b88675daf67a1b9"
+    },
+    {
+      "path": "runtime/ui/launcher.mm",
+      "size": 134339,
+      "sha256": "7b435ecf1bcb5c5df904064fd97338edb236b13da760774c2ce4198f86aa670e"
+    },
+    {
+      "path": "runtime/ui/menu.h",
+      "size": 726,
+      "sha256": "14bee3b2381db22a641f05caae6897c4144e182ed72f3c547b68a39900a7843b"
+    },
+    {
+      "path": "runtime/ui/menu.mm",
+      "size": 130609,
+      "sha256": "72c62790580eea08a0a4eb6098bb030e278c823f1d20c9d7833ec50499ad9fa1"
+    },
+    {
+      "path": "runtime/ui/option_rows.h",
+      "size": 3390,
+      "sha256": "9b5e8a386278a8578f5b120873a14e6f8b4a9078a52f7d0622cdda080dca2014"
+    },
+    {
+      "path": "runtime/ui/option_rows.mm",
+      "size": 14556,
+      "sha256": "9bf1af53ecd26411aec15253142dff14b99a6a3193c9c2729ad48fc5202d152e"
+    },
+    {
+      "path": "runtime/ui/osk.h",
+      "size": 2338,
+      "sha256": "bced6bec252638b05f25c00d93c93c2cf6d905b817dbcbca158032489a580db5"
+    },
+    {
+      "path": "runtime/ui/osk.mm",
+      "size": 13035,
+      "sha256": "2d03e78d3f9a3bc585b9d11957ef91eabeb681ac8b63d4a4ff92b8913022f6c5"
+    },
+    {
+      "path": "runtime/ui/theme.h",
+      "size": 15793,
+      "sha256": "8a89e53cd50da984134b763276fd75d28699c9a7756b9607ac05bef89ead7c04"
+    },
+    {
+      "path": "runtime/update.c",
+      "size": 21263,
+      "sha256": "64edad542a3429361a21a0560ce72b9bcfda4abc56a9c86f24856d4b87d4c4de"
+    },
+    {
+      "path": "runtime/update.h",
+      "size": 1967,
+      "sha256": "0fdac782530c8a57fab5fd9e5e6c37c74f89821102d79739765932e5d4740781"
+    },
+    {
+      "path": "runtime/zstd_decoder.c",
+      "size": 1250,
+      "sha256": "47515185eafecd941e9dc07e1db946bdb2138f483bcd6d7eb14a19204071013e"
+    },
+    {
+      "path": "service/nxauth/.gitignore",
+      "size": 35,
+      "sha256": "a67b7ffbe26d49d8ba0467b76c2da61a27287a9f13942022a782082ef5f27d7b"
+    },
+    {
+      "path": "service/nxauth/README.md",
+      "size": 1276,
+      "sha256": "a83ec2182ff5b0fc422c58b209832b16aca52c690f394394c549a459108f9178"
+    },
+    {
+      "path": "service/nxauth/package-lock.json",
+      "size": 104708,
+      "sha256": "19791c2395f2cb0c8d3a235a21b724f8161f475db70e14680a5b3e33efadf2e3"
+    },
+    {
+      "path": "service/nxauth/package.json",
+      "size": 274,
+      "sha256": "ffda2f25fd925f820408a580d777c7dc5a611b4f56f13ce3ac8a0d102d327242"
+    },
+    {
+      "path": "service/nxauth/src/index.js",
+      "size": 6397,
+      "sha256": "d0cc4769e3b04e57bdd666ad9152373288ecb1099ea5d8d729616e08a2e3f65d"
+    },
+    {
+      "path": "service/nxauth/test/nxauth.test.js",
+      "size": 3017,
+      "sha256": "0dc0f5a935d83d029c25a98f9443b99481f7634fe81c294f59b8cb9c3fac909e"
+    },
+    {
+      "path": "service/nxauth/vitest.config.mjs",
+      "size": 217,
+      "sha256": "bc0de8bc573deafe5ff8f27805f59e75b1ec83d087e02f5d58816a65363b0cf6"
+    },
+    {
+      "path": "service/nxauth/wrangler.jsonc",
+      "size": 880,
+      "sha256": "a6baaf719bd71739c0cbb0bfc010f32407cd613160e34cf9f13248f817420370"
+    },
+    {
+      "path": "service/relay/.gitignore",
+      "size": 35,
+      "sha256": "a67b7ffbe26d49d8ba0467b76c2da61a27287a9f13942022a782082ef5f27d7b"
+    },
+    {
+      "path": "service/relay/README.md",
+      "size": 2209,
+      "sha256": "d3d36c5c17f75dd601ac61a20afd006a1961a650d6ae7c980f93c4c051655bf1"
+    },
+    {
+      "path": "service/relay/package-lock.json",
+      "size": 104712,
+      "sha256": "df0f4d01ce4f632ed2dc0ee7a0af579ff68610e4fa06e2bad3a8d804f6267266"
+    },
+    {
+      "path": "service/relay/package.json",
+      "size": 343,
+      "sha256": "b5cf9b5f1696ec54795117b1a1280f1c30146e148c497755e0bc6bf3aea90ff7"
+    },
+    {
+      "path": "service/relay/src/budget.js",
+      "size": 4189,
+      "sha256": "8eb1a9cbb3b615f003e26bf79c024bc59f164600054188b041ebc3b63f71e8c5"
+    },
+    {
+      "path": "service/relay/src/directory.js",
+      "size": 2548,
+      "sha256": "7b416fdb68cf802c5547c26c98f4f56fda21c003aec44892decfc7f75280e3c3"
+    },
+    {
+      "path": "service/relay/src/index.js",
+      "size": 7457,
+      "sha256": "5fa287b4bdee3f42df867cb02d8ede55d6c1a5e77fb068618708beaab66aa55d"
+    },
+    {
+      "path": "service/relay/src/room.js",
+      "size": 12950,
+      "sha256": "9ff2910c48de244553ee29160126ff69d6dfda9edd1c44e96dd094d1d8613151"
+    },
+    {
+      "path": "service/relay/test/relay.test.js",
+      "size": 9826,
+      "sha256": "7d8d5d4522317c3bbdf31e4a9184cb3908bf4cb9df223a673d03e164bd9f369c"
+    },
+    {
+      "path": "service/relay/vitest.config.mjs",
+      "size": 424,
+      "sha256": "6fcf005de1b6796de56d8eea5c4643158f790a84153a73c4b8e99e6c6d08db63"
+    },
+    {
+      "path": "service/relay/wrangler.jsonc",
+      "size": 1139,
+      "sha256": "af313b9c0fa858e95bc85dd67212c84bb7e98e0d4717902dc75c45cad59e05b1"
+    },
+    {
+      "path": "third_party/bcdec/LICENSE",
+      "size": 2564,
+      "sha256": "2414c782587f6e96661cb0d19d752432ddecfcc1a221b4cb12bc2253a54dc5ac"
+    },
+    {
+      "path": "third_party/bcdec/bcdec.h",
+      "size": 79434,
+      "sha256": "134520764d96f70a27db814173616c89ad85db95fbd3328417c7a8c77e7ca189"
+    },
+    {
+      "path": "third_party/ffx-api/LICENSE.txt",
+      "size": 1359,
+      "sha256": "1f101b7bf2b477f3bf951894ece7f55c67300faf0a74afce5c302b16055c37e2"
+    },
+    {
+      "path": "third_party/ffx-api/api/include/ffx_api.h",
+      "size": 10848,
+      "sha256": "4d9dcf243ef5efbf03340a02f16b51a22053243a22e8a9a0b3ce91c26982b4bf"
+    },
+    {
+      "path": "third_party/ffx-api/api/include/ffx_api_types.h",
+      "size": 13637,
+      "sha256": "53f07c113a9ba493f297656e4481b6539aed0afc9f3cc8da682aa477d270c46c"
+    },
+    {
+      "path": "third_party/ffx-api/api/include/vk/ffx_api_vk.h",
+      "size": 12253,
+      "sha256": "09ac1855bc4c2f711243d6982909385072ca3f8d30db44d1a82ee5bd637832ad"
+    },
+    {
+      "path": "third_party/ffx-api/upscalers/include/ffx_upscale.h",
+      "size": 19576,
+      "sha256": "13091e7fe5fd9c82b1fb7c044b9f08f664d9653f599d2ea500738709236fca4d"
+    },
+    {
+      "path": "third_party/fonts/Baloo2/Baloo2-SemiBold.ttf",
+      "size": 665788,
+      "sha256": "d12984e4dddf94b94cd39167d79a49cb9a0e19a207666c752562cb482e6c55a3"
+    },
+    {
+      "path": "third_party/fonts/Baloo2/OFL.txt",
+      "size": 4384,
+      "sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860"
+    },
+    {
+      "path": "third_party/imgui/.editorconfig",
+      "size": 1063,
+      "sha256": "6da5b9a182522f84c23fa2c7af67f9cba7dfc31e2d16255733a090f360df5a26"
+    },
+    {
+      "path": "third_party/imgui/.gitattributes",
+      "size": 397,
+      "sha256": "14e7aafb0cfe8cc44ee59c6b0aa8ce72f8735b478b0adc2f45f14db77d78d3c0"
+    },
+    {
+      "path": "third_party/imgui/.github/FUNDING.yml",
+      "size": 58,
+      "sha256": "d4ed484552d5ee8c4c3d7344b40ab57ec44782c444a3f16eac8a6c958bb034c3"
+    },
+    {
+      "path": "third_party/imgui/.github/ISSUE_TEMPLATE/config.yml",
+      "size": 28,
+      "sha256": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb"
+    },
+    {
+      "path": "third_party/imgui/.github/ISSUE_TEMPLATE/issue_template.yml",
+      "size": 5512,
+      "sha256": "cda7cb50b2379ef1306dc4f41a32c82aded8a1bf31624ac56ae25bec3b6f778c"
+    },
+    {
+      "path": "third_party/imgui/.github/pull_request_template.md",
+      "size": 233,
+      "sha256": "ca7fe3f4324cc175325ddd6debbb0888ffad67025cbc83a14e3866e2bf9ed422"
+    },
+    {
+      "path": "third_party/imgui/.github/workflows/build.yml",
+      "size": 23709,
+      "sha256": "ca2f9ffdb5550c05f267b07463a6a198239dd9b0b3cd730eaf4cc9dbc5ff1272"
+    },
+    {
+      "path": "third_party/imgui/.github/workflows/manual.yml",
+      "size": 180,
+      "sha256": "c07a2e688da152a4de67dee0e2cead1dd70d9b336db40f5f5ae56da282e01eea"
+    },
+    {
+      "path": "third_party/imgui/.github/workflows/scheduled.yml",
+      "size": 312,
+      "sha256": "7c8fe6635b04cca24d036638d587726e551f4f69b92bc25683e3eeb002b9d1a0"
+    },
+    {
+      "path": "third_party/imgui/.github/workflows/static-analysis.yml",
+      "size": 1826,
+      "sha256": "c04b396bff3f7c474685c8a1dbda33acd6f4ae988a096aac9e4d523cdf01b1b7"
+    },
+    {
+      "path": "third_party/imgui/.gitignore",
+      "size": 1246,
+      "sha256": "c56018eaf9f535732f120cc88ed6a3617b6eb606b91e697f0317632c1f51f0f8"
+    },
+    {
+      "path": "third_party/imgui/LICENSE.txt",
+      "size": 1083,
+      "sha256": "c80c5789748d955c4a650562baa0d750494e2c7128c2ca66aaebe2e3c4e198bf"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_allegro5.cpp",
+      "size": 30974,
+      "sha256": "e5fd16c8c0fc874639dc751fef669212958171709dad38f218eab0cec100c324"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_allegro5.h",
+      "size": 2325,
+      "sha256": "4323225c6b8c542f3a51dcf47d95b2818d9858ffdb6a3c92b74e4938d2c10bdc"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_android.cpp",
+      "size": 16251,
+      "sha256": "3c044796292d60726bc11d65465281baef52302fe100557be85bbef45e7e0c85"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_android.h",
+      "size": 2279,
+      "sha256": "9d27c4b687a753d3926f34e7dd1e95d703610e471fbc564a0ccba889a037fb09"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_dx10.cpp",
+      "size": 28423,
+      "sha256": "04bdc438377d4f4b1d9ac0e935cdc1e5a3e93f9230dbcd655f2ec6027a9efb69"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_dx10.h",
+      "size": 2074,
+      "sha256": "6627ea0c791a5849084d93f4a71d4d9c1c0e2a5ed052bb446d42803ec682b435"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_dx11.cpp",
+      "size": 30818,
+      "sha256": "7a8f7294b86065d514a9e19f1bed3bc84d4587f0142b2c551a584b4067cb2902"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_dx11.h",
+      "size": 2335,
+      "sha256": "cf55f23132dcd240c31995494e0828abb84e552adee71be20f384d68eca21697"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_dx12.cpp",
+      "size": 39168,
+      "sha256": "77322d90b0beb70dff530f5f22cb2f2ffdd5773c5c13332e0c19c97d0f295bf0"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_dx12.h",
+      "size": 4608,
+      "sha256": "d6adad2afd59fe1160e581fa09bb4c597b8e7970e2d693b2919c3fc05f83bbfa"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_dx9.cpp",
+      "size": 19944,
+      "sha256": "a602674fb24aaf804c34456f40d35118b45722dc439736ac69204885b259db7a"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_dx9.h",
+      "size": 1711,
+      "sha256": "bc1747d173392afc0401c64c5f490b2fcd0a1b7833904936d260cdf0ee9ee2a7"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_glfw.cpp",
+      "size": 52378,
+      "sha256": "e1c653cb36bd9e4ac5895b11ba4ca019de575a360c9a87fad07f170b4b0ffe4c"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_glfw.h",
+      "size": 4851,
+      "sha256": "bf83666dc070981c9c656c904cb3eac8dd4fb4fa826d34945620301563319cf6"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_glut.cpp",
+      "size": 14266,
+      "sha256": "7475e0ca8dd8bc191a009f6aa0e17770729a9e12a938b3d39eff16d3795b4271"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_glut.h",
+      "size": 3223,
+      "sha256": "2bcf0a7f6120d9d1aece6e8bf60c0ad7225a44b679be9d03b3e59fbdb4702e5c"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_metal.h",
+      "size": 3559,
+      "sha256": "844082bd61e9a0af39431efebc83124a99b1ea903847a64c23b19c983d73cded"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_metal.mm",
+      "size": 28035,
+      "sha256": "0acbdfa0eec6f73e4e9847c6f1c8263363bda7cf7eece146678100e66f96ddb7"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_opengl2.cpp",
+      "size": 16545,
+      "sha256": "2368d8cff33e32a5841b93806266e4a019dfb6e364de4772b81a786e31bab0ea"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_opengl2.h",
+      "size": 2406,
+      "sha256": "0044429a030ceee2b908e7cfade5a5e619ef49df95d8f9e220dfc8804da76967"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_opengl3.cpp",
+      "size": 50057,
+      "sha256": "cf3c535e3a673e19ef893da4b7d370197547cc1350acd5051e842606aef951d7"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_opengl3.h",
+      "size": 3574,
+      "sha256": "8239b72a4325f370c275d34b655b3fcaf2660ce9d7acfdea494a303dd51f9e5c"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_opengl3_loader.h",
+      "size": 39149,
+      "sha256": "9d17b1679dc876e0ca693631030e70656c372c808c6767644c3b545834483e24"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_osx.h",
+      "size": 2722,
+      "sha256": "48aff9ff1e6859d31c1cef0b8fb9d8d66558ef4a755a869f0999c1f3c5ca7822"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_osx.mm",
+      "size": 37203,
+      "sha256": "c0279de46c68e041eb0e1cd5b39c2e901ee973111c95b02afb2d9ba702e0d580"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdl2.cpp",
+      "size": 46038,
+      "sha256": "549b873dcfde9479d06c33e8b3e240624e39ec409a5447933c7240e7520a7c8c"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdl2.h",
+      "size": 3074,
+      "sha256": "5a1a022ee8c32e3e5f448f40ac5245033ee2a269ce9228b5fbefde0cc3f8db11"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdl3.cpp",
+      "size": 40277,
+      "sha256": "f6973eebab67a6e2c6cad4a495c20d453c714b43ff90d8e444dd88a98c73c7e5"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdl3.h",
+      "size": 3040,
+      "sha256": "a6866cb9f9d9eb69ad64d49075fbcc247cadb9c872fcdfb0569f4b93ccb802a6"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdlgpu3.cpp",
+      "size": 28804,
+      "sha256": "70f613eab0ac012645c3d7b71fa113224e2e60a2b57a8bc0f818c8ff4f0186df"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdlgpu3.h",
+      "size": 3002,
+      "sha256": "67b4bf947b126d2bdb86f12b6e87029df14d884c1cb33fa1529f8f9463354697"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdlgpu3_shaders.h",
+      "size": 62445,
+      "sha256": "6092b0ba4859dc7393400c8e7bcc7e7ea0bbf2ded30c90fd5abcf482f0c5cfb8"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdlrenderer2.cpp",
+      "size": 12899,
+      "sha256": "97760e53893354727132bc72641e8cf468e5abb797b994a614d6138b89d55f16"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdlrenderer2.h",
+      "size": 2806,
+      "sha256": "d525cc146662cd5032112b4278901cf3ec3813a911c78ea967f1adfc6805ec9b"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdlrenderer3.cpp",
+      "size": 13575,
+      "sha256": "410b191de535723a81dde83212b1be88adc2b6d3c61f9a02691c6f4d07a6ec20"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_sdlrenderer3.h",
+      "size": 2781,
+      "sha256": "3e356dd91a17f4210e2aab5d4e28aa55adb0c95c26dc87c5dd5a806d46bad52f"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_vulkan.cpp",
+      "size": 88758,
+      "sha256": "1af35121a8cc8ff4d16d4d9da89c5724bbc2cb930920247eeeac0faa6b1ff006"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_vulkan.h",
+      "size": 13284,
+      "sha256": "19e69a81474ee9e9348a54d619456c89810df634a0500ecccef145e7a488f1a2"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_wgpu.cpp",
+      "size": 37534,
+      "sha256": "6ef3952dae6b45e20946f190fde2ca61dc5e65a037378d01cc71f9cbe701ac77"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_wgpu.h",
+      "size": 3321,
+      "sha256": "5a772b28e6adeb3a77598f0f8e3f1c7c79313b35159b277d766bb2d4c465d501"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_win32.cpp",
+      "size": 49602,
+      "sha256": "e572de10045298bbf833aa7a15e28d2777df57603b4e50b9c8aa4c878f1e4cfa"
+    },
+    {
+      "path": "third_party/imgui/backends/imgui_impl_win32.h",
+      "size": 3549,
+      "sha256": "606df46db972371ac6b5f5ad94bba75a09657da47b259105c4845c1f8638fa0c"
+    },
+    {
+      "path": "third_party/imgui/backends/sdlgpu3/build_instructions.txt",
+      "size": 1430,
+      "sha256": "695108a451085930664e6b7fbe9ff872b033b179db350062e4fa422ba220311f"
+    },
+    {
+      "path": "third_party/imgui/backends/sdlgpu3/shader.frag",
+      "size": 249,
+      "sha256": "91cdf78e2f35e64aa72d866a1a228aec9173f40672424055379d2b91b60c74e5"
+    },
+    {
+      "path": "third_party/imgui/backends/sdlgpu3/shader.vert",
+      "size": 432,
+      "sha256": "64358037040bc5779467c860701556da811b6482c6f3af9b0832d2a57592d57d"
+    },
+    {
+      "path": "third_party/imgui/backends/vulkan/build_instructions.txt",
+      "size": 134,
+      "sha256": "22897601ebd9296a28ac317b675952c4275b62a5f5e2b3cac587cab0ac731156"
+    },
+    {
+      "path": "third_party/imgui/backends/vulkan/generate_spv.sh",
+      "size": 254,
+      "sha256": "c3abb9fe51a4c033003ddabfd97c79583c89675572225b2d7b615619b58ee798"
+    },
+    {
+      "path": "third_party/imgui/backends/vulkan/glsl_shader.frag",
+      "size": 249,
+      "sha256": "77ae928b0eb30858ba2ea90f896c1c505d74dbdcd223df87e628898c28038836"
+    },
+    {
+      "path": "third_party/imgui/backends/vulkan/glsl_shader.vert",
+      "size": 454,
+      "sha256": "50809004520a548046a5d139213a577a092fadea8761d5f4089f21df70c68a87"
+    },
+    {
+      "path": "third_party/imgui/docs/BACKENDS.md",
+      "size": 9172,
+      "sha256": "cce6256df1c9bccaf788e41d0408a9553fb41a17358ff8d90ac9466b10dee6c9"
+    },
+    {
+      "path": "third_party/imgui/docs/CHANGELOG.txt",
+      "size": 529842,
+      "sha256": "ddc3d92c406bc69fe0bdd1edfc956b473eb48fd7c2055fc0eb7c77a561c8d8ec"
+    },
+    {
+      "path": "third_party/imgui/docs/CONTRIBUTING.md",
+      "size": 10117,
+      "sha256": "bd395cd5ef7258c4ba8d98dffcebe747625b4ee5c5bf72d29a7aade0be400708"
+    },
+    {
+      "path": "third_party/imgui/docs/EXAMPLES.md",
+      "size": 13350,
+      "sha256": "fbce849ba671795e1d96a447de430602ca14100b20e361c0c4407c5e0816e223"
+    },
+    {
+      "path": "third_party/imgui/docs/FAQ.md",
+      "size": 46611,
+      "sha256": "834649a2933a9b1fcb7d00f1c0cfd0f4ebc32facd3c2c2331e1af5a9c17b98af"
+    },
+    {
+      "path": "third_party/imgui/docs/FONTS.md",
+      "size": 24383,
+      "sha256": "73cbe092a4a7b17e38f3d3046c7956ffee039998f2c818b65bd046f5efbcdb20"
+    },
+    {
+      "path": "third_party/imgui/docs/README.md",
+      "size": 21251,
+      "sha256": "ce6b28e410840a4901d591c12369f52b2e8f37c84690a9bbbc69bcbb2b699cf5"
+    },
+    {
+      "path": "third_party/imgui/docs/TODO.txt",
+      "size": 32782,
+      "sha256": "f0d159c8ecb6cb6c50b375d4094af3ec46044f2df1f53c8ad97bcb8f0b556e08"
+    },
+    {
+      "path": "third_party/imgui/examples/README.txt",
+      "size": 595,
+      "sha256": "31bda8014593a0ff3d6e64a94fd4bbb7785e07e36844c510ba150d086b26b187"
+    },
+    {
+      "path": "third_party/imgui/examples/example_allegro5/README.md",
+      "size": 1680,
+      "sha256": "0039634ab33e93c88439887479ca6da3d730a72229b6d05c1b0c2bcc46655a77"
+    },
+    {
+      "path": "third_party/imgui/examples/example_allegro5/example_allegro5.vcxproj",
+      "size": 9769,
+      "sha256": "25d62e379b60127dbb52be4beb348cd139b0631dd3720c2428010dedf2eb5de4"
+    },
+    {
+      "path": "third_party/imgui/examples/example_allegro5/example_allegro5.vcxproj.filters",
+      "size": 2014,
+      "sha256": "b36e525c43ed14ea815c86ade45d7acdd6576d0ba8f8f1e4a339093048b6e152"
+    },
+    {
+      "path": "third_party/imgui/examples/example_allegro5/imconfig_allegro5.h",
+      "size": 556,
+      "sha256": "0c3bf7813a06eaf40c89653c66a322826eeab17032677c5f6e1fb7e52792f335"
+    },
+    {
+      "path": "third_party/imgui/examples/example_allegro5/main.cpp",
+      "size": 7201,
+      "sha256": "3948973bc5c09f64df42f13c23b4a14d7886ecc3254d251825a35c80a2f2548b"
+    },
+    {
+      "path": "third_party/imgui/examples/example_android_opengl3/CMakeLists.txt",
+      "size": 1156,
+      "sha256": "d59fb499e2b450bdf7c62639c53df46d6c1dcef314b6c025e6751aa04948c53c"
+    },
+    {
+      "path": "third_party/imgui/examples/example_android_opengl3/android/.gitignore",
+      "size": 154,
+      "sha256": "0f29fb1ec8d8a0318ef1e562d8351cd9cc7cf1e43e0db3f40c930795d08818f8"
+    },
+    {
+      "path": "third_party/imgui/examples/example_android_opengl3/android/app/build.gradle",
+      "size": 985,
+      "sha256": "0e39432a772b39006bef19e331a11dc06481b1ed0052979ea0a6a189782b9a6d"
+    },
+    {
+      "path": "third_party/imgui/examples/example_android_opengl3/android/app/src/main/AndroidManifest.xml",
+      "size": 899,
+      "sha256": "eb05a32648b3aa5d7ea35a1ec80ed58c45b147a793006cf15b20f8fc21f90a41"
+    },
+    {
+      "path": "third_party/imgui/examples/example_android_opengl3/android/app/src/main/java/MainActivity.kt",
+      "size": 1513,
+      "sha256": "153eb040f0f61c1c09f18b939d916a8f2e1896ec60955091fb540e63434aec30"
+    },
+    {
+      "path": "third_party/imgui/examples/example_android_opengl3/android/build.gradle",
+      "size": 420,
+      "sha256": "bfbd4d7a327c13fc09c80a38d82d8cf4054dec38a657a164137407a03f1af8fb"
+    },
+    {
+      "path": "third_party/imgui/examples/example_android_opengl3/android/settings.gradle",
+      "size": 15,
+      "sha256": "4b919cfffaed71637d1ee9c89f21f4247273e14eb8433afdcd0672eba906b41f"
+    },
+    {
+      "path": "third_party/imgui/examples/example_android_opengl3/main.cpp",
+      "size": 14751,
+      "sha256": "e28bbc134b4194562787002e36bc227bcc1d2bbb67f298a1e7b48c838f3068b7"
+    },
+    {
+      "path": "third_party/imgui/examples/example_apple_metal/README.md",
+      "size": 343,
+      "sha256": "3c15a1612c07141055ceab584b732e55f9880527de22bd2c9cc93448852a1ab0"
+    },
+    {
+      "path": "third_party/imgui/examples/example_apple_metal/example_apple_metal.xcodeproj/project.pbxproj",
+      "size": 24745,
+      "sha256": "32f66c8e10d66bee08d08d861efd3a6e77440be1fbf7fb96e5c5a3b816811824"
+    },
+    {
+      "path": "third_party/imgui/examples/example_apple_metal/iOS/Info-iOS.plist",
+      "size": 1563,
+      "sha256": "f1d7e2cb10ef6b10c3cf31ff705867dfa20969882b338865b055870b69238820"
+    },
+    {
+      "path": "third_party/imgui/examples/example_apple_metal/iOS/LaunchScreen.storyboard",
+      "size": 1805,
+      "sha256": "108f181eedc6c4f03d1b3b53c1e6ce5c737663b4c33f63380a2557f1a6fcd51e"
+    },
+    {
+      "path": "third_party/imgui/examples/example_apple_metal/macOS/Info-macOS.plist",
+      "size": 941,
+      "sha256": "97102296b109ad28aa43b6c27a15a1ef4cbe1ff03452655e8b206f08113d1f81"
+    },
+    {
+      "path": "third_party/imgui/examples/example_apple_metal/macOS/MainMenu.storyboard",
+      "size": 6256,
+      "sha256": "790070eb4c5fce0b3e3a6b410f73c83c96f440b5df0906c3570bd760eb68ee28"
+    },
+    {
+      "path": "third_party/imgui/examples/example_apple_metal/main.mm",
+      "size": 11998,
+      "sha256": "9ef91e94abc3181247f211f78b86364ae6805ae50a28848a8be5b42c3687c307"
+    },
+    {
+      "path": "third_party/imgui/examples/example_apple_opengl2/example_apple_opengl2.xcodeproj/project.pbxproj",
+      "size": 15452,
+      "sha256": "4ecc237c5b2716b9dc34a929fd28ab77a0062045be6ef9687bbbc6fc2743d00c"
+    },
+    {
+      "path": "third_party/imgui/examples/example_apple_opengl2/main.mm",
+      "size": 9823,
+      "sha256": "d13b46d8e14a64ddb133743f0399dbd043d98ae83c4a1b3e784920a4d5ac3c68"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_metal/Makefile",
+      "size": 1288,
+      "sha256": "387b7385b278528e48f7fc04727403f2f3a12c596b7e91aae477a4e958e8de96"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_metal/main.mm",
+      "size": 8431,
+      "sha256": "eb53f806dab2922d7df62a8fa78b232420170c76f6d178c60a97c5f530b721da"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl2/Makefile",
+      "size": 2154,
+      "sha256": "8d53d199e110af55dffb8ede7ad7aee702625c02db79d00da1b3f49c5d367192"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl2/build_win32.bat",
+      "size": 561,
+      "sha256": "ed87235e307e654344f5a0502ec4e32caca7b8908a0cd935a24044287d163d78"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl2/example_glfw_opengl2.vcxproj",
+      "size": 10080,
+      "sha256": "eae7e2cc611ed91bab15eb9cab9a01994bacc67db971c5ffbcfa241c4bfb811d"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl2/example_glfw_opengl2.vcxproj.filters",
+      "size": 2137,
+      "sha256": "1a2a0f8f8219ee33b0671da2a4695b8c5a8e94087d610e3622f908fb813716f5"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl2/main.cpp",
+      "size": 8258,
+      "sha256": "79d7ece7bb3e58e70db1298de338669b5609456fa9fce79c589d6efbff59e706"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl3/Makefile",
+      "size": 2485,
+      "sha256": "3f9e8d5171627e61635436369bde6707b21d357e96ca25a452e41a7c5c36a542"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl3/Makefile.emscripten",
+      "size": 3219,
+      "sha256": "5e42879c3cbf118fe99db3e0b89aa3609635602dd526ed0d6cbd57734c5f56af"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl3/build_win32.bat",
+      "size": 561,
+      "sha256": "168902068029000c56886883473724e695f5906bdd2c3ac4a0c419d18a62cc7e"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl3/example_glfw_opengl3.vcxproj",
+      "size": 10152,
+      "sha256": "529aa1bcd941eb16bffa5b83003a9ed00b529ee5d8df900f106c4a8117d49f42"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl3/example_glfw_opengl3.vcxproj.filters",
+      "size": 2257,
+      "sha256": "0437bfd9da1906917db8f8d850c91cca6785220ba31df5909be3adc706c13016"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_opengl3/main.cpp",
+      "size": 9821,
+      "sha256": "09e22a6153f9e720d388a2975d394c686c8c8639806f39eb8d0634b347a0dc30"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_vulkan/CMakeLists.txt",
+      "size": 1612,
+      "sha256": "b00ed37a7a9ec623bfb509b54a9d129dafcfb1590fadec74884648c4683c8b3c"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_vulkan/build_win32.bat",
+      "size": 779,
+      "sha256": "2cf965b8ad7c7193c845d8444bb44c0bf6276b3b088fd9ac6bdd63f1d6817e4f"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_vulkan/build_win64.bat",
+      "size": 784,
+      "sha256": "93460427c8a425e5f2cc6203c88ea8ec256109dadf1ab28f675096a1d24f9d62"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_vulkan/example_glfw_vulkan.vcxproj",
+      "size": 10597,
+      "sha256": "5f345e6e996894c484541f17847ebbcc5048c009c27e15101cf38e8623c8a2ff"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_vulkan/example_glfw_vulkan.vcxproj.filters",
+      "size": 2135,
+      "sha256": "ccc046f87f51b2ca98fb6293c30d9ae7d735eb7153777df272c92543c8ab81d4"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_vulkan/main.cpp",
+      "size": 24082,
+      "sha256": "9663360351b9b3f001bd5322273e91a879b3fd2c52822e9b048f651da240b6b1"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_wgpu/CMakeLists.txt",
+      "size": 4231,
+      "sha256": "763d6020618d5c4c8e176fcd0c2f128402ab40075bc191ea9f90182de620352c"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_wgpu/Makefile.emscripten",
+      "size": 3059,
+      "sha256": "68cfe95cc9d1a9c160f867c64dc2678195516ebd63c65f52c857a34661de01b6"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_wgpu/README.md",
+      "size": 2296,
+      "sha256": "091464400bd73383cfd6bcbccc571f8e303b351b68b8a204cf52bdd0242b12d3"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glfw_wgpu/main.cpp",
+      "size": 14248,
+      "sha256": "2df9e9585f9a8a137e2070af8cea15a4c4a875fe8b1fed096fde64761e64bdbf"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glut_opengl2/Makefile",
+      "size": 1955,
+      "sha256": "bd30313c292667a24c5d333c72c714c043106c51c7159b66512bbcc20edee6c4"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glut_opengl2/example_glut_opengl2.vcxproj",
+      "size": 10076,
+      "sha256": "9d2412a3effdc4f49da10d5dc417b255117edf19acf97da236e0d58dbb8bb201"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glut_opengl2/example_glut_opengl2.vcxproj.filters",
+      "size": 2137,
+      "sha256": "943a0d7d7fa3b9373b6cd1bbda5ec8e4e6aedebdaa163f6e0739489a61ccacec"
+    },
+    {
+      "path": "third_party/imgui/examples/example_glut_opengl2/main.cpp",
+      "size": 7755,
+      "sha256": "1eb05cbae52697a89a37fded0161dbdbe329ea234075177cbf2f34f9cc84fb3a"
+    },
+    {
+      "path": "third_party/imgui/examples/example_null/Makefile",
+      "size": 2702,
+      "sha256": "3300943a9d2cf4cc9636da83f03feae00e4ccd29445976e1cc8c32d1d18fe577"
+    },
+    {
+      "path": "third_party/imgui/examples/example_null/build_win32.bat",
+      "size": 263,
+      "sha256": "7a70866dd8a926f746745af416bac03e4bc6654314fcfff3fc9d28f44d229ddb"
+    },
+    {
+      "path": "third_party/imgui/examples/example_null/main.cpp",
+      "size": 1081,
+      "sha256": "34bb81f29b7095461a184b24720378d102dbe2a9e7f4084171a796343947e616"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_directx11/build_win32.bat",
+      "size": 705,
+      "sha256": "e30a6fc37b70c021b50df5f5b170cdfe86f6ce5a1adadbe1c29cf51ce5ac7ec6"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_directx11/example_sdl2_directx11.vcxproj",
+      "size": 10471,
+      "sha256": "a8a8e3573ac1f27b5191ebd7b991981bd043944018b83b676dd933d3e99849da"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_directx11/example_sdl2_directx11.vcxproj.filters",
+      "size": 2057,
+      "sha256": "684dabb0a03a6f99f99c970c13d66f7e78edd2d7455e0b68f8f1f22669d6c4da"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_directx11/main.cpp",
+      "size": 10889,
+      "sha256": "323fe947bc307065bedb2d6a6a40892508f4987c8729a6a28ead6e097258e1ca"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_metal/Makefile",
+      "size": 1257,
+      "sha256": "aec1ac5e25ed423d9d25d5711be7114bb9a8cc2e5e62c641a4c0eaf579935856"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_metal/main.mm",
+      "size": 9274,
+      "sha256": "e7ef5218aca03ba91a97661164156037ad635a72f8433e93ee114d31da1b9fbc"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl2/Makefile",
+      "size": 2095,
+      "sha256": "7112397f365b176ee6c9993b2bf617174bfaf850a741dfa4aafe2e629ae7cf61"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl2/README.md",
+      "size": 1451,
+      "sha256": "32e40535989090c89a85eb0fa455e85ef24b5411a18fff435d716e97c756c000"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl2/build_win32.bat",
+      "size": 572,
+      "sha256": "da199d36e6d705c587d9f407f2edd4bc206c2e3ad550daf7f2961e15e8c2aba4"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl2/example_sdl2_opengl2.vcxproj",
+      "size": 10248,
+      "sha256": "0185060bb027424de5951468f3322a082145190f1864bf5f417acf878e1f343d"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl2/example_sdl2_opengl2.vcxproj.filters",
+      "size": 2137,
+      "sha256": "71ffca9592f8fac57559c9645f2b6807a9a0a8231f8391c3c4de22f958822aea"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl2/main.cpp",
+      "size": 8222,
+      "sha256": "5e55b6fa4382a365c3e5812d1bf42fd475cde11057f10e834e774bb10a521cbf"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl3/Makefile",
+      "size": 2581,
+      "sha256": "f8306c387dd6b0248986f0f7fe1ebd20e2cd6ae796b6085c88971d5ef75359ee"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl3/Makefile.emscripten",
+      "size": 3224,
+      "sha256": "39dc9235e1a5b28fb2540bb4b73a1c78c0c7fcd1ac9fb1ee897d7a2ba383589a"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl3/README.md",
+      "size": 3742,
+      "sha256": "1d8f78f864173a1ff94d8a90304e9ba1f4f41f888883e020a46f8238dd7268b5"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl3/build_win32.bat",
+      "size": 572,
+      "sha256": "0193b5f3495c4067649e5f022e91bc68367652b8d8bd24561d2e3c673233e27a"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl3/example_sdl2_opengl3.vcxproj",
+      "size": 10320,
+      "sha256": "871ca4f9ba68da4085134104863284d7871e57b3b448c33dcdfd13b440082783"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl3/example_sdl2_opengl3.vcxproj.filters",
+      "size": 2257,
+      "sha256": "8d2f278f1e4773d7f4704dc81572b163b345f568d967e7586b74dd879c745b3f"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_opengl3/main.cpp",
+      "size": 10270,
+      "sha256": "b64086007d10a4f07656ad2ac742b78785b55dd37d39e295ec87efccee7f3288"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_sdlrenderer2/Makefile",
+      "size": 2105,
+      "sha256": "fda4ab50e7aecef013532425c2fc74bc6c708869dba25d905fc4e786e4f5b702"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_sdlrenderer2/README.md",
+      "size": 1338,
+      "sha256": "9410869e4d7e14af0e6ebdbfedbe42a41cb2f3944e2260ee7cf4a09488308e3c"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_sdlrenderer2/build_win32.bat",
+      "size": 557,
+      "sha256": "e8f64cfb1f4ff1a2a3c2201eb6b36ec264c2158ecb34b8344d342645a8917e8b"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_sdlrenderer2/example_sdl2_sdlrenderer2.vcxproj",
+      "size": 10111,
+      "sha256": "b1104b89b042e7392806c35c9b4605bff8e9ff515de60ec02d643f8ee6ff7517"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_sdlrenderer2/example_sdl2_sdlrenderer2.vcxproj.filters",
+      "size": 2149,
+      "sha256": "a3ffd260f30290b00e57766c33a1831a7d1be61df6e60be4f0a30df07d9fb54a"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_sdlrenderer2/main.cpp",
+      "size": 8242,
+      "sha256": "3d9794766aff825b905d726f163363e67b26bf32b722c77fbc25660728caa6af"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_vulkan/build_win32.bat",
+      "size": 806,
+      "sha256": "af75b92feeab966149304c2d1fc3fec7b79eb76aa037beb0be970ed7392297e2"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_vulkan/build_win64.bat",
+      "size": 804,
+      "sha256": "65260541bd7ab82178546538e47913b3af2277ced660f9fb886999385c1891eb"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_vulkan/example_sdl2_vulkan.vcxproj",
+      "size": 10767,
+      "sha256": "acf62881976a28d87c6dc130661ec9bb6bb287dd0c9463116086260fc56248b9"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_vulkan/example_sdl2_vulkan.vcxproj.filters",
+      "size": 2135,
+      "sha256": "7d3a7f85a22b971e05db80f121c3f696c773e7e6232c69e067c0cce3602c7e47"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl2_vulkan/main.cpp",
+      "size": 24072,
+      "sha256": "00603c090ec3eee2ec659ca4e01d218d3f4880820fde77f56d2aa0f90b08096c"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_opengl3/Makefile",
+      "size": 2498,
+      "sha256": "cd8fe6ae54f6a6943880f627a3314395a457f3a0f3d4c01e26595a485da3ae7e"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_opengl3/Makefile.emscripten",
+      "size": 3388,
+      "sha256": "4d1a207a84a8bfe0918204a925a40d32087a7744391b0d406c84c1f208314c0f"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_opengl3/README.md",
+      "size": 1656,
+      "sha256": "deae9d977da04a1c9dac407e7c2da399584bc877cace51697ddbe4131c3c2f79"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_opengl3/build_win32.bat",
+      "size": 743,
+      "sha256": "b3e5afa25a098c92051e673fe20592b9b77b38167d1ccdbb9a673d1f7f13690f"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_opengl3/build_win64.bat",
+      "size": 743,
+      "sha256": "e769ecf4d6ce66fd128a24fd19c58c874af5faa924f5230f7f94ede9dfc1d00e"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_opengl3/example_sdl3_opengl3.vcxproj",
+      "size": 10268,
+      "sha256": "6ec1ada23aad38509e26c8962a5a3110438abe8e6427e33b0859c373ad20c485"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_opengl3/example_sdl3_opengl3.vcxproj.filters",
+      "size": 2257,
+      "sha256": "7ca0c1218f9f853c2669c5701a27ddda8eb0c693c967579e844ad561fa3b9dda"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_opengl3/main.cpp",
+      "size": 10510,
+      "sha256": "16f059e007ce0c230a28e0ac14f9d7edff2cd5bf6076810183a6950dcc9732c5"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlgpu3/Makefile",
+      "size": 1995,
+      "sha256": "70e1670fbad9c45c4470c2f9c31cf8db51d010d39c1d1d1339ef4d94dce31b7c"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlgpu3/build_win64.bat",
+      "size": 730,
+      "sha256": "561389a5067aea05b2292028acbde1e6b493132c3aa721a3a3e9dbdeefa4a33d"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlgpu3/example_sdl3_sdlgpu3.vcxproj",
+      "size": 10457,
+      "sha256": "d105167d6816d5251402625bb24d86113882b7bc0f0be503441a8765e1f1edfb"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlgpu3/example_sdl3_sdlgpu3.vcxproj.filters",
+      "size": 1979,
+      "sha256": "7b1597c93d63f7a172fa47b8671bde42b26049fb4aeff87201fdead0725b2a05"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlgpu3/main.cpp",
+      "size": 10396,
+      "sha256": "71601b0ef5ebea7a32d8f95b38aab344958aef7039e69344a855fc28edc7b194"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlrenderer3/Makefile",
+      "size": 2022,
+      "sha256": "6ad912cf02507b786a8a5f83d78095b7572405e0aa958f95a4f038a9d049328c"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlrenderer3/build_win32.bat",
+      "size": 544,
+      "sha256": "0287659726b7e77f37c2e30c509db7d6c778385127da4bbd9b74ed11da166f01"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlrenderer3/example_sdl3_sdlrenderer3.vcxproj",
+      "size": 10206,
+      "sha256": "79ae87d477e9e691a20d0a3b6fdd69661af33abae6929c0a98e4bf601a3c188b"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlrenderer3/example_sdl3_sdlrenderer3.vcxproj.filters",
+      "size": 2147,
+      "sha256": "e0c7991d64b7c0bb4eeb38e87b22664fcec46471dd00ef0908b704d6fbdf62b2"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_sdlrenderer3/main.cpp",
+      "size": 8892,
+      "sha256": "9813361d6c994b72e6cd230a14c39d9eec6ddc94bc6db1e3d4364c5ed50c22de"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_vulkan/build_win32.bat",
+      "size": 793,
+      "sha256": "f5de59230f5946b0a0c03c08bfcec9cbebc681c69c6e81d6281da77dcea33f73"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_vulkan/build_win64.bat",
+      "size": 791,
+      "sha256": "29693238fe0d4dacae0c2f65c0711db8d56bc8aeb110314e9aa0da72f984bdf7"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_vulkan/example_sdl3_vulkan.vcxproj",
+      "size": 10713,
+      "sha256": "42c5ee23ff3e1ad22950c7e7afc61cf2c43058fdc2f5fd1a799c0436690561ef"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_vulkan/example_sdl3_vulkan.vcxproj.filters",
+      "size": 2135,
+      "sha256": "e01f105a24675b07c6a48154be1b5a111898d31dcd1bfe5df8a28f8b0b3f3078"
+    },
+    {
+      "path": "third_party/imgui/examples/example_sdl3_vulkan/main.cpp",
+      "size": 24677,
+      "sha256": "e496645a3a5ecee6b93f394dc37d126525610891ff523666da460167979c8af0"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx10/build_win32.bat",
+      "size": 628,
+      "sha256": "12be7fdbf4512ddaf450bac20644cc4dec0d8471a30c5111b5a22aaecb746b2f"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx10/example_win32_directx10.vcxproj",
+      "size": 9499,
+      "sha256": "92ee5cae248008b670d36491fc9ea8b7e12190aecc9e953e71e6359788a6e9af"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx10/example_win32_directx10.vcxproj.filters",
+      "size": 2059,
+      "sha256": "ff918661428a1cc39d54889a0424ce0984050f0ff32aaf76b228624a06df614d"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx10/main.cpp",
+      "size": 11354,
+      "sha256": "08628c557e419bfe82465980147f7a4d4b740107723ee875d85af175b38f30f1"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx11/build_win32.bat",
+      "size": 630,
+      "sha256": "6bba7521aa4bf994277d92a3b42b05e50a4498eb043b4f684d5b211949fa3f18"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx11/example_win32_directx11.vcxproj",
+      "size": 9429,
+      "sha256": "dab3be95054790958e8ed63e4d0e59cd9d6ff9523d0413383737b0378e36d699"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx11/example_win32_directx11.vcxproj.filters",
+      "size": 2059,
+      "sha256": "95da12fdd393abf7e1bb34ceaf04b0b54b20a9e6489973df8aa44cf376aad151"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx11/main.cpp",
+      "size": 11781,
+      "sha256": "58c218702299ada4a2d0f7fde6dd04ab42460f8b792a82a05bdd64d9da6e94aa"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx12/build_win32.bat",
+      "size": 578,
+      "sha256": "e0e2341ee033695d66aea5ab298b744cc417a098292f1fb3c5c1525c744868a6"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx12/example_win32_directx12.vcxproj",
+      "size": 9749,
+      "sha256": "df95e11b60ab54acca48999f8a888e0358ae428c810232129ce4cd939bb18b41"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx12/example_win32_directx12.vcxproj.filters",
+      "size": 2094,
+      "sha256": "680111bb638b973057ba73695b5dfe78fe8c4802f92555f29ad2fbd38c2cabf3"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx12/main.cpp",
+      "size": 23231,
+      "sha256": "91d8d880191d73e0d1366797374d458317f62825c501db9b480d260d426dfbb9"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx9/build_win32.bat",
+      "size": 544,
+      "sha256": "787c7fad7df754783db6dce341f80ab92a337a4a64aa924ba8b815d21db59481"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx9/example_win32_directx9.vcxproj",
+      "size": 9472,
+      "sha256": "314f9a4441cf230028987f9a073b82622b4ec207fc8cdd124c4c817152ac02ad"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx9/example_win32_directx9.vcxproj.filters",
+      "size": 2131,
+      "sha256": "35f5054588f6cae26ec2bc1d0720892008e12a4cd5e869b20e254c7142ba76fc"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_directx9/main.cpp",
+      "size": 11018,
+      "sha256": "eb4e01d9480a857022cdde50144dbd63696f2353a9d7f5e6eb6595876323f999"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_opengl3/build_mingw.bat",
+      "size": 404,
+      "sha256": "f88ca395cbcb43f392f8c630e24dc84678b00a3c641fade0740a970db6b277e0"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_opengl3/build_win32.bat",
+      "size": 495,
+      "sha256": "6ae989cf0e37a4f75fb6ff39320478bc63f777e58efb815b736164cecc9e6284"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_opengl3/example_win32_opengl3.vcxproj",
+      "size": 9207,
+      "sha256": "1553465c90e6b401f10e7296ae5d0be7cd3a1e1dc4dbddb1e527db041b0a05a0"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_opengl3/example_win32_opengl3.vcxproj.filters",
+      "size": 2152,
+      "sha256": "c2c972570bdcb114c1adb6b5d018608e445a069264b97519d57d2ca7aba8eb0a"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_opengl3/main.cpp",
+      "size": 9614,
+      "sha256": "804fef8acb04be492263eff7937ada0b1804bed772cca90eefb84be2f29ce4f0"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_vulkan/build_win32.bat",
+      "size": 613,
+      "sha256": "1052b438d46764cad78dfc13dd6c3e2bd3e368d63a2cd96ab66ec268e521ed47"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_vulkan/build_win64.bat",
+      "size": 611,
+      "sha256": "70a98be5a6a4c2ba346439cbe2ae0df495354a34df2df30ffac74d4da60a8401"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_vulkan/example_win32_vulkan.vcxproj",
+      "size": 9765,
+      "sha256": "cc69851df80a473715f255a3dd21cdb947cd3884b64f4ed43a970d880b7ac8b0"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_vulkan/example_win32_vulkan.vcxproj.filters",
+      "size": 2063,
+      "sha256": "797ab8cf76e61140e8db7ee5fe25ad7f4dc838d6425686d18ed88c8aab24100d"
+    },
+    {
+      "path": "third_party/imgui/examples/example_win32_vulkan/main.cpp",
+      "size": 24734,
+      "sha256": "d8b6224bae850f335cc2be977ea98089debf3b8334113d9d1290c62563c0e13f"
+    },
+    {
+      "path": "third_party/imgui/examples/imgui_examples.sln",
+      "size": 15143,
+      "sha256": "b9bc1c9e3cd6c0b6b3ab72ea78ccdbfac1924770f898995ab63bfe09e732b47a"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/emscripten/emscripten_mainloop_stub.h",
+      "size": 2767,
+      "sha256": "b7bcf8f41fe4535396aa88e6cc4cc2b904a3fd469f2f8f3cfde5224024e93114"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/emscripten/shell_minimal.html",
+      "size": 2264,
+      "sha256": "335ca4947ffdf270a47fa2ed6d8618715b1aeb6850065e115337611c555351eb"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/glfw/COPYING.txt",
+      "size": 934,
+      "sha256": "da2fb2c802537710cdebe8881b55356d07b88a6dbd7e4b912ac3091f8e6b5f6a"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/glfw/include/GLFW/glfw3.h",
+      "size": 151427,
+      "sha256": "cccbda83db22f05a1b8a4d305b5da52499ea5b1a557516d55ecbcb33f70e96f3"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/glfw/include/GLFW/glfw3native.h",
+      "size": 13600,
+      "sha256": "a25d3a5a1e0d2af35b5a3cdc5cd75bb3314f01fe1366020d47ab666685932bed"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+      "size": 187376,
+      "sha256": "2e00d21cfb87d1a390d8e31237b1cc7dd6aeb00ff7eaade82640412496259b9c"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+      "size": 291120,
+      "sha256": "aa4f5523a503e1c2aee397f9c252cb78d1c5c85be39e325d5723bd8969152e7b"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/usynergy/README.txt",
+      "size": 278,
+      "sha256": "98740c2d17218ed0e567e2b54d9342957544217c3a8e6f610b6247cd938d8904"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/usynergy/uSynergy.c",
+      "size": 18289,
+      "sha256": "920599393e47b11f040e98dc64efd3c06421fbdc917e5aa706ab50788a97143e"
+    },
+    {
+      "path": "third_party/imgui/examples/libs/usynergy/uSynergy.h",
+      "size": 16645,
+      "sha256": "4bec9b647ad24a4da86d0cb91d5bae867bf7c03a1505b286dd423777ad0d6628"
+    },
+    {
+      "path": "third_party/imgui/imconfig.h",
+      "size": 11579,
+      "sha256": "0884061cc43e27e1d346fe18dcd1425792eb2532d3d16610a82eb5ac751f7594"
+    },
+    {
+      "path": "third_party/imgui/imgui.cpp",
+      "size": 881860,
+      "sha256": "fa9043765c8b8ae24fc440e036d592654f13fb52524dc8939680841ac2221489"
+    },
+    {
+      "path": "third_party/imgui/imgui.h",
+      "size": 377981,
+      "sha256": "d9d28b1dfbd23841d99bb0a3f2474a28a2cae4e706919f74ef803ab9d9a67c9d"
+    },
+    {
+      "path": "third_party/imgui/imgui_demo.cpp",
+      "size": 557653,
+      "sha256": "66b99e35c4c3858eca4886956524380cc9889605836f6caa4beb5b2338aa1856"
+    },
+    {
+      "path": "third_party/imgui/imgui_draw.cpp",
+      "size": 258760,
+      "sha256": "5010a15d7797b4f96e0314087f961e16af83e0f2eba6f832c358ff890ef491d2"
+    },
+    {
+      "path": "third_party/imgui/imgui_internal.h",
+      "size": 272832,
+      "sha256": "da27f62ccb1d9ece6a4c14b63cca4cf6cfd713f5f18bdb8868e0d199ead6d333"
+    },
+    {
+      "path": "third_party/imgui/imgui_tables.cpp",
+      "size": 247576,
+      "sha256": "d7582d149df53bf625c2706e3313596935add7e0b283d1112edc30db4a7d8e4e"
+    },
+    {
+      "path": "third_party/imgui/imgui_widgets.cpp",
+      "size": 517769,
+      "sha256": "263c45ee621555af417255fa5050176a193b70a9b3da4fd32da86b8ae5364d0d"
+    },
+    {
+      "path": "third_party/imgui/imstb_rectpack.h",
+      "size": 20344,
+      "sha256": "2efa3d5f7d003c19743b15155dad9f46d9f9fc783a18893d703b431d3c990972"
+    },
+    {
+      "path": "third_party/imgui/imstb_textedit.h",
+      "size": 57128,
+      "sha256": "77010e494caf72c178b573569612aec409d24380409676325a31d02de0ec64b7"
+    },
+    {
+      "path": "third_party/imgui/imstb_truetype.h",
+      "size": 199485,
+      "sha256": "87f08919ae8e7223451d0e9d06b62829075d3e920c9e6ad436db9d7e7427ffce"
+    },
+    {
+      "path": "third_party/imgui/misc/README.txt",
+      "size": 998,
+      "sha256": "c00e156900bcd0db58bfaee14027dd69fcc33c3cce7533b546fdc00dcc9e58dc"
+    },
+    {
+      "path": "third_party/imgui/misc/cpp/README.txt",
+      "size": 586,
+      "sha256": "0adaaf5b7570c7362e31caa1c57f08f2529824a7b27d1fdbad1edfa0f0f1e6a0"
+    },
+    {
+      "path": "third_party/imgui/misc/cpp/imgui_stdlib.cpp",
+      "size": 3412,
+      "sha256": "677bf60458e13c2eee00b0b49453c3ef0f1f73e38930b8dfe4bff92da75f1e18"
+    },
+    {
+      "path": "third_party/imgui/misc/cpp/imgui_stdlib.h",
+      "size": 1228,
+      "sha256": "36aa98f5b89470cf84fe4d548e42cce124fbd27e1f7e3481bbb972bc5a134585"
+    },
+    {
+      "path": "third_party/imgui/misc/debuggers/README.txt",
+      "size": 487,
+      "sha256": "b3e81b9ea21da580e156bae0735281d52a22a2c554185809410ad16b808d26bd"
+    },
+    {
+      "path": "third_party/imgui/misc/debuggers/imgui.gdb",
+      "size": 555,
+      "sha256": "6ed919f8564eb404b730441a95ef6f6a612a91005e09d6adf16ff9c291930cbb"
+    },
+    {
+      "path": "third_party/imgui/misc/debuggers/imgui.natstepfilter",
+      "size": 1419,
+      "sha256": "5405d61cac535ebe28b8599ead5dad2039fc9e5cce0a3e46cee9140bea0fb267"
+    },
+    {
+      "path": "third_party/imgui/misc/debuggers/imgui.natvis",
+      "size": 1917,
+      "sha256": "cf0e39ae67d2bb3524b46f52fac269239f5fe840f75f11e2b86494834cffc79a"
+    },
+    {
+      "path": "third_party/imgui/misc/fonts/Cousine-Regular.ttf",
+      "size": 43912,
+      "sha256": "0d5d5eeb6a342432bd63a3c0d16e8470160e019933ee5af3e159d06d665dacce"
+    },
+    {
+      "path": "third_party/imgui/misc/fonts/DroidSans.ttf",
+      "size": 190044,
+      "sha256": "4e2371bc0e4cf6983342e150412f140da79d674c9be0b56458401f581072ecd3"
+    },
+    {
+      "path": "third_party/imgui/misc/fonts/Karla-Regular.ttf",
+      "size": 16848,
+      "sha256": "907c55a993e35b3ae4f3b8b8c28367f4b6d431df8e9ca6fbd382d8317dd3684e"
+    },
+    {
+      "path": "third_party/imgui/misc/fonts/ProggyClean.ttf",
+      "size": 41208,
+      "sha256": "527d2a443ce051f93f7e77b855609722b8cb220a9f104b4aa037be5c90b71324"
+    },
+    {
+      "path": "third_party/imgui/misc/fonts/ProggyTiny.ttf",
+      "size": 35656,
+      "sha256": "79bf8d3896ba83ae2f9c4fa214dce8fc689eae47950474947a4cc5c6e14a9bfc"
+    },
+    {
+      "path": "third_party/imgui/misc/fonts/Roboto-Medium.ttf",
+      "size": 162588,
+      "sha256": "8559132c89ad51d8a2ba5b171887a44a7ba93776e205f553573de228e64b45f8"
+    },
+    {
+      "path": "third_party/imgui/misc/fonts/binary_to_compressed_c.cpp",
+      "size": 15753,
+      "sha256": "51f8207ac1582e260467adf6d6a637ce566138bdeb6736b1e848b079bc541dd3"
+    },
+    {
+      "path": "third_party/imgui/misc/freetype/README.md",
+      "size": 3449,
+      "sha256": "6521017442931407001d9290a5fc165562c5e34ebf5aea42b0e1818831cef4f4"
+    },
+    {
+      "path": "third_party/imgui/misc/freetype/imgui_freetype.cpp",
+      "size": 47755,
+      "sha256": "d84902bbfb0ccb5be3bc106bf4942195931d7620a400b2c03d79b224f810b625"
+    },
+    {
+      "path": "third_party/imgui/misc/freetype/imgui_freetype.h",
+      "size": 3944,
+      "sha256": "7672653524074aa719e4ed04b26fb46ea2df894c6585d9cda8747a6db60babe3"
+    },
+    {
+      "path": "third_party/imgui/misc/single_file/imgui_single_file.h",
+      "size": 994,
+      "sha256": "a42f63e51656ee69a9dcc47aec31c0ddb518b593e3455dfe3e9a1b8cf4c71197"
+    },
+    {
+      "path": "third_party/miniz/LICENSE",
+      "size": 1184,
+      "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3"
+    },
+    {
+      "path": "third_party/miniz/miniz.h",
+      "size": 386,
+      "sha256": "f6752383285edc72321889c27a969bd669821249d37ec13f2804ecfd43e20a80"
+    },
+    {
+      "path": "third_party/miniz/miniz_common.h",
+      "size": 2681,
+      "sha256": "d0770cc478923e33bf22820fc51bbe22b6b99c3230ce4f5fc10eea3debc75623"
+    },
+    {
+      "path": "third_party/miniz/miniz_export.h",
+      "size": 150,
+      "sha256": "215ab4547d1a76bf46030f7465ae84a1dfc5ae13ee8d0ff348e87eb95311afb5"
+    },
+    {
+      "path": "third_party/miniz/miniz_tinfl.c",
+      "size": 40824,
+      "sha256": "7113a08a7722d671ce89b8de61fe6d02d0cadca0ff274ba357bf2a9dc85745ca"
+    },
+    {
+      "path": "third_party/miniz/miniz_tinfl.h",
+      "size": 8808,
+      "sha256": "2c89615a4cbc5de4eac5b861051849392ec698264ee7dd399ea587c592cf68d1"
+    },
+    {
+      "path": "third_party/qrcodegen/LICENSE",
+      "size": 1282,
+      "sha256": "32db263ea3901c1be625257eacb78aaab1d1b37e84dc294147619cd1b3b4a5e5"
+    },
+    {
+      "path": "third_party/qrcodegen/qrcodegen.c",
+      "size": 41771,
+      "sha256": "300eff07ee25baaa7578f20284411638154716379437391e7e689c0e6ce81403"
+    },
+    {
+      "path": "third_party/qrcodegen/qrcodegen.h",
+      "size": 17866,
+      "sha256": "e82df4bff37d18b5863b9e7486fe6bda1b6cda8c3b9ecebfec473907265cb589"
+    },
+    {
+      "path": "third_party/smaa/LICENSE.txt",
+      "size": 1470,
+      "sha256": "2b848b67ba50ac40b53e11cf1ccdaee2a190ca83b4652cba695a5f1ce81f52ae"
+    },
+    {
+      "path": "third_party/smaa/SMAA.hlsl",
+      "size": 55806,
+      "sha256": "4db53d92ef0b45661f8450303589ffabce93c352cae4282a6f32dd2b80efbeb9"
+    },
+    {
+      "path": "third_party/smaa/Textures/AreaTex.h",
+      "size": 1166747,
+      "sha256": "1933bf43ce86ba71f7ed5f0fa94b148610c634dc3395b9bc67a817d51ee73af2"
+    },
+    {
+      "path": "third_party/smaa/Textures/SearchTex.h",
+      "size": 8610,
+      "sha256": "1fac315ab5f87b60083c9b8387af17f056204d3d1bf21500f2acc5b3e8c1a37a"
+    },
+    {
+      "path": "third_party/super3d/LICENSE",
+      "size": 1065,
+      "sha256": "d3786781f33e381e5cc3ba9bdd197e4dbe4b06454f1a370d9552c3551842824c"
+    },
+    {
+      "path": "third_party/zstd/LICENSE",
+      "size": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "path": "third_party/zstd/README",
+      "size": 202,
+      "sha256": "3f48b80f0d70cf2fad3aeb512b9bc086b1c257576276867998da8d28bcac07d9"
+    },
+    {
+      "path": "third_party/zstd/common/allocations.h",
+      "size": 1637,
+      "sha256": "6a718e8edaca112abdc0bdfa7de67edefaa44c8d9e514b79672ab58ab3a9118a"
+    },
+    {
+      "path": "third_party/zstd/common/bits.h",
+      "size": 5956,
+      "sha256": "5bb7693a35d7ce03f8715c0b1e237062285e052250fdd34f72f38e7e92365090"
+    },
+    {
+      "path": "third_party/zstd/common/bitstream.h",
+      "size": 18727,
+      "sha256": "a9461685c9add6f609078acc950a08db4c02e6e6a849d550f45182ba2ae38556"
+    },
+    {
+      "path": "third_party/zstd/common/compiler.h",
+      "size": 16644,
+      "sha256": "d19829705d8039437ffba873df2b58d20d7b876d58da479121d2e515df55cbf7"
+    },
+    {
+      "path": "third_party/zstd/common/cpu.h",
+      "size": 5438,
+      "sha256": "23d520b536a6f23114e66549d03a967b1f24b15560c5b1ebd47ee392ccee4a1c"
+    },
+    {
+      "path": "third_party/zstd/common/debug.c",
+      "size": 1091,
+      "sha256": "7ab1ea104acf3243fc1cd4e6d2514046f1dfc1101c7c676145c8da080e8c24ca"
+    },
+    {
+      "path": "third_party/zstd/common/debug.h",
+      "size": 3925,
+      "sha256": "8260cd5087b8309679c61b772b535688993c61a675a30481b8ae55b45740ba15"
+    },
+    {
+      "path": "third_party/zstd/common/entropy_common.c",
+      "size": 13308,
+      "sha256": "7dfce29c6bc807645b1f0c373dad94bbb49603b175a84e72d1739bf9df65feb8"
+    },
+    {
+      "path": "third_party/zstd/common/error_private.c",
+      "size": 3905,
+      "sha256": "3f5873b2626ca1cdf554b7ec7b04ea0ef296fd0f6882d7fad42448b7e2dbb41c"
+    },
+    {
+      "path": "third_party/zstd/common/error_private.h",
+      "size": 6438,
+      "sha256": "ae077bb433eb150ee247410a0357f910b9c07be839c6a9abe0b2e6b18ceb716d"
+    },
+    {
+      "path": "third_party/zstd/common/fse.h",
+      "size": 30033,
+      "sha256": "5235ce1e512bf80204d013b1f4cecd776fdaa9effddb48308bce08f6d0b84499"
+    },
+    {
+      "path": "third_party/zstd/common/fse_decompress.c",
+      "size": 12478,
+      "sha256": "84eba7030a036b36363a5108e760428ce549f1a833bec6464dc755f6ed51a6fb"
+    },
+    {
+      "path": "third_party/zstd/common/huf.h",
+      "size": 14119,
+      "sha256": "9a83d899c8c9bf03389d482562090ec2443bc0f87f27864a2b891b180333f2d4"
+    },
+    {
+      "path": "third_party/zstd/common/mem.h",
+      "size": 12939,
+      "sha256": "4dd5fe76fa30a020cd4b3af3134ae143920300a1fe54baac1a5da73297e66783"
+    },
+    {
+      "path": "third_party/zstd/common/pool.h",
+      "size": 2569,
+      "sha256": "bca19a2408e85f31bad3a13f205de92ac26ecda0c5af96fdd7f213ce03d9fc78"
+    },
+    {
+      "path": "third_party/zstd/common/portability_macros.h",
+      "size": 4916,
+      "sha256": "75e2b43968b70decc6bd17876833be04894035594ddc1e745cd6b70be8265637"
+    },
+    {
+      "path": "third_party/zstd/common/threading.h",
+      "size": 5112,
+      "sha256": "9ca63027ea64046acacccbe056a414d37ea7ea428ce299fe08abe53c204c5c65"
+    },
+    {
+      "path": "third_party/zstd/common/xxhash.h",
+      "size": 262488,
+      "sha256": "8cb837b21a8fe9a6b9dbcd0961ab16e733bfcbfa9e003f3a496ce07ae80aa8ee"
+    },
+    {
+      "path": "third_party/zstd/common/zstd_common.c",
+      "size": 1683,
+      "sha256": "f49eb8023a90d3de925373bd9ee0d36ed46b26c529840b64220397446cd73795"
+    },
+    {
+      "path": "third_party/zstd/common/zstd_deps.h",
+      "size": 3010,
+      "sha256": "9c77ea7d0afa8d5c868a7839e178a446a82d88eb75fd56f2fd7d9d96c5ab7c11"
+    },
+    {
+      "path": "third_party/zstd/common/zstd_internal.h",
+      "size": 10911,
+      "sha256": "ad3d95ce2b81a8c5c6b00cfe6323d8e80cacb690d3b5883725cd0d939f4f576f"
+    },
+    {
+      "path": "third_party/zstd/common/zstd_trace.h",
+      "size": 4562,
+      "sha256": "17f6daa4c7e97055cd1ed7bcf4d9241a4e79b465f083c5d732fda1df2f0be11e"
+    },
+    {
+      "path": "third_party/zstd/decompress/huf_decompress.c",
+      "size": 76910,
+      "sha256": "710a88d877d5dc5c83a4f839392996f337ec81cf38006c4a5be6042de5b54828"
+    },
+    {
+      "path": "third_party/zstd/decompress/zstd_ddict.c",
+      "size": 9182,
+      "sha256": "38bf812283d61f4cd1f6aea30f84b43317418257c4e6fc198b09b436bd484397"
+    },
+    {
+      "path": "third_party/zstd/decompress/zstd_ddict.h",
+      "size": 1319,
+      "sha256": "a97a250fd2f956e3ae419ddde68ae1f9fe4025bc0373254058d31bbd352fa71c"
+    },
+    {
+      "path": "third_party/zstd/decompress/zstd_decompress.c",
+      "size": 102400,
+      "sha256": "029580818b7e9cd38d9d07c63516b00ceaa943ffcfbd099fc5ccbe3628fa362f"
+    },
+    {
+      "path": "third_party/zstd/decompress/zstd_decompress_block.c",
+      "size": 101467,
+      "sha256": "9cb8bcb07aeb87e4717a9c8a86d20832dc525dde2c1b72efdaaab7c937f43b87"
+    },
+    {
+      "path": "third_party/zstd/decompress/zstd_decompress_block.h",
+      "size": 2682,
+      "sha256": "62ee0c6ae3f7353020538397f436b59743da8acb922068841b346f480f7078ac"
+    },
+    {
+      "path": "third_party/zstd/decompress/zstd_decompress_internal.h",
+      "size": 9683,
+      "sha256": "73217b49a644c0fcf567b70677cae31449ba9f50a235ef3b681001c3f36dc56d"
+    },
+    {
+      "path": "third_party/zstd/zstd.h",
+      "size": 181748,
+      "sha256": "9b4bc8245565c98ccfc61c07749928b57e7c0f6fddb0530c4f6aa1971893d88b"
+    },
+    {
+      "path": "third_party/zstd/zstd_errors.h",
+      "size": 4278,
+      "sha256": "66a8c3f71d12ea6e797e4f622f31f3f8f81c41b36f48cad4f5de7d8bfb6aac0a"
+    },
+    {
+      "path": "tools/3dwgen.spec",
+      "size": 2499,
+      "sha256": "a6e5008a00c0ede1e9d2a9ae3d9662bbf3f12a36353abde51aeaa46f37a047f0"
+    },
+    {
+      "path": "tools/analyze.py",
+      "size": 3335,
+      "sha256": "6839cbaee754a6c58669c58b77fb0ab543ac2be70ecf0ca32c9adf8f0e6b4283"
+    },
+    {
+      "path": "tools/android/apk.sh",
+      "size": 2776,
+      "sha256": "aabe313704e4b7b505d987ecd7b64b33980bc40cf085fa755e862261720a0e95"
+    },
+    {
+      "path": "tools/android/build_deps.sh",
+      "size": 7299,
+      "sha256": "f86d2704da7e62da210f0a5d5b740a68c84cd37aee0e3aa39291feb143107c96"
+    },
+    {
+      "path": "tools/android/deploy.sh",
+      "size": 4297,
+      "sha256": "53b1abc292456a9b87bf9c35c53c247940c3f14d03cbd24cf480a9b25940f44c"
+    },
+    {
+      "path": "tools/android/emulator.sh",
+      "size": 1333,
+      "sha256": "ecd6b28cfaa34599274b441035d33ae4de8b1225f580bb01d76bd718b304e326"
+    },
+    {
+      "path": "tools/android/env.sh",
+      "size": 1472,
+      "sha256": "30f71a7fe4601dce77319af841c5b2129f8186f8c90ab633dbac0be36f8e8a6b"
+    },
+    {
+      "path": "tools/android/make_icon.py",
+      "size": 3939,
+      "sha256": "e402b49bd4ceca806d12b3a391b3e195258f118410ba7d2683573b2e38148b8b"
+    },
+    {
+      "path": "tools/android/setup_sdk.sh",
+      "size": 3802,
+      "sha256": "50dc6fb908530b968687dd8c2d7d8486361f1f336f66b4f6f2c7cb25bfe0d16d"
+    },
+    {
+      "path": "tools/bandmetric.py",
+      "size": 661,
+      "sha256": "83867620ac85cdb38b7afa23a0137749bbf671b2f49f32b47d7a5be099032afd"
+    },
+    {
+      "path": "tools/build_deps_macos.sh",
+      "size": 7418,
+      "sha256": "978f716c36cf7020e28dcc37d61a7a049be8d1d8bcc3e7ce55a77eb10a98531f"
+    },
+    {
+      "path": "tools/build_deps_windows.sh",
+      "size": 2017,
+      "sha256": "7e3cfd8154c53c066a01dc6e85bc9b0ddee9787411a17ebe08daab31c2806618"
+    },
+    {
+      "path": "tools/build_netdeps.sh",
+      "size": 9838,
+      "sha256": "7c37ee803cf43f6c2c4d4ed3c2ec50a896c2f66c85403e9ea85e40946802d9b1"
+    },
+    {
+      "path": "tools/build_ngx_bridge_windows.bat",
+      "size": 3012,
+      "sha256": "033690d8f9ccc22083084f68ddae13b2aa937d0e491290fc5c8b6ca52488bb13"
+    },
+    {
+      "path": "tools/bundle_macos.sh",
+      "size": 10113,
+      "sha256": "8016fc6b6f89291ed395f802428fa74a08fcad460945d98993900e33b2f51a22"
+    },
+    {
+      "path": "tools/fetch_ffx.sh",
+      "size": 1616,
+      "sha256": "40dfff57dc52dd9b591148c257189a7cdb57dcceb9a73e2d2a12c1a774bbfc4f"
+    },
+    {
+      "path": "tools/fetch_zig.sh",
+      "size": 2928,
+      "sha256": "fa30ff08ff38c79947273359ff4f2e5339ac40d2d1bb91ffa8715af4c7cd09eb"
+    },
+    {
+      "path": "tools/frames.sh",
+      "size": 725,
+      "sha256": "e741eb9a4175b12275d80b70609dd2474789a8024be059503fbfdd43c4bbe081"
+    },
+    {
+      "path": "tools/game_slot.sh",
+      "size": 1632,
+      "sha256": "848ed8d1c1588ad3bb791c505ad5e228708259d917e3b75fd3f549821c6a12f8"
+    },
+    {
+      "path": "tools/gamelib_entry.c",
+      "size": 1036,
+      "sha256": "ae9d394df52744eaa804c6310c906eb31c599eaf81146ce8282a0a5799642523"
+    },
+    {
+      "path": "tools/gen.py",
+      "size": 31014,
+      "sha256": "7b2abd40351253876d3ebfdfa6ad67b0b4e986c4e68721c25acddc32090126a5"
+    },
+    {
+      "path": "tools/gen_window.py",
+      "size": 1984,
+      "sha256": "792b1605d3fd4b67b65c66a194c865945404597ec8725decb1633732f3ef506e"
+    },
+    {
+      "path": "tools/lifter.py",
+      "size": 30354,
+      "sha256": "698cc14400b3c9f83530fa2a3c1c9fdc5c9a6819cca7c76d7708f970039dba79"
+    },
+    {
+      "path": "tools/linux/3dnewworld.desktop",
+      "size": 186,
+      "sha256": "78ece624a26080d491dcf52de3ba6e1535cd7b7e7a8cacffdf64641a6a5c0e09"
+    },
+    {
+      "path": "tools/linux/AppRun",
+      "size": 177,
+      "sha256": "6759b015ffd42fda8ff03c78c499a9c18f027ddb781f828cfd19151ef65d658f"
+    },
+    {
+      "path": "tools/linux/Containerfile",
+      "size": 1927,
+      "sha256": "66e04ebaac9b09258d200650d061d0c9da8e98dde013ed9fb9be31802255bfbf"
+    },
+    {
+      "path": "tools/linux/appimage.sh",
+      "size": 2963,
+      "sha256": "08eb8883e259a2c4166c2ed284e26ed51b0e48ac988d2cabe0138e4edeb9f6d5"
+    },
+    {
+      "path": "tools/linux/build_deps.sh",
+      "size": 6620,
+      "sha256": "50872991a6759f903a61f510bf79e62e9e0ffaf70819f1e86d09e2c5823c7c5a"
+    },
+    {
+      "path": "tools/linux/gen_helper.sh",
+      "size": 783,
+      "sha256": "a208fba944289dbfd2d9c4a013b500a4b396d38c7c186aaeee067af04697ecf8"
+    },
+    {
+      "path": "tools/linux/package.sh",
+      "size": 5948,
+      "sha256": "91f16e1528b3b6bd4894ea14a4a520dec45191d0a2bedd676d92624be7897dad"
+    },
+    {
+      "path": "tools/log_triage.py",
+      "size": 21146,
+      "sha256": "714ec8978cbd0114d057901da7f74c4d379ecdc083d718b3c7712cc5acac0fe5"
+    },
+    {
+      "path": "tools/make_dmg.sh",
+      "size": 856,
+      "sha256": "fa471e71476ae331541a135e475f691741ed37ba6322e5a9ef52fdebf3512077"
+    },
+    {
+      "path": "tools/maxwell_peek.py",
+      "size": 1898,
+      "sha256": "64a8612c1c309a6f98045ae9e55513795a956d05a50586caf1679f2c7ac9a902"
+    },
+    {
+      "path": "tools/montage.py",
+      "size": 889,
+      "sha256": "0f75de406a08a866461508429ead889a977353ef92bbac403cc438483e4643b6"
+    },
+    {
+      "path": "tools/montage.sh",
+      "size": 526,
+      "sha256": "63555cc20fdcc9c93b4dda7990270f7317926f8e2cf222be757a623bd7222b28"
+    },
+    {
+      "path": "tools/mprdis.py",
+      "size": 1708,
+      "sha256": "73473c235723c57acb73c9c8941165740606f8bc1dd9aeb67285725aa6e1d834"
+    },
+    {
+      "path": "tools/mprsym.py",
+      "size": 1102,
+      "sha256": "1359724fbc542886891c4f71df039850afb650049d9f1b406b3ecaca2f9e3888"
+    },
+    {
+      "path": "tools/nso.py",
+      "size": 4251,
+      "sha256": "edff083720f9ccdd6074a81197a718e4ee3c63f5aad5e5005423ec6b43ff14ab"
+    },
+    {
+      "path": "tools/passes.py",
+      "size": 880,
+      "sha256": "bbb0dd981827b97128483a3554c869cd735bc8d6a5ce67ff853945e348a91dbd"
+    },
+    {
+      "path": "tools/patches.py",
+      "size": 5275,
+      "sha256": "b088956813a7fdd982f12385abdfdabb225ca136497d1e5c6012bdc254b3157d"
+    },
+    {
+      "path": "tools/pe_no_cfg.py",
+      "size": 994,
+      "sha256": "8dc24607c0d90c6d684ea75a2f3d485c868c2acd7cbebabca5ed8d34b1786d4c"
+    },
+    {
+      "path": "tools/run_game.ps1",
+      "size": 1921,
+      "sha256": "e5d88cb8c41a04f4246b594e6fac4e8c179e99ae8376aad60cc09e9a76dd77af"
+    },
+    {
+      "path": "tools/sampletree.py",
+      "size": 1087,
+      "sha256": "2dbcf79dc1a4fd83a3f0823f4f778ac68f5ac06cccf7802050e2c3d2bf819775"
+    },
+    {
+      "path": "tools/setup_windows.ps1",
+      "size": 2108,
+      "sha256": "57bb6e7ce901744711a19a52434e2d078e24f3437a5cd74fe0f5c7f19e678891"
+    },
+    {
+      "path": "tools/shader_list.py",
+      "size": 12543,
+      "sha256": "809b6d2207091f7eab0c0895741a7d1ce77c750ad5d0cd88eebdb6676d57aa8b"
+    },
+    {
+      "path": "tools/shot.sh",
+      "size": 1188,
+      "sha256": "0d47edf693643e280174886747278e748412ba5c0fb65c54a06617ebdbb732b5"
+    },
+    {
+      "path": "tools/simd_c.py",
+      "size": 52282,
+      "sha256": "1db85aaa51e1bd95281744e53c8199e7f745044f735124aef567ec00da28fbeb"
+    },
+    {
+      "path": "tools/sym.py",
+      "size": 1913,
+      "sha256": "de1bad9f2b4dea8df09236ee4a868cfaffd3d0aa4d13230ff6ffd08505d5caf2"
+    },
+    {
+      "path": "tools/test_astc.c",
+      "size": 19410,
+      "sha256": "0390b0fff22a837c7cb6c4b0615aeee40ef0de3445f0364b128493ceefeb6d72"
+    },
+    {
+      "path": "tools/test_astc.sh",
+      "size": 3860,
+      "sha256": "a3c3c906ba58973d2a45d2befce5b23cfab3173892defc6248b1bee7c3e2fc51"
+    },
+    {
+      "path": "tools/test_astc_ref.cpp",
+      "size": 5608,
+      "sha256": "bed85ba18596de1ef81b1fcf832bfdb66ad5479805ce431544ef72f4c5c70655"
+    },
+    {
+      "path": "tools/test_condvar.c",
+      "size": 8133,
+      "sha256": "d049135a75db0d7dea98d00923eab7adc406e3a463eb1042139df0e7fb3d5cd3"
+    },
+    {
+      "path": "tools/test_harness.c",
+      "size": 2158,
+      "sha256": "2fc146f2d6f87360d6eb40b2f313c14a71363f30d4d288a3ff37065a6f382c2d"
+    },
+    {
+      "path": "tools/test_launcher_cli.c",
+      "size": 3424,
+      "sha256": "90a5fa29be1f94f82ba8bee5b0d4b08527b39768ac47c0bce2d88b2242db6e81"
+    },
+    {
+      "path": "tools/test_lift.py",
+      "size": 9467,
+      "sha256": "770ed948b9a9e9b9cdf4962f8830c589493981ca092288da737d7332738acb41"
+    },
+    {
+      "path": "tools/test_recomplauncher.py",
+      "size": 10208,
+      "sha256": "e7dbfd1c152831ba55ee9e888d1fbf7c30b4657b97477d682877d05465e900f5"
+    },
+    {
+      "path": "tools/test_simd.py",
+      "size": 19433,
+      "sha256": "d4d257cc2b126fcca7a1dc22fa4e562db9bac74251b30e2e6ebbe3a7786125e2"
+    },
+    {
+      "path": "tools/test_simd_harness.c",
+      "size": 3078,
+      "sha256": "0e59edc6142af4efb28293fa674b766aa92b61b4dd7460483310695d43a8f6e8"
+    },
+    {
+      "path": "tools/test_translate.c",
+      "size": 15157,
+      "sha256": "b681a3d8ae540ce06fe0ef9f581ec980a1780cfb032ab2742db1fa18caed4f4d"
+    },
+    {
+      "path": "tools/test_translate.sh",
+      "size": 1941,
+      "sha256": "246cd048910dc6f19f5025bfaeeda2056f468a34f3bb1638b1f12a4c520abeaa"
+    },
+    {
+      "path": "tools/test_vk_pipelines.c",
+      "size": 16514,
+      "sha256": "56423127eb074ea0c6df4061a6d475f69767c9b74ddd1f3bc301258ff538a356"
+    },
+    {
+      "path": "tools/test_vk_pipelines.sh",
+      "size": 891,
+      "sha256": "d145ff04d0ebabecbecf9db31b1f7dc135093090a65c38f3deff668014d4b580"
+    },
+    {
+      "path": "tools/transients.py",
+      "size": 807,
+      "sha256": "b149f7b6073d9f20cfbd90dafa653514ef4cda4097a661482b623e3f59961824"
+    },
+    {
+      "path": "tools/wav_stats.py",
+      "size": 1817,
+      "sha256": "968806ab6efc060a23e1bd1d0b9e16d05d95c0ed4045acefcc9f64a894bca688"
+    },
+    {
+      "path": "tools/zig_slim.sh",
+      "size": 5535,
+      "sha256": "df8be17475a1b7d07d1c2e207f6ab8b1806b8bc65cf1c1481bb2544f9f920830"
+    }
+  ]
+}

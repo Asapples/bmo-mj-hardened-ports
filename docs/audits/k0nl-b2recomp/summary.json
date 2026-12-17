@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/K0NL/B2recomp.git",
+  "commit_sha": "0987da0bc0d69eb6bb8a855255d415386625d545",
+  "tree_sha256": "cccda6bd812b9a0f86bb3acf2b0191945cfc2cec17614a036c6bfb7b1f36cf79",
+  "stage1_manifest_path": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "passed",
+      "version": "8.30.1",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 5,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-rerun/k0nl-b2recomp/audit/yara.sarif"
+  },
+  "findings": [],
+  "allowlisted": [
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/launcher.c",
+      "line": 1497,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(owner, L\"open\", L\"explorer.exe\", args, NULL, SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-launcher-open-report-explorer",
+      "allowlist_reason": "Verified Win32 UI button opens Windows Explorer with /select on locally generated diagnostic report zip after explicit MessageBox confirmation."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/launcher.c",
+      "line": 1840,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "if (id == ID_MFOLDER) { CreateDirectoryW(g_modsdir, NULL); ShellExecuteW(w, L\"open\", g_modsdir, NULL, NULL, SW_SHOWNORMAL); }",
+      "allowlist_entry_id": "allow-launcher-open-mods-dir",
+      "allowlist_reason": "Verified Win32 UI button (ID_MFOLDER) opens local mods directory in Explorer."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/launcher.c",
+      "line": 1942,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "else if (id == ID_BLOGS) { wchar_t d[MAX_PATH]; swprintf(d, MAX_PATH, L\"%s\\\\logs\", g_buildd); CreateDirectoryW(g_buildd, NULL); CreateDirectoryW(d, NULL); ShellExecuteW(w, L\"open\", d, NULL, NULL, SW_SHOWNORMAL); }",
+      "allowlist_entry_id": "allow-launcher-open-logs-dir",
+      "allowlist_reason": "Verified Win32 UI button (ID_BLOGS) opens local build logs directory in Explorer."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/launcher.c",
+      "line": 1964,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "else if (id == ID_CONFIG) { wchar_t d[MAX_PATH]; swprintf(d, MAX_PATH, L\"%s\\\\config\", g_root); ShellExecuteW(w, L\"open\", d, NULL, NULL, SW_SHOWNORMAL); }",
+      "allowlist_entry_id": "allow-launcher-open-config-dir",
+      "allowlist_reason": "Verified Win32 UI button (ID_CONFIG) opens local config directory in Explorer."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "scripts/lift.py",
+      "line": 40,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "exec(compile(src, RECOMP, 'exec'), {'__name__': '__main__', '__file__': RECOMP})",
+      "allowlist_entry_id": "allow-local-lifter-exec-wrapper",
+      "allowlist_reason": "Verified 40-line local wrapper loads lifter/recomp.py from disk, substitutes five static ELF segment constants (ELF, TEXT_SIZE, RELA, JMPREL, SYMTAB), and executes the local static lifter."
+    }
+  ],
+  "verdict": "PASS"
+}

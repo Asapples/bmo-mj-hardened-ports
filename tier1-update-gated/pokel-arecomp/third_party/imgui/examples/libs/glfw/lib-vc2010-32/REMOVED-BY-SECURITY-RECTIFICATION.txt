@@ -1,0 +1,7 @@
+Removed precompiled binary blob by security rectification (not required for building PokeL-ARecomp; Dear ImGui examples are unused).
+
+Original filename: third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib
+Original SHA-256: 2e00d21cfb87d1a390d8e31237b1cc7dd6aeb00ff7eaade82640412496259b9c
+
+Official upstream source:
+Fetch or build GLFW 3 from https://github.com/glfw/glfw/releases (or https://www.glfw.org/download.html) if you ever need to compile the standalone Dear ImGui Win32 GLFW examples.

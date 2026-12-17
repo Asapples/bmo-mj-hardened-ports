@@ -1,0 +1,13 @@
+Original filename: third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib
+Original size: 187376 bytes
+Original SHA-256: 2e00d21cfb87d1a390d8e31237b1cc7dd6aeb00ff7eaade82640412496259b9c
+
+Reason for removal:
+Unverified precompiled static binary archive (.lib) bundled in Dear ImGui
+example directories and not used by SavageWindRecomp (which uses SDL3).
+
+Official upstream fetch instruction:
+If you specifically need to build Dear ImGui's standalone Windows GLFW
+examples, download the official signed GLFW binaries or build from source
+at https://www.glfw.org/download.html (or retrieve the matching Dear ImGui
+release from https://github.com/ocornut/imgui).

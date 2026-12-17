@@ -1,0 +1,6 @@
+# The minimum to forge the game (tools/make_build.py, the launcher): extraction (cryptography, lz4) and the generator (numpy).
+# The development tools and the tests use tools/requirements.txt.
+cryptography>=42
+lz4>=4.3
+numpy>=1.26
+zstandard>=0.22

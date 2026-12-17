@@ -1,0 +1,60 @@
+name: Build Linux (Super3D AppImage)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - 'runtime/**'
+      - 'games/**'
+      - 'tools/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/build-linux.yml'
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies and Clang 21
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ca-certificates curl git file xz-utils patchelf make ninja-build pkg-config python3 \
+            g++ gpg-agent software-properties-common \
+            libvulkan-dev glslang-tools \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxfixes-dev libxtst-dev \
+            libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libegl-dev libgl-dev libdrm-dev libgbm-dev \
+            libpulse-dev libasound2-dev libpipewire-0.3-dev libdbus-1-dev libudev-dev libibus-1.0-dev
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc >/dev/null
+          echo "deb http://apt.llvm.org/noble/ llvm-toolchain-noble-21 main" | sudo tee /etc/apt/sources.list.d/llvm.list >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-21 lld-21 llvm-21
+          for t in clang clang++ ld.lld llvm-ar llvm-nm llvm-ranlib llvm-strip; do
+            sudo ln -sf "$t-21" "/usr/bin/$t"
+          done
+
+      - name: Fetch prebuilt spirv_harness translator from latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p build/rel-dl build/translator
+          gh release download --repo "${{ github.repository }}" --pattern "*-Linux-x64.tar.gz" --dir build/rel-dl
+          tar -xzf build/rel-dl/*-Linux-x64.tar.gz -C build/rel-dl
+          cp -a build/rel-dl/Super3D/game-build/translator/. build/translator/
+          rm -rf build/rel-dl
+
+      - name: Build AppImage and tarball
+        run: |
+          sudo ln -sfn "$PWD" /src
+          cd /src
+          TRANSLATOR="/src/build/translator" PYTHON=python3 bash tools/linux/package.sh
+
+      - name: Upload Linux AppImage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Super3D-Linux-x64-AppImage-dev
+          path: |
+            build/dist/*.AppImage
+            build/dist/*.tar.gz

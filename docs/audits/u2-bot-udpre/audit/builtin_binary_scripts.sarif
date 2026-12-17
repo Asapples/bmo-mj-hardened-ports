@@ -1,0 +1,74 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-BinaryScripts",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "script-powershell-encoded-command",
+              "shortDescription": {
+                "text": "script-powershell-encoded-command"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "script-powershell-encoded-command",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell encoded command invocation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "converter/udpre/lan.py"
+                },
+                "region": {
+                  "startLine": 450,
+                  "snippet": {
+                    "text": "\"'-NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand \" + encoded + \"'; \""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-encoded-command",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell encoded command invocation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "converter/udpre/lan.py"
+                },
+                "region": {
+                  "startLine": 472,
+                  "snippet": {
+                    "text": "out = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand',"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        }
+      ]
+    }
+  ]
+}

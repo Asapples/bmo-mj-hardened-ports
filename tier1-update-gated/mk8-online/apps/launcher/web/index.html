@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="pt-BR" data-palette="__LAUNCHER_COLOR__" data-corners="__LAUNCHER_CORNERS__">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mk8-token" content="__TOKEN__" />
+    <meta name="mk8-language" content="__LANGUAGE__" />
+    <title>MK8-online</title>
+    <link rel="preload" href="/fonts/orbitron.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/installation.css" />
+    <link rel="stylesheet" href="/workspace.css" />
+    <link rel="stylesheet" href="/fsr.css" />
+    <script src="/i18n.js" defer></script>
+    <script src="/app.js" defer></script>
+    <script src="/workspace.js" defer></script>
+    <script src="/installation.js" defer></script>
+    <script src="/fsr.js" defer></script>
+  </head>
+  <body>
+    <div id="notice-popup" hidden>
+      <div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+      <button id="notice-close" type="button" class="ghost" aria-label="Fechar aviso"><span aria-hidden="true">×</span></button>
+    </div>
+    <dialog id="mod-crash-dialog" class="confirmation-dialog" aria-labelledby="mod-crash-title" aria-describedby="mod-crash-detail">
+      <h2 id="mod-crash-title">Falha com mods RomFS</h2>
+      <p id="mod-crash-detail"></p>
+      <ul id="mod-crash-list" data-user-content></ul>
+      <div class="row">
+        <button id="mod-crash-log" type="button" class="ghost">Abrir log</button>
+        <button id="mod-crash-ok" type="button" class="primary" autofocus>OK</button>
+      </div>
+    </dialog>
+    <dialog id="mod-edit-dialog" class="confirmation-dialog" aria-labelledby="mod-edit-title">
+      <form id="mod-edit-form">
+        <h2 id="mod-edit-title">Instalar de um ZIP</h2>
+        <label for="mod-name">Nome do mod</label>
+        <input id="mod-name" type="text" maxlength="95" required autofocus>
+        <div id="mod-zip-fields">
+          <label for="mod-zip">Arquivo ZIP</label>
+          <div class="row">
+            <input id="mod-zip" type="text" spellcheck="false" required>
+            <button type="button" class="ghost" data-browse="mod-zip" data-kind="mod-zip" aria-label="Escolher arquivo ZIP" hidden>Escolher</button>
+          </div>
+        </div>
+        <p id="mod-edit-error" class="hint error" role="alert" hidden></p>
+        <div class="row">
+          <button id="mod-edit-cancel" type="button" class="ghost">Cancelar</button>
+          <button id="mod-edit-submit" type="submit" class="primary">Instalar</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="mod-delete-dialog" class="confirmation-dialog" aria-labelledby="mod-delete-title" aria-describedby="mod-delete-warning">
+      <h2 id="mod-delete-title">Excluir mod</h2>
+      <p id="mod-delete-warning"></p>
+      <p id="mod-delete-error" class="hint error" role="alert" hidden></p>
+      <div class="row">
+        <button id="mod-delete-cancel" type="button" class="ghost" autofocus>Cancelar</button>
+        <button id="mod-delete-confirm" type="button" class="danger">Excluir mod</button>
+      </div>
+    </dialog>
+    <header class="topbar">
+      <div class="brand"><img class="logo" src="/logo.svg" alt="" width="40" height="40" />MK8<b>online</b></div>
+      <span class="spacer"></span>
+      <label class="language-picker"><span>Idioma</span><select id="language" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="pt-BR">Português (Brasil)</option></select></label>
+      <button id="update-chip" class="chip accent" data-goto="support" hidden>Atualização disponível</button>
+    </header>
+
+    <div class="shell">
+      <nav class="nav" aria-label="Seções">
+        <button class="tab" data-tab="play" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><span>Jogar</span></button>
+        <button class="tab" data-tab="session" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5.3 6.6c3.6 1.9 9.8 1.9 13.4 0M5.3 17.4c3.6-1.9 9.8-1.9 13.4 0"/></svg><span>Online</span></button>
+        <button class="tab" data-tab="miis" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M8.5 10v1m7-1v1m-7 4a4.4 4.4 0 0 0 7 0"/></svg><span>Perfil Mii</span></button>
+        <button class="tab" data-tab="settings" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16m8-16v16m8-16v16M1 8h6m2 8h6m2-7h6"/></svg><span>Configurações</span></button>
+        <hr class="nav-divider" />
+        <button class="tab active" data-tab="install" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Instalar</span></button>
+        <button class="tab" data-tab="support" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></svg><span>Suporte</span></button>
+        <div id="community-links" class="community-links">
+          <a href="https://github.com/Vnnc1/MK8-online" target="_blank" rel="noopener noreferrer" title="Projeto MK8-online no GitHub" aria-label="Projeto MK8-online no GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+          <a href="https://discord.gg/Ge6uuhhd7s" target="_blank" rel="noopener noreferrer" title="Comunidade MK8-online no Discord" aria-label="Comunidade MK8-online no Discord"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg></a>
+          <span id="version" class="sidebar-version">v—</span>
+        </div>
+      </nav>
+
+      <main id="launcher-main" tabindex="0">
+        <!-- Instalar -->
+        <section id="install" class="panel">
+          <div class="panel-head">
+            <div>
+              <h1>Instalação</h1>
+            </div>
+          </div>
+
+          <ol class="stepper" aria-label="Etapas">
+            <li id="stage-tools" data-state="pending" data-step="step-tools"><b>1</b><span>Ferramentas<em id="tools-state">Pendente</em></span></li>
+            <li id="stage-files" data-state="pending" data-step="step-files"><b>2</b><span>Arquivos do jogo<em id="files-state">Pendente</em></span></li>
+            <li id="stage-build" data-state="pending" data-step="step-build"><b>3</b><span>Build do jogo<em id="prepare-state">Pendente</em></span></li>
+          </ol>
+
+          <!-- 1. Ferramentas -->
+          <details id="prepare-tools" class="alt">
+          <summary>Ferramentas</summary>
+          <article id="step-tools" class="step card" data-state="pending">
+            <button type="button" class="step-head" aria-expanded="false">
+              <span class="step-num">1</span>
+              <span class="step-title"><strong>Ferramentas</strong><small id="tools-summary">Compilador e bibliotecas, baixados uma única vez.</small></span>
+              <span class="step-check" aria-hidden="true">✓</span>
+            </button>
+            <div class="step-body">
+              <p class="muted">O launcher baixa o compilador e as bibliotecas gráficas (cerca de 1 GB) e confere cada arquivo por SHA-256. Isso só acontece na primeira vez.</p>
+              <div id="tools-meter" class="meter" hidden>
+                <div class="meter-row"><span id="tools-now">Preparando…</span><b id="tools-pct">0%</b></div>
+                <div class="bar"><i id="tools-bar"></i></div>
+              </div>
+              <p id="setup-detail" class="hint" role="status"></p>
+              <div class="row">
+                <button type="button" id="setup-start" class="primary">Baixar ferramentas</button>
+                <button type="button" id="setup-cancel" class="ghost" hidden>Cancelar</button>
+                <button type="button" class="link" data-log="setup-log">Ver log</button>
+              </div>
+              <pre id="setup-log" class="log" aria-label="Log das ferramentas" hidden>Nenhuma instalação de ferramentas iniciada.</pre>
+            </div>
+          </article>
+          </details>
+
+          <!-- 2. Arquivos do jogo -->
+          <article id="step-files" class="step card" data-state="pending">
+            <button type="button" class="step-head" aria-expanded="false">
+              <span class="step-num">2</span>
+              <span class="step-title"><strong>Arquivos do jogo</strong><small id="files-summary">Jogo base, atualização 4.0.1 e chaves do seu console.</small></span>
+              <span class="step-check" aria-hidden="true">✓</span>
+            </button>
+            <div class="step-body">
+              <fieldset class="game-source-options" aria-label="Origem dos arquivos do jogo">
+                <label class="game-source-option">
+                  <input type="radio" id="source-packages" name="game-source" checked />
+                  <span><strong>Pacotes do jogo</strong><small>Selecione o jogo base, a atualização 4.0.1 e as chaves. O launcher extrai os arquivos.</small></span>
+                </label>
+                <label class="game-source-option">
+                  <input type="radio" id="source-folder" name="game-source" />
+                  <span><strong>Pasta já extraída</strong><small>Use uma pasta do jogo extraída com a atualização 4.0.1 aplicada.</small></span>
+                </label>
+              </fieldset>
+              <div class="files" id="package-files">
+                <div class="file-tile" id="tile-base">
+                  <span class="ft-icon" aria-hidden="true">B</span>
+                  <span class="ft-text"><strong>Jogo base</strong><small>Arquivo .nsz ou .nsp da versão original</small></span>
+                  <input id="base_package" aria-label="Jogo base" spellcheck="false" placeholder="Caminho do arquivo" />
+                  <button type="button" class="ghost" data-browse="base_package" data-kind="package" aria-label="Escolher Jogo base" hidden>Escolher</button>
+                </div>
+                <div class="file-tile" id="tile-update">
+                  <span class="ft-icon" aria-hidden="true">U</span>
+                  <span class="ft-text"><strong>Atualização 4.0.1</strong><small>Arquivo .nsz ou .nsp da atualização</small></span>
+                  <input id="update_package" aria-label="Atualização 4.0.1" spellcheck="false" placeholder="Caminho do arquivo" />
+                  <button type="button" class="ghost" data-browse="update_package" data-kind="package" aria-label="Escolher Atualização 4.0.1" hidden>Escolher</button>
+                </div>
+              </div>
+              <div id="folder-mode" hidden>
+                <div class="path-field">
+                  <label>Pasta do jogo extraído<input id="game-folder" spellcheck="false" placeholder="C:\Jogos\MK8" aria-describedby="folder-help" /></label>
+                  <button type="button" class="ghost" data-browse="game-folder" data-kind="folder" aria-label="Escolher a pasta do jogo" hidden>Escolher</button>
+                </div>
+                <p id="folder-help" class="hint">Escolha a pasta que contém exefs, romfs e control.nacp. O arquivo control.nacp também pode estar dentro de control/.</p>
+                <ul id="folder-checks" class="folder-checks" aria-live="polite" hidden>
+                  <li><strong>Executável do jogo</strong><small id="architecture-state"></small></li>
+                  <li><strong>Recursos do jogo</strong><small id="romfs-state"></small></li>
+                  <li><strong>Versão do jogo extraído</strong><small id="folder-version-state"></small></li>
+                </ul>
+              </div>
+              <div class="files">
+                <div class="file-tile" id="tile-keys">
+                  <span class="ft-icon" aria-hidden="true">K</span>
+                  <span class="ft-text"><strong>prod.keys</strong><small id="keys-hint">Encontrado sozinho ao lado do jogo ou em %USERPROFILE%\.switch</small></span>
+                  <input id="prod_keys" aria-label="Arquivo prod.keys" spellcheck="false" placeholder="Automático" />
+                  <button type="button" class="ghost" data-browse="prod_keys" data-kind="keys" aria-label="Escolher prod.keys" hidden>Escolher</button>
+                </div>
+                <div class="file-tile" id="tile-dlc">
+                  <span class="ft-icon" aria-hidden="true">D</span>
+                  <span class="ft-text"><strong>DLC (opcional)</strong><small>Booster Course Pass v65536 · arquivo .nsp/.nsz</small></span>
+                  <input id="prepare-dlc-package" aria-label="DLC opcional" spellcheck="false" placeholder="Deixe vazio para preparar sem importar DLC" />
+                  <button type="button" class="ghost" data-browse="prepare-dlc-package" data-kind="dlc" aria-label="Escolher DLC" hidden>Escolher</button>
+                </div>
+              </div>
+              <p class="hint">A DLC selecionada será importada após a build, na mesma preparação. Se já instalou uma DLC, deixar o campo vazio mantém a configuração atual. Você também pode importar depois em Instalar → Conteúdo adicional.</p>
+            </div>
+          </article>
+
+          <!-- 3. Build -->
+          <article id="step-build" class="step card" data-state="pending">
+            <button type="button" class="step-head" aria-expanded="false">
+              <span class="step-num">3</span>
+              <span class="step-title"><strong>Build do jogo</strong><small id="build-summary">Traduz e compila o jogo para o seu PC.</small></span>
+              <span class="step-check" aria-hidden="true">✓</span>
+            </button>
+            <div class="step-body">
+              <div id="build-idle">
+                <p class="muted">A primeira build leva de 15 a 40 minutos, conforme o computador; as seguintes reaproveitam o que já foi feito. Dá para usar o PC normalmente enquanto isso.</p>
+                <p id="build-stale" class="stale" hidden></p>
+                <p id="gpu-requirement" class="stale" role="status" hidden></p>
+              </div>
+              <div id="build-live" class="live" hidden>
+                <div class="live-top">
+                  <span class="live-phase"><span id="build-phase">Iniciando</span><small id="build-sub">Preparando…</small></span>
+                  <b id="build-pct">0%</b>
+                </div>
+                <div class="bar big"><i id="build-bar"></i></div>
+                <div class="stats">
+                  <div><small>Tempo decorrido</small><b id="build-elapsed">00:00</b></div>
+                  <div><small>Tempo restante</small><b id="build-eta">calculando…</b></div>
+                  <div><small>Término previsto</small><b id="build-finish">—</b></div>
+                </div>
+                <div class="row">
+                  <button type="button" id="cancel" class="ghost" disabled>Cancelar build</button>
+                  <button type="button" class="link" data-log="build-log">Ver log</button>
+                </div>
+              </div>
+              <div id="build-done" class="done" hidden>
+                <span class="done-mark" aria-hidden="true">✓</span>
+                <div><strong>Jogo pronto para jogar</strong><small id="build-took"></small></div>
+              </div>
+              <div id="build-actions" class="cta">
+                <button type="button" id="build" class="primary big" disabled>Preparar jogo</button>
+                <button type="button" id="go-play" class="primary big" hidden>Jogar agora</button>
+              </div>
+              <p id="build-detail" class="hint" role="status"></p>
+              <pre id="build-log" class="log" aria-label="Log da preparação" hidden>Nenhuma preparação iniciada.</pre>
+            </div>
+          </article>
+          <p class="fine">O MK8-online nunca baixa nem distribui o jogo ou chaves. Tudo é feito com os arquivos do seu console, neste computador.</p>
+        </section>
+
+        <section id="miis" class="panel" hidden>
+          <div id="mii-play-prompt" hidden role="status">
+            <span>Crie seu Mii, personalize e salve para continuar jogando.</span>
+            <button type="button" class="ghost" id="mii-play-cancel">Cancelar</button>
+          </div>
+          <div class="mii-head-row">
+            <h1>Mii</h1>
+            <select id="mii-saved" aria-label="Seus Miis"></select>
+            <button id="mii-delete" type="button" class="ghost mii-delete" aria-label="Excluir Mii" title="Excluir Mii" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-10 4v6m4-6v6M8 7l1-3h6l1 3M6 7l1 13h10l1-13"/></svg>
+            </button>
+            <button id="mii-new" type="button">+ Novo Mii</button>
+            <button id="mii-import" type="button" class="ghost" disabled>Importar Mii do Switch (.charinfo)</button>
+            <input id="mii-import-file" type="file" accept=".charinfo" hidden />
+            <button id="mii-export" type="button" class="ghost" disabled>Exportar .charinfo</button>
+          </div>
+          <div id="mii-library" class="card mii-library" hidden>
+            <p>Baixe a biblioteca de peças para usar a prévia 3D.</p>
+            <p id="mii-library-status" role="status" aria-live="polite"></p>
+            <button id="mii-library-download" type="button" class="primary">Tentar download novamente</button>
+            <details><summary>Usar um arquivo local</summary><div class="row"><input id="mii-library-path" spellcheck="false" aria-label="Biblioteca de peças" placeholder="C:\…\AFLResHigh_2_3.dat" /><button id="mii-library-browse" type="button">Procurar</button><button id="mii-library-load" type="button">Usar</button></div></details>
+          </div>
+          <div class="mii-creator">
+            <div class="mii-stage card">
+              <canvas id="mii-stage" width="560" height="640" aria-label="Mii com corpo"></canvas>
+              <div class="mii-view row"><button type="button" data-view="body" aria-pressed="true">Corpo inteiro</button><button type="button" data-view="face" aria-pressed="false">Rosto</button><label class="mii-motion">Animação<select id="mii-motion" disabled><option value="auto">Automática</option><option value="Wait00_l">Parado</option><option value="Talk00_l">Conversando</option><option value="MessageHappy00_l">Feliz</option><option value="MessagePuzzled00_l">Pensativo</option><option value="LookAround00_o">Olhando ao longe</option><option value="Surprise01_o">Surpreso</option><option value="InFamilyClap00_o">Aplaudindo</option><option value="Dance03_l">Dançando</option><option value="Walk00_l">Andando</option><option value="Run00_l">Correndo</option><option value="Exercises00_o">Exercitando</option><option value="none">Pose de referência</option></select></label></div>
+              <label class="mii-name">Nome do Mii<input id="mii-name" maxlength="10" required /></label>
+              <button id="mii-save" type="button" class="primary">Salvar Mii</button>
+              <p id="mii-status" class="fine" role="status"></p>
+            </div>
+            <div class="mii-panel card">
+              <nav id="mii-tabs" class="mii-tabs" role="tablist" aria-label="Partes do Mii"></nav>
+              <div id="mii-options" class="mii-options" role="tabpanel"></div>
+            </div>
+          </div>
+          <dialog id="mii-delete-dialog" class="confirmation-dialog" aria-labelledby="mii-delete-warning">
+            <p id="mii-delete-warning"></p>
+            <form method="dialog" class="row">
+              <button type="submit" id="mii-delete-cancel" class="ghost" autofocus>Cancelar</button>
+              <button type="button" id="mii-delete-confirm" class="danger">Excluir Mii</button>
+            </form>
+          </dialog>
+        </section>
+
+        <section id="settings" class="panel" hidden>
+          <div class="panel-head">
+            <div><h1>Configurações</h1></div>
+            <button type="button" class="tab ghost" data-tab="fsr" aria-selected="false" hidden>FSR</button>
+          </div>
+          <p id="settings-hint" class="hint">As alterações valem ao iniciar o jogo. Feche o jogo para salvar.</p>
+          <form id="game-settings">
+            <fieldset id="settings-fields" disabled><div id="settings-groups"></div></fieldset>
+          </form>
+          <figure id="config-controller-preview" class="config-controller-preview" hidden>
+            <svg viewBox="0 0 440 270" aria-label="Esquema ilustrativo do controle" role="img">
+              <defs>
+                <linearGradient id="config-pad-shell" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3c4048"/><stop offset=".55" stop-color="#292c33"/><stop offset="1" stop-color="#1c1e24"/></linearGradient>
+                <linearGradient id="config-pad-rubber" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#22252b"/><stop offset="1" stop-color="#121418"/></linearGradient>
+                <radialGradient id="config-pad-stick" cx=".4" cy=".35"><stop stop-color="#444852"/><stop offset=".75" stop-color="#2a2d34"/><stop offset="1" stop-color="#181a1f"/></radialGradient>
+              </defs>
+              <ellipse cx="220" cy="250" rx="150" ry="10" fill="#000" opacity=".3"/>
+              <!-- Bumpers -->
+              <g fill="url(#config-pad-rubber)" stroke="#585d66" stroke-width="1.3">
+                <path d="M90 66 C94 42 114 34 152 38 L164 58 L90 66 Z"/>
+                <path d="M350 66 C346 42 326 34 288 38 L276 58 L350 66 Z"/>
+              </g>
+              <!-- Main ergonomic shell -->
+              <path d="M126 52 C92 52 72 72 62 108 L40 194 C33 224 44 242 64 242 C82 242 96 224 114 196 L132 168 C142 154 158 152 178 156 C206 162 234 162 262 156 C282 152 298 154 308 168 L326 196 C344 224 358 242 376 242 C396 242 407 224 400 194 L378 108 C368 72 348 52 314 52 C276 52 256 58 220 58 C184 58 164 52 126 52 Z" fill="url(#config-pad-shell)" stroke="#626770" stroke-width="1.5"/>
+              <g class="config-pad-shoulder"><text data-pad-shoulder="left" x="128" y="46">LB</text><text data-pad-shoulder="right" x="312" y="46">RB</text></g>
+              <!-- Subtle top seam -->
+              <path d="M96 80 Q130 66 220 68 Q310 66 344 80" fill="none" stroke="#858a94" stroke-opacity=".28" stroke-width="1.2"/>
+              <!-- PlayStation touchpad -->
+              <rect class="config-pad-touchpad" x="168" y="64" width="104" height="44" rx="8" fill="#1b1e24" stroke="#5a5f68" stroke-width="1.2" hidden/>
+              <!-- Asymmetric sticks + D-pad (Xbox / Switch) -->
+              <g class="config-pad-asym">
+                <circle cx="120" cy="108" r="28" fill="url(#config-pad-rubber)" stroke="#4f545d" stroke-width="1.2"/>
+                <circle cx="120" cy="107" r="20" fill="url(#config-pad-stick)" stroke="#6c717a" stroke-width="1"/>
+                <circle cx="268" cy="148" r="26" fill="url(#config-pad-rubber)" stroke="#4f545d" stroke-width="1.2"/>
+                <circle cx="268" cy="147" r="18" fill="url(#config-pad-stick)" stroke="#6c717a" stroke-width="1"/>
+                <circle cx="172" cy="148" r="25" fill="#1e2026" stroke="#454952"/>
+                <path d="M164 128 h16 v12 h12 v16 h-12 v12 h-16 v-12 h-12 v-16 h12 Z" fill="url(#config-pad-rubber)" stroke="#70757f" stroke-width="1" stroke-linejoin="round"/>
+              </g>
+              <!-- Symmetric sticks + D-pad (PlayStation) -->
+              <g class="config-pad-sym" hidden>
+                <circle cx="120" cy="108" r="25" fill="#1e2026" stroke="#454952"/>
+                <path d="M112 88 h16 v12 h12 v16 h-12 v12 h-16 v-12 h-12 v-16 h12 Z" fill="url(#config-pad-rubber)" stroke="#70757f" stroke-width="1" stroke-linejoin="round"/>
+                <circle cx="172" cy="148" r="26" fill="url(#config-pad-rubber)" stroke="#4f545d" stroke-width="1.2"/>
+                <circle cx="172" cy="147" r="18" fill="url(#config-pad-stick)" stroke="#6c717a" stroke-width="1"/>
+                <circle cx="268" cy="148" r="26" fill="url(#config-pad-rubber)" stroke="#4f545d" stroke-width="1.2"/>
+                <circle cx="268" cy="147" r="18" fill="url(#config-pad-stick)" stroke="#6c717a" stroke-width="1"/>
+              </g>
+              <!-- Center guide + menu buttons -->
+              <circle class="config-pad-guide" cx="220" cy="88" r="11" fill="#1d2026" stroke="#6c717a"/>
+              <circle class="config-pad-light" cx="220" cy="88" r="4"/>
+              <g fill="#22252b" stroke="#5d626b"><circle cx="186" cy="112" r="7"/><circle cx="254" cy="112" r="7"/></g>
+              <!-- Face buttons -->
+              <circle cx="322" cy="108" r="42" fill="#1e2026" stroke="#454952"/>
+              <circle data-pad="north" cx="322" cy="82" r="13"/><circle data-pad="east" cx="348" cy="108" r="13"/><circle data-pad="south" cx="322" cy="134" r="13"/><circle data-pad="west" cx="296" cy="108" r="13"/>
+              <text data-pad-text="north" x="322" y="82"></text><text data-pad-text="east" x="348" y="108"></text><text data-pad-text="south" x="322" y="134"></text><text data-pad-text="west" x="296" y="108"></text>
+            </svg>
+          </figure>
+          </section>
+        <!-- FSR -->
+        <section id="fsr" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h1>FSR</h1>
+              <p class="muted">Ampliação e geração de quadros da AMD. Os componentes são baixados e compilados neste computador; nada da AMD vem dentro do launcher.</p>
+            </div>
+            <span id="fsr-state" class="pill">Não instalado</span>
+          </div>
+          <p id="fsr-settings-error" class="hint error" role="alert" hidden></p>
+
+          <div class="grid2">
+            <article class="card">
+              <h2>Ampliação</h2>
+              <label class="fsr-choice"><span>Versão</span>
+                <select id="fsr-upscaling">
+                  <option value="off">Desativada (FSR 1 / bilinear)</option>
+                  <option value="3.1.6">FSR 3.1.6</option>
+                  <option value="4.1.2">FSR 4.1.2</option>
+                </select>
+              </label>
+              <p id="fsr-upscaling-hint" class="hint" role="status"></p>
+              <p id="fsr-fsr4-gate" class="hint" role="status" hidden></p>
+            </article>
+
+            <article class="card">
+              <h2>Geração de quadros</h2>
+              <label class="fsr-choice"><span>Modo</span>
+                <select id="fsr-fg">
+                  <option value="off">Desativada</option>
+                  <option value="fsr3">FSR 3</option>
+                  <option value="fsr4" disabled title="Indisponível nesta versão do launcher; no Windows exige AMD RDNA 4">FSR 4 MLFI — indisponível nesta versão</option>
+                </select>
+              </label>
+              <p id="fsr-fg-hint" class="hint">FSR 3 usa o provedor de frame generation compilado abaixo. FSR 4 MLFI fica visível, mas desativado nesta versão do launcher; no Windows ele também exige AMD RDNA 4.</p>
+              <p id="fsr-fg-state" class="hint" role="status"></p>
+            </article>
+          </div>
+
+          <article class="card" aria-labelledby="fsr-install-title">
+            <div class="fsr-state-row">
+              <h2 id="fsr-install-title">Componentes AMD FidelityFX</h2>
+              <span id="fsr-install-state" class="pill">Não instalado</span>
+            </div>
+            <p id="fsr-install-intro" class="hint">O launcher baixa somente o código-fonte oficial do SDK v2.4.0 (fonte fixada), confere tamanho e SHA-256 e compila os provedores localmente com tools/build_fg_provider.py, tools/build_upscaler_provider.py e tools/build_fsr4_provider.py. Nenhum binário ou SPIR-V da AMD é distribuído com o launcher.</p>
+            <div class="row">
+              <button type="button" id="fsr-license-load" class="primary" aria-controls="fsr-license-box" aria-expanded="false">Ler e aceitar os termos da AMD</button>
+            </div>
+            <section id="fsr-license-box" class="fsr-license" hidden aria-labelledby="fsr-license-title">
+              <h3 id="fsr-license-title">Licença do AMD FidelityFX SDK 2.4.0</h3>
+              <p id="fsr-license-source" class="hint">Texto oficial de <code>docs/license.md</code>, tag v2.4.0, conferido por tamanho e SHA-256.</p>
+              <pre id="fsr-license-text" tabindex="0" role="region" aria-labelledby="fsr-license-title" data-user-content></pre>
+              <div class="fsr-license-actions">
+                <label><input type="checkbox" id="fsr-license-accept" />Li e aceito os termos da licença da AMD</label>
+                <button type="button" id="fsr-license-save" class="primary" disabled>Aceitar termos</button>
+              </div>
+            </section>
+            <div id="fsr-progress" class="fsr-progress" hidden>
+              <div class="meter-row"><span id="fsr-progress-text">Preparando…</span><b id="fsr-progress-pct">0%</b></div>
+              <div class="bar"><i id="fsr-progress-bar"></i></div>
+            </div>
+            <div class="row">
+              <button type="button" id="fsr-install" class="primary" hidden disabled>Baixar e preparar</button>
+              <button type="button" id="fsr-cancel" class="ghost" hidden>Cancelar</button>
+              <button type="button" class="link" data-log="fsr-log">Ver log</button>
+            </div>
+            <p id="fsr-install-detail" class="hint fsr-install-note" role="status"></p>
+            <p id="fsr-versions" class="hint"></p>
+            <pre id="fsr-log" class="log" aria-label="Log da instalação FSR" hidden>Nenhuma instalação do FSR iniciada.</pre>
+          </article>
+          <details id="fsr-advanced" class="card">
+            <summary>Opções avançadas do FSR</summary>
+            <div class="fsr-path-row">
+              <label>Provedor FFX manual<input id="fsr-provider" spellcheck="false" placeholder="Opcional: biblioteca do seu provedor" /></label>
+              <button type="button" class="ghost" data-browse="fsr-provider" data-kind="fsr-library" aria-label="Escolher o provedor FFX">Escolher</button>
+            </div>
+            <div id="fsr-dxc-block" hidden>
+              <div class="fsr-path-row">
+                <label>Compilador DXC<input id="fsr-dxc" spellcheck="false" placeholder="Automático: MK8_DXC, pasta de ferramentas ou PATH" /></label>
+                <button type="button" class="ghost" data-browse="fsr-dxc" data-kind="dxc" aria-label="Escolher o compilador DXC">Escolher</button>
+              </div>
+              <p id="fsr-dxc-detail" class="hint"></p>
+              <p id="fsr-dxc-source" class="fine"></p>
+              <a class="fine" href="https://github.com/microsoft/DirectXShaderCompiler" target="_blank" rel="noopener noreferrer">github.com/microsoft/DirectXShaderCompiler</a>
+            </div>
+          </details>
+        </section>
+        <!-- Jogar -->
+        <section id="play" class="panel" hidden>
+          <h1>Jogar</h1>
+          <p id="play-gpu-requirement" class="stale" role="status" hidden></p>
+          <div id="play-top" class="play-top" data-art="loading">
+            <div class="play-art-loading" aria-hidden="true">•••</div>
+            <div id="play-banner" class="play-banner" aria-busy="true" aria-hidden="true">
+              <img id="play-banner-image" alt="Mario Kart 8 Deluxe" />
+            </div>
+            <div class="play-actions">
+              <div class="play-split">
+                <div class="play-launch">
+                  <button id="play-main" type="button" class="primary play-primary" disabled>Iniciar jogo</button>
+                  <button id="play-options" type="button" aria-label="Opções de início" aria-expanded="false" aria-controls="play-options-panel" disabled><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                </div>
+                <div id="play-options-panel" hidden>
+                  <button id="play-offline" type="button" disabled>Iniciar offline</button>
+                </div>
+              </div>
+              <button id="play-prepare" type="button" class="ghost" data-goto="install" hidden>Preparar jogo</button>
+              <div id="play-server" class="play-server" hidden>
+                <span id="play-server-name" role="status"></span>
+                <button id="play-server-change" type="button" class="ghost">Trocar servidor</button>
+              </div>
+              <p id="play-beta" class="hint play-beta" hidden><span class="service-badge">BETA</span> Iniciar jogo entra no online do Infinity, ainda em testes: pode ter bugs e quedas. Para jogar sem internet, use Iniciar offline na seta.</p>
+              <p id="play-server-error" class="field-error" role="alert" hidden></p>
+              <p id="game-state" class="hint" role="status" hidden></p>
+              <button id="review-crashed-mods" type="button" class="ghost" hidden>Revisar mods após a falha</button>
+              <p id="mii-preparation-state" class="hint" role="status" aria-live="polite" hidden></p>
+            </div>
+          </div>
+          <div class="play-shortcuts" role="group" aria-label="Opções do jogo">
+            <button type="button" id="play-saves" aria-expanded="false" aria-controls="play-saves-panel"><span>Saves</span><small>Veja e gerencie os dados salvos</small></button>
+            <button type="button" id="play-language" aria-expanded="false" aria-controls="play-language-panel"><span>Idioma</span><small>Altere o idioma do jogo</small></button>
+            <button type="button" id="play-content" aria-expanded="false" aria-controls="play-content-panel"><span>Conteúdo adicional</span><small>Gerencie DLC e mods</small></button>
+          </div>
+          <section id="play-saves-panel" aria-labelledby="play-saves" hidden>
+            <form id="save-import-form" class="card" aria-labelledby="save-import-title">
+              <h2 id="save-import-title">Importar save</h2>
+              <fieldset id="save-import-fields" disabled>
+                <div class="file-field">
+                  <label for="save-import-source">Pasta que contém userdata.dat</label>
+                  <div class="row">
+                    <input id="save-import-source" type="text" required spellcheck="false">
+                    <button type="button" class="ghost" data-browse="save-import-source" data-kind="folder" aria-label="Selecionar pasta do save" hidden>Escolher</button>
+                  </div>
+                </div>
+                <div class="row">
+                  <label for="save-import-target">Destino</label>
+                  <select id="save-import-target" required>
+                    <option value="">Escolha o destino</option>
+                    <option value="regular">Jogo normal</option>
+                    <option value="ctgp">CTGP Deluxe</option>
+                  </select>
+                  <button type="submit" class="primary">Importar save</button>
+                </div>
+              </fieldset>
+              <p id="save-import-backed-up" class="hint" role="status" hidden>Backup anterior em <code id="save-import-backup" class="storage-path" data-user-content></code></p>
+            </form>
+            <div class="row">
+              <button type="button" class="ghost" id="open-saves" hidden>Abrir saves ativos</button>
+              <button type="button" class="ghost" id="open-save-backups" hidden>Abrir backups de importação</button>
+            </div>
+          </section>
+          <section id="play-language-panel" aria-labelledby="play-language" hidden></section>
+          <section id="play-content-panel" aria-labelledby="play-content" hidden>
+            <nav class="flow-addon-tabs" aria-label="Conteúdo adicional">
+              <button type="button" data-play-addon="dlc" aria-controls="dlc-card" aria-pressed="true">Booster Course Pass</button>
+              <button type="button" data-play-addon="ctgp" aria-controls="ctgp-card" aria-pressed="false">CTGP Deluxe</button>
+              <button type="button" data-play-addon="mods" aria-controls="play-mods" aria-pressed="false">Mods RomFS</button>
+              <button type="button" data-play-addon="fonts" aria-controls="play-fonts" aria-pressed="false">Fontes do jogo</button>
+            </nav>
+            <article id="dlc-card" class="card dlc-card" aria-labelledby="dlc-title">
+              <label class="addon-header">
+                <span id="dlc-title">Ativar Booster Course Pass</span>
+                <input type="checkbox" id="dlc-enabled" class="addon-switch" role="switch" aria-describedby="dlc-hint" disabled>
+              </label>
+              <div id="dlc-files" class="files">
+                <div class="file-tile" id="tile-dlc-package">
+                  <span class="ft-icon" aria-hidden="true">D</span>
+                  <span class="ft-text"><strong>NSP/NSZ do DLC</strong><small>Arquivo .nsp/.nsz do Booster Course Pass</small></span>
+                  <input id="dlc-package" aria-label="NSP/NSZ do DLC" spellcheck="false" placeholder="Caminho do arquivo" />
+                  <button type="button" class="ghost" data-browse="dlc-package" data-kind="dlc" aria-label="Escolher NSP/NSZ do DLC" hidden>Escolher</button>
+                </div>
+                <div class="file-tile" id="tile-dlc-keys">
+                  <span class="ft-icon" aria-hidden="true">K</span>
+                  <span class="ft-text"><strong>prod.keys</strong><small id="dlc-keys-hint">Chaves do seu console para importar o DLC</small></span>
+                  <input id="dlc-keys" aria-label="Chaves para importar DLC" spellcheck="false" placeholder="Automático" />
+                  <button type="button" class="ghost" data-browse="dlc-keys" data-kind="keys" aria-label="Escolher chaves para DLC" hidden>Escolher</button>
+                </div>
+              </div>
+              <div class="row">
+                <button type="button" id="dlc-import" class="ghost" disabled>Importar DLC NSP/NSZ…</button>
+                <button type="button" id="dlc-change" class="ghost" aria-controls="dlc-files" aria-expanded="false" hidden>Reinstalar ou selecionar outro NSP/NSZ</button>
+                <button type="button" class="ghost" data-log="dlc-log">Ver log</button>
+              </div>
+              <p id="dlc-hint" class="hint">Prepare o jogo antes de importar DLC.</p>
+              <p id="dlc-detail" class="hint" role="status"></p>
+              <pre id="dlc-log" class="log" aria-label="Log do DLC" hidden></pre>
+            </article>
+            <article id="ctgp-card" class="card settings-dlc" aria-labelledby="ctgp-title" hidden>
+              <label class="addon-header">
+                <span id="ctgp-title">CTGP Deluxe</span>
+                <input type="checkbox" id="ctgp-enabled" class="addon-switch" role="switch" aria-describedby="ctgp-hint" disabled>
+              </label>
+              <p id="ctgp-hint" class="hint">Importe a pasta extraída do ZIP oficial do CTGP Deluxe.</p>
+              <div id="ctgp-files" class="files">
+                <div class="file-tile" id="tile-ctgp-source">
+                  <span class="ft-icon" aria-hidden="true">C</span>
+                  <span class="ft-text"><strong>Pasta do CTGP Deluxe</strong><small>A pasta extraída do ZIP, com atmosphere/</small></span>
+                  <input id="ctgp-source" aria-label="Pasta do CTGP Deluxe" spellcheck="false" placeholder="Caminho da pasta" />
+                  <button type="button" class="ghost" data-browse="ctgp-source" data-kind="ctgp" aria-label="Escolher a pasta do CTGP Deluxe" hidden>Escolher</button>
+                </div>
+              </div>
+              <label class="ctgp-layout">Onde colocar as pistas do CTGP
+                <select id="ctgp-layout">
+                  <option value="added">Em 16 copas novas, sem tirar nenhuma pista (terceira e quarta páginas)</option>
+                  <option value="base">No lugar das copas do jogo base (48 pistas; +16 com o DLC)</option>
+                  <option value="dlc">No lugar das copas do DLC (48 pistas; o jogo base fica original)</option>
+                  <option value="dlc-late">No lugar das copas do DLC, copas 5–16 do CTGP (o jogo base fica original)</option>
+                </select>
+              </label>
+              <div class="row">
+                <button type="button" id="ctgp-import" class="ghost" disabled>Importar CTGP…</button>
+                <button type="button" class="ghost" data-log="ctgp-log">Ver log</button>
+              </div>
+              <p id="ctgp-detail" class="hint" role="status"></p>
+              <pre id="ctgp-log" class="log" aria-label="Log do CTGP" hidden></pre>
+              <details class="fine">
+                <summary>Detalhes do CTGP</summary>
+                <p class="fine">Em copas novas: as 64 pistas do CTGP ficam em 16 copas próprias, nas páginas depois das do jogo (L/R na tela de copas), com nomes, imagens, músicas e ícones delas; nenhuma pista original sai do lugar. Os recordes de cada pista do CTGP ficam nos saves próprios do CTGP, junto com os da pista original da mesma vaga.</p>
+                <p class="fine">No lugar das copas do jogo base: 48 pistas nas 12 copas do jogo e, com o Booster Course Pass ativado, mais 16 nas 4 primeiras copas do DLC. No lugar das copas do DLC: 48 pistas nas 12 copas do Booster Course Pass e o jogo base continua original (requer o DLC importado e ativado). Trocar a disposição importa o pacote de novo, em segundos. Com o CTGP ativado o jogo usa saves próprios, criados como cópia dos seus. Nas salas da Steam, todos precisam do mesmo pacote: o mesmo CTGP ativado ou todos sem ele.</p>
+                <p class="fine">Baixe o CTGP Deluxe em <a href="https://www.ctgpdx.com/download" target="_blank" rel="noopener">ctgpdx.com</a>, para uso pessoal. O MK8-online não distribui o pacote: ele é lido da sua cópia e fica só neste computador.</p>
+              </details>
+            </article>
+
+            <article id="play-fonts" class="card" aria-labelledby="font-mode-label" hidden>
+              <fieldset id="font-fields" disabled>
+                <label class="addon-header"><span id="font-mode-label">Usar fontes importadas</span><input id="font-mode" type="checkbox" role="switch" disabled></label>
+                <label for="font-folder">Pasta das fontes</label>
+                <div class="font-folder-row"><input id="font-folder" spellcheck="false" /><button type="button" class="ghost" data-browse="font-folder" data-kind="folder" aria-label="Escolher pasta das fontes" hidden>Escolher</button></div>
+                <button id="font-import" type="button" class="ghost">Importar pasta de fontes</button>
+              </fieldset>
+            </article>
+            <article id="play-mods" class="card" aria-label="Mods RomFS" hidden>
+              <fieldset id="romfs-mods-list" aria-label="Mods RomFS" disabled>
+                <div class="row">
+                  <button type="button" class="ghost" id="install-mod">Instalar de um ZIP</button>
+                  <button type="button" class="ghost" id="open-mods" hidden>Abrir pasta de mods</button>
+                  <button type="button" class="ghost" id="refresh-mods">Atualizar lista</button>
+                </div>
+                <div id="mods-recovery" hidden>
+                  <p class="hint">Os mods sinalizados estavam ativos durante a falha. Desative-os e reative um de cada vez para testar.</p>
+                  <button id="recover-mods" type="button" class="ghost">Desativar mods sinalizados</button>
+                </div>
+                <div id="romfs-mods-table" hidden>
+                  <p id="romfs-mods-order" class="hint">Os mods mais abaixo na lista têm prioridade quando substituem o mesmo arquivo.</p>
+                  <div class="mods-table-scroll">
+                    <table aria-label="Mods RomFS" aria-describedby="romfs-mods-order">
+                      <thead><tr><th scope="col">Ordem</th><th scope="col">Mod</th><th scope="col">Ativo</th><th scope="col">Ações</th></tr></thead>
+                      <tbody id="romfs-mods-rows"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </fieldset>
+              <p id="romfs-mods-empty" class="hint" hidden>Nenhum mod RomFS encontrado.</p>
+              <p id="romfs-mod-import-status" class="hint" role="status" hidden></p>
+            </article>
+          </section>
+        </section>
+
+        <!-- Online -->
+        <section id="session" class="panel" hidden>
+          <h1>Online</h1>
+          <div class="play-shortcuts online-services" role="group" aria-label="Serviços online">
+            <button id="online-infinity" type="button" aria-pressed="false" aria-controls="online-infinity-panel"><img src="/service-icons/infinity.png" alt="" width="24" height="24"><span>Infinity</span><span class="service-badge">BETA</span></button>
+            <button id="online-rustendo" type="button" disabled aria-describedby="rustendo-soon"><img src="/service-icons/rustendo.png" alt="" width="24" height="24"><span>Rustendo</span><span class="service-badge service-soon">EM BREVE</span></button>
+            <button id="online-steam" type="button" aria-pressed="true" aria-controls="online-steam-panel"><img src="/service-icons/steam.svg" alt="" width="24" height="24"><span>Steam</span></button>
+          </div>
+          <p id="rustendo-soon" class="hint">O Rustendo chega em breve. Por enquanto, jogue online pelo Infinity ou pelas salas da Steam.</p>
+          <section id="online-infinity-panel" class="online-panel" aria-labelledby="online-infinity" hidden>
+            <div class="online-block">
+              <p class="beta-note" role="note"><strong>BETA</strong> O online pelo Infinity ainda está em testes. Espere bugs, quedas e partidas que não terminam. Se algo falhar, inicie offline pela seta ao lado de Iniciar jogo e relate o problema.</p>
+              <h2>Conta Infinity</h2>
+              <p id="infinity-profile" role="status"></p>
+              <p id="infinity-error" class="field-error" role="alert" hidden></p>
+              <form id="infinity-name-form" hidden>
+                <label for="infinity-name">Escolha seu gamertag</label>
+                <div class="row">
+                  <input id="infinity-name" type="text" minlength="3" maxlength="16" pattern="[A-Za-z0-9_\-]+" autocomplete="off" spellcheck="false" required>
+                  <button id="infinity-create" type="submit" class="primary">Criar conta</button>
+                </div>
+                <p class="hint">Use de 3 a 16 letras, números, - ou _.</p>
+              </form>
+              <div class="row" id="infinity-account-actions">
+                <button id="infinity-login" type="button" class="primary">Entrar com o Discord</button>
+                <button id="infinity-reopen" type="button" hidden>Abrir o navegador de novo</button>
+                <a id="infinity-page" target="_blank" rel="noopener noreferrer" hidden>Abrir a página de login</a>
+                <button id="infinity-cancel" type="button" class="ghost" hidden>Cancelar login</button>
+                <button id="infinity-logout" type="button" hidden>Sair do Infinity</button>
+              </div>
+              <p class="hint">O login cria sua conta e coloca você no servidor do Infinity no Discord. Para jogar, aceite as regras e continue no servidor. Sua conta do Discord precisa ter pelo menos 7 dias.</p>
+              <p class="hint" id="infinity-links"><a href="https://discord.gg/ZQqmRuD4MJ" target="_blank" rel="noopener noreferrer">Discord do Infinity</a> · <a href="https://id.anarqz.dev/privacy" target="_blank" rel="noopener noreferrer">Política de privacidade</a></p>
+            </div>
+            <div class="online-block">
+              <h2>Servidores</h2>
+              <p id="infinity-count" class="hint" role="status"></p>
+              <p id="infinity-play" role="status"></p>
+              <p id="infinity-play-error" class="field-error" role="alert" hidden></p>
+              <section id="infinity-official" aria-labelledby="infinity-official-title" hidden>
+                <h3 id="infinity-official-title">Servidores oficiais</h3>
+                <p id="infinity-official-none" class="hint">Nenhum servidor oficial no ar agora.</p>
+                <ul id="infinity-official-servers" class="mp-list infinity-servers"></ul>
+              </section>
+              <details id="infinity-community" hidden>
+                <summary id="infinity-community-title">Servidores da comunidade</summary>
+                <ul id="infinity-community-servers" class="mp-list infinity-servers"></ul>
+              </details>
+            </div>
+          </section>
+          <section id="online-steam-panel" class="online-panel" aria-labelledby="online-steam">
+            <div class="online-block">
+              <p id="steam-state" role="status">Verificando a Steam…</p>
+              <p id="steam-detail" class="hint" hidden></p>
+            </div>
+            <div class="online-block">
+              <h2>Convites e salas de amigos</h2>
+              <ul id="steam-invites" class="mp-list"></ul>
+              <ul id="steam-rooms" class="mp-list"></ul>
+              <p id="steam-empty" class="hint" hidden>Nenhum convite nem sala de amigo aberta agora.</p>
+            </div>
+            <div class="online-block">
+              <h2>Sua sala</h2>
+              <div class="row">
+                <button id="steam-host" type="button">Criar sala</button>
+                <button id="steam-host-manual" type="button">Criar sala manual</button>
+              </div>
+              <div id="steam-room" hidden>
+                <p id="peers" role="status"></p>
+                <div class="row">
+                  <button id="play-online" type="button" disabled>Jogar na sala</button>
+                  <button id="steam-overlay" type="button">Convidar pela Steam</button>
+                  <button id="leave" type="button">Encerrar sala</button>
+                </div>
+              </div>
+              <details id="steam-invite-friends">
+                <summary>Amigos da Steam</summary>
+                <div class="row mp-friends-head"><input id="friend-filter" aria-label="Procurar amigo" placeholder="Procurar amigo" /></div>
+                <ul id="steam-friends" class="mp-list mp-friends"></ul>
+              </details>
+              <details id="steam-options">
+                <summary>Opções da Steam</summary>
+                <label>Ao entrar na sala de um amigo
+                  <select id="steam-navigation">
+                    <option value="automatic">Entrar automaticamente no jogo</option>
+                    <option value="manual">Navegar manualmente no jogo</option>
+                  </select>
+                </label>
+                <p id="steam-direct-upgrade" class="hint" hidden>Atualize o jogo preparado para abrir a lista LAN diretamente. Até lá, navegue até LAN Play no jogo.</p>
+                <p id="steam-dlc-hint" class="hint">Para jogar juntos, todos devem usar a mesma DLC ativada ou jogar com ela desativada. Altere isso em Configurações antes de criar ou entrar na sala.</p>
+              </details>
+            </div>
+          </section>
+        </section>
+
+        <!-- Suporte -->
+        <section id="support" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h1>Suporte</h1>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <h2>Atualizações</h2>
+              <p id="update-state" class="muted">Versão instalada: —</p>
+              <div class="row">
+                <button id="update-check" class="ghost">Verificar atualizações</button>
+                <button id="update-install" class="primary" disabled>Atualizar agora</button>
+                <button id="update-portable" class="primary" hidden disabled>Baixar ZIP portátil</button>
+              </div>
+              <p id="update-help" class="fine">As atualizações vêm dos Releases do projeto e passam por verificação SHA-256. Seus arquivos, builds e saves ficam.</p>
+              <div id="portable-update-help" hidden>
+                <p class="fine">Depois de baixar, feche o jogo e o launcher. Extraia só o Launcher.exe do ZIP e substitua o executável na pasta portátil. Mantenha portable.txt e a pasta portable.</p>
+                <p id="portable-update-saved" hidden><code class="storage-path" id="portable-update-path" data-user-content></code></p>
+                <button id="open-updates" class="ghost" hidden>Abrir pasta de atualizações</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Relatório de problemas</h2>
+              <p class="muted">Junta os logs do jogo, da preparação e das ferramentas num .zip. Caminhos pessoais são ocultados; saves e chaves não entram.</p>
+              <div class="row">
+                <button id="report" class="primary">Gerar relatório</button>
+                <button id="open-reports" class="ghost" hidden>Abrir pasta</button>
+              </div>
+              <p id="report-path" class="hint"></p>
+            </div>
+          </div>
+          <div class="card statusbar">
+            <h2>Pasta de dados</h2>
+            <button id="open-data" class="ghost" hidden>Abrir pasta de dados</button>
+          </div>
+          <details class="drawer">
+            <summary>Log do jogo</summary>
+            <pre id="game-log" aria-label="Log do jogo">Nenhum teste iniciado.</pre>
+          </details>
+          <div id="portable-storage" class="card" hidden>
+            <h2>Modo portátil</h2>
+            <p><code id="portable-dir" class="storage-path" data-user-content></code></p>
+            <p class="muted">Para mover, feche o jogo e o launcher. Mova esta pasta inteira, incluindo Launcher.exe, portable.txt e a pasta portable. O launcher ajusta os caminhos internos na próxima abertura.</p>
+            <p class="fine">Arquivos de origem selecionados fora da pasta portable continuam no local original.</p>
+            <p id="portable-external-data" class="hint" hidden>A pasta de dados fica fora da pasta portable. Ela inclui seus saves e não acompanha a mudança.</p>
+            <button id="open-portable" class="ghost" hidden>Abrir pasta portátil</button>
+          </div>
+          <aside id="support-credits" class="card" aria-labelledby="support-credits-title">
+            <h2 id="support-credits-title">Créditos</h2>
+            <p><span>Criado por</span><a href="https://github.com/Vnnc1" target="_blank" rel="noopener noreferrer">Vnnc1</a></p>
+            <p><span>Desenvolvimento</span><a href="https://github.com/Vnnc1" target="_blank" rel="noopener noreferrer">Vnnc1</a><a href="https://github.com/PlugNChug" target="_blank" rel="noopener noreferrer">PlugNChug</a></p>
+            <p><span>Contribuições</span><a href="https://github.com/tbarnavon" target="_blank" rel="noopener noreferrer">tbarnavon</a><a href="https://github.com/yurimg31" target="_blank" rel="noopener noreferrer">yurimg31</a><a href="https://github.com/SoyArtemis" target="_blank" rel="noopener noreferrer">SoyArtemis</a><a href="https://github.com/lorenzo-zurini" target="_blank" rel="noopener noreferrer">lorenzo-zurini</a><a href="https://github.com/mitch030504" target="_blank" rel="noopener noreferrer">mitch030504</a><a href="https://github.com/Gohanlevi7" target="_blank" rel="noopener noreferrer">Gohanlevi7</a></p>
+          </aside>
+          <footer>MK8 online é um projeto da comunidade, sem vínculo com a Nintendo.</footer>
+        </section>
+      </main>
+      <div id="main-scrollbar" aria-hidden="true" hidden><div id="main-scroll-thumb"></div></div>
+      <div id="settings-actions" class="row settings-actions" hidden>
+        <button type="submit" form="game-settings" id="settings-save" class="primary" disabled>Salvar configurações</button>
+        <span id="settings-pending" class="hint" role="status"></span>
+      </div>
+    </div>
+
+  <script src="/vendor/ffl/ffl-emscripten.cjs"></script>
+<script type="module" src="/mii-composer.js"></script>
+</body>
+</html>

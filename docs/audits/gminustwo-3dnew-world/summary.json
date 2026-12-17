@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/gminustwo/3dnew-world.git",
+  "commit_sha": "75ee1e0d9c45c911234dfc501f85c9e1bc7c8738",
+  "tree_sha256": "85f3cbe84ac772173f3d46bd0c305bb7dc89f89035f873492d41b6decb929fae",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 4,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 3,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 5,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "findings",
+      "version": "0.72.0",
+      "finding_count": 2,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/gminustwo-3dnew-world/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/icon/icon.icns",
+      "line": 1538,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "'\\ufffd\\ufffdK6z\\ufffde\\x11\\ufffdS\\ufffd\\ufffd\\ufffdc\\ufffdjt 3\\ufffd\\ufffd\\ufffd]]Q\\ufffd\\ufffd3N\\ufffdR\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd5\\ufffd\\ufffd\\ufffd\\ufffdu/\\x03:B\\x00\\x00m0\\ufffd\\ufffd\\ufffd\\u200f\\ufffdy\\ufffd{\\ufffd\\ufffdP\\ufffd\\ufffd\\ufffd\\ufffd@_\\ufffd3\\ufffd\\ufffd\\ufffd\\u03c7\\\\\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/icon/icon_1024.png",
+      "line": 194,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "'\\ufffd\\ufffdK6z\\ufffde\\x11\\ufffdS\\ufffd\\ufffd\\ufffdc\\ufffdjt 3\\ufffd\\ufffd\\ufffd]]Q\\ufffd\\ufffd3N\\ufffdR\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd5\\ufffd\\ufffd\\ufffd\\ufffdu/\\x03:B\\x00\\x00m0\\ufffd\\ufffd\\ufffd\\u200f\\ufffdy\\ufffd{\\ufffd\\ufffdP\\ufffd\\ufffd\\ufffd\\ufffd@_\\ufffd3\\ufffd\\ufffd\\ufffd\\u03c7\\\\\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "runtime/hle/pl.c",
+      "line": 152,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "FILE *p = popen(\"env -u LD_LIBRARY_PATH -u LD_PRELOAD fc-match -s -f '%{file}\\\\n' \"\n                        \"'sans-serif:fontformat=TrueType' 2>/dev/null\", \"r\");"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/nvn/vulkan/exec.c",
+      "line": 1756,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/gminustwo-3dnew-world/staging/runtime/nvn/vulkan/exec.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "runtime/sysinfo.c",
+      "line": 269,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "LOG(\"[system] %s%s%s, CPU %s, %d threads%s, RAM %.1f GB (%.1f GB free)\\n\", os, *dev ? \", \" : \"\", dev, *cpu ? cpu : \"?\","
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "third_party/imgui/docs/CHANGELOG.txt",
+      "line": 1645,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/gminustwo-3dnew-world/staging/third_party/imgui/docs/CHANGELOG.txt.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "third_party/imgui/imgui.cpp",
+      "line": 4162,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/gminustwo-3dnew-world/staging/third_party/imgui/imgui.cpp.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "third_party/zstd/common/xxhash.h",
+      "line": 4913,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/gminustwo-3dnew-world/staging/third_party/zstd/common/xxhash.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "third_party/zstd/common/xxhash.h",
+      "line": 4962,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/gminustwo-3dnew-world/staging/third_party/zstd/common/xxhash.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "DS-0002",
+      "severity": "error",
+      "file": "tools/linux/Containerfile",
+      "line": 1,
+      "message": "Artifact: tools/linux/Containerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "DS-0026",
+      "severity": "note",
+      "file": "tools/linux/Containerfile",
+      "line": 1,
+      "message": "Artifact: tools/linux/Containerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

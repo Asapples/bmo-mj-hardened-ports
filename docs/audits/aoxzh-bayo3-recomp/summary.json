@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/aoxzh/bayo3-recomp.git",
+  "commit_sha": "ae66f1fdb7518d0eeac6bb830867185266991724",
+  "tree_sha256": "e6012dd4b213b924c23d3d0ae411a196f5ba0f722cb81602a0cc3c4594fe13c2",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 5,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 3,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "passed",
+      "version": "8.30.1",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/aoxzh-bayo3-recomp/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 232,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" -c \"import PIL\" RESULT_VARIABLE NX_TEST_PILLOW_STATUS OUTPUT_QUIET ERROR_QUIET)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "cmake/NXSanitizers.cmake",
+      "line": 66,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${compiler}\" --print-runtime-dir RESULT_VARIABLE _nx_rt_result OUTPUT_VARIABLE _nx_rt_out ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "cmake/NXSanitizers.cmake",
+      "line": 107,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${CMAKE_CXX_COMPILER}\" ${ARGN} \"${_nx_dir}/probe.cpp\" -o \"${_nx_dir}/probe\" RESULT_VARIABLE _nx_result OUTPUT_VARIABLE _nx_out ERROR_VARIABLE _nx_err)"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/images/android-touch-controls.jpg",
+      "line": 1123,
+      "message": "Trojan Source BiDi control character(s) detected: U+202A LEFT-TO-RIGHT EMBEDDING.",
+      "snippet": "'6=%\\ufffd\\ufffdN\\ufffd6\\x1b\\ufffdy\\x19\\ufffd@\\ufffd\\ufffd\\x01\\ufffda\\u07bc\\x07\\ufffd\\'\\ufffd\\x07\\ufffd[\\ufffd\\ufffd\\ufffdm\\ufffdd\\ufffd\\ufffd\\ufffdb7\\x163\\ufffd\\x06\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd8\\ufffdu\\x04\\x1aN}\\ufffd\\ufffdr^\"\\ufffd\\ufffd\\u05c7/m\\u202a<ew1\\u7a2f8\\ufffd\\ufffdZ\\ufffdu/\\ufffd\\x03\\ufffd\\ufffd\\x00\\ufffd\\ufffdk\\ufffd=k\\x19\\ufffd\\ufffdM\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffdw\\ufffd2\\ufffd\\ufffd\\x16?w\\ufffd\\x1b\\ufffd\\ufffdQ`=\\'\\ufffd\\ufffd\\x1fh\\ufffd\\u0449\\x1b\\ufffd\\ufffdX\\ufffd\\ufffd\\ufffd\\ufffdz~L\\ufffd?\\ufffdU\\ufffd\\ufffd^\\ufffd\\u066f%\\ufffdP\\x04\\ufffd\\x03\\ufffdR2\\x0f\\ufffd\\ufffd_\\ufffd\\ufffd\\x7f\\ufffd\\ufffd\\ufffd6<m\\ufffdO\\ufffdd\\x1f\\u044d;\\ufffd\\x04\\x03\\ufffd\\ufffd\\x13\\u34ae\\ufffd\\ufffd\\x0f\\ufffd\\ufffd6\\ufffd\\ufffd\\x7f\\x03<4\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffdWq\\ufffd\\x14'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/images/chapter8-gameplay.png",
+      "line": 3151,
+      "message": "Trojan Source BiDi control character(s) detected: U+2069 POP DIRECTIONAL ISOLATE.",
+      "snippet": "'\\ufffd*\\ufffdJ\\ufffdh\\ufffd\\ufffd|\\ufffd?\\x1bU\\ufffd:\\x17I\\ufffd\\x10\\ufffd\\x17\\ufffd_\\x05Y\\x16P\\ufffd^Ft\\ufffd\\u2069\\ufffd\\ufffd\\ufffd\\ufffdK+\\ufffd\\ufffd/\\x0f\\ufffd\\ufffd\\x10)\\ufffd\\u04d8\\ufffd\\x00\\ufffd\\ufffd\\ufffdY\\ufffd_n\\ufffd\\ufffd\\ufffd\\ufffd\\u013b\\ufffd\\ufffd\\x05\\\\r{\\ufffd\\ufffd\\ufffd\\ufffd\\x00P}/\\ufffdZ\\ufffd\\ufffd\\ufffd3D\\ufffd\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/images/opening-render.png",
+      "line": 6611,
+      "message": "Trojan Source BiDi control character(s) detected: U+202C POP DIRECTIONAL FORMATTING.",
+      "snippet": "'gl/{\\ufffd\\ufffd\\ufffd\\x02\\ufffd\\u202c2\\ufffd\\ufffd\\ufffdw\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "runtime/src/movie.cpp",
+      "line": 392,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "FILE* p = popen(cmd, \"r\");"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "msbuild-exec-task",
+      "severity": "error",
+      "file": "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj",
+      "line": 46,
+      "message": "MSBuild <Exec> task runs an arbitrary command during evaluation/build.",
+      "snippet": "<Exec Command=\"\"$(PatchPython)\" \"$(MSBuildThisFileDirectory)../../apply_patch.py\" --quiet --forward -o \"$(PatchedDir)%(ShaderPatch.File)\" \"$(ShaderSrc)%(ShaderPatch.File)\" \"%(ShaderPatch.FullPath)\"\" />"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "msbuild-exec-task",
+      "severity": "error",
+      "file": "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj",
+      "line": 46,
+      "message": "MSBuild <Exec> task runs an arbitrary command during evaluation/build.",
+      "snippet": "<Exec Command=\"patch --quiet --forward -o \"$(PatchedDir)%(ShaderPatch.File)\" \"$(ShaderSrc)%(ShaderPatch.File)\" \"%(ShaderPatch.FullPath)\"\" />"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

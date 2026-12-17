@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/u2-bot/uDPRE.git",
+  "commit_sha": "debfeb601b0795d1bfab50b7074f1fcfdc4051c2",
+  "tree_sha256": "8f30266e2162a8e6383d3e312c0e7324f7279870cb275d285aa88d8c532ee81c",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 2,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "passed",
+      "version": "8.30.1",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "passed",
+      "version": "1.172.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "findings",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/u2-bot-udpre/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+      "severity": "error",
+      "file": "converter/udpre/lan.py",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_obfuscated_powershell_or_download_exec' matched converter/udpre/lan.py.",
+      "snippet": "security_gate_obfuscated_powershell_or_download_exec"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-encoded-command",
+      "severity": "error",
+      "file": "converter/udpre/lan.py",
+      "line": 450,
+      "message": "Detected PowerShell encoded command invocation.",
+      "snippet": "\"'-NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand \" + encoded + \"'; \""
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-encoded-command",
+      "severity": "error",
+      "file": "converter/udpre/lan.py",
+      "line": 472,
+      "message": "Detected PowerShell encoded command invocation.",
+      "snippet": "out = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand',"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

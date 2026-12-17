@@ -1,0 +1,12 @@
+[package]
+name = "mk8-installer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+crc32fast = "1"
+mk8-manifest = { path = "../manifest" }
+serde.workspace = true
+serde_json.workspace = true
+rand.workspace = true
+sha2.workspace = true

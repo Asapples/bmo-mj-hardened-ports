@@ -1,0 +1,9 @@
+{
+  "version": "1.25.0",
+  "matches": [
+    {
+      "rule": "security_gate_obfuscated_powershell_or_download_exec",
+      "file": "/private/tmp/sg-audit-runs/u2-bot-udpre/staging/converter/udpre/lan.py"
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/u2-bot/uDPRE.git",
+  "commit_sha": "debfeb601b0795d1bfab50b7074f1fcfdc4051c2",
+  "tree_sha256": "8f30266e2162a8e6383d3e312c0e7324f7279870cb275d285aa88d8c532ee81c",
+  "commit_metadata": {
+    "sha": "debfeb601b0795d1bfab50b7074f1fcfdc4051c2",
+    "author_name": "u2-bot",
+    "author_email": "346226018+u2-bot@users.noreply.github.com",
+    "author_date": "2026-11-14T20:09:09+07:00",
+    "subject": "0.5.15: the Snowpoint ship sails after the Hall of Fame"
+  },
+  "submodules": [],
+  "git_ls_files": [
+    "100644 6313b56c57848efce05faa7aa7e901ccfc2886ea 0\t.gitattributes",
+    "100644 1dcfb88013371c8c30345fb9858d913efff46021 0\t.gitignore",
+    "100644 497d6360bc05106b967bf3e9baafe52879ef5fac 0\tLICENSE",
+    "100644 c2aadd0beef281d78fbef5222d1b56ae5549fdb0 0\tREADME.md",
+    "100644 dcdfa107e10068c7fbf0f7f9b9b0ec806c5ec789 0\tTHIRD-PARTY-NOTICES.md",
+    "100644 b2a409d1b65dfec2316b0dc06694e9432678e54c 0\tconverter/requirements.txt",
+    "100644 ed2f5737672e09534ea683f7e4253195483b7c7f 0\tconverter/uDPRE.py",
+    "100644 09e994d3fa476d0b2e40f1a7f91b7f6b7037ee99 0\tconverter/udpre/__init__.py",
+    "100644 7372d2905a53856b06e019829fa87ea35ce31d85 0\tconverter/udpre/__main__.py",
+    "100644 3f4498a9b475ca82c3d70dd60518f6d33a47e6fd 0\tconverter/udpre/advice.py",
+    "100644 d91886e6b9363eb610ca550c64a4103aaf46f860 0\tconverter/udpre/bundle.py",
+    "100644 9920a962de30708790f9e2c5d474b32f19952bf4 0\tconverter/udpre/ed25519.py",
+    "100644 4328f5d3c6ab490a17e2e0cc6d43bb28479e653c 0\tconverter/udpre/edit/__init__.py",
+    "100644 79940724b08fb8f5e170fbcf963f591382303edf 0\tconverter/udpre/edit/analyzer.py",
+    "100644 6cbddaf343ea6b00cb3e6d1ff553fb122e45cf43 0\tconverter/udpre/edit/assets.py",
+    "100644 3bde8c13372f022c5c1f230582720ce08723ba3d 0\tconverter/udpre/edit/build.py",
+    "100644 e44c9b6aaf12f64ab5e464b2252e433999682a87 0\tconverter/udpre/edit/distributions.py",
+    "100644 001ac6f8ebd98001b7a290cba03b26559a5e4ed3 0\tconverter/udpre/edit/enums.py",
+    "100644 ccd60110baea86b3cad647675e232b35e3a25c7e 0\tconverter/udpre/edit/export.py",
+    "100644 3319ca8d05fcac7e8dcd0e461b6865046962d0c1 0\tconverter/udpre/edit/formats/__init__.py",
+    "100644 3a9af139c1eb862ba550ea6073a85e1071a65720 0\tconverter/udpre/edit/formats/il2cppmeta.py",
+    "100644 429ccc716c601e2457fc7fff212550b7a11e05af 0\tconverter/udpre/edit/formats/nrbf.py",
+    "100644 ada103e393f6bb6ca407c5c0900402e09a9ba0a5 0\tconverter/udpre/edit/formats/wwise.py",
+    "100644 ff4de8f3548f7190e46e2fee60d7491a7a472e1e 0\tconverter/udpre/edit/game.py",
+    "100644 ae2dbbadd91616d3c7f531c9d5cb5f702a9f478b 0\tconverter/udpre/edit/gamefiles.py",
+    "100644 b63f6a866ed9216b29b064a8ead87c1cde9d2de0 0\tconverter/udpre/edit/inserter.py",
+    "100644 cca5cff7f636cb845b7b6aacf8fc7e9fdfd3f294 0\tconverter/udpre/edit/jsonconv.py",
+    "100644 cc1ea234f6a8872bf25140b0443d1d8801d14c3e 0\tconverter/udpre/edit/metadata.py",
+    "100644 814951838d4bd723053d337c67b3bc31d901be6d 0\tconverter/udpre/edit/project.py",
+    "100644 879ab8e77597244b50f101bb89a9f9ce2fcb7ada 0\tconverter/udpre/edit/randomizer.py",
+    "100644 feb943b7620edd034ce809d52e2de2570ca12fd3 0\tconverter/udpre/edit/session.py",
+    "100644 4c2ea922388afd69f5682c5833c92b425d535f08 0\tconverter/udpre/edit/showdown.py",
+    "100644 2103f6fd1c6482a2d8ee75d7ee3753195caee195 0\tconverter/udpre/edit/text.py",
+    "100644 3922fe8a0ec12f9b0de0c17400ccfbe5b5d92de9 0\tconverter/udpre/edit/ui/__init__.py",
+    "100644 07b9b6fbd198c41bd783bf387a9124ffad8f3480 0\tconverter/udpre/edit/ui/base.py",
+    "100644 f2427026f4010a400d0ef4352bfb01a877ff4ff8 0\tconverter/udpre/edit/ui/kit.py",
+    "100644 357846f5fe2bc03f2ba88ca4789a836f6b19c4e1 0\tconverter/udpre/edit/ui/page.py",
+    "100644 a297ac11e8e8d8fdf47f1c8386922ac816732418 0\tconverter/udpre/edit/ui/pages/__init__.py",
+    "100644 03177da1efe4cd7ad02cc01e1932dc1de79b413d 0\tconverter/udpre/edit/ui/pages/advanced.py",
+    "100644 4899e2c36827c6fb98b3e9b4566da99400cf6e2a 0\tconverter/udpre/edit/ui/pages/edits.py",
+    "100644 5a6218239d3ee15e099b318bd5ea0e9e5bb569ea 0\tconverter/udpre/edit/ui/pages/items.py",
+    "100644 f49cb8cc54f914bd43a52bf55716a0ffc4d58f98 0\tconverter/udpre/edit/ui/pages/moves.py",
+    "100644 bc22e5d8326f92444a47108460e63a581ac33085 0\tconverter/udpre/edit/ui/pages/overview.py",
+    "100644 e181e7415f89bf33d4d5e3bf11af6e6fb663f9ad 0\tconverter/udpre/edit/ui/pages/pokemon.py",
+    "100644 56501ef47872408941f65e98f2eed731ac4b0f95 0\tconverter/udpre/edit/ui/pages/randomize.py",
+    "100644 5da17c3bdf1c464b8dcc13c4ebc9a6de652bec73 0\tconverter/udpre/edit/ui/pages/trainers.py",
+    "100644 6c12c8ab578987c252a1f1c416473962917b9aca 0\tconverter/udpre/edit/ui/pages/typechart.py",
+    "100644 45df04523b5319ced1cc5bb905162abee015ec33 0\tconverter/udpre/edit/ui/pages/world.py",
+    "100644 87eae987276f0f8251e0a5a97a8d8f3b0795a995 0\tconverter/udpre/edit/ui/shell.py",
+    "100644 cee31cc8a2d30a673feedd08792f5f4e6fa94bde 0\tconverter/udpre/edit/ui/theme.py",
+    "100644 4b21e33162cb69c178b93579ed946adf20903688 0\tconverter/udpre/edit/ui/widgets.py",
+    "100644 c5d74201e86c57cb3ae2f5043f4cfb0f739b12bf 0\tconverter/udpre/edit/ui/window.py",
+    "100644 750445c1417b3b3ad7d4e42de2781173e48f02e3 0\tconverter/udpre/edit/zonecodes.py",
+    "100644 a084302724eae2bad60328ad1e87fc2e408d5ad5 0\tconverter/udpre/gui.py",
+    "100644 40ccd92ba672e40eef7f1c94f5cc9c79d454b182 0\tconverter/udpre/install.py",
+    "100644 d4b0b495152bf83ad24edd917a84781fad1b45dd 0\tconverter/udpre/lan.py",
+    "100644 54421f9d263f5ce843981202ce8502c85b078774 0\tconverter/udpre/lan_ui.py",
+    "100644 de79b1ed5617fc9d1bc26e621276b5118f2219f8 0\tconverter/udpre/merge.py",
+    "100644 e457ad9e52400d71e6e2f90001ed321cf44f8e7d 0\tconverter/udpre/mods.py",
+    "100644 eedbaf5259abc3f3ffb43a6ef247d6b380c80481 0\tconverter/udpre/movies.py",
+    "100644 b0fd88207369376528ad5b496185b1b63bb5778c 0\tconverter/udpre/nuzlocke.py",
+    "100644 11715155dccddf5dd302dfae4f24c4c135b6e38e 0\tconverter/udpre/nuzlocke_ui.py",
+    "100644 9c3cdaa7e14e82c2a901ba4f78fa9362763fe938 0\tconverter/udpre/online.py",
+    "100644 5dfae86d74867b7231db2c50643499d43610c4e3 0\tconverter/udpre/online_ui.py",
+    "100644 29b5aea3ba1eee0ed815072bd56f23336efa407e 0\tconverter/udpre/player.py",
+    "100644 0ac4776b4fe44dec88bc11df13a1b7ddc6f5d2f1 0\tconverter/udpre/roaming.py",
+    "100644 a8e73d8abadf060414ddbe64ba355cb70950dacc 0\tconverter/udpre/shaderpack.py",
+    "100644 2d1b67266272cb51f930883ac975935fb0d2e8d3 0\tconverter/udpre/textures.py",
+    "100644 a54b1587a6ed07a8a0e91126f1c713deb8d091bb 0\tconverter/udpre/unityfiles.py",
+    "100644 dcc4c18fb8f7805685cf27330b757d6c83454905 0\tconverter/udpre/vpx.py",
+    "100644 1493dd3bb2fd90ccf5f22b82e0c14c5fe6fe921a 0\tconverter/udpre/webm.py",
+    "100644 40327f3d345900127b747c5ef5e1e466e7ac5f28 0\tconverter/udpre/widescreen.py",
+    "100644 e462a6f069a07f84bb6bf9fe811dd4f51eae205d 0\tconverter/udpre/winfit.py",
+    "100644 271478aaff48314fc9f10a1dc597719398a53768 0\tdocs/DEVELOPING.md",
+    "100644 e4f752b0e80bc823283db12be5cf1d96f2c854c5 0\trelease/build_exe.py",
+    "100644 368e3cd0915bc3d92eddb487f6eac3ddfae7dced 0\trelease/bundles.txt",
+    "100644 06b77e80a8c7b4644d57756257dae75d94ec60ab 0\trelease/check_refs.py",
+    "100644 79fa2cb5ac901f48968ea27420b02ea9574f7462 0\trelease/compare_trees.py",
+    "100644 23abb73f2b67d1f5b5b9b4d6c949654d525173bb 0\trelease/licenses/SDL2-LICENSE.txt",
+    "100644 8d92955a9e425db7adb3cdb76c268571d44e882e 0\trelease/licenses/SDL2-README-SDL.txt",
+    "100644 1ce44343c4a325e9e1189fd98bb44a9f2f096da9 0\trelease/licenses/libvpx-LICENSE.txt",
+    "100644 caedf607e95ae4c3dc84d057fddcc301cd0e4863 0\trelease/licenses/libvpx-PATENTS.txt",
+    "100644 3507701238b798b1ddbf4d5ffe16f285f4458963 0\trelease/licenses/winpthreads-COPYING.txt",
+    "100644 6a91bbda7fee8a8b9150362aeebf3273f59d18c3 0\trelease/make_bundle_list.py",
+    "100644 28faa2637673709bb6a9a77823b3072cc2fdcaa7 0\trelease/make_pack.py",
+    "100644 69c811d2c542f920b72327aee64d576048b06065 0\trelease/make_player_base.py",
+    "100644 afde4779d101f56402c72ecbf1a0eae76a4fa595 0\trelease/make_release.py",
+    "100644 ee9c2cb38925b42075f279b754fc1c8009bdb3cd 0\trelease/make_shaderpack.py",
+    "100644 4aa544c329a862fa0b06bd81e6dfd3edd5ab3f9b 0\trelease/mods_README.txt",
+    "100644 492d96d95421c0982b7eb0df41dd2814062b8c94 0\trelease/requirements-build.txt",
+    "100644 07209b476fc0065ee5e089d5c83480f7b8eb8a17 0\trelease/verify_bundle.py",
+    "100644 210e349cd87d0611e5ebc9d5848bbc4029db1a7f 0\trelease/zip_release.py"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "path": ".gitignore",
+      "size": 41,
+      "sha256": "c94c6e4f1fd5433032f3ba10f15577f41608f99f659ac17d53c5a0fed89a2159"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1063,
+      "sha256": "6b8109c6e445dee2eb6787ab9d19a95033320698b3741ff00ae36945bba94d78"
+    },
+    {
+      "path": "README.md",
+      "size": 27516,
+      "sha256": "486d354d2e6aebe8fe6cb4ce115fca1ab90e280dac291d71c9436fb556e15c80"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.md",
+      "size": 2309,
+      "sha256": "c9f577d001bcf63b5ac2b890b88e101beb0feab6a440eec6dd614b1044cf86cd"
+    },
+    {
+      "path": "converter/requirements.txt",
+      "size": 173,
+      "sha256": "72f5e1a93c55761bd4c2c14834d11bd1414116291aebdc46e7cf57bd1f885478"
+    },
+    {
+      "path": "converter/uDPRE.py",
+      "size": 399,
+      "sha256": "b42d088ae703a853aa41123e856c0c0d6dfefe81ebbd2e0be7d24ab11f7aa7f8"
+    },
+    {
+      "path": "converter/udpre/__init__.py",
+      "size": 268,
+      "sha256": "227a524d38befbed09661a0fba9638bce82cedbcbc53954a91b9952401b32e24"
+    },
+    {
+      "path": "converter/udpre/__main__.py",
+      "size": 24443,
+      "sha256": "1da1889b1df4c00e8911c85a83e05deba5e553224c824e169f0ac546a62f5765"
+    },
+    {
+      "path": "converter/udpre/advice.py",
+      "size": 4024,
+      "sha256": "8e8db191a2b6df18f4e06180e4481a3b4bd9e4c0e185d3e51bbc8e57dc187a54"
+    },
+    {
+      "path": "converter/udpre/bundle.py",
+      "size": 7804,
+      "sha256": "7f3c96d75e350c3c5bc005cd6cb8af60674bcde255f5737af69e93dda61436ce"
+    },
+    {
+      "path": "converter/udpre/ed25519.py",
+      "size": 3023,
+      "sha256": "e5f37bea971847a66f8c656337fb875e5f1d8b7c3d619ffefe7eeb5006a74d07"
+    },
+    {
+      "path": "converter/udpre/edit/__init__.py",
+      "size": 748,
+      "sha256": "02d7e53f5ee03b5935518ad2b556eb1aab83dbae5252204568b5dff31eeb8fae"
+    },
+    {
+      "path": "converter/udpre/edit/analyzer.py",
+      "size": 21904,
+      "sha256": "010d5ebbfc7d8c20808fa24bc6f4da5c7a527b6b35e8ff67f87bffa85944e0c8"
+    },
+    {
+      "path": "converter/udpre/edit/assets.py",
+      "size": 17412,
+      "sha256": "3fdac8f677640a16dc261ac7897596b434830cd9fead6573d0b1e9376b59bf8a"
+    },
+    {
+      "path": "converter/udpre/edit/build.py",
+      "size": 6331,
+      "sha256": "fbf384ebbb2b494ec37aae7dbfe5638800646dfdf37408f47ff5e929b2869187"
+    },
+    {
+      "path": "converter/udpre/edit/distributions.py",
+      "size": 10117,
+      "sha256": "c3cb92d0c1e7252015ab3cf47d87eae224129c31a0275e2e915cb804b5348560"
+    },
+    {
+      "path": "converter/udpre/edit/enums.py",
+      "size": 8535,
+      "sha256": "49b6f068a949fe9ca6936fa6cb1670ffa615111b28c1e14cbac313ab4ed72302"
+    },
+    {
+      "path": "converter/udpre/edit/export.py",
+      "size": 5031,
+      "sha256": "03464d7c5dadb9348ea5e2a79ee4def5c7db593afd4bcf14e19c0513277f7f29"
+    },
+    {
+      "path": "converter/udpre/edit/formats/__init__.py",
+      "size": 123,
+      "sha256": "7c80593d9076099fe1f018d3930251e91854263264dbbacc85afef353d77c99b"
+    },
+    {
+      "path": "converter/udpre/edit/formats/il2cppmeta.py",
+      "size": 17815,
+      "sha256": "565cbd8b5125e2d7b5091016d49cc2b0e08e867bdf89fd66a1b106c42923ede4"
+    },
+    {
+      "path": "converter/udpre/edit/formats/nrbf.py",
+      "size": 34577,
+      "sha256": "2f924641828d656ff0d20a9a6b79f42f91ca05afa54ef68e264318d8a9431215"
+    },
+    {
+      "path": "converter/udpre/edit/formats/wwise.py",
+      "size": 28600,
+      "sha256": "41cb0a707a8038e25f582718e3eefeb0a100cf403beee191c6b528552bb942b1"
+    },
+    {
+      "path": "converter/udpre/edit/game.py",
+      "size": 19404,
+      "sha256": "12428c222059b630bed4303c763387ff44a427f700d545b3696b9cf07fcd2f28"
+    },
+    {
+      "path": "converter/udpre/edit/gamefiles.py",
+      "size": 6382,
+      "sha256": "d9bb65634acd1d4e273578dd8db3744165617ced7e171d09913e8c8f80613644"
+    },
+    {
+      "path": "converter/udpre/edit/inserter.py",
+      "size": 26142,
+      "sha256": "1a251aec5e7ecc4bf6d800f71f0c11fbe64d2ef87f9b20f53a32057ec80a4451"
+    },
+    {
+      "path": "converter/udpre/edit/jsonconv.py",
+      "size": 21280,
+      "sha256": "f69ea81ba93657129185d8f215238c3688b21ffcab1962eb89e5b2e2bb01e688"
+    },
+    {
+      "path": "converter/udpre/edit/metadata.py",
+      "size": 2492,
+      "sha256": "1842b843efa21b11ce0a33139a2c1ee3435e2f1c2c83a5be4ecfa24b5afe20b4"
+    },
+    {
+      "path": "converter/udpre/edit/project.py",
+      "size": 10979,
+      "sha256": "82caa9fa767d64472bf6f080d57efb7a52f03f3bbae1c1226fba3f2f16fcae0a"
+    },
+    {
+      "path": "converter/udpre/edit/randomizer.py",
+      "size": 62925,
+      "sha256": "a1e22e626aded84ec55ea828950aa7803d1eac6643ded6ca91417d333063158c"
+    },
+    {
+      "path": "converter/udpre/edit/session.py",
+      "size": 6131,
+      "sha256": "cf8d1d695843719f87537241ee7ee40547b6c53fa2b915b1a7ed9b48db890154"
+    },
+    {
+      "path": "converter/udpre/edit/showdown.py",
+      "size": 9449,
+      "sha256": "f47e791620cc8b115e934af6209163053e142b8e1cb2bead765260a21806b217"
+    },
+    {
+      "path": "converter/udpre/edit/text.py",
+      "size": 9404,
+      "sha256": "8896b2198611db5eb58fb06e02f0f7256954e09866c97d1b69f5d3f6f382b040"
+    },
+    {
+      "path": "converter/udpre/edit/ui/__init__.py",
+      "size": 50,
+      "sha256": "0a9d08c5bcbd428cff94874f6b8f82944aa1ca0c26ed24c93711348228b69a86"
+    },
+    {
+      "path": "converter/udpre/edit/ui/base.py",
+      "size": 3136,
+      "sha256": "db2dc8cf62f9b1f523705a8d56f1fc0e6b103b749c336041c0c3525e81ec871f"
+    },
+    {
+      "path": "converter/udpre/edit/ui/kit.py",
+      "size": 15547,
+      "sha256": "1053fca4d6027dfb6412b97baf05341ecf8681e77b8b7d6b173affe04e438a2f"
+    },
+    {
+      "path": "converter/udpre/edit/ui/page.py",
+      "size": 11006,
+      "sha256": "1a0e2706422b36d819a1d07b3066079f625ac9a34ced173c97a4367870daebaf"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/__init__.py",
+      "size": 58,
+      "sha256": "74345ceaf76878ea1ec4baebddee37213cf833fd66c1dc2739493d7d958b09ad"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/advanced.py",
+      "size": 47147,
+      "sha256": "5a79bfc77d914e681b3184a2be23ff63bd9baffb18a7f57a5e9858d1066cbd51"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/edits.py",
+      "size": 16918,
+      "sha256": "88043669853af56bf6b6ece5ba9b498ab7cd195c8af6c96bb70d4cdb718fae7b"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/items.py",
+      "size": 37692,
+      "sha256": "1e2f383f8711ad4b6ed58b75ba4271f35860c0d9e24ab58a067f985f1072c560"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/moves.py",
+      "size": 34183,
+      "sha256": "4a08660233cd55be1e31de91c46132f2b90ff0c9b3bc93ad33c69ce89e41a982"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/overview.py",
+      "size": 5078,
+      "sha256": "a03b7036d6d07bb4acf1769e271ff84096d9bebf5c015236fe098ba3151f915d"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/pokemon.py",
+      "size": 24104,
+      "sha256": "d3a7791517217f55adae994ad62e6cf43df9de946750ca9633fe1857538639a5"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/randomize.py",
+      "size": 48959,
+      "sha256": "ef8af9147f7a5904b45e90d165de368d38eadaa4fc53b299957a959194bce296"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/trainers.py",
+      "size": 57536,
+      "sha256": "abe11d7a0553cd399375d93fb5358c1143189a4344f10b6a690e5e520eaa88ad"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/typechart.py",
+      "size": 15651,
+      "sha256": "f35c9698ad21bbd9136f5d0a2330e46de6f9050d0ce137e813c4dd43e4192b4f"
+    },
+    {
+      "path": "converter/udpre/edit/ui/pages/world.py",
+      "size": 54564,
+      "sha256": "6d4c4ea2f76b167df06dd81c528a3f59ee64f79ffdefd2181aba7b86165b88af"
+    },
+    {
+      "path": "converter/udpre/edit/ui/shell.py",
+      "size": 16231,
+      "sha256": "2996a4bc276394479fb5abae9188b9e06558e5c4efe3a76afb61b29a9d575ae6"
+    },
+    {
+      "path": "converter/udpre/edit/ui/theme.py",
+      "size": 3865,
+      "sha256": "1ecceaf17e31c532ad9daad82a2396e0acb8949ed7f5b8efbed1b699b0d4cf13"
+    },
+    {
+      "path": "converter/udpre/edit/ui/widgets.py",
+      "size": 12284,
+      "sha256": "437d968bd6d91b337d5c5fd18c32479a5d0fdebb4c9e48d1901427ad0675138b"
+    },
+    {
+      "path": "converter/udpre/edit/ui/window.py",
+      "size": 172,
+      "sha256": "2129354c8b261008a186971bb6359f2446c3fd8ef0ed73aaf061f54db3bb955a"
+    },
+    {
+      "path": "converter/udpre/edit/zonecodes.py",
+      "size": 8318,
+      "sha256": "9d451c2aba80f41f06ad81286c2018d45b90ec221456889f3426aee24f621199"
+    },
+    {
+      "path": "converter/udpre/gui.py",
+      "size": 45771,
+      "sha256": "932f9a181a7e9e1c755f4c38b63142322131797d106cc415955f595adc4e245d"
+    },
+    {
+      "path": "converter/udpre/install.py",
+      "size": 49721,
+      "sha256": "3d1e0eb6688f45188bde54e95b5d19ea201d87201c956e4ad6a9a9d1c30c406b"
+    },
+    {
+      "path": "converter/udpre/lan.py",
+      "size": 25506,
+      "sha256": "15985269d3b573680ab984041f59bc454242868aa19a1a1360579136f1daf709"
+    },
+    {
+      "path": "converter/udpre/lan_ui.py",
+      "size": 11917,
+      "sha256": "0d7b07d46f3c3a50d26434eb88d3a7926f6434e34188e8003d482361bf1f8760"
+    },
+    {
+      "path": "converter/udpre/merge.py",
+      "size": 27934,
+      "sha256": "1c0d59a93e24860d6bd76a6fd11cc28e8d1f483bdac1a239dd225d1d89e57d42"
+    },
+    {
+      "path": "converter/udpre/mods.py",
+      "size": 29561,
+      "sha256": "d650026c73cdeea5c380149ab9594b099fc6514082ad1d3e929ee904a24e2467"
+    },
+    {
+      "path": "converter/udpre/movies.py",
+      "size": 1957,
+      "sha256": "6a6266071600d45c3d8fb83d62d826b3c4f84344c345ba5fc2cc17453c04fac9"
+    },
+    {
+      "path": "converter/udpre/nuzlocke.py",
+      "size": 19325,
+      "sha256": "e20dd87491cc0542d56839958d9d0e37635992adf0170dd277296ecb611ffd64"
+    },
+    {
+      "path": "converter/udpre/nuzlocke_ui.py",
+      "size": 11290,
+      "sha256": "5a2260598dc1c0b532bc3732199229d7512e454628fb7f5b5cbf434997836a58"
+    },
+    {
+      "path": "converter/udpre/online.py",
+      "size": 24340,
+      "sha256": "ecbb35edc795a6e0e0a8e9681cad37b774a8d22f6bac8be4cc85ceccaee249a1"
+    },
+    {
+      "path": "converter/udpre/online_ui.py",
+      "size": 5770,
+      "sha256": "007e4d9b44e550507164d3a22a9e71bb3e973c4eb1638f2a3866edb33b0f17ea"
+    },
+    {
+      "path": "converter/udpre/player.py",
+      "size": 6089,
+      "sha256": "fdfb4b5f8bd2a01156af0516543ca750dea871ff400362fc8f872473fc858fc2"
+    },
+    {
+      "path": "converter/udpre/roaming.py",
+      "size": 5326,
+      "sha256": "c94be62990d7842cd592751da3b582a80a6c6c5db6643b122df6c26d64768f90"
+    },
+    {
+      "path": "converter/udpre/shaderpack.py",
+      "size": 6596,
+      "sha256": "565abb4ad46a59aab433d3b789994b5c769cb1f7f90d337a959cb1e234c1702e"
+    },
+    {
+      "path": "converter/udpre/textures.py",
+      "size": 5093,
+      "sha256": "1c2e7575142f074cc2d4e6fc6e2e08d3d37bf35b8da01669aab1b2d0a78291f1"
+    },
+    {
+      "path": "converter/udpre/unityfiles.py",
+      "size": 5855,
+      "sha256": "78fa88e73e8d57ad6477f134dae28ca768f8803fa3fb3f1804f4343749503ee6"
+    },
+    {
+      "path": "converter/udpre/vpx.py",
+      "size": 9283,
+      "sha256": "a182c233bc4db5eb846d0956655f799cf6c5219e800c2b03c851fbcd99520d5c"
+    },
+    {
+      "path": "converter/udpre/webm.py",
+      "size": 8893,
+      "sha256": "f200024df6e6a0fac883577313d0a7f185c2a1a002c52f73b302376f8e65c783"
+    },
+    {
+      "path": "converter/udpre/widescreen.py",
+      "size": 13318,
+      "sha256": "b12f5fd3df02cb841f9368accdcc356db03c326d7c4e9a071782177028e1771a"
+    },
+    {
+      "path": "converter/udpre/winfit.py",
+      "size": 1025,
+      "sha256": "3d9fa18f8cfb2081996fddf53b4cac2fbda0a94ab44ef6bf07afcf5eedea86ef"
+    },
+    {
+      "path": "docs/DEVELOPING.md",
+      "size": 31032,
+      "sha256": "97bdb0201879b4da9eda3a000ee68fbc1a1a8ad7f16491db3e84aa6f6a6660a6"
+    },
+    {
+      "path": "release/build_exe.py",
+      "size": 3917,
+      "sha256": "c93ea4575f2b686f09f221e847f2df8d1c371d3ddc7c11e359c4347d844856a0"
+    },
+    {
+      "path": "release/bundles.txt",
+      "size": 576933,
+      "sha256": "840277688e924a7fd76370e777df5e869a3556dff075aa2a50d11eb68e133573"
+    },
+    {
+      "path": "release/check_refs.py",
+      "size": 6565,
+      "sha256": "82116ac80961618b34271577a9a88e42f006fd4180136fe503e4a6cb9fe40d2a"
+    },
+    {
+      "path": "release/compare_trees.py",
+      "size": 1177,
+      "sha256": "69dea3d6931cfa66fcba5b0f31ae8336b94b11f6d18825bd7611ce744e0e7726"
+    },
+    {
+      "path": "release/licenses/SDL2-LICENSE.txt",
+      "size": 884,
+      "sha256": "97f35b302b361680ec1e891e95d2d52097bb95abff361434916d99dc1305f127"
+    },
+    {
+      "path": "release/licenses/SDL2-README-SDL.txt",
+      "size": 420,
+      "sha256": "1f114357b2397256ab87faabad8b3b55ede711a52463c873140e44218c4fd012"
+    },
+    {
+      "path": "release/licenses/libvpx-LICENSE.txt",
+      "size": 1537,
+      "sha256": "8267348d5af1262c11d1a08de2f5afc77457755f1ac658627dd9acf71011d615"
+    },
+    {
+      "path": "release/licenses/libvpx-PATENTS.txt",
+      "size": 1436,
+      "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+    },
+    {
+      "path": "release/licenses/winpthreads-COPYING.txt",
+      "size": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+    },
+    {
+      "path": "release/make_bundle_list.py",
+      "size": 1976,
+      "sha256": "5ff243ed138be7cfe1c7b1bb4ee780afefb6c9a6e7b53397e8246d3d0891bc7f"
+    },
+    {
+      "path": "release/make_pack.py",
+      "size": 12339,
+      "sha256": "f979ca9fccbf71e5847f28afb8e29853835d7dfc8c1dce5bdc23462cbe44640a"
+    },
+    {
+      "path": "release/make_player_base.py",
+      "size": 10111,
+      "sha256": "5913323a0baa4e5ed66c5e454281dbf8e5f1a0807eebe0096a8f0267c5928070"
+    },
+    {
+      "path": "release/make_release.py",
+      "size": 15274,
+      "sha256": "7bda60b3ccac2f8d0f2df238903d581eab6e59dc26767f65b732a0092a297c92"
+    },
+    {
+      "path": "release/make_shaderpack.py",
+      "size": 9473,
+      "sha256": "2631d80759803348188d3ac190ef0e21252e1803f98a6fda12a4cdcf9c51bdf9"
+    },
+    {
+      "path": "release/mods_README.txt",
+      "size": 2088,
+      "sha256": "d1f60ae39ec27ed2405eda80ca38f3a4d970a7bf36480a924eef874455b54c18"
+    },
+    {
+      "path": "release/requirements-build.txt",
+      "size": 178,
+      "sha256": "93890dc6a19fcfd5c8dda8e699d8a7af337aff428d3bb11c92567485d6c82d37"
+    },
+    {
+      "path": "release/verify_bundle.py",
+      "size": 6107,
+      "sha256": "c7e932055c31a0ae93507934e81af861ddb44c736b2a0177af667c7ebb4e9bb9"
+    },
+    {
+      "path": "release/zip_release.py",
+      "size": 2002,
+      "sha256": "4f7e64aee15b8068db67235f80d6a2e8b2f115912b2467a41bd128438ce15e34"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/OpenSmash-Ultimate/OpenSmash-Ultimate.git",
+  "commit_sha": "c1929eb5e7eb48ed4e1ec6b887e9906e188f6862",
+  "tree_sha256": "e79681dc5394e8b7ace558d7c1e07be738cb3cfaaf6a71768e8847ccc3f3d3d4",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 2,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 3,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 4,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 9,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "findings",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "OpenSmash.Core/Notices.cs",
+      "line": 98,
+      "message": "Trojan Source BiDi control character(s) detected: U+202A LEFT-TO-RIGHT EMBEDDING, U+202E RIGHT-TO-LEFT OVERRIDE, U+2066 LEFT-TO-RIGHT ISOLATE, U+2069 POP DIRECTIONAL ISOLATE.",
+      "snippet": "\"                else if (char.IsControl(c) || (c >= '\\u202a' && c <= '\\u202e') || (c >= '\\u2066' && c <= '\\u2069')) { }   // (and the direction overrides)\"",
+      "allowlistable": false
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "OpenSmash.Core/account_service.json",
+      "line": 3,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/staging/OpenSmash.Core/account_service.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "runtime/gpu_news.c",
+      "line": 624,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "return system(cmd) == 0;"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "ssbu-recomp/runtime/nnapplet.c",
+      "line": 274,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "int kd = system(\"command -v kdialog >/dev/null 2>&1\") == 0, zn = !kd && system(\"command -v zenity >/dev/null 2>&1\") == 0;"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "ssbu-recomp/runtime/nnapplet.c",
+      "line": 274,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "int kd = system(\"command -v kdialog >/dev/null 2>&1\") == 0, zn = !kd && system(\"command -v zenity >/dev/null 2>&1\") == 0;"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "ssbu-recomp/runtime/nnapplet.c",
+      "line": 278,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "FILE *f = popen(cmd, \"r\");"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "ssbu-recomp/runtime/nnro.c",
+      "line": 446,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "int rc = system(cmd);"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+      "severity": "error",
+      "file": "ssbu-recomp/tools/net/oci_lobby_cloudshell.sh",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_obfuscated_powershell_or_download_exec' matched ssbu-recomp/tools/net/oci_lobby_cloudshell.sh.",
+      "snippet": "security_gate_obfuscated_powershell_or_download_exec"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-curl-pipe-shell",
+      "severity": "error",
+      "file": "ssbu-recomp/tools/net/oci_lobby_cloudshell.sh",
+      "line": 5,
+      "message": "Detected remote script piped directly into a shell interpreter.",
+      "snippet": "#     curl -fsSL https://raw.githubusercontent.com/Denkishi/ssbu-recomp/main/tools/net/oci_lobby_cloudshell.sh | bash"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-shell-curl-pipe-sh",
+      "severity": "error",
+      "file": "ssbu-recomp/tools/net/oci_lobby_cloudshell.sh",
+      "line": 5,
+      "message": "Shell script pipes curl or wget output directly into a shell.",
+      "snippet": "#     curl -fsSL https://raw.githubusercontent.com/Denkishi/ssbu-recomp/main/tools/net/oci_lobby_cloudshell.sh | bash"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-curl-pipe-shell",
+      "severity": "error",
+      "file": "ssbu-recomp/tools/net/oci_lobby_cloudshell.sh",
+      "line": 91,
+      "message": "Detected remote script piped directly into a shell interpreter.",
+      "snippet": "SSH=(ssh -n -i ~/.ssh/ssbu_lobby -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 \"ubuntu@$IP\")      # -n: run through \"curl | bash\", ssh must not read the rest of the script from stdin"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-shell-curl-pipe-sh",
+      "severity": "error",
+      "file": "ssbu-recomp/tools/net/oci_lobby_cloudshell.sh",
+      "line": 91,
+      "message": "Shell script pipes curl or wget output directly into a shell.",
+      "snippet": "SSH=(ssh -n -i ~/.ssh/ssbu_lobby -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 \"ubuntu@$IP\")      # -n: run through \"curl | bash\", ssh must not read the rest of the script from stdin"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "jwt",
+      "severity": "error",
+      "file": "tests/core/SetupReportChecks.cs",
+      "line": 142,
+      "message": "jwt has detected secret for file /private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/staging/tests/core/SetupReportChecks.cs.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "tests/desktop/References/marketplace-heading.png",
+      "line": 8182,
+      "message": "Trojan Source BiDi control character(s) detected: U+202C POP DIRECTIONAL FORMATTING.",
+      "snippet": "'\\ufffd\\ufffd\\ufffdm\\ufffd\\'`/A\\ufffdIQ.\\x11`}\\ufffd\\ufffd\\ufffd\\x00\\ufffd\\ufffd+\\ufffd\\ufffdg\\x7f\\x15\\x12s\\ufffd\\ufffdKL\\ufffd\\ufffd\\'\\ufffd=\\ufffdO^K\\ufffd_\\tcb\\ufffd\\ufffdAj\\ufffd\\ufffd\\ufffd\\ufffd%\\ufffdH\\ufffd\\ufffd\\ufffdj\\ufffd\\ufffdU\\ufffd\\ufffdCEJ\\ufffdM\"\\u202c\\ufffds\\ufffd/\\x11\\ufffdJL.b=\\ufffdae\\ufffd+y\\ufffdB\\ufffd\\x15\\x14\\ufffd\\x17\\ufffd\\ufffd\\x08\\ufffd(%\\u07742\\ufffd\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "tests/desktop/References/mods.png",
+      "line": 5330,
+      "message": "Trojan Source BiDi control character(s) detected: U+2067 RIGHT-TO-LEFT ISOLATE.",
+      "snippet": "'!%q\\ufffd\\x18\\ufffd\\ufffd\\ufffd\\u05d3a\\ufffd\\x02K\\ufffdZ\\u2067\\ufffdQ\"z\\x07=u\\x05@'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tests/test_nex_c.py",
+      "line": 157,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/staging/tests/test_nex_c.py.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "tools/dev/glslangtest.c",
+      "line": 121,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "if (system(cmd) != 0) { invalid++; fprintf(stderr, \"  (%s %u: spirv-val refused it)\\n\", stage ? \"ps\" : \"vs\", i); }"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "tools/dev/spirvtest.c",
+      "line": 159,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "FILE *p = _popen(cmd, \"r\");"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/shaderaot.c",
+      "line": 240,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/staging/tools/shaderaot.c.",
+      "snippet": "REDACTED"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

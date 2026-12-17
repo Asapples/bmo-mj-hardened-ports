@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/Nycolazs/ProjectDodo.git",
+  "commit_sha": "5a75cd638e790cea5b241b4c806404a3195779fc",
+  "tree_sha256": "962b578f24ac0b82489f0502777c9bb66d1369a2d3a451117295ad8bd3aa7b0f",
+  "stage1_manifest_path": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [
+    {
+      "url": "https://github.com/KhronosGroup/SPIRV-Cross.git",
+      "domain": "github.com",
+      "file": "CMakeLists.txt",
+      "line": 409
+    },
+    {
+      "url": "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2",
+      "domain": "github.com",
+      "file": "CMakeLists.txt",
+      "line": 944
+    },
+    {
+      "url": "https://github.com/bylaws/libadrenotools.git",
+      "domain": "github.com",
+      "file": "CMakeLists.txt",
+      "line": 709
+    },
+    {
+      "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+      "domain": "github.com",
+      "file": "CMakeLists.txt",
+      "line": 155
+    },
+    {
+      "url": "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz",
+      "domain": "github.com",
+      "file": "modkit/CMakeLists.txt",
+      "line": 13
+    },
+    {
+      "url": "https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz",
+      "domain": "github.com",
+      "file": "launcher/launcher.cmake",
+      "line": 14
+    },
+    {
+      "url": "https://rustup.rs",
+      "domain": "rustup.rs",
+      "file": "rust/rust.cmake",
+      "line": 50
+    }
+  ],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 4,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 23,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 2,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 3,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "findings",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 2,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-rerun/nycolazs-projectdodo/audit/yara.sarif"
+  },
+  "findings": [],
+  "allowlisted": [
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+      "severity": "error",
+      "file": ".github/workflows/build.yml",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_obfuscated_powershell_or_download_exec' matched .github/workflows/build.yml.",
+      "snippet": "security_gate_obfuscated_powershell_or_download_exec",
+      "allowlist_entry_id": "allow-ci-workflow-yara",
+      "allowlist_reason": "GitHub Actions CI workflow (never executed during local builds on BMO/MJ) installs rustup from sh.rustup.rs and clang 18 from apt.llvm.org."
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-curl-pipe-shell",
+      "severity": "error",
+      "file": ".github/workflows/build.yml",
+      "line": 113,
+      "message": "Detected remote script piped directly into a shell interpreter.",
+      "snippet": "command -v rustup >/dev/null || curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none",
+      "allowlist_entry_id": "allow-ci-workflow-rustup",
+      "allowlist_reason": "GitHub Actions CI workflow step installing official rustup; never executed during local builds."
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-curl-pipe-shell",
+      "severity": "error",
+      "file": ".github/workflows/build.yml",
+      "line": 147,
+      "message": "Detected remote script piped directly into a shell interpreter.",
+      "snippet": "curl -fsSL https://apt.llvm.org/llvm.sh | sudo bash -s 18",
+      "allowlist_entry_id": "allow-ci-workflow-llvm",
+      "allowlist_reason": "GitHub Actions Linux CI step installing official LLVM 18 apt repo; never executed during local builds."
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-curl-pipe-shell",
+      "severity": "error",
+      "file": ".github/workflows/build.yml",
+      "line": 156,
+      "message": "Detected remote script piped directly into a shell interpreter.",
+      "snippet": "command -v rustup >/dev/null || curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none",
+      "allowlist_entry_id": "allow-ci-workflow-rustup",
+      "allowlist_reason": "GitHub Actions CI workflow step installing official rustup; never executed during local builds."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 154,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(zstd URL https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz URL_HASH SHA256=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3 SOURCE_SUBDIR build/cmake EXCLUDE_FROM_ALL)",
+      "urls": [
+        "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-fetchcontent-zstd-declare",
+      "allowlist_reason": "Official facebook/zstd v1.5.7 release tarball pinned by SHA-256."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 155,
+      "message": "External URL in CMake build file (github.com): https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+      "snippet": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+      "urls": [
+        "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-url-zstd",
+      "allowlist_reason": "Official facebook/zstd v1.5.7 GitHub release URL."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 159,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(zstd)",
+      "allowlist_entry_id": "allow-fetchcontent-zstd-available",
+      "allowlist_reason": "Populates verified SHA-256 pinned facebook/zstd dependency."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 409,
+      "message": "External URL in CMake build file (github.com): https://github.com/KhronosGroup/SPIRV-Cross.git",
+      "snippet": "https://github.com/KhronosGroup/SPIRV-Cross.git",
+      "urls": [
+        "https://github.com/KhronosGroup/SPIRV-Cross.git"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-url-spirv-cross",
+      "allowlist_reason": "Official KhronosGroup/SPIRV-Cross GitHub repository URL."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 409,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(spirv_cross GIT_REPOSITORY https://github.com/KhronosGroup/SPIRV-Cross.git GIT_TAG vulkan-sdk-1.4.309.0 GIT_SHALLOW TRUE EXCLUDE_FROM_ALL)",
+      "urls": [
+        "https://github.com/KhronosGroup/SPIRV-Cross.git"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-fetchcontent-spirv-cross-declare",
+      "allowlist_reason": "Official KhronosGroup/SPIRV-Cross pinned to tag vulkan-sdk-1.4.309.0."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 411,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(spirv_cross)",
+      "allowlist_entry_id": "allow-fetchcontent-spirv-cross-available",
+      "allowlist_reason": "Populates verified KhronosGroup/SPIRV-Cross dependency."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 709,
+      "message": "External URL in CMake build file (github.com): https://github.com/bylaws/libadrenotools.git",
+      "snippet": "https://github.com/bylaws/libadrenotools.git",
+      "urls": [
+        "https://github.com/bylaws/libadrenotools.git"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-url-adrenotools",
+      "allowlist_reason": "Android-only bylaws/libadrenotools GitHub URL pinned to 40-char SHA."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 709,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(adrenotools GIT_REPOSITORY https://github.com/bylaws/libadrenotools.git GIT_TAG 8fae8ce254dfc1344527e05301e43f37dea2df80 GIT_SUBMODULES_RECURSE TRUE)",
+      "urls": [
+        "https://github.com/bylaws/libadrenotools.git"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-fetchcontent-adrenotools-declare",
+      "allowlist_reason": "Android-only bylaws/libadrenotools pinned to exact 40-char commit SHA; unused on Windows x64 builds."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 711,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(adrenotools)",
+      "allowlist_entry_id": "allow-fetchcontent-adrenotools-available",
+      "allowlist_reason": "Populates Android-only libadrenotools dependency."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 943,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(mbedtls URL https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2 URL_HASH SHA256=a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6 EXCLUDE_FROM_ALL)",
+      "urls": [
+        "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-fetchcontent-mbedtls-declare",
+      "allowlist_reason": "Official Mbed-TLS/mbedtls v3.6.7 release archive pinned by SHA-256."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 944,
+      "message": "External URL in CMake build file (github.com): https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2",
+      "snippet": "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2",
+      "urls": [
+        "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-url-mbedtls",
+      "allowlist_reason": "Official Mbed-TLS/mbedtls v3.6.7 GitHub release URL."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 947,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(mbedtls)",
+      "allowlist_entry_id": "allow-fetchcontent-mbedtls-available",
+      "allowlist_reason": "Populates verified SHA-256 pinned Mbed-TLS/mbedtls dependency."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 973,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND git describe --always --dirty WORKING_DIRECTORY ${CMAKE_SOURCE_DIR} OUTPUT_VARIABLE NX_GIT_DESCRIBE OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)",
+      "allowlist_entry_id": "allow-cmake-git-describe",
+      "allowlist_reason": "Read-only git describe invocation to embed version string at configure time."
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+      "severity": "error",
+      "file": "README.md",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_obfuscated_powershell_or_download_exec' matched README.md.",
+      "snippet": "security_gate_obfuscated_powershell_or_download_exec",
+      "allowlist_entry_id": "allow-readme-rustup-yara",
+      "allowlist_reason": "Documentation-only Markdown code block showing official rustup installation command; never executed by build."
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-curl-pipe-shell",
+      "severity": "error",
+      "file": "README.md",
+      "line": 270,
+      "message": "Detected remote script piped directly into a shell interpreter.",
+      "snippet": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --profile minimal",
+      "allowlist_entry_id": "allow-readme-rustup-snippet",
+      "allowlist_reason": "Documentation-only Markdown snippet in README.md line 270; never executed by build."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "launcher/desktop.cpp",
+      "line": 180,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "if (FILE* f = popen(\"xdg-user-dir DESKTOP 2>/dev/null\", \"r\")) {",
+      "allowlist_entry_id": "allow-linux-xdg-user-dir-popen",
+      "allowlist_reason": "Linux-only static command querying XDG Desktop folder; not compiled on Windows."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "launcher/launcher.cmake",
+      "line": 14,
+      "message": "External URL in CMake build file (github.com): https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz",
+      "snippet": "https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz",
+      "urls": [
+        "https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-url-imgui",
+      "allowlist_reason": "Official ocornut/imgui GitHub release archive URL."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "launcher/launcher.cmake",
+      "line": 14,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(nx_imgui URL https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz)",
+      "urls": [
+        "https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-fetchcontent-imgui-declare",
+      "allowlist_reason": "Official ocornut/imgui release tag v1.91.9."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "launcher/launcher.cmake",
+      "line": 15,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(nx_imgui)",
+      "allowlist_entry_id": "allow-fetchcontent-imgui-available",
+      "allowlist_reason": "Populates verified ocornut/imgui dependency."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "launcher/launcher.cmake",
+      "line": 66,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND git describe --always --dirty WORKING_DIRECTORY ${CMAKE_SOURCE_DIR} OUTPUT_VARIABLE NX_LAUNCHER_DESCRIBE OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)",
+      "allowlist_entry_id": "allow-launcher-cmake-git-describe",
+      "allowlist_reason": "Read-only git describe invocation to embed launcher version string."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "modkit/CMakeLists.txt",
+      "line": 12,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(luau URL https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz URL_HASH SHA256=810b13d1480a7a2efa66fe356d7e551d2ba3548823a69a4df5a6597f2beb35e5 DOWNLOAD_EXTRACT_TIMESTAMP OFF EXCLUDE_FROM_ALL)",
+      "urls": [
+        "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-fetchcontent-luau-declare",
+      "allowlist_reason": "Official luau-lang/luau v0.748 release tarball pinned by SHA-256."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "modkit/CMakeLists.txt",
+      "line": 13,
+      "message": "External URL in CMake build file (github.com): https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz",
+      "snippet": "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz",
+      "urls": [
+        "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-url-luau",
+      "allowlist_reason": "Official luau-lang/luau v0.748 GitHub release URL."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "modkit/CMakeLists.txt",
+      "line": 17,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(luau)",
+      "allowlist_entry_id": "allow-fetchcontent-luau-available",
+      "allowlist_reason": "Populates verified SHA-256 pinned luau-lang/luau dependency."
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "modkit/games/acnh/types-3.0.3.luau",
+      "line": 946,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-rerun/nycolazs-projectdodo/staging/modkit/games/acnh/types-3.0.3.luau.",
+      "snippet": "REDACTED",
+      "allowlist_entry_id": "allow-gitleaks-fp-luau-types",
+      "allowlist_reason": "Verified Gitleaks false positive on line 946 struct layout metadata (heldKeys=\"0x0 Keys\", consumedKeys=\"0x3c Keys\"); not a secret."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "runtime/src/hle_pl.cpp",
+      "line": 58,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "if (FILE* p = popen(\"fc-match -s -f '%{file}\\\\n' 'sans-serif:fontformat=TrueType' 2>/dev/null\", \"r\")) {",
+      "allowlist_entry_id": "allow-linux-fontconfig-popen",
+      "allowlist_reason": "Linux-only static command querying TrueType font path via fontconfig; not compiled on Windows."
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/src/online_diag.h",
+      "line": 191,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-rerun/nycolazs-projectdodo/staging/runtime/src/online_diag.h.",
+      "snippet": "REDACTED",
+      "allowlist_entry_id": "allow-gitleaks-fp-online-diag",
+      "allowlist_reason": "Verified Gitleaks false positive on line 191 public hostname constant kGameApiHost = \"api.hac.lp1.acbaa.srv.nintendo.net\"; not a secret."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "runtime/src/rustendo_client.cpp",
+      "line": 304,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "return (uintptr_t)ShellExecuteA(nullptr, \"open\", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL) > 32;",
+      "allowlist_entry_id": "allow-rustendo-oauth-shellexecute",
+      "allowlist_reason": "Verified OAuth PKCE browser-open fallback (#elif defined(_WIN32), bypassed when NX_HAVE_SDL3 uses SDL_OpenURL); only invoked from line 723 with percent-encoded authorize URL."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "rust/rust.cmake",
+      "line": 50,
+      "message": "External URL in CMake build file (rustup.rs): https://rustup.rs",
+      "snippet": "https://rustup.rs",
+      "urls": [
+        "https://rustup.rs"
+      ],
+      "domains": [
+        "rustup.rs"
+      ],
+      "allowlist_entry_id": "allow-rust-cmake-error-url",
+      "allowlist_reason": "Verified line 50 is a CMake message(FATAL_ERROR ...) hint string pointing users to rustup.rs; performs no network download."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "msbuild-exec-task",
+      "severity": "error",
+      "file": "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj",
+      "line": 46,
+      "message": "MSBuild <Exec> task runs an arbitrary command during evaluation/build.",
+      "snippet": "<Exec Command=\"\"$(PatchPython)\" \"$(MSBuildThisFileDirectory)../../apply_patch.py\" --quiet --forward -o \"$(PatchedDir)%(ShaderPatch.File)\" \"$(ShaderSrc)%(ShaderPatch.File)\" \"%(ShaderPatch.FullPath)\"\" />",
+      "allowlist_entry_id": "allow-msbuild-shader-patch-python",
+      "allowlist_reason": "Verified local MSBuild pre-compile target applies in-repo unified diffs to Ryujinx shader translator sources using local tools/maxwell/apply_patch.py."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "msbuild-exec-task",
+      "severity": "error",
+      "file": "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj",
+      "line": 46,
+      "message": "MSBuild <Exec> task runs an arbitrary command during evaluation/build.",
+      "snippet": "<Exec Command=\"patch --quiet --forward -o \"$(PatchedDir)%(ShaderPatch.File)\" \"$(ShaderSrc)%(ShaderPatch.File)\" \"%(ShaderPatch.FullPath)\"\" />",
+      "allowlist_entry_id": "allow-msbuild-shader-patch-posix",
+      "allowlist_reason": "Verified POSIX-only MSBuild pre-compile target applying in-repo unified diffs to Ryujinx shader translator sources."
+    }
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/Drommedhar/mgs-reintegral.git",
+  "commit_sha": "ac805023e390e0eefde3785ace725700ce06e16b",
+  "tree_sha256": "6fb3af73cd97322c49d76b2b60017e109ee9a161553e1b5c78121f2ab50ed2d2",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 29,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 3,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "passed",
+      "version": "1.172.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 26,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process( COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tools/generate_sources.py\" --source \"${MGS_ROOT}\" --output \"${CMAKE_CURRENT_BINARY_DIR}/mgs_sources.cmake\" --config \"${CMAKE_CURRENT_SOURCE_DIR}/config/stages.json\" RESULT_VARIABLE source_result )"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 143,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_video_config_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/video_config_helpers.inc\" RESULT_VARIABLE video_config_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 158,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_video_effects_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/video_effects_helpers.inc\" RESULT_VARIABLE video_effects_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 179,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_wide_environment_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/wide_environment_helpers.inc\" RESULT_VARIABLE wide_environment_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 202,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_visibility_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/visibility_helpers.inc\" RESULT_VARIABLE visibility_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 226,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_footprint_effect_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}\" COMMAND_ERROR_IS_FATAL ANY)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 426,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_fog_sort_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/fog_sort_helpers.inc\" RESULT_VARIABLE fog_sort_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 444,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_fog_visibility_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/fog_visibility_helpers.inc\" RESULT_VARIABLE fog_visibility_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 463,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_scene_material_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/scene_material_helpers.inc\" RESULT_VARIABLE scene_material_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 493,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_${fork_fixture}_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/${fork_fixture}_helpers.inc\" RESULT_VARIABLE fork_fixture_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 515,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_widescreen_clip_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/widescreen_clip_helpers.inc\" RESULT_VARIABLE widescreen_clip_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 584,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_${check}_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/${check}_helpers.inc\" RESULT_VARIABLE player_check_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 618,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_item_callback_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/item_callback_helpers.inc\" RESULT_VARIABLE item_callback_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 642,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_chaff_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/chaff_helpers.inc\" RESULT_VARIABLE chaff_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 674,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_overlay_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/overlay-test\" RESULT_VARIABLE overlay_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 713,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_environment_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/environment_helpers.inc\" RESULT_VARIABLE environment_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 727,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_${recovered}_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/${recovered}_helpers.inc\" RESULT_VARIABLE recovered_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 823,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_camera_capture_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/camera_capture_helpers.inc\" RESULT_VARIABLE camera_capture_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 874,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_claymore_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/claymore_helpers.inc\" RESULT_VARIABLE claymore_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 888,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_s03d_commander_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/s03d_commander_helpers.inc\" RESULT_VARIABLE s03d_commander_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 933,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_mantis_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/mantis_helpers.inc\" RESULT_VARIABLE mantis_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 948,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_ninja_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/ninja_helpers.inc\" RESULT_VARIABLE ninja_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 964,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_hind_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/hind_helpers.inc\" RESULT_VARIABLE hind_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 975,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_tower_demo_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/tower_demo_helpers.inc\" RESULT_VARIABLE tower_demo_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 988,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_lens_flare_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/lens_flare_helpers.inc\" RESULT_VARIABLE lens_flare_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 1000,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_rappel_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/rappel_helpers.inc\" RESULT_VARIABLE rappel_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 1008,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_rope_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/rope_helpers.inc\" RESULT_VARIABLE rope_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 1017,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_jeep_packets_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/jeep_packets.inc\" RESULT_VARIABLE jeep_packets_test_result)"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 1044,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_valcan_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/valcan_navigation.inc\" RESULT_VARIABLE valcan_test_result)"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "renderers/godot/native/transport.c",
+      "line": 95,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/staging/renderers/godot/native/transport.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "renderers/godot/project/tests/legacy_runtime_test.gd",
+      "line": 38,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/staging/renderers/godot/project/tests/legacy_runtime_test.gd.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "renderers/godot/project/tests/session_gate_test.gd",
+      "line": 5,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/drommedhar-mgs-reintegral/staging/renderers/godot/project/tests/session_gate_test.gd.",
+      "snippet": "REDACTED"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

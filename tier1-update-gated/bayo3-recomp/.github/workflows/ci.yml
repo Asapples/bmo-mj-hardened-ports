@@ -1,0 +1,240 @@
+# Unit tests on Linux, the release archives (Windows zip, Linux / Steam Deck tar.gz) with their toolsets, and a GitHub
+# Release for a v* tag. No game data exists here: the game itself is generated and built on the player's machine from
+# their own dump, so CI builds the runtime's standalone unit tests (CMake NX_TESTS, which builds only the tests without
+# generated code), the tools and the toolset (tools/build_toolset.py: the compiler, shader translator and the rest a
+# player's setup needs), never the game.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build python3-tk
+      - name: Vulkan headers (the pinned version, docs/BUILD.md)
+        run: git clone --depth 1 --branch v1.4.357 https://github.com/KhronosGroup/Vulkan-Headers.git "$RUNNER_TEMP/vk"
+      - name: Configure (unit tests only)
+        run: >
+          cmake -S . -B build-ci -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+          -DNX_GAME=bayonetta3 -DNX_TESTS=ON -DNX_VULKAN_INCLUDE="$RUNNER_TEMP/vk/include"
+      - name: Build
+        run: cmake --build build-ci --parallel
+      - name: Unit tests
+        run: ctest --test-dir build-ci --output-on-failure
+      - name: Python tools
+        run: |
+          python3 tests/test_b3_win.py
+          python3 tests/test_b3_launcher_config.py
+          python3 tests/test_b3_report.py
+          python3 tests/test_b3_launcher_task.py
+          python3 tests/test_b3_phone.py
+          python3 tests/test_b3_dump.py
+          python3 tests/test_b3_spec.py
+          python3 tests/test_b3_update.py
+          python3 tools/b3_data.py --help > /dev/null
+      # The recompiler's analysis imports capstone (and lz4 through nso), which the runners do not ship.
+      # A venv keeps it out of the system Python, which Debian marks externally managed.
+      - name: Recompiler jump-table analysis (capstone)
+        run: |
+          python3 -m venv .venv-recomp
+          .venv-recomp/bin/pip install -q -r requirements-bayonetta3.txt
+          .venv-recomp/bin/python tests/recomp_analysis_test.py
+          .venv-recomp/bin/python tests/recomp_patches_test.py
+          .venv-recomp/bin/python tests/recomp_local_regs_test.py
+
+  # The Steam Deck release: built on the oldest supported Ubuntu, so its sysroot's glibc (2.35) is older than any
+  # current desktop distribution's or SteamOS 3's, and what the player compiles with it runs there.
+  linux-package:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the archive is named by git describe
+      - name: Toolset cache key (the build script and every pin it reads)
+        id: key
+        run: |
+          k=$(cat tools/build_toolset.py tools/bayonetta3_shaders/ShaderHarness.csproj tools/bayonetta3_shaders/*.cs               <(grep -E '^(RYUJINX|SPIRV_TOOLS|OPUS|VULKAN_HEADERS)' -A2 tools/b3_win.py) | sha256sum | cut -c1-16)
+          echo "key=toolset-linux-$k" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: toolset
+          key: ${{ steps.key.outputs.key }}
+      - name: Build dependencies (SDL3's video and audio backends, ffmpeg's assembler, the sysroot's packages)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build git curl nasm pkg-config             libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev             libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libegl-dev libgl-dev libgles-dev             libdrm-dev libgbm-dev libpulse-dev libasound2-dev libpipewire-0.3-dev libjack-dev libsndio-dev             libudev-dev libdbus-1-dev libibus-1.0-dev libusb-1.0-0-dev
+      - uses: actions/setup-dotnet@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          dotnet-version: '10.0.x'
+      - name: Toolset
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: python3 tools/build_toolset.py --out toolset --work "$RUNNER_TEMP/toolset-work"
+      # The unit tests build no platform layer: compile the Linux one against the toolset's SDL3 the way a setup does.
+      - name: Linux platform sources compile with the toolset
+        run: |
+          for f in runtime/src/*_linux.cpp; do
+            toolset/llvm/bin/clang++ --sysroot=toolset/sysroot -std=gnu++20 -fsyntax-only -march=x86-64-v3 \
+              -DNX_BAYONETTA3=1 -DNX_MOVIE_VTABLE=1 -Iruntime/include -Iruntime/src -Igames/bayonetta3 \
+              -Itoolset/vulkan/include -Itoolset/sdl3/include "$f"
+          done
+      - name: Release archive (with the toolset)
+        run: toolset/python/bin/python3 tools/b3_win.py package --out dist --toolset toolset
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-release
+          path: dist/*
+
+  windows-package:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the zip is named by git describe
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Python tools
+        run: |
+          python tests/test_b3_win.py
+          python tests/test_b3_launcher_config.py
+          python tests/test_b3_report.py
+          python tests/test_b3_launcher_task.py
+          python tests/test_b3_phone.py
+          python tests/test_b3_dump.py
+          python tests/test_b3_spec.py
+      - name: Toolset cache key
+        id: key
+        shell: bash
+        run: |
+          k=$(cat tools/build_toolset.py tools/bayonetta3_shaders/ShaderHarness.csproj tools/bayonetta3_shaders/*.cs               requirements-bayonetta3.txt <(grep -E '^(RYUJINX|SPIRV_TOOLS|OPUS|VULKAN_HEADERS|    .llvm_mingw)' -A2               tools/b3_win.py) | sha256sum | cut -c1-16)
+          echo "key=toolset-windows-$k" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: toolset
+          key: ${{ steps.key.outputs.key }}
+      - uses: actions/setup-dotnet@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          dotnet-version: '10.0.x'
+      - name: Toolset (llvm-mingw and Ninja at the setup's pinned versions)
+        if: steps.cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $pins = python -c "import sys; sys.path.insert(0, 'tools'); import b3_win; t = b3_win.TOOLCHAIN; print(t['llvm_mingw'][0]); print(t['llvm_mingw'][1]); print(t['ninja'][0]); print(t['ninja'][1])"
+          $t = "$env:RUNNER_TEMP/tc"
+          New-Item -ItemType Directory -Force $t | Out-Null
+          foreach ($i in 0, 2) {
+            $zip = "$t/$i.zip"
+            Invoke-WebRequest $pins[$i] -OutFile $zip
+            if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() -ne $pins[$i + 1]) { throw "sha256 of $($pins[$i])" }
+            Expand-Archive $zip "$t/$i"
+          }
+          $mingw = (Get-ChildItem "$t/0" -Directory)[0].FullName
+          $env:PATH = "$mingw/bin;$t/2;$env:PATH"
+          python tools/build_toolset.py --out toolset --work "$env:RUNNER_TEMP/toolset-work"
+      - name: Release zip (with its own Python and the toolset)
+        shell: pwsh
+        run: python tools/b3_win.py package --out dist --python "$env:pythonLocation" --toolset toolset
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: dist/*
+
+  # The Android APK: the launcher and the setup tools (clang, lld, Python, the shader translator) built to run on the
+  # phone, which turns the player's own dump into the game itself (tools/build_android_toolset.py,
+  # android/build_ondevice_apk.py). No game code goes into it. clang and lld for Android take hours to build, so they
+  # are cached on their own; the rest is rebuilt with the runtime it carries.
+  android-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the APK is named by git describe
+      - name: NDK r29
+        run: |
+          echo "y" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;29.0.14206865" > /dev/null
+          echo "NDK=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+      - name: clang and lld cache key
+        id: key
+        run: |
+          k=$(grep -E '^(LLVM_SRC|LLVM_MAJOR|API) ' tools/build_android_toolset.py | sha256sum | cut -c1-16)
+          echo "key=android-llvm-$k-ndk29" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: llvm
+        with:
+          path: |
+            android-toolset/lib/libclang.so
+            android-toolset/lib/liblld.so
+            android-toolset/files/toolset/clang
+            android-toolset/files/licenses/LICENSE.llvm
+          key: ${{ steps.key.outputs.key }}
+      - name: clang and lld for Android (hours, cached)
+        if: steps.llvm.outputs.cache-hit != 'true'
+        run: |
+          df -h .
+          python3 tools/build_android_toolset.py --ndk "$NDK" --out android-toolset --work "$RUNNER_TEMP/aw" --only llvm
+          rm -rf "$RUNNER_TEMP/aw"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: The rest of the toolset
+        run: >
+          python3 tools/build_android_toolset.py --ndk "$NDK" --out android-toolset --work "$RUNNER_TEMP/aw"
+          --only headers,sysroot,runtime,opus,spirv,python,small,harness
+      - name: APK
+        env:
+          B3_APK_KEYSTORE: ${{ secrets.B3_APK_KEYSTORE }}
+          B3_KS_PASS: ${{ secrets.B3_APK_KS_PASS }}
+        run: |
+          sign=()
+          if [ -n "$B3_APK_KEYSTORE" ]; then
+            echo "$B3_APK_KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+            sign=(--keystore "$RUNNER_TEMP/release.jks" --ks-pass env:B3_KS_PASS)
+          fi
+          python3 android/build_ondevice_apk.py --toolset android-toolset --sdk "$ANDROID_HOME" --out dist "${sign[@]}"
+          rm -f "$RUNNER_TEMP/release.jks"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release
+          path: dist/*.apk
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux-tests, linux-package, windows-package, android-package]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-release'
+          merge-multiple: true
+          path: dist
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY"
+          --title "$GITHUB_REF_NAME" --generate-notes

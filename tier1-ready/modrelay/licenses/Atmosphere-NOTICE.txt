@@ -1,0 +1,14 @@
+Atmosphère
+https://github.com/Atmosphere-NX/Atmosphere
+
+Parts of backends/switch/source (the files marked "Copyright (c) Atmosphère-NX",
+in source/common.hpp, source/lib/diag, source/lib/util and source/nn/os/impl)
+come from Atmosphère, Copyright (c) Atmosphère-NX.
+
+They are distributed under the terms of the GNU General Public License,
+version 2, as published by the Free Software Foundation. The full text of that
+license is in exlaunch-GPL-2.0.txt, next to this file.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.

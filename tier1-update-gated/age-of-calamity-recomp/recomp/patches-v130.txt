@@ -1,0 +1,1711 @@
+# Code patches of Age of Calamity 1.3.0 (recomp/patches.py). Spin waits: loops that only another thread ends, found by
+# tools/spin_waits.py in the three modules of our ExeFS (build IDs in tools/data/known-builds.json). The generator sends
+# the back edges of these loops through rt_spin_gate (runtime/kernel.c). Without them clang can hoist the loop's load
+# and turn it into a "jmp $" (seen in Astral Chain). Regenerate with:
+#   python3 tools/spin_waits.py --exefs build/v130/exefs
+# Game resolution (runtime/resolution.c). nnMain builds the KTGL device config on the stack and hands it to
+# main+0x17c34f0 once: {1920, 1080, 3, 9, 5, interval 2, 9, 1920, 1080, ...}; right after, it writes 1440x810 (the 3D
+# scene) to [x20+0x368]. Both pairs are now read from the patch page: +32 the output and +40 the scene, width in the low
+# 32 bits and height in the high ones, like the game's constants. Original bytes checked in our dump (build IDs in
+# tools/data/known-builds.json).
+set  output ACR_PATCH_OUTPUT 0
+set  scene  ACR_PATCH_SCENE  0
+site output main 8d9490 d280f008 @page:x8 f9401108   # mov x8,#0x780 -> adrp x8,page ; ldr x8,[x8,#32]
+site output main 8d9498 f2c08708 d503201f            # movk x8,#0x438,lsl #32 -> nop
+# The window's images (the device setup main+0x17c34f0): the config's size when the device's byte [x20+0x2a32] is clear,
+# a fixed 1920x1080 when it is set, as it is here. With an output above 1920x1080 the game drew its picture into them
+# at that size and the screen showed its top left corner. Both constants now come from page +120 (width) and +124
+# (height): the output when it is larger, else the game's 1920x1080.
+site output main 17c3770 32190fea @page:x10 b940794a   # mov w10,#0x780 -> adrp x10,page ; ldr w10,[x10,#120]
+site output main 17c3784 5280870b @page:x11 b9407d6b   # mov w11,#0x438 -> adrp x11,page ; ldr w11,[x11,#124]
+site scene  main 8d94d0 d280b408 @page:x8 f9401508   # mov x8,#0x5a0 -> adrp x8,page ; ldr x8,[x8,#40]
+site scene  main 8d94d4 f2c06548 d503201f            # movk x8,#0x32a,lsl #32 -> nop
+# The game's GPU memory (runtime/resolution.c, a scene larger than the game's). nnMain sets aside one heap for its three
+# NVN memory pools, a fixed 0x72204008 bytes (main+0x8ad378: the size goes to [main+0x2b5f550], the heap to
+# [main+0x2b5f4d8]); main+0x8b00c0 then cuts the pools from it with the sizes of the heap configuration built at
+# main+0x8aec40: 215 MiB (flags 0x22), the 1510 MiB texture pool (0xa2, main+0x8aecf8) and 101 MiB of shaders (0x62).
+# The pools fill that heap to the page. A larger scene filled the texture pool and the first story cutscene waited for
+# memory forever at 125 and 140 %; growing the pool alone made nnMain stop at start (the heap could not hold it). Both
+# sizes now come from the patch page: +112 the texture pool's, +116 the heap's, grown by the same amount. The 215 MiB
+# pool (GPU buffers) ran out from a 3360x1890 scene on: the movie player got a null buffer on loading a save
+# (main+0x151daf4 -> main+0x17bf930). Its size comes from +128, and the heap grows by its growth too.
+set  texpool ACR_PATCH_TEXPOOL 0
+site texpool main 8ad37c 72ae4401 @page:x1 b9407421   # movk w1,#0x7220,lsl #16 -> adrp x1,page ; ldr w1,[x1,#116]
+site texpool main 8aece8 52a1ae0b @page:x11 b940816b  # mov w11,#0xd700000 -> adrp x11,page ; ldr w11,[x11,#128]
+site texpool main 8aecf8 52abcc0b @page:x11 b940716b  # mov w11,#0x5e600000 -> adrp x11,page ; ldr w11,[x11,#112]
+# 2D drawing on the output target (minimap and markers, masks, the scene picture). The 2D UI quads are in 1920x1080
+# layout units, and the KTGL builds the 2D projection from the target size ([target+0x78]): 2/width. With the output at
+# 1280x720 the minimap markers (one draw of program 14, 6.4-unit points at (1551..1839, 721..1044)) landed at
+# x = 1.42 in NDC, off screen (measured 2026-11-12). Where the KTGL reads that size for the projection (four copies of
+# the same sum and the function that sets the target) and for the full-screen quads (main+0x161a45c; the scene picture,
+# just below), it now reads 1920x1080 when the target has the output size (page +32) and the real size on the other
+# targets: the projection stays constant through the frame (its uniform block is shared between draws; changing the
+# context scale mid-frame shrank the scene) and the full-screen quad covers the target. No branch and no flags (NEON):
+# d16 = target, d17 = output, d18 = layout (page +104), d19 = cmeq ? layout : target; x17 and v16..v19 are scratch there.
+site output main 17def58 2d4f0901 fd403d10 @page:x17 fd401231 fd403632 7ef18e13 2e701e53 1e204261 5e0c0662   # ldp s1,s2,[x8,#0x78] -> virtual pair
+site output main 17df7c8 2d4f0901 fd403d10 @page:x17 fd401231 fd403632 7ef18e13 2e701e53 1e204261 5e0c0662
+site output main 17e103c 2d4f0901 fd403d10 @page:x17 fd401231 fd403632 7ef18e13 2e701e53 1e204261 5e0c0662
+site output main 17e1e58 2d4f0901 fd403d10 @page:x17 fd401231 fd403632 7ef18e13 2e701e53 1e204261 5e0c0662
+site output main 17dfebc 1e2202c1 fd400290 @page:x17 fd401231 fd403632 7ef18e13 2e701e53 5e21da61            # scvtf s1,w22 -> pair of [x20] ; scvtf s1,s19
+site output main 17dfed8 1e2202a2 5e0c0662 5e21d842                   # scvtf s2,w21 -> mov s2,v19.s[1] ; scvtf s2,s2
+site output main 161a45c 2d4f2508 fd403d10 @page:x17 fd401231 fd403632 7ef18e13 2e701e53 1e204268 5e0c0669   # full-screen quad: ldp s8,s9,[x8,#0x78]
+# The scene picture is the 2D UI renderer's quad (main+0x161f434, found with gdb at main+0x17e16c0): its size comes
+# from [object+0x58] (integers, converted right after at 0x161f3ec); it gets the same choice.
+site output main 161f394 294b5d18 fd402d10 @page:x17 fd401231 fd403632 7ef18e13 2e701e53 1e260278 0e0c3e77   # ldp w24,w23,[x8,#0x58]
+# The picture of cutscenes and the opening video: quad of main+0x151e1ec (called from main+0x15fdb78), size in a pair
+# of integers on the stack ([sp], [sp+4]).
+site output main 151e194 b94003e8 fd4003f0 @page:x17 fd401231 fd403632 7ef18e13 2e701e53 1e260268   # ldr w8,[sp] -> virtual width
+site output main 151e19c b94007e8 0e0c3e68                            # ldr w8,[sp,#4] -> mov w8,v19.s[1]
+# The held picture (runtime/resolution.c, a scene larger than the output). Loading after "New game", among others, the
+# game copies the last picture into a target of the scene's size every frame, then draws that target back over the
+# output: main+0x161e894 calls main+0x17e1880(ctx, source, uv rect, target, position rect) with one rectangle for both,
+# [sp+0x40] (x0, y0, x1, y1), built from the source's size ([source+0x58], the output's 1920x1080). On a larger target
+# the quad covered its top left 1920x1080 pixels only and the rest kept what the memory held before (the colours of the
+# G-buffer target the game had there): at 150 and 200 % the screen showed an unlit picture of the last scene under the
+# picture in its top left corner (2026-11-21). The position rect is now that rectangle times the target's size over the
+# source's on each axis, at least 1, at [sp+0x50] (free on this path: the other paths of the function write it before
+# reading it), so the copy covers the target as it does at 100 %; a smaller target keeps the game's 1:1 copy. x21 is
+# the target and x22 the source there (the rect's base); v16 and v17 are scratch (no use in the function).
+set  hold   ACR_PATCH_HOLD   0
+site hold   main 161e888 910103e4 fd402eb0 fd402ed1 2e21da10 2e21da31 2e31fe10 0f03f611 0e31f610 6e180610 3dc013f1 4e21da31 6e30de31 4e21aa31 3d8017f1 910143e4   # add x4,sp,#0x40 -> scaled copy at sp+0x50
+# Issue #16: the end of the first mission on a new save crashed in an update worker (main+0xfa01f0 reading
+# 0xfffffffffffff698). Three sibling functions (main+0xfa01f0, +0xfa0770, +0xfa0d70: an on-screen marker of a unit) look
+# up a list for an entry of type 0x59, 0x5a or 0x5b with no end: the list ([[0x700277ca68]+0x111ed8]: count at +0x10,
+# entries at +8, as the game's other walks of it read it, e.g. main+0xf9e7c8) lost that entry during the mission's end,
+# so the walk ran off the list's end. The walk now stops at the count and the function returns without updating
+# the marker (its epilogue). x12 (the end) and x13 are free in these functions.
+set  endlist ACR_PATCH_ENDLIST 1
+site endlist main fa0340 f9400508 f940090c f9400508 8b0c0d0c   # ldr x8,[x8,#8] -> x12 = end ; x8 = first entry
+site endlist main fa0344 14000002 d1002108 14000001            # b 0xfa034c -> sub x8,x8,#8 ; b 0xfa0348 (checked)
+site endlist main fa0348 91002108 91002108 cb08018d b4001dcd   # add x8,x8,#8 ; x13 = end - x8 ; cbz x13, 0xfa0700
+site endlist main fa08cc f9400508 f940090c f9400508 8b0c0d0c
+site endlist main fa08d0 14000002 d1002108 14000001
+site endlist main fa08d4 91002108 91002108 cb08018d b400212d   # cbz x13, 0xfa0cf8
+site endlist main fa0ed4 f9400508 f940090c f9400508 8b0c0d0c
+site endlist main fa0ed8 14000002 d1002108 14000001
+site endlist main fa0edc 91002108 91002108 cb08018d b400212d   # cbz x13, 0xfa1300
+# The same list during a load (seen once at 3440x1440, 2026-11-26: main+0x13c13c0 reading 0x20): a marker's camera
+# (main+0xf9e7c4) looks the list up for the unit it follows and, when the unit is not in it, calls main+0xfa2150 with
+# no unit, which reads through it. The camera now keeps its last view for that frame (the call and the two that set
+# the view are skipped).
+site endlist main f9e850 9100c3e3 9100c3e3 b4000180   # add x3,sp,#0x30 -> the same ; cbz x0, 0xf9e880
+# The 3D cameras' aspect ratio (runtime/resolution.c, an output that is not 16:9). nnMain's graphics set-up stores a
+# fixed 16/9 at [x21+0x1dd8] (main+0x89cb88) and the cameras copy it, next to their near, far and 45 degree field of
+# view (seen in battle: {.., 0.1, 20000, 0.785398, 16/9}). On a 2560x1080 output the picture was the 16:9 view
+# stretched; with 2.37 written into those cameras the view widened (2026-11-24). It now comes from page +136: the
+# output's width over its height.
+set  aspect ACR_PATCH_ASPECT 0
+site aspect main 89cb88 5291c728 @page:x8 b9408908   # mov w8,#0x8e39 -> adrp x8,page ; ldr w8,[x8,#136]
+site aspect main 89cb8c 72a7fc68 d503201f            # movk w8,#0x3fe3,lsl #16 -> nop
+# The UI on such an output keeps its 1920x1080 layout, centred: page +200 holds {k, -k, 1, -1, margin, 1920,
+# 2*margin/1920, max(width, 1920)}, k = 1920 over the layout's width (the output's shape at 1080 units high) and the
+# margin half the rest. A layout of the output's shape (the panes anchored to its edges) put the HUD at the screen's
+# far sides and broke the pause menu's markers, which the game places in 1920x1080 (2026-11-25).
+# The 2D projection: its scales and offsets come from page +400 {k, -k, kv, kv} on a target of the output's size, +416
+# {1, -1, 1, 1} elsewhere; kv (1080 over the layout's height) centres the 1920x1080 UI in the height of an output
+# narrower than 16:9 (16:10, issue #31), 1 on a wider one. x10 is then the pair of offsets: the movk after it is gone.
+site aspect main 17def90 d2b7f00a @page:x10 3dc06554 3dc06955 7ef18e16 4e0806d6 6e751e96 1e360800 5f969821 4e965ad6 9e6602ca   # 2D projection: x and y scale and offset from the page
+site aspect main 17def94 f2e7f00a d503201f   # movk x10,#0x3f80,lsl #48 -> nop (the y offset is set above)
+site aspect main 17df800 d2b7f00a @page:x10 3dc06554 3dc06955 7ef18e16 4e0806d6 6e751e96 1e360800 5f969821 4e965ad6 9e6602ca   # 2D projection: x and y scale and offset from the page
+site aspect main 17df804 f2e7f00a d503201f   # movk x10,#0x3f80,lsl #48 -> nop (the y offset is set above)
+site aspect main 17e1074 d2b7f00a @page:x10 3dc06554 3dc06955 7ef18e16 4e0806d6 6e751e96 1e360800 5f969821 4e965ad6 9e6602ca   # 2D projection: x and y scale and offset from the page
+site aspect main 17e1078 f2e7f00a d503201f   # movk x10,#0x3f80,lsl #48 -> nop (the y offset is set above)
+site aspect main 17e1e90 d2b7f00a @page:x10 3dc06554 3dc06955 7ef18e16 4e0806d6 6e751e96 1e360800 5f969821 4e965ad6 9e6602ca   # 2D projection: x and y scale and offset from the page
+site aspect main 17e1e94 f2e7f00a d503201f   # movk x10,#0x3f80,lsl #48 -> nop (the y offset is set above)
+site aspect main 17dfeec d2b7f00a @page:x10 3dc06554 3dc06955 7ef18e16 4e0806d6 6e751e96 1e360800 5f969821 4e965ad6 9e6602ca   # 2D projection: x and y scale and offset from the page
+site aspect main 17dfef0 f2e7f00a d503201f   # movk x10,#0x3f80,lsl #48 -> nop (the y offset is set above)
+# Quads drawn from x 0 to 1920 (the layout's full width) reach the output's edges: x' = x * width/1920 - margin; on a
+# 16:10 output those from y 0 to 1080 (the first vertex at 0, the third at 1080) reach the top and the bottom the same
+# way (page +432 the vertical margin and 1080, +440 twice the margin over 1080; zeros on a wider output).
+site aspect main 17e16c0 fc1c0fe8 @page:x17 fd406e30 bd40e231 2d405434 2d415c36 5ea0da92 5e0c0613 5e33e6d3 0e331e52 0e321e10 0e321e31 1f115294 1e303a94 1f115ad6 1e303ad6 2d005434 2d015c36 2d425434 2d435c36 1f115294 1e303a94 1f115ad6 1e303ad6 2d025434 2d035c36 fd40da30 bd41ba31 bd400434 bd401436 5ea0da92 5e0c0613 5e33e6d3 0e331e52 0e321e10 0e321e31 bd400434 1f115294 1e303a94 bd000434 bd400c34 1f115294 1e303a94 bd000c34 bd401434 1f115294 1e303a94 bd001434 bd401c34 1f115294 1e303a94 bd001c34 fc1c0fe8
+# The UI's ortho cameras (main+0x18ac480, and the same builder inlined for the pause menu, main+0x18fdde4) take the
+# output's width where they took 1920.
+site aspect main 18ac480 1e2518c5 @page:x17 bd40de30 bd40e631 5e30e4b2 2eb21e25 1e2518c5   # fmov s5,s6 -> width 1920 -> max(width, 1920)
+site aspect main 18fdde4 1e3a1b9a @page:x8 bd40dd04 bd40e505 5e24e746 2ea61cba 1e3a1b9a   # the same; x8 and s4-s6 are dead here
+# UI panes 1920 wide and centred (main+0x18f1fa8, the 4 vertices written) widen to the output: the pause menu's blurred
+# background, a subtitle's shadow, the loading screen's black box. Their u spreads by the same factor (the texels
+# keep their size) only when it is the 1/r crop of a picture as wide as the output (the pause background); every
+# other pane stretches: spread, atlas pieces read past their picture (streaks in the mission menu) and whole textures
+# with a clamp-to-border sampler drew 16:9 wide (the loading screen's box, 2026-11-26). The stride is (x8 - 0x24) / 3, x8 0x9c or 0xa8.
+# A movie keeps its 1920 width: the player draws each frame over a target of the scene's shape, which its pane shows
+# whole, so widened it was the video stretched (the logos at 32:9, 2026-11-27). Its pane is the one named 0x66c038a9
+# (the name's hash at pane+0xc0) drawn by main+0x18d1450 (the return address main+0x18d1978 at [sp+0x98]; that
+# caller's drawer, its x20, at [sp+0x80], the pane at drawer+8); the black pane behind it still widens, so the movie
+# gets black bars. The pause menu's background is a pane of that name too (the 32:9 pause menu lost its sides,
+# 2026-11-27): it has a word 1 at pane+0xd4 (a pointer before it), a movie's pane 0 (logos, prologue). Branchless: a
+# pointer that is not that caller's reads the patch page instead.
+# The pictures named at page +368 (4 hashes: the facilities' backgrounds, issue #7) keep their width too, and any
+# kept pane sets 1 in page +384 for the present, which fills the sides around it (vk_blit.c); a pane
+# with Null_worldmap_size (page +336: the camp map, over a facility's picture) among its 8 nearest ancestors sets 4
+# there: no fill. A missing ancestor reads as page +512 (zeros).
+# On a 16:10 output (issue #31) a pane 1080 high and centred grows to the layout's height (page +444 over +396) the same
+# way, its v spread only when it is that crop of its picture; kept panes keep their height.
+site aspect main 18f1fa8 f9400268 @page:x17 d100910c d280006d 9acd098c 8b0c030d 8b0c01ae 8b0c01cf bd40de34 bd40e635 1e341ab5 bd400310 bd4001b1 1e312a12 1e303a33 5e34e673 5ea0da52 0e331e52 f9404fe9 10efce8b cb0b0129 dac01129 d346fd29 cb0903e9 f94043eb 8a09016b 8a290230 aa10016b f940056b 8a09016b aa10016b bd40d57e 9e67017c 9108022c 9e67019d f940696b 8a09016b dac0116c d346fd8c cb0c03ec 9e6603b0 8a0c0210 aa10016b b940c16c b9415230 4a10018c 5ac0118c 53057d8c 531e758c b9418230 2a0c0210 b9018230 f940696b 8a09016b dac0116c d346fd8c cb0c03ec 9e6603b0 8a0c0210 aa10016b b940c16c b9415230 4a10018c 5ac0118c 53057d8c 531e758c b9418230 2a0c0210 b9018230 f940696b 8a09016b dac0116c d346fd8c cb0c03ec 9e6603b0 8a0c0210 aa10016b b940c16c b9415230 4a10018c 5ac0118c 53057d8c 531e758c b9418230 2a0c0210 b9018230 f940696b 8a09016b dac0116c d346fd8c cb0c03ec 9e6603b0 8a0c0210 aa10016b b940c16c b9415230 4a10018c 5ac0118c 53057d8c 531e758c b9418230 2a0c0210 b9018230 f940696b 8a09016b dac0116c d346fd8c cb0c03ec 9e6603b0 8a0c0210 aa10016b b940c16c b9415230 4a10018c 5ac0118c 53057d8c 531e758c b9418230 2a0c0210 b9018230 f940696b 8a09016b dac0116c d346fd8c cb0c03ec 9e6603b0 8a0c0210 aa10016b b940c16c b9415230 4a10018c 5ac0118c 53057d8c 531e758c b9418230 2a0c0210 b9018230 f940696b 8a09016b dac0116c d346fd8c cb0c03ec 9e6603b0 8a0c0210 aa10016b b940c16c b9415230 4a10018c 5ac0118c 53057d8c 531e758c b9418230 2a0c0210 b9018230 f940696b 8a09016b dac0116c d346fd8c cb0c03ec 9e6603b0 8a0c0210 aa10016b b940c16c b9415230 4a10018c 5ac0118c 53057d8c 531e758c b9418230 2a0c0210 b9018230 9e66038b b940c16b 4e040d7c 3dc05e3d 6ebc8fbd 6eb0abbd 52871530 72acd810 4b10016b 5ac0116b 53057d6b 1e2603cc 5ac0118c 53057d8c 0a0c016b 1e2603ac 1200018c 2a0c016b 0a09016b b941822c 2a0b018c b901822c b941c22c 2a0c016b 4b0b03eb 1e27017b bd400f13 bd400db1 1e333a33 1e281018 1e380b18 1e380b18 1e2e1011 1e351a31 1e313a73 7eb3ef13 0e7b1e52 1e2e1016 2eb21eb6 1e2e1017 2eb31ed7 bd400f10 bd400db1 1e312a19 1e2c101a 1e3a0b39 bd400310 1e360a10 bd000310 bd400f10 1e393a10 1f176610 bd000f10 bd4001b0 1e360a10 bd0001b0 bd400db0 1e393a10 1f176610 bd000db0 bd4001d0 1e360a10 bd0001d0 bd400dd0 1e393a10 1f176610 bd000dd0 bd4001f0 1e360a10 bd0001f0 bd400df0 1e393a10 1f176610 bd000df0 bd418e34 bd41be35 1e341ab5 bd400710 bd4005d1 1e312a12 7eb0d633 5e34e673 5ea0da52 0e331e52 0e7b1e52 bd401313 bd4011d1 7eb3d633 1e2e1011 1e351a31 1e313a73 7eb3ef13 1e2e1016 2eb21eb6 1e2e1017 2eb31ed7 bd401310 bd4011d1 1e312a19 1e3a0b39 bd400710 1e360a10 bd000710 bd401310 1e393a10 1f176610 bd001310 bd4005b0 1e360a10 bd0005b0 bd4011b0 1e393a10 1f176610 bd0011b0 bd4005d0 1e360a10 bd0005d0 bd4011d0 1e393a10 1f176610 bd0011d0 bd4005f0 1e360a10 bd0005f0 bd4011f0 1e393a10 1f176610 bd0011f0 f9400268
+# Text drawn as one picture (a cutscene's subtitles and the speaker's name: the line rendered in a texture 2048 wide,
+# its quad 1920 wide and centred, u 0 to 1920/2048) comes from main+0x18bdb0c, which no other pane uses: that caller
+# sets page +448 around its call, and a quad drawn with it set keeps its size (no side fill either), else the letters
+# stretched with the output (twice as wide at 32:9, issue #7). x8 and x9 are free around that call.
+site aspect main 18bdb08 2a1403e1 @page:x8 52800029 b901c109 2a1403e1   # mov w1,w20 ; page +448 = 1 before the quad
+site aspect main 18bdb10 14000002 @page:x8 b901c11f 14000002            # b 0x18bdb18 ; page +448 = 0 after it
+# The pause background's blur clamps its samples to the centred 1920/width of its target (ints at obj+0x1420 over the
+# width at +0x1430): such a rectangle, centred and of that share within 1/64 (the rectangle is in whole texels: 357
+# of 480 at 3440x1440), becomes the whole target, else the blur's sides were streaks.
+site aspect main 18fe60c 394263e9 @page:x10 bd40dd55 bd40e556 1e361ab6 1e223875 1e201ab5 1e363ab5 1e281018 1e380b18 7eb5ef15 1e232857 1e203af7 1e201018 7eb7ef17 0e351ef7 0e771c42 2eb71c03 394263e9
+# Its height likewise on a 16:10 output (issue #31): a rectangle 1080/lh of the target's height (page +396 over +444)
+# and centred becomes the whole height (y0 in s4, y1 in s16 once converted, the height in s1). x17 and s21-s24 are
+# free there.
+site aspect main 18fe640 5e21da10 5e21da10 @page:x17 bd418e35 bd41be36 1e361ab6 1e243a15 1e211ab5 1e363ab5 1e281018 1e380b18 7eb5ef15 1e302897 1e213af7 1e201018 7eb7ef17 0e351ef7 0e771c84 2eb71c30   # scvtf s16,s16 ; the same test on y
+# Cameras built with 16/9 (main+0x189ea34, main+0x189eaa4 its ortho path) take the output's aspect (page +192 holds
+# 16/9 to compare, +136 the aspect).
+site aspect main 189ea34 bd414e68 bd414e68 @page:x17 bd40c230 bd408a31 5e30e512 2eb21e28   # ldr s8,[x19,#0x14c] -> the output's aspect when it is 16/9
+site aspect main 189eaa4 bd414e61 bd414e61 @page:x17 bd40c230 bd408a31 5e30e432 2eb21e21 bd418a33 1e331813 2eb21e60   # the same, ortho path; on an output narrower than 16:9 its height grows by 1/r
+# Vert+ (an output narrower than 16:9, 16:10; issue #31): the view keeps the 16:9 one's width and grows in height. The
+# perspective path's 1/tan(fov/2) (main+0x189ead8) is multiplied by page +392, r = the aspect over 16/9 (1 on a wider
+# output), for a camera that took the output's aspect; the ortho path's height is divided by it (above).
+site aspect main 189ead8 1e201820 1e201820 @page:x17 bd408a30 bd418a31 5e30e512 2eb21e21 1e210800   # fdiv s0,s1,s0 ; *= r when the aspect is the output's
+# Field of view (runtime/resolution.c res_fov_live, ACR_FOV): the battle camera's view parameter (its camera table
+# entry's float at +0x18; FOV mods for 1.3.0 set it to 1660) is multiplied by the factor on page
+# +60 at main+0xfaf8f4, where both paths meet (the battle's skips the table load at 0xfaf8ec and keeps an earlier
+# s13), before it is blended into [x19+0xf0] and [x19+0xf4]. Menus and cutscenes keep their own cameras. x9 and s1 are
+# written before any read on both paths after it.
+set  fov    ACR_PATCH_FOV    0
+site fov main faf8f4 4ead1da0 @page:x9 bd403d21 1e2109ad 4ead1da0   # mov v0,v13 ; s13 *= page +60 first
+
+# The UI's ortho cameras take the layout's height (page +444, 1920 over the aspect) where they took 1080 (page +396).
+site aspect main 18ac488 1e2418c4 @page:x17 bd418e30 bd41be31 5e30e492 2eb21e24 1e2418c4   # fdiv s4,s6,s4 -> height 1080 -> the layout's
+site aspect main 18fdde8 1e3b1b9b @page:x8 bd418d04 bd41bd05 5e24e766 2ea61cbb 1e3b1b9b   # the same, pause menu
+# A special attack's dark bands (bb6cf566 at y 540, c31e9ac5 at y -540: the edges of a 16:9 screen) are stretched in
+# y about the centre by lh/1080 (+2160) as the world matrix is stored, so they reach the edges of a taller output
+# (16:10) without leaving it (moved out by the margin, they vanished); every other pane, and every output 16:9 or
+# wider, gets {1, 1, 1, 1}. The matrix rows are {x, y, z, w} with the place in the last, so one lane scales all of y.
+site aspect main 18cea84 ad000130 @page:x10 bd40c264 0e040484 fd443145 2ea58c84 2ea4a484 4e040484 3dc21d45 4f03f606 6e661ca4 6e24de10 6e24dc00 6e24de31 6e24dc21 ad000130   # stp q16,q0,[x9]
+# The results screen keeps the HUD's panes, built in the battle with the margin; a child takes the full build only when
+# its parent's does, else the short path keeps the margin: the leader's pill stayed 960 left of the screen's 16:9 area
+# (issue #7). Each update of a pane: one named at page +2176 (the results screen's) sets page +2192 to 4 (the present
+# counts it down); while that is not 0, a child pane further left than page +2128 (the margin + 400 to the left)
+# clears its "built" bit (pane+0x104 bit 3, w8 here) and takes the full build, where it gets no margin
+# (main+0x18ce9ac). The rupees and Victoire (right, a top pane) keep theirs, as in the battle. x9, x10 and v16-v21 are
+# free there. The hash of a pane that sets the signal also goes to page +2200 (the larger one of the frame), which
+# runtime/frame_rate.c logs and clears: a player's HUD pill and gauge went back to the 16:9 area after a menu (#49).
+# The pause menu's Loot tab is that main layout too (e88c0797, #49), and HUD pieces are built once: when the signal
+# ends, frame_rate.c sets page +2196 for 30 presents and page +2128 to -400 (where those pieces are without the
+# margin), and the same rule takes them through the full build again, which gives the margin back.
+# The Loot tab's own content (page +2136) sets page +2204 to 60 (frame_rate.c counts it down, ends the signal and keeps
+# that rebuild going); while it is not 0 the main layout sets no signal and sets it to 60 again, through the menu's
+# closing: the HUD keeps its margin and no longer jumps from the 16:9 area's edge to the screen's once the menu
+# closes (#49, still seen at 3840x1600 for 0.3 s).
+site aspect main 18ce740 b50008b4 @page:x9 b940c26a 4e040d50 3dc22131 6eb08e31 6eb0aa31 bd485932 2eb08e52 bd489d34 0eb48e93 0e311e73 0eb31e52 0ea09a93 0e331e31 0f010793 0e321e73 2eb36694 bd089d34 0e311e14 bd489933 2eb46673 bd089933 4f000492 4e321e31 bd489132 2eb16652 bd089132 f940726a bd403153 bd485134 7eb3e693 bd489535 0eb21eb5 0eb58eb5 0e351e73 1e26026a f9406a69 dac01129 d346fd29 52000129 531d7129 0a09014a 0a2a0108 b50008b4   # cbnz x20,0x18ce854
+# The UI's pieces against a side of the screen go to that side of a wider one (#7: the hearts in the top left corner,
+# the minimap in the bottom right one, the title menu on the right). The layouts place their panes in 1920x1080 units
+# around the screen's centre, nearly all with the centre of their parent as origin (the high nibble of pane+0x10d, 1;
+# 0 and 2 would be its left and right edges, at half the parent's int16 width at parent+0xf0). The pane update
+# main+0x18ce5c0 builds a pane's matrix from its local one ([pane+0xe8], translation at +0x30), that origin (s3, s6)
+# and its parent's world matrix ([parent+0xe0]): a pane whose parent sits at the centre (world x 0) and whose own x is
+# at least page +256 (560) from it moves out by the margin (page +216) on its side; the centred stays. Only under the
+# parents listed at page +272 (12 name hashes at parent+0xc0: the HUD's, the title's, the camp map's frame): menus
+# such as the camp map's list have pieces that far out too and must stay around the centre. x8, x10, v5,
+# v7, v16 and v17 are free there; s3 is set before the original instruction writes v3's second lane.
+# Neither moves a pane with a value at pane+0x108 (-0.0 in the HUD's): the names and gauges over units (Null_all under
+# a Null_top, the same names as HUD pieces) carry one and went 960 to a side at 32:9 (issue #7, 2026-12-01).
+# A pane whose translation alone changed (flags 0x40010) took a short path (main+0x18ce758) that adds the move to its
+# world matrix: a margin given at its last full build stayed, so a unit's name built once far from the centre kept 960
+# to one side wherever it went (issue #7). With the aspect patches on, such a pane takes the full build (main+0x18ce854)
+# and its margin is decided again from where it is now; only one with a value at pane+0x108 (a unit's name or gauge):
+# the camp map's area names move so too, and that full build gave the far ones the margin. x8 is free there.
+site aspect main 18ce758 f9406a69 f9406a69 b9410a68 531f7908 350007e8   # + cbnz (pane+0x108 but its sign) 0x18ce854
+# On an output narrower than 16:9 (16:10, issue #31) the same pieces at least page +452 (420) from the centre in y
+# move out by the vertical margin (page +432) above or below: the camp map's frame, the HUD's top and bottom rows.
+# Their y origin goes to v3's second lane through v7 (free there); s6 itself stays as it was.
+# The pane named at page +324 (the item pick-up window's Null_pos, x 550; issue #7) moves from page +328 (540) on.
+# Neither moves while page +2192 is not 0 (the results screen is open, set aspect main+0x18ce740 above).
+site aspect main 18ce9ac 6e0c04c3 @page:x8 f940766a bd403150 bd40c265 bd414507 7ee78ca5 bd410107 bd414911 2ea51e27 1e20c205 7e27e4a5 bd410a71 5ea0da31 0e311ca5 f940712a bd403151 5ea0da31 0e251e31 1e26022a bd40c125 4e0404a5 3dc04507 6ea58ce7 3dc04911 6ea58e31 4eb11ce7 3dc04d11 6ea58e31 4eb11ce7 6eb0a8e7 1e270151 0e271e31 bd40d907 0f046405 2ea51e07 0e311ce7 bd489105 0ea098a5 0e251ce7 1e272863 f940766a bd403550 1e20c205 bd41c507 7e27e4a5 bd410a71 5ea0da31 0e311ca5 f940712a bd403551 5ea0da31 0e311ca5 bd40c131 4e040631 3dc04507 6eb18ce7 3dc04910 6eb18e10 4eb01ce7 3dc04d10 6eb18e10 4eb01ce7 6eb0a8e7 0e271ca5 f940766a bd403550 bd41b107 0f046411 2eb11e07 0e251ce7 bd489110 0ea09a10 0e301ce7 1e2728c7 6e0c04e3   # ins v3.s[1],v6.s -> + the vertical margin (16:10)[0] -> x origin + the margin, outwards, for a piece far from the centre
+# A layout's top pane (no parent: the hearts' row at x -890) gets the same: its world matrix is its local one times
+# the identity (main+0x18ce8dc), whose last row (v3) takes the margin as x; only the top panes named at page +2048 (16
+# name hashes, the battle HUD's, found by logging every top pane the margin moved) move so. Any other stays around
+# the centre: menus have top panes that far out too (the Allies menu's pills, the Options menu's column, the mission
+# preparation's Buy button, the results screen's lists, the camp map's Null_worldmap_size, the roots of the markers
+# over units), and moved they went to the side or off screen (issue #7). x8, x9 (both loaded right after), v4, v5,
+# v16 and v17 are free there; v16 waits at page +2124 while the list is compared. Its y (16:10) from page +452 and
+# +432, as v3's second lane, as before that list: every top pane far enough up or down moves (the hearts' row, the
+# minimap) but the ones named at page +320 (the Allies menu's pills), +332 (Null_0000, a marker's root), +336
+# (Null_worldmap_size) and +2136 (the pause menu's Loot tab content, parked at y -733 and drawn into a capture whose
+# rectangle stays: moved, its grid sat 60 low in it and lost its last row at 16:10).
+site aspect main 18ce8dc f84f4268 @page:x8 f9407669 bd403130 1e20c205 bd410111 7e31e4a5 bd410a71 5ea0da31 0e311ca5 bd084d10 bd40c271 4e040631 3dc20104 6eb18c84 3dc20510 6eb18e10 4eb01c84 3dc20910 6eb18e10 4eb01c84 3dc20d10 6eb18e10 4eb01c84 6eb0a884 0e241ca5 bd484d10 bd40d911 0f046404 2ea41e11 0e251e31 6e040623 f9407669 bd403530 1e20c205 bd41c511 7e31e4a5 bd410a71 5ea0da31 0e311ca5 bd40c271 bd414104 2eb18c84 0e641ca5 bd414d04 2eb18c84 0e641ca5 bd415104 2eb18c84 0e641ca5 bd485904 2eb18c84 0e641ca5 bd41b111 0f046404 2ea41e11 0e251e31 6e0c0623 f84f4268   # ldur x8,[x19,#0xf4] -> the margin, outwards, for a top pane far from the centre
+# Markers over units (an enemy's name and gauge, an ally's name; issue #7) sat at half their distance from the centre
+# at 32:9. The marker update (main+0xd80ed0) places a point at the viewport's x + w/2 + w/2 * its projected x, the
+# viewport 1920 wide: with the wide projection the screen's edges came to the 16:9 area's. The projected x is now
+# over k (page +200), so they reach the screen's edges of the centred 1920x1080 layout. Two points, two paths each;
+# x9 and s6 (x12 and s5 in the second pair) are written before they are read again.
+site aspect main d817b0 5f8190a5 @page:x9 bd40c926 1e2618a5 5f8190a5   # fmul s5,s5,v1.s[0] -> over k first
+site aspect main d81804 5f8190a5 @page:x9 bd40c926 1e2618a5 5f8190a5   # the same, the other path
+site aspect main d81ab4 5f819084 @page:x12 bd40c985 1e251884 5f819084   # the second point
+site aspect main d81b0c 5f819084 @page:x12 bd40c985 1e251884 5f819084   # the same, the other path
+# Their y likewise over kv (page +408: 1080 over the layout's height, 1 on a wider output) on a 16:10 output, where the
+# UI's 1920x1080 is centred in the height. x9/s6 and x10/s3 are written before they are read again.
+site aspect main d8183c 5fa19084 5fa19084 @page:x9 bd419926 1e261884   # fmul s4,s4,v1.s[1] ; over kv
+site aspect main d81b44 5fa19061 5fa19061 @page:x10 bd419943 1e231821   # fmul s1,s3,v1.s[1] ; over kv
+# The distant-target dot does the same sum (main+0xedecbc, then clamped to the 1920x1080 layout's edges) and missed
+# the fix. x9 and s5 are written before they are read again.
+site aspect main edecbc 5f829000 @page:x9 bd40c925 1e251800 5f829000   # fmul s0,s0,v2.s[0] -> over k first
+# Its on-screen test then took 0..1920 (less a pad) as the screen: a point over k past the 16:9 area counted as off
+# screen and was set on the 16:9 area's edge, so names and gauges over units sat in the middle band (issue #7). The
+# bounds widen by the margin (ints at page +340, +344) and the upper test is signed (x below 0 is on screen now).
+site aspect main edecd0 6b15011f @page:x9 b9415529 4b0902a9 6b09011f   # cmp w8,w21 -> x against the pad less the margin
+site aspect main edecf4 32190fe9 @page:x9 b9415929                     # mov w9,#0x780 -> 1920 + the margin
+site aspect main eded00 540003a2 540003aa                              # b.hs -> b.ge
+# A third world-to-screen sum (main+0xba7f8c, a unit's point to the layout's ints) did the same and missed the fix too:
+# allies' names sat twice as far from the centre as their units (issue #7, 2026-12-01). x9 and s5 are dead here.
+site aspect main ba8064 5f809020 @page:x9 bd40c925 1e250820 5f809000   # fmul s0,s1,v0.s[0] -> over k first
+site aspect main ba8060 5fa09063 5fa09063 @page:x9 bd419925 1e251863   # its y: fmul s3,s3,v0.s[1] ; over kv
+# Frame rates above 60 (runtime/frame_rate.c). The game steps by whole 60 Hz vsyncs: its frame-rate block at
+# main+0x269e150 is {fps, vsyncs per update, fps, fps as a float}, and 159 instructions read the vsyncs (+0x154). 104 of
+# them load it into a float register and convert it (ucvtf / scvtf) in a straight line, without a branch or a branch
+# target between the two: those now read +0x158 and convert it as 16.16 fixed point, so they get the frame's real time
+# in vsyncs (1.5 for a 40 ms frame, 0.5 at 120 fps). +0x158 held the rate again: its one reader (main+0xb08118, a
+# timer stepped by -1/fps) reads +0x150 instead, and the game's two writes there are dropped. The 55 integer readers
+# (frame counters, compares) keep +0x154, which the runtime fills with whole vsyncs that add up to the real time.
+# Found with capstone over the 1.3.0 main; original words checked.
+set  vsync  ACR_PATCH_VSYNC  1
+site vsync main b08118 bd415901 bd415101   # ldr s1,[x8,#0x158] -> [x8,#0x150]: the rate as an integer
+site vsync main 8a35f8 b9015909 d503201f   # str w9,[x8,#0x158] -> nop (the game's rate setter)
+site vsync main fc1630 b901592a d503201f   # str w10,[x9,#0x158] -> nop (its other copy)
+site vsync main 1ba9c bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 1baac 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 1bac8 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 1bad8 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 1eef8 bd415521 bd415921   # ldr [#0x154] -> [#0x158]
+site vsync main 1ef04 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 2e6d4 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 2e6e0 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 4af54 bd415521 bd415921   # ldr [#0x154] -> [#0x158]
+site vsync main 4af5c 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 534e8 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 534f4 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 66704 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 66710 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 687e4 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 687e8 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 6e5ac bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 6e5b0 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 6e804 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 6e808 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 7a16c bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 7a174 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 7ff4c bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 7ff58 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 862e4 bd415541 bd415941   # ldr [#0x154] -> [#0x158]
+site vsync main 862ec 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 91b08 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 91b10 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 99800 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 99808 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main a1af8 bd415521 bd415921   # ldr [#0x154] -> [#0x158]
+site vsync main a1b00 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main a1b2c bd415522 bd415922   # ldr [#0x154] -> [#0x158]
+site vsync main a1b30 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main a6a7c bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main a6a84 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main a70ec bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main a70f4 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main c5674 b9415529 b9415929   # ldr [#0x154] -> [#0x158]
+site vsync main c5678 1e230120 1e03c120   # ucvtf -> fixed point 16.16
+site vsync main ebc30 bd415522 bd415922   # ldr [#0x154] -> [#0x158]
+site vsync main ebc38 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 11fc24 bd415542 bd415942   # ldr [#0x154] -> [#0x158]
+site vsync main 11fc28 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 1214cc bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 1214d0 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 122104 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 122108 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 122ce4 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 122ce8 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 124458 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 124464 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12b4c0 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12b4c4 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12b590 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12b594 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12b6e4 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12b6e8 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12b840 bd415543 bd415943   # ldr [#0x154] -> [#0x158]
+site vsync main 12b848 7e21d863 7f30e463   # ucvtf -> fixed point 16.16
+site vsync main 12b8e0 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12b8f0 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12b930 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12b934 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12b998 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12b99c 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12b9d0 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12b9d4 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12ba14 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12ba18 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12ba60 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12ba64 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12baac bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12bab0 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12baf8 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12bafc 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12bb44 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12bb48 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12bb8c bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12bb90 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12bbd4 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12bbd8 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12bc1c bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12bc20 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12bd04 bd415540 bd415940   # ldr [#0x154] -> [#0x158]
+site vsync main 12bd0c 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 12bd64 bd415540 bd415940   # ldr [#0x154] -> [#0x158]
+site vsync main 12bd6c 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 12bdc8 bd415540 bd415940   # ldr [#0x154] -> [#0x158]
+site vsync main 12bdd0 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 12be30 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12be34 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12be70 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12be74 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12bea8 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12beac 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12bee0 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12bee4 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12bf18 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12bf1c 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12bf50 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12bf54 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12c04c bd415540 bd415940   # ldr [#0x154] -> [#0x158]
+site vsync main 12c054 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 12c1c0 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12c1c4 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12c204 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 12c208 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 12c250 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 12c254 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 12c270 bd415680 bd415a80   # ldr [#0x154] -> [#0x158]
+site vsync main 12c27c 7e21d801 7f30e401   # ucvtf -> fixed point 16.16
+site vsync main 12c28c bd415680 bd415a80   # ldr [#0x154] -> [#0x158]
+site vsync main 12c298 7e21d801 7f30e401   # ucvtf -> fixed point 16.16
+site vsync main 12c2a8 bd415680 bd415a80   # ldr [#0x154] -> [#0x158]
+site vsync main 12c2b4 7e21d801 7f30e401   # ucvtf -> fixed point 16.16
+site vsync main 12c2c4 bd415680 bd415a80   # ldr [#0x154] -> [#0x158]
+site vsync main 12c2d0 7e21d801 7f30e401   # ucvtf -> fixed point 16.16
+site vsync main 130ddc bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 130de0 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 130e40 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 130e44 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 13d670 bd415680 bd415a80   # ldr [#0x154] -> [#0x158]
+site vsync main 13d674 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 141b60 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 141b68 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 147804 bd415521 bd415921   # ldr [#0x154] -> [#0x158]
+site vsync main 14781c 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 14ca20 bd415722 bd415b22   # ldr [#0x154] -> [#0x158]
+site vsync main 14ca28 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 14ee50 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 14ee54 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 153b74 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 153b78 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 15ec94 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 15ec98 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 15ecbc bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 15ecc0 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 15ed94 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 15ed9c 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 1625cc bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 1625d8 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 163d24 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 163d28 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 16cf94 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 16cf9c 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 16de10 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 16de18 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 16fdb8 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 16fdc4 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 16fe10 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 16fe14 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 18f094 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 18f09c 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 19eb10 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 19eb18 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 19f33c bd415540 bd415940   # ldr [#0x154] -> [#0x158]
+site vsync main 19f350 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 1a227c bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 1a2280 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 1a22c0 bd415502 bd415902   # ldr [#0x154] -> [#0x158]
+site vsync main 1a22c4 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 1a22fc bd415520 bd415920   # ldr [#0x154] -> [#0x158]
+site vsync main 1a2304 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 1a2d04 bd415521 bd415921   # ldr [#0x154] -> [#0x158]
+site vsync main 1a2d10 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 1a2d64 bd415521 bd415921   # ldr [#0x154] -> [#0x158]
+site vsync main 1a2d70 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 1a2dc4 bd415521 bd415921   # ldr [#0x154] -> [#0x158]
+site vsync main 1a2dcc 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 1ac870 bd415521 bd415921   # ldr [#0x154] -> [#0x158]
+site vsync main 1ac880 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 1ad5f4 bd415542 bd415942   # ldr [#0x154] -> [#0x158]
+site vsync main 1ad5f8 7e21d842 7f30e442   # ucvtf -> fixed point 16.16
+site vsync main 1b0434 bd415520 bd415920   # ldr [#0x154] -> [#0x158]
+site vsync main 1b043c 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 1b59ec bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 1b59f0 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 1c4338 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 1c4340 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 1de6d4 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 1de6d8 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 71a268 bd415520 bd415920   # ldr [#0x154] -> [#0x158]
+site vsync main 71a270 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 71a2a0 bd415520 bd415920   # ldr [#0x154] -> [#0x158]
+site vsync main 71a2a8 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 71c6cc bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 71c6d4 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 71c8b8 bd415540 bd415940   # ldr [#0x154] -> [#0x158]
+site vsync main 71c8c4 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 71cc70 bd415540 bd415940   # ldr [#0x154] -> [#0x158]
+site vsync main 71cc78 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 787fc8 bd415521 bd415921   # ldr [#0x154] -> [#0x158]
+site vsync main 787fcc 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 85924c bd415540 bd415940   # ldr [#0x154] -> [#0x158]
+site vsync main 859260 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 85dd24 bd415540 bd415940   # ldr [#0x154] -> [#0x158]
+site vsync main 85dd38 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 86a420 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main 86a428 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main 86d044 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 86d04c 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main 8c28c4 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main 8c28cc 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+site vsync main f9b418 bd415500 bd415900   # ldr [#0x154] -> [#0x158]
+site vsync main f9b420 7e21d800 7f30e400   # ucvtf -> fixed point 16.16
+site vsync main fa5d90 bd415501 bd415901   # ldr [#0x154] -> [#0x158]
+site vsync main fa5da4 7e21d821 7f30e421   # ucvtf -> fixed point 16.16
+# The camera timelines (main+0xf9d000..0xfa2100) fire their events when the timer at +0x268 EQUALS a key (fcmp ; b.ne). It
+# steps by whole vsyncs at 30 and 60 fps, so it lands on every key; by a fraction above 60 it stepped over them, and the
+# title's Continue and the take-off at the start of a mission never ended (issue #10). Each compare is now a crossing
+# test, t - step < key <= t, with the step added to that timer: there are two steps, by the timeline's kind ([this+0x14]
+# == 1 or not, main+0xfa2970 keeps them at page +8 and +12). One step for all, the last added to any timer, was 0 or
+# another kind's when timelines ran together: the key was missed, and a mission's start or end waited forever above
+# 60 fps (the take-off at a mission's start not shown, endless loads, 2026-12-02). x16, x17, s30 and s31 are free at
+# these sites (no read of either before their next write); x19 is the timeline.
+site vsync main f9e350 1e212000 @page:x17 b9401670 52000210 5ac01210 53057e10 8b304a30 bd400a1f 1e3f381f 7ebfe43f 7e21e41e 0e3e1fff 1e2603f1 1e212000   # w17 = t - step < key <= t
+site vsync main f9e354 54000201 34000211   # b.ne -> cbz w17: not crossed
+site vsync main f9eb60 1e212000 @page:x17 b9401670 52000210 5ac01210 53057e10 8b304a30 bd400a1f 1e3f381f 7ebfe43f 7e21e41e 0e3e1fff 1e2603f1 1e212000   # w17 = t - step < key <= t
+site vsync main f9eb64 540003a1 340003b1   # b.ne -> cbz w17: not crossed
+site vsync main f9f790 1e212000 @page:x17 b9401670 52000210 5ac01210 53057e10 8b304a30 bd400a1f 1e3f381f 7ebfe43f 7e21e41e 0e3e1fff 1e2603f1 1e212000   # w17 = t - step < key <= t
+site vsync main f9f794 54000361 34000371   # b.ne -> cbz w17: not crossed
+site vsync main fa00e4 1e212000 @page:x17 b9401670 52000210 5ac01210 53057e10 8b304a30 bd400a1f 1e3f381f 7ebfe43f 7e21e41e 0e3e1fff 1e2603f1 1e212000   # w17 = t - step < key <= t
+site vsync main fa00e8 54000201 34000211   # b.ne -> cbz w17: not crossed
+site vsync main fa1e60 1e2a2060 @page:x17 b9401670 52000210 5ac01210 53057e10 8b304a30 bd400a1f 1e3f387f 7ebfe55f 7e2ae47e 0e3e1fff 1e2603f1 1e2a2060   # w17 = t - step < key <= t
+site vsync main fa1e64 54000101 34000111   # b.ne -> cbz w17: not crossed
+site vsync main fa1fcc 1e212000 @page:x17 b9401670 52000210 5ac01210 53057e10 8b304a30 bd400a1f 1e3f381f 7ebfe43f 7e21e41e 0e3e1fff 1e2603f1 1e212000   # w17 = t - step < key <= t
+site vsync main fa1fd0 54000221 34000231   # b.ne -> cbz w17: not crossed
+site vsync main fa2970 bd46e100 bd46e100 @page:x8 8b294908 bd000900   # ldr s0,[x8,#0x6e0] ; the step added to t, to page +8 + 4 * kind
+# The mission scripts' timers (issue #35): a script manager has 16 frame counters at +0x12c390, and one only counts
+# while its word at +0x12c3d0 (+0x40 further) is not 0. The script opcodes that start one (main+0x6e7c94, 0x6f3af8)
+# and the manager's resets (0x6d6968, 0x7644e0, 0x878644) store the integer vsyncs there, 1 or 2 on the Switch. Above
+# 60 fps they are 0 at about half the updates: a timer started then never counted, and what the script waited for
+# never came (the first mission's Fire Wizzrobe, its bomb tutorial and the moblins at 144 fps; fine at 60). The
+# value stored is now at least 1: w = (w - 1) + ((w - 1) >> 31) + 1, flag-free; 1 and 2 are unchanged.
+site vsync main 6d6968 b9415508 b9415508 51000508 0b487d08 11000508   # ldr w8,[x8,#0x154] ; at least 1
+site vsync main 6e7c94 b941554a b941554a 5100054a 0b4a7d4a 1100054a   # ldr w10,[x10,#0x154] ; at least 1
+site vsync main 6f3af8 b941554a b941554a 5100054a 0b4a7d4a 1100054a   # ldr w10,[x10,#0x154] ; at least 1
+site vsync main 7644e0 b9415508 b9415508 51000508 0b487d08 11000508   # ldr w8,[x8,#0x154] ; at least 1
+site vsync main 878644 b9415528 b9415528 51000508 0b487d08 11000508   # ldr w8,[x9,#0x154] ; at least 1
+# A rune's timer (main+0x144c98) reads the integer vsyncs twice. Above 60 fps they go 1, 0, 1, 0, written at each present
+# by another thread: the first read saw 1 and passed the "step > 0" test, the second saw 0, and the loop at main+0x144d54
+# then added a step of 0 forever (a frozen game with Stasis). s9 already holds the first read times the rate.
+site vsync main 144d14 1e230842 1e204122   # fmul s2,s2,s3 -> fmov s2,s9: the step tested above
+# A carried object (Magnesis): these five store its velocity as last move / step, and the next update moves it by that
+# velocity without the step (measured: move = velocity at every rate). At 30 fps (step 2) each move is half the last one,
+# which holds the object in front of Link. At 60 (step 1) it kept its whole momentum and flew off (issue #8); above 60 it
+# grew by 1 / step per update until its collision query covered the map and the game froze. The divisor is now 2 at every
+# rate, the game's 30 fps behaviour; 30 fps is unchanged.
+site vsync main 1cc0bc 1e201820 1e2c1000   # fdiv s0,s1,s0 (1 / step) -> fmov s0,#0.5
+site vsync main 1caa90 1e201820 1e2c1000   # same
+site vsync main 1cbfe4 1e201820 1e2c1000   # same
+site vsync main 1cbc28 1e201820 1e2c1000   # same
+site vsync main 1b2218 1e201820 1e2c1000   # same
+# The free cursor (world map, and the other menus that move a pointer with the stick): main+0xce4c00 adds the stick's
+# step ([this+0xb4], [this+0xb8], integers set from the stick by main+0xce71e0) times a speed from the game's parameter
+# table ([param+0x1e0]) to the cursor's position once per update, with no frame time: at 60 fps it crossed the map in
+# 2 s instead of 5 (GitHub issues #1 to #3). Found with runtime/stepscan.c (the stick's readers, then the cursor's
+# writer). The speed is now multiplied by the 30 Hz ratio at page +0 (runtime/frame_rate.c: vsyncs per update / 2),
+# as TotK's patch set cursor. x12 and s4 are scratch there (x12 is loaded again before its next use, s4 unused).
+set  cursor ACR_PATCH_CURSOR 1
+site cursor main ce4fdc bd41e183 bd41e183 @page:x12 bd400184 1e240863   # ldr s3,[x12,#0x1e0] ; *= [page] (fmul s3,s3,s4)
+# The map opened in a battle (the pause menu's map, issue #26) moves its cursor in main+0xf1ff70: the stick (bytes in
+# the input state at +0xf0) times a speed ([param+0x3d8], after [param+0x3e8] once the slow start [param+0x3e0], counted
+# in seconds, is over) is added to the cursor's position ([this+0x12c], [this+0x130]) once per update, with no frame
+# time: at 60 fps it moved twice as fast. Found with runtime/stepscan.c (the reader of the stick on that map). The speed
+# is multiplied by the same ratio; x9 (loaded again right after) and s5 (unused from there) are scratch.
+site cursor main f20128 1e240840 @page:x9 bd400125 1e250884 1e240840   # fmul s0,s2,s4 ; s4 (speed) *= [page]
+# The facilities' trees (the Royal Ancient Lab's research, "Installations") move their cursor in main+0xb546f0: the
+# stick's step ([this+0x13bc], [this+0x13c0], integers set from the stick by main+0xb56300) times the speed at
+# [param+0x1e0] (s3, used for both axes) is added to the cursor's position, which main+0xb58d50 then writes to its pane,
+# once per update with no frame time: at 120 fps it moved 4 times as fast as at 30. Found with runtime/stepscan.c (the
+# pane's translation moved 18.75 per frame at 60 and at 120, then its writer). The speed is multiplied by the same
+# ratio; x9 (the param pointer, loaded again before its next use) and s4 (written before it is read) are scratch.
+site cursor main b54984 1e220862 @page:x9 bd400124 1e240863 1e220862   # fmul s2,s3,s2 ; s3 (speed) *= [page]
+# Cutscenes (in-engine events): the event manager main+0x857510 steps the event's clock, a count of 30 Hz frames, by one
+# per update (main+0x857d7c: elapsed + 1, main+0x857da0: frames left - 1). The event script (main+0x192a410 runs it)
+# gets that frame and poses the actors, the camera and the dialogue at it (main+0x1646810 -> main+0x1437d10 sets a
+# motion's frame, and its time as frame / 30): at 60 fps the cutscenes ran twice as fast (GitHub issues #1 and #2).
+# Found with runtime/stepscan.c in the opening cutscene of the second story battle: the clock pair stepped +1 and -1
+# per frame at 30 and at 60 fps. The step is now the 30 Hz frames of this update, page +4 (runtime/frame_rate.c: 1 at
+# 30 fps, 0 and 1 in turn at 60), loaded once at the first site and used by both. The game holds the clock the same
+# way while an event waits ([sp+0x28] > 0). x12 is free there (no use of it up to main+0x857f40, after two calls).
+set  event ACR_PATCH_EVENT 1
+site event main 857d7c 1100054a @page:x12 b940058c 0b0c014a   # add w10,w10,#1 -> ldr w12,[page+4] ; add w10,w10,w12
+site event main 857da0 5100054a 4b0c014a                      # sub w10,w10,#1 -> sub w10,w10,w12
+# Updrafts (issue #25): at the top of a mission's updraft, f_70001538c0 launches the unit on an arc to its landing.
+# It solves the arc's gravity for N = T / step updates (T its length in vsyncs, the step [x20+0x2c]) with terms written
+# for 30 fps (2N for T, N squared): at 60 the arc fell short, above 60 the gravity came out negative and the unit rose
+# forever. N takes the 30 fps step, 2: the same arc at every rate, run on the real step.
+set  updraft ACR_PATCH_UPDRAFT 1
+site updraft main 155134 1e2c1842 1e201006 1e261842   # fdiv s2,s2,s12 -> fmov s6,#2 ; fdiv s2,s2,s6 (s6 set next)
+
+# Dynamic resolution (runtime/resolution.c, ACR_DYNAMIC_RES): each frame main+0x8c3600 picks the cap of the scene's
+# height in the game's 1440x810 units (810, or 720 / 540 by two mode bytes at main+0x277f77d / +0x277f77f) and stores
+# it at main+0x277cb78 (main+0x8c368c), which the scene is drawn at. In a battle (state 3) main+0x8c3684 branches past
+# that store to main+0x8c3c0c, where the game lowers the height when frames run late (byte main+0x277cb8e set) or keeps
+# the last one (clear, as while a battle loads). In a charge across Hyrule Field at 60 fps it went down to 567 (70 %) for
+# a few seconds. The set skips the branch, so the cap is stored every frame. Clearing the four bytes at main+0x277cb8c
+# instead, as the community "Locked" cheats do, held a battle's loading screen forever.
+set  dynres ACR_PATCH_DYNRES 0
+site dynres main 8c3684 54002c40 d503201f   # b.eq main+0x8c3c0c -> nop
+
+# main: 1090 spin waits
+spin main 8de78 8deac   # 6 instructions; loads
+spin main 8e044 8e078   # 6 instructions; loads
+spin main 10ab28 10ab38   # 5 instructions; loads
+spin main 772c80 772cb4   # 6 instructions; loads
+spin main 881310 881344   # 6 instructions; loads
+spin main 893294 8932c8   # 6 instructions; loads
+spin main 893404 893438   # 6 instructions; loads
+spin main 89360c 893640   # 6 instructions; loads
+spin main 9aa538 9aa56c   # 6 instructions; loads
+spin main 9aa900 9aa934   # 6 instructions; loads
+spin main 9ab12c 9ab160   # 6 instructions; loads
+spin main a6b6c0 a6b864   # 42 instructions; loads
+spin main a6bce0 a6bdf4   # 59 instructions; loads
+spin main a8ca0c a8ca40   # 6 instructions; loads
+spin main a8d1e0 a8d214   # 6 instructions; loads
+spin main a8ece8 a8ed1c   # 6 instructions; loads
+spin main a8f9f8 a8fa2c   # 6 instructions; loads
+spin main a8fe10 a8fe44   # 6 instructions; loads
+spin main a8ff5c a8ff90   # 6 instructions; loads
+spin main a90ccc a90d0c   # 6 instructions; loads
+spin main a930b0 a930e4   # 6 instructions; loads
+spin main a9d6c0 a9d6f4   # 6 instructions; loads
+spin main ac5534 ac5568   # 6 instructions; loads
+spin main addda4 adddd8   # 6 instructions; loads
+spin main ade370 ade3a4   # 6 instructions; loads
+spin main af014c af0180   # 6 instructions; loads
+spin main af60b0 af60e4   # 6 instructions; loads
+spin main af63e0 af6414   # 6 instructions; loads
+spin main b01060 b010a0   # 6 instructions; loads
+spin main d179a0 d179b0   # 5 instructions; loads
+spin main d40bcc d40c14   # 4 instructions; loads
+spin main e9b7f8 e9b82c   # 6 instructions; loads
+spin main e9bf88 e9bfbc   # 6 instructions; loads
+spin main fd6d08 fd6d3c   # 6 instructions; loads
+spin main fd72e8 fd731c   # 6 instructions; loads
+spin main fd74c8 fd74fc   # 6 instructions; loads
+spin main fd7650 fd7684   # 6 instructions; loads
+spin main fd7bf4 fd7c28   # 6 instructions; loads
+spin main fd7ed8 fd7f0c   # 6 instructions; loads
+spin main fd8060 fd8094   # 6 instructions; loads
+spin main fd81e8 fd821c   # 6 instructions; loads
+spin main fdc884 fdc8b8   # 6 instructions; loads
+spin main fdcb00 fdcb34   # 6 instructions; loads
+spin main fe2e2c fe2e60   # 6 instructions; loads
+spin main fe3060 fe3094   # 6 instructions; loads
+spin main fe369c fe36d0   # 6 instructions; loads
+spin main fe3920 fe3954   # 6 instructions; loads
+spin main fe3bb0 fe3be4   # 6 instructions; loads
+spin main fe8368 fe839c   # 6 instructions; loads
+spin main ff6aa8 ff6adc   # 6 instructions; loads
+spin main ff6ec0 ff6ef4   # 6 instructions; loads
+spin main ff6fd0 ff7004   # 6 instructions; loads
+spin main ff94ec ff9520   # 6 instructions; loads
+spin main ff968c ff96c0   # 6 instructions; loads
+spin main 103695c 1036990   # 6 instructions; loads
+spin main 10373a0 10373d4   # 6 instructions; loads
+spin main 1037ef0 1037f24   # 6 instructions; loads
+spin main 104ad38 104ad6c   # 6 instructions; loads
+spin main 104af18 104af4c   # 6 instructions; loads
+spin main 105be58 105be8c   # 6 instructions; loads
+spin main 105d2ec 105d320   # 6 instructions; loads
+spin main 105d4f4 105d528   # 6 instructions; loads
+spin main 106ad90 106adc4   # 6 instructions; loads
+spin main 106c8f4 106c928   # 6 instructions; loads
+spin main 106efd0 106f004   # 6 instructions; loads
+spin main 10922e0 1092314   # 6 instructions; loads
+spin main 10925c0 10925f4   # 6 instructions; loads
+spin main 10928e4 1092918   # 6 instructions; loads
+spin main 1093058 109308c   # 6 instructions; loads
+spin main 1093178 10931ac   # 6 instructions; loads
+spin main 1093bc0 1093bf4   # 6 instructions; loads
+spin main 1093ca0 1093cd4   # 6 instructions; loads
+spin main 1093db0 1093de4   # 6 instructions; loads
+spin main 1094038 109406c   # 6 instructions; loads
+spin main 1096544 1096578   # 6 instructions; loads
+spin main 1098504 1098538   # 6 instructions; loads
+spin main 10985e4 1098618   # 6 instructions; loads
+spin main 10986c4 10986f8   # 6 instructions; loads
+spin main 1098958 109898c   # 6 instructions; loads
+spin main 109a2a4 109a2d8   # 6 instructions; loads
+spin main 109ad30 109ad64   # 6 instructions; loads
+spin main 109ae10 109ae44   # 6 instructions; loads
+spin main 109aef0 109af24   # 6 instructions; loads
+spin main 109b178 109b1ac   # 6 instructions; loads
+spin main 109bdd0 109be04   # 6 instructions; loads
+spin main 109beb4 109bee8   # 6 instructions; loads
+spin main 109bf94 109bfc8   # 6 instructions; loads
+spin main 109c228 109c25c   # 6 instructions; loads
+spin main 109e9ac 109e9e0   # 6 instructions; loads
+spin main 109ea8c 109eac0   # 6 instructions; loads
+spin main 109eb6c 109eba0   # 6 instructions; loads
+spin main 109edf8 109ee2c   # 6 instructions; loads
+spin main 10a06c8 10a06fc   # 6 instructions; loads
+spin main 10a1570 10a15a4   # 6 instructions; loads
+spin main 10a1650 10a1684   # 6 instructions; loads
+spin main 10a1730 10a1764   # 6 instructions; loads
+spin main 10a1810 10a1844   # 6 instructions; loads
+spin main 10a1ae8 10a1b1c   # 6 instructions; loads
+spin main 10a1c70 10a1ca4   # 6 instructions; loads
+spin main 10a4174 10a41a8   # 6 instructions; loads
+spin main 10a459c 10a45d0   # 6 instructions; loads
+spin main 10a4750 10a4784   # 6 instructions; loads
+spin main 10a4904 10a4938   # 6 instructions; loads
+spin main 10a4b40 10a4b74   # 6 instructions; loads
+spin main 10a5b7c 10a5bb0   # 6 instructions; loads
+spin main 10a66b0 10a66e4   # 6 instructions; loads
+spin main 10a6d20 10a6d54   # 6 instructions; loads
+spin main 10a6ed8 10a6f0c   # 6 instructions; loads
+spin main 10a708c 10a70c0   # 6 instructions; loads
+spin main 10a74d0 10a7504   # 6 instructions; loads
+spin main 10a7660 10a7694   # 6 instructions; loads
+spin main 10a89e8 10a8a1c   # 6 instructions; loads
+spin main 10a9540 10a9574   # 6 instructions; loads
+spin main 10a9bc0 10a9bf4   # 6 instructions; loads
+spin main 10a9d78 10a9dac   # 6 instructions; loads
+spin main 10a9f2c 10a9f60   # 6 instructions; loads
+spin main 10aa370 10aa3a4   # 6 instructions; loads
+spin main 10aa500 10aa534   # 6 instructions; loads
+spin main 10ab0f4 10ab128   # 6 instructions; loads
+spin main 10ab9f0 10aba24   # 6 instructions; loads
+spin main 10abad0 10abb04   # 6 instructions; loads
+spin main 10abbb0 10abbe4   # 6 instructions; loads
+spin main 10abc90 10abcc4   # 6 instructions; loads
+spin main 10abf68 10abf9c   # 6 instructions; loads
+spin main 10ac0f0 10ac124   # 6 instructions; loads
+spin main 10acd8c 10acdc0   # 6 instructions; loads
+spin main 10acee8 10acf1c   # 6 instructions; loads
+spin main 10acfcc 10ad000   # 6 instructions; loads
+spin main 10ad0ac 10ad0e0   # 6 instructions; loads
+spin main 10ad18c 10ad1c0   # 6 instructions; loads
+spin main 10ad26c 10ad2a0   # 6 instructions; loads
+spin main 10ad34c 10ad380   # 6 instructions; loads
+spin main 10ad610 10ad644   # 6 instructions; loads
+spin main 10ad890 10ad8c4   # 6 instructions; loads
+spin main 10ada80 10adab4   # 6 instructions; loads
+spin main 10adc78 10adcac   # 6 instructions; loads
+spin main 10ade00 10ade34   # 6 instructions; loads
+spin main 10adf88 10adfbc   # 6 instructions; loads
+spin main 10aef80 10aefb4   # 6 instructions; loads
+spin main 10af4b4 10af4e8   # 6 instructions; loads
+spin main 10af594 10af5c8   # 6 instructions; loads
+spin main 10af674 10af6a8   # 6 instructions; loads
+spin main 10af900 10af934   # 6 instructions; loads
+spin main 10afa8c 10afac0   # 6 instructions; loads
+spin main 10afc18 10afc4c   # 6 instructions; loads
+spin main 10afd9c 10afdd0   # 6 instructions; loads
+spin main 10aff20 10aff54   # 6 instructions; loads
+spin main 10b14c0 10b14f4   # 6 instructions; loads
+spin main 10b15a0 10b15d4   # 6 instructions; loads
+spin main 10b1918 10b194c   # 6 instructions; loads
+spin main 10b3ca0 10b3cd4   # 6 instructions; loads
+spin main 10b4320 10b4354   # 6 instructions; loads
+spin main 10b4880 10b48b4   # 6 instructions; loads
+spin main 10b4a0c 10b4a40   # 6 instructions; loads
+spin main 10b4b98 10b4bcc   # 6 instructions; loads
+spin main 10b4d24 10b4d58   # 6 instructions; loads
+spin main 10b4ea8 10b4edc   # 6 instructions; loads
+spin main 10b6170 10b61a4   # 6 instructions; loads
+spin main 10b6924 10b6958   # 6 instructions; loads
+spin main 10b6ea0 10b6ed4   # 6 instructions; loads
+spin main 10b81d4 10b8208   # 6 instructions; loads
+spin main 10b8994 10b89c8   # 6 instructions; loads
+spin main 10b8f10 10b8f44   # 6 instructions; loads
+spin main 10ba48c 10ba4c0   # 6 instructions; loads
+spin main 10ba644 10ba678   # 6 instructions; loads
+spin main 10bba88 10bbabc   # 6 instructions; loads
+spin main 10cc098 10cc0cc   # 6 instructions; loads
+spin main 10cc2b8 10cc2ec   # 6 instructions; loads
+spin main 10cc4d8 10cc50c   # 6 instructions; loads
+spin main 10cc6f8 10cc72c   # 6 instructions; loads
+spin main 10cc918 10cc94c   # 6 instructions; loads
+spin main 10ccb38 10ccb6c   # 6 instructions; loads
+spin main 10ccd58 10ccd8c   # 6 instructions; loads
+spin main 10ccee0 10ccf14   # 6 instructions; loads
+spin main 10cd068 10cd09c   # 6 instructions; loads
+spin main 10cd1f0 10cd224   # 6 instructions; loads
+spin main 10cd378 10cd3ac   # 6 instructions; loads
+spin main 10cd6d4 10cd708   # 6 instructions; loads
+spin main 10cd85c 10cd890   # 6 instructions; loads
+spin main 10cda5c 10cda90   # 6 instructions; loads
+spin main 10dc040 10dc1c8   # 4 instructions; loads
+spin main 10dc72c 10dc760   # 6 instructions; loads
+spin main 10dc8f8 10dc92c   # 6 instructions; loads
+spin main 10dcabc 10dcaf0   # 6 instructions; loads
+spin main 10de4d8 10de50c   # 6 instructions; loads
+spin main 10e3a80 10e3ab4   # 6 instructions; loads
+spin main 10e3c04 10e3c38   # 6 instructions; loads
+spin main 10e3d84 10e3db8   # 6 instructions; loads
+spin main 10e61c8 10e61fc   # 6 instructions; loads
+spin main 10e636c 10e63a0   # 6 instructions; loads
+spin main 10e64f0 10e6524   # 6 instructions; loads
+spin main 10e6670 10e66a4   # 6 instructions; loads
+spin main 10eb5f4 10eb628   # 6 instructions; loads
+spin main 11005ac 11005e0   # 6 instructions; loads
+spin main 11044f4 1104528   # 6 instructions; loads
+spin main 1107870 11078a4   # 6 instructions; loads
+spin main 11079fc 1107a30   # 6 instructions; loads
+spin main 1107b88 1107bbc   # 6 instructions; loads
+spin main 1107d14 1107d48   # 6 instructions; loads
+spin main 1107ea0 1107ed4   # 6 instructions; loads
+spin main 110802c 1108060   # 6 instructions; loads
+spin main 11081b4 11081e8   # 6 instructions; loads
+spin main 1108340 1108374   # 6 instructions; loads
+spin main 110f878 110f8ac   # 6 instructions; loads
+spin main 110ff9c 110ffd0   # 6 instructions; loads
+spin main 11124ec 1112520   # 6 instructions; loads
+spin main 111267c 11126b0   # 6 instructions; loads
+spin main 11149a8 11149dc   # 6 instructions; loads
+spin main 1114b4c 1114b80   # 6 instructions; loads
+spin main 111aa4c 111aa80   # 6 instructions; loads
+spin main 111abe8 111ac1c   # 6 instructions; loads
+spin main 111ad9c 111add0   # 6 instructions; loads
+spin main 111af40 111af74   # 6 instructions; loads
+spin main 111b0c4 111b0f8   # 6 instructions; loads
+spin main 1120ae8 1120b1c   # 6 instructions; loads
+spin main 1120c70 1120ca4   # 6 instructions; loads
+spin main 1120df8 1120e2c   # 6 instructions; loads
+spin main 1122950 1122984   # 6 instructions; loads
+spin main 1122ad8 1122b0c   # 6 instructions; loads
+spin main 1124ac4 1124af8   # 6 instructions; loads
+spin main 1126848 112687c   # 6 instructions; loads
+spin main 112e888 112e8bc   # 6 instructions; loads
+spin main 112ea50 112ea84   # 6 instructions; loads
+spin main 1132108 113213c   # 6 instructions; loads
+spin main 1132290 11322c4   # 6 instructions; loads
+spin main 1136abc 1136af0   # 6 instructions; loads
+spin main 1136c50 1136c84   # 6 instructions; loads
+spin main 1136fb8 1136fec   # 6 instructions; loads
+spin main 11371b8 11371ec   # 6 instructions; loads
+spin main 1137488 11374bc   # 6 instructions; loads
+spin main 1138130 1138164   # 6 instructions; loads
+spin main 113b104 113b138   # 6 instructions; loads
+spin main 113be0c 113be40   # 6 instructions; loads
+spin main 113bf94 113bfc8   # 6 instructions; loads
+spin main 113ca0c 113ca40   # 6 instructions; loads
+spin main 113caec 113cb20   # 6 instructions; loads
+spin main 113fa14 113fa48   # 6 instructions; loads
+spin main 113fb9c 113fbd0   # 6 instructions; loads
+spin main 11400cc 1140100   # 6 instructions; loads
+spin main 1140554 1140588   # 6 instructions; loads
+spin main 11406dc 1140710   # 6 instructions; loads
+spin main 1140c0c 1140c40   # 6 instructions; loads
+spin main 1141094 11410c8   # 6 instructions; loads
+spin main 1142f34 1142f68   # 6 instructions; loads
+spin main 11444ec 1144520   # 6 instructions; loads
+spin main 1147f08 1147f3c   # 6 instructions; loads
+spin main 114bae8 114bb1c   # 6 instructions; loads
+spin main 114bc70 114bca4   # 6 instructions; loads
+spin main 114d798 114d7cc   # 6 instructions; loads
+spin main 114f730 114f764   # 6 instructions; loads
+spin main 1157b38 1157b6c   # 6 instructions; loads
+spin main 115c628 115c65c   # 6 instructions; loads
+spin main 115e260 115e294   # 6 instructions; loads
+spin main 115e3e8 115e41c   # 6 instructions; loads
+spin main 115e570 115e5a4   # 6 instructions; loads
+spin main 115e6f8 115e72c   # 6 instructions; loads
+spin main 115e880 115e8b4   # 6 instructions; loads
+spin main 115ea08 115ea3c   # 6 instructions; loads
+spin main 115ecb8 115ecec   # 6 instructions; loads
+spin main 115ee40 115ee74   # 6 instructions; loads
+spin main 11622f0 1162324   # 6 instructions; loads
+spin main 1162478 11624ac   # 6 instructions; loads
+spin main 1163250 1163284   # 6 instructions; loads
+spin main 11633d8 116340c   # 6 instructions; loads
+spin main 1166480 11664b4   # 6 instructions; loads
+spin main 11678b8 11678ec   # 6 instructions; loads
+spin main 1167a40 1167a74   # 6 instructions; loads
+spin main 1167bc8 1167bfc   # 6 instructions; loads
+spin main 1167d50 1167d84   # 6 instructions; loads
+spin main 1167ed8 1167f0c   # 6 instructions; loads
+spin main 1168060 1168094   # 6 instructions; loads
+spin main 11681e8 116821c   # 6 instructions; loads
+spin main 1168370 11683a4   # 6 instructions; loads
+spin main 1169b6c 1169ba0   # 6 instructions; loads
+spin main 1169cf4 1169d28   # 6 instructions; loads
+spin main 1169e7c 1169eb0   # 6 instructions; loads
+spin main 116a004 116a038   # 6 instructions; loads
+spin main 116a18c 116a1c0   # 6 instructions; loads
+spin main 116a314 116a348   # 6 instructions; loads
+spin main 116a49c 116a4d0   # 6 instructions; loads
+spin main 116a624 116a658   # 6 instructions; loads
+spin main 116a7ac 116a7e0   # 6 instructions; loads
+spin main 116a8e0 116a914   # 6 instructions; loads
+spin main 116d034 116d068   # 6 instructions; loads
+spin main 116d1bc 116d1f0   # 6 instructions; loads
+spin main 116d344 116d378   # 6 instructions; loads
+spin main 116d4cc 116d500   # 6 instructions; loads
+spin main 116d654 116d688   # 6 instructions; loads
+spin main 116d7dc 116d810   # 6 instructions; loads
+spin main 116d964 116d998   # 6 instructions; loads
+spin main 116daec 116db20   # 6 instructions; loads
+spin main 116dc74 116dca8   # 6 instructions; loads
+spin main 116ddfc 116de30   # 6 instructions; loads
+spin main 116df84 116dfb8   # 6 instructions; loads
+spin main 116e10c 116e140   # 6 instructions; loads
+spin main 11701f8 117022c   # 6 instructions; loads
+spin main 1170380 11703b4   # 6 instructions; loads
+spin main 1170508 117053c   # 6 instructions; loads
+spin main 1170690 11706c4   # 6 instructions; loads
+spin main 1170818 117084c   # 6 instructions; loads
+spin main 11709a0 11709d4   # 6 instructions; loads
+spin main 1170b28 1170b5c   # 6 instructions; loads
+spin main 1170cb0 1170ce4   # 6 instructions; loads
+spin main 1170e38 1170e6c   # 6 instructions; loads
+spin main 1170fc0 1170ff4   # 6 instructions; loads
+spin main 1171148 117117c   # 6 instructions; loads
+spin main 11712d0 1171304   # 6 instructions; loads
+spin main 1171404 1171438   # 6 instructions; loads
+spin main 11715a0 11715d4   # 6 instructions; loads
+spin main 1173ad0 1173b04   # 6 instructions; loads
+spin main 11796c8 11796fc   # 6 instructions; loads
+spin main 1179850 1179884   # 6 instructions; loads
+spin main 11799d8 1179a0c   # 6 instructions; loads
+spin main 1179b60 1179b94   # 6 instructions; loads
+spin main 1179ce8 1179d1c   # 6 instructions; loads
+spin main 1179e70 1179ea4   # 6 instructions; loads
+spin main 1179ff8 117a02c   # 6 instructions; loads
+spin main 117b1a8 117b1dc   # 6 instructions; loads
+spin main 117b2dc 117b310   # 6 instructions; loads
+spin main 117b464 117b498   # 6 instructions; loads
+spin main 125f000 125f034   # 6 instructions; loads
+spin main 125f20c 125f240   # 6 instructions; loads
+spin main 125f60c 125f640   # 6 instructions; loads
+spin main 125f904 125f938   # 6 instructions; loads
+spin main 1260bbc 1260bf0   # 6 instructions; loads
+spin main 127cd24 127cd58   # 6 instructions; loads
+spin main 132c3c8 132c3fc   # 6 instructions; loads
+spin main 1352004 1352038   # 6 instructions; loads
+spin main 13522cc 1352300   # 6 instructions; loads
+spin main 1352a90 1352ac4   # 6 instructions; loads
+spin main 1361990 13619c4   # 6 instructions; loads
+spin main 1363210 1363244   # 6 instructions; loads
+spin main 1363398 13633cc   # 6 instructions; loads
+spin main 1366fd8 136700c   # 6 instructions; loads
+spin main 136a450 136a484   # 6 instructions; loads
+spin main 136a5f8 136a62c   # 6 instructions; loads
+spin main 136aff4 136b028   # 6 instructions; loads
+spin main 136bf80 136bfb4   # 6 instructions; loads
+spin main 136c47c 136c4b0   # 6 instructions; loads
+spin main 136f36c 136f3a0   # 6 instructions; loads
+spin main 136f558 136f58c   # 6 instructions; loads
+spin main 136f6e0 136f714   # 6 instructions; loads
+spin main 136f868 136f89c   # 6 instructions; loads
+spin main 1374fac 1374fe0   # 6 instructions; loads
+spin main 13751cc 1375200   # 6 instructions; loads
+spin main 1375354 1375388   # 6 instructions; loads
+spin main 13754f0 1375524   # 6 instructions; loads
+spin main 13796fc 1379730   # 6 instructions; loads
+spin main 13799b4 13799e8   # 6 instructions; loads
+spin main 1379aac 1379ae0   # 6 instructions; loads
+spin main 1379ba4 1379bd8   # 6 instructions; loads
+spin main 1379de0 1379e14   # 6 instructions; loads
+spin main 137a64c 137a680   # 6 instructions; loads
+spin main 137a828 137a85c   # 6 instructions; loads
+spin main 137d14c 137d180   # 6 instructions; loads
+spin main 137d5ec 137d620   # 6 instructions; loads
+spin main 137d774 137d7a8   # 6 instructions; loads
+spin main 137ed28 137ed5c   # 6 instructions; loads
+spin main 137f034 137f068   # 6 instructions; loads
+spin main 137f978 137f9ac   # 6 instructions; loads
+spin main 137fb38 137fb6c   # 6 instructions; loads
+spin main 1381edc 1381f10   # 6 instructions; loads
+spin main 1383a84 1383ab8   # 6 instructions; loads
+spin main 1383c10 1383c44   # 6 instructions; loads
+spin main 1383d9c 1383dd0   # 6 instructions; loads
+spin main 1383f20 1383f54   # 6 instructions; loads
+spin main 138507c 13850b0   # 6 instructions; loads
+spin main 1385204 1385238   # 6 instructions; loads
+spin main 138538c 13853c0   # 6 instructions; loads
+spin main 13865e4 1386618   # 6 instructions; loads
+spin main 1388470 13884a4   # 6 instructions; loads
+spin main 1389034 1389068   # 6 instructions; loads
+spin main 1389738 138976c   # 6 instructions; loads
+spin main 138a00c 138a040   # 6 instructions; loads
+spin main 138e6d8 138e70c   # 6 instructions; loads
+spin main 1391a48 1391a7c   # 6 instructions; loads
+spin main 1391c00 1391c34   # 6 instructions; loads
+spin main 1391ddc 1391e10   # 6 instructions; loads
+spin main 1394e68 1394e9c   # 6 instructions; loads
+spin main 1395020 1395054   # 6 instructions; loads
+spin main 139bbf8 139bc2c   # 6 instructions; loads
+spin main 139bdb0 139bde4   # 6 instructions; loads
+spin main 139bf38 139bf6c   # 6 instructions; loads
+spin main 139c0f8 139c12c   # 6 instructions; loads
+spin main 139d47c 139d4b0   # 6 instructions; loads
+spin main 139ed4c 139ed80   # 6 instructions; loads
+spin main 139ef04 139ef38   # 6 instructions; loads
+spin main 139f08c 139f0c0   # 6 instructions; loads
+spin main 13a0894 13a08c8   # 6 instructions; loads
+spin main 13a0a1c 13a0a50   # 6 instructions; loads
+spin main 13a0ba4 13a0bd8   # 6 instructions; loads
+spin main 13a2a04 13a2a38   # 6 instructions; loads
+spin main 13a2b8c 13a2bc0   # 6 instructions; loads
+spin main 13a2d14 13a2d48   # 6 instructions; loads
+spin main 13a2ecc 13a2f00   # 6 instructions; loads
+spin main 13a47e4 13a4818   # 6 instructions; loads
+spin main 13a496c 13a49a0   # 6 instructions; loads
+spin main 13a4af4 13a4b28   # 6 instructions; loads
+spin main 13a6984 13a69b8   # 6 instructions; loads
+spin main 13a6b0c 13a6b40   # 6 instructions; loads
+spin main 13a6c94 13a6cc8   # 6 instructions; loads
+spin main 13a6e4c 13a6e80   # 6 instructions; loads
+spin main 13a6fd4 13a7008   # 6 instructions; loads
+spin main 13b00e8 13b011c   # 6 instructions; loads
+spin main 13b0270 13b02a4   # 6 instructions; loads
+spin main 13b2b24 13b2b58   # 6 instructions; loads
+spin main 13b4524 13b4558   # 6 instructions; loads
+spin main 13b67a4 13b67d8   # 6 instructions; loads
+spin main 13b9048 13b907c   # 6 instructions; loads
+spin main 13ba908 13ba93c   # 6 instructions; loads
+spin main 13bbf78 13bbfac   # 6 instructions; loads
+spin main 13bcf78 13bcfac   # 6 instructions; loads
+spin main 13bd480 13bd4b4   # 6 instructions; loads
+spin main 13bd74c 13bd780   # 6 instructions; loads
+spin main 13c4214 13c4248   # 6 instructions; loads
+spin main 13dbe94 13dbec8   # 6 instructions; loads
+spin main 13e5568 13e559c   # 6 instructions; loads
+spin main 13e86f4 13e8728   # 6 instructions; loads
+spin main 13e887c 13e88b0   # 6 instructions; loads
+spin main 13e8a04 13e8a38   # 6 instructions; loads
+spin main 13e8b8c 13e8bc0   # 6 instructions; loads
+spin main 13e8d14 13e8d48   # 6 instructions; loads
+spin main 13e8e9c 13e8ed0   # 6 instructions; loads
+spin main 13e9024 13e9058   # 6 instructions; loads
+spin main 13e91ac 13e91e0   # 6 instructions; loads
+spin main 13e9334 13e9368   # 6 instructions; loads
+spin main 13e94bc 13e94f0   # 6 instructions; loads
+spin main 13e9644 13e9678   # 6 instructions; loads
+spin main 13e97cc 13e9800   # 6 instructions; loads
+spin main 13e9954 13e9988   # 6 instructions; loads
+spin main 13e9adc 13e9b10   # 6 instructions; loads
+spin main 13e9c64 13e9c98   # 6 instructions; loads
+spin main 13e9dec 13e9e20   # 6 instructions; loads
+spin main 13e9f74 13e9fa8   # 6 instructions; loads
+spin main 13ea0fc 13ea130   # 6 instructions; loads
+spin main 13ea284 13ea2b8   # 6 instructions; loads
+spin main 13ea40c 13ea440   # 6 instructions; loads
+spin main 13ea594 13ea5c8   # 6 instructions; loads
+spin main 13ea71c 13ea750   # 6 instructions; loads
+spin main 13ea8a4 13ea8d8   # 6 instructions; loads
+spin main 13eaa2c 13eaa60   # 6 instructions; loads
+spin main 13eabb4 13eabe8   # 6 instructions; loads
+spin main 13ead3c 13ead70   # 6 instructions; loads
+spin main 13eaec4 13eaef8   # 6 instructions; loads
+spin main 13eb04c 13eb080   # 6 instructions; loads
+spin main 13eb1d4 13eb208   # 6 instructions; loads
+spin main 13eb35c 13eb390   # 6 instructions; loads
+spin main 13eb4e4 13eb518   # 6 instructions; loads
+spin main 13eb66c 13eb6a0   # 6 instructions; loads
+spin main 13eb7f4 13eb828   # 6 instructions; loads
+spin main 13eb97c 13eb9b0   # 6 instructions; loads
+spin main 13ebb04 13ebb38   # 6 instructions; loads
+spin main 13ebc8c 13ebcc0   # 6 instructions; loads
+spin main 13ebe14 13ebe48   # 6 instructions; loads
+spin main 13ebf9c 13ebfd0   # 6 instructions; loads
+spin main 13ec124 13ec158   # 6 instructions; loads
+spin main 13ec2ac 13ec2e0   # 6 instructions; loads
+spin main 13ec434 13ec468   # 6 instructions; loads
+spin main 13ec5bc 13ec5f0   # 6 instructions; loads
+spin main 13ec744 13ec778   # 6 instructions; loads
+spin main 13ec8cc 13ec900   # 6 instructions; loads
+spin main 13eca54 13eca88   # 6 instructions; loads
+spin main 13ecbdc 13ecc10   # 6 instructions; loads
+spin main 13ecd64 13ecd98   # 6 instructions; loads
+spin main 13eceec 13ecf20   # 6 instructions; loads
+spin main 13ed074 13ed0a8   # 6 instructions; loads
+spin main 13ed1fc 13ed230   # 6 instructions; loads
+spin main 13ed384 13ed3b8   # 6 instructions; loads
+spin main 13ed50c 13ed540   # 6 instructions; loads
+spin main 13ed694 13ed6c8   # 6 instructions; loads
+spin main 13ed81c 13ed850   # 6 instructions; loads
+spin main 13ed9a4 13ed9d8   # 6 instructions; loads
+spin main 13edb2c 13edb60   # 6 instructions; loads
+spin main 13edcb4 13edce8   # 6 instructions; loads
+spin main 13ede3c 13ede70   # 6 instructions; loads
+spin main 13edfc4 13edff8   # 6 instructions; loads
+spin main 13ee14c 13ee180   # 6 instructions; loads
+spin main 13ee2d4 13ee308   # 6 instructions; loads
+spin main 13ee45c 13ee490   # 6 instructions; loads
+spin main 13ee5e4 13ee618   # 6 instructions; loads
+spin main 13ee76c 13ee7a0   # 6 instructions; loads
+spin main 13ee8f4 13ee928   # 6 instructions; loads
+spin main 13eea7c 13eeab0   # 6 instructions; loads
+spin main 13eec04 13eec38   # 6 instructions; loads
+spin main 13eed8c 13eedc0   # 6 instructions; loads
+spin main 13eef14 13eef48   # 6 instructions; loads
+spin main 13ef09c 13ef0d0   # 6 instructions; loads
+spin main 13ef224 13ef258   # 6 instructions; loads
+spin main 13ef3ac 13ef3e0   # 6 instructions; loads
+spin main 13ef534 13ef568   # 6 instructions; loads
+spin main 13ef6bc 13ef6f0   # 6 instructions; loads
+spin main 13ef844 13ef878   # 6 instructions; loads
+spin main 13ef9cc 13efa00   # 6 instructions; loads
+spin main 13efb54 13efb88   # 6 instructions; loads
+spin main 13efcdc 13efd10   # 6 instructions; loads
+spin main 13efe64 13efe98   # 6 instructions; loads
+spin main 13effec 13f0020   # 6 instructions; loads
+spin main 13f0174 13f01a8   # 6 instructions; loads
+spin main 13f02fc 13f0330   # 6 instructions; loads
+spin main 13f0484 13f04b8   # 6 instructions; loads
+spin main 13f79cc 13f7a00   # 6 instructions; loads
+spin main 13f7b74 13f7ba8   # 6 instructions; loads
+spin main 13f7d1c 13f7d50   # 6 instructions; loads
+spin main 13f7ec0 13f7ef4   # 6 instructions; loads
+spin main 13f8064 13f8098   # 6 instructions; loads
+spin main 13f8208 13f823c   # 6 instructions; loads
+spin main 13f83ac 13f83e0   # 6 instructions; loads
+spin main 13f8550 13f8584   # 6 instructions; loads
+spin main 13f86f4 13f8728   # 6 instructions; loads
+spin main 13f8898 13f88cc   # 6 instructions; loads
+spin main 13f8a3c 13f8a70   # 6 instructions; loads
+spin main 13f8be0 13f8c14   # 6 instructions; loads
+spin main 13f8d84 13f8db8   # 6 instructions; loads
+spin main 13f8f28 13f8f5c   # 6 instructions; loads
+spin main 13f90cc 13f9100   # 6 instructions; loads
+spin main 13f9270 13f92a4   # 6 instructions; loads
+spin main 13f9414 13f9448   # 6 instructions; loads
+spin main 13f95b8 13f95ec   # 6 instructions; loads
+spin main 13f975c 13f9790   # 6 instructions; loads
+spin main 13f9900 13f9934   # 6 instructions; loads
+spin main 13f9aa4 13f9ad8   # 6 instructions; loads
+spin main 13f9c48 13f9c7c   # 6 instructions; loads
+spin main 13f9dec 13f9e20   # 6 instructions; loads
+spin main 13f9f90 13f9fc4   # 6 instructions; loads
+spin main 13fa134 13fa168   # 6 instructions; loads
+spin main 13fa2d8 13fa30c   # 6 instructions; loads
+spin main 13fa47c 13fa4b0   # 6 instructions; loads
+spin main 13fa620 13fa654   # 6 instructions; loads
+spin main 13fa7c4 13fa7f8   # 6 instructions; loads
+spin main 13fa968 13fa99c   # 6 instructions; loads
+spin main 13fab0c 13fab40   # 6 instructions; loads
+spin main 13facb0 13face4   # 6 instructions; loads
+spin main 13fae54 13fae88   # 6 instructions; loads
+spin main 13faff8 13fb02c   # 6 instructions; loads
+spin main 13fb19c 13fb1d0   # 6 instructions; loads
+spin main 13fb340 13fb374   # 6 instructions; loads
+spin main 13fb4e4 13fb518   # 6 instructions; loads
+spin main 13fb688 13fb6bc   # 6 instructions; loads
+spin main 13fb82c 13fb860   # 6 instructions; loads
+spin main 13fb9d0 13fba04   # 6 instructions; loads
+spin main 13fbb74 13fbba8   # 6 instructions; loads
+spin main 13fbd18 13fbd4c   # 6 instructions; loads
+spin main 13fbebc 13fbef0   # 6 instructions; loads
+spin main 13fc060 13fc094   # 6 instructions; loads
+spin main 13fc204 13fc238   # 6 instructions; loads
+spin main 13fc3a8 13fc3dc   # 6 instructions; loads
+spin main 13fc54c 13fc580   # 6 instructions; loads
+spin main 13fc6f0 13fc724   # 6 instructions; loads
+spin main 13fc894 13fc8c8   # 6 instructions; loads
+spin main 13fca38 13fca6c   # 6 instructions; loads
+spin main 13fcbdc 13fcc10   # 6 instructions; loads
+spin main 13fcd80 13fcdb4   # 6 instructions; loads
+spin main 13fcf24 13fcf58   # 6 instructions; loads
+spin main 13fd0c8 13fd0fc   # 6 instructions; loads
+spin main 13fd26c 13fd2a0   # 6 instructions; loads
+spin main 13fd410 13fd444   # 6 instructions; loads
+spin main 13fd5b4 13fd5e8   # 6 instructions; loads
+spin main 13fd758 13fd78c   # 6 instructions; loads
+spin main 13fd8fc 13fd930   # 6 instructions; loads
+spin main 13fdaa0 13fdad4   # 6 instructions; loads
+spin main 13fdc44 13fdc78   # 6 instructions; loads
+spin main 13fdde8 13fde1c   # 6 instructions; loads
+spin main 13fdf8c 13fdfc0   # 6 instructions; loads
+spin main 13fe130 13fe164   # 6 instructions; loads
+spin main 13fe2d4 13fe308   # 6 instructions; loads
+spin main 13fe478 13fe4ac   # 6 instructions; loads
+spin main 13fe61c 13fe650   # 6 instructions; loads
+spin main 13fe7c0 13fe7f4   # 6 instructions; loads
+spin main 13fe964 13fe998   # 6 instructions; loads
+spin main 13feb08 13feb3c   # 6 instructions; loads
+spin main 13fecac 13fece0   # 6 instructions; loads
+spin main 13fee50 13fee84   # 6 instructions; loads
+spin main 13feff4 13ff028   # 6 instructions; loads
+spin main 13ff198 13ff1cc   # 6 instructions; loads
+spin main 13ff33c 13ff370   # 6 instructions; loads
+spin main 13ff4e0 13ff514   # 6 instructions; loads
+spin main 13ff684 13ff6b8   # 6 instructions; loads
+spin main 13ff828 13ff85c   # 6 instructions; loads
+spin main 13ff9cc 13ffa00   # 6 instructions; loads
+spin main 13ffb70 13ffba4   # 6 instructions; loads
+spin main 13ffd2c 13ffd60   # 6 instructions; loads
+spin main 140942c 1409460   # 6 instructions; loads
+spin main 140c25c 140c290   # 6 instructions; loads
+spin main 140c684 140c6b8   # 6 instructions; loads
+spin main 140c80c 140c840   # 6 instructions; loads
+spin main 140c994 140c9c8   # 6 instructions; loads
+spin main 140cb1c 140cb50   # 6 instructions; loads
+spin main 140cca4 140ccd8   # 6 instructions; loads
+spin main 140ce2c 140ce60   # 6 instructions; loads
+spin main 140cfb4 140cfe8   # 6 instructions; loads
+spin main 140d13c 140d170   # 6 instructions; loads
+spin main 140d2c4 140d2f8   # 6 instructions; loads
+spin main 140d44c 140d480   # 6 instructions; loads
+spin main 140d5d4 140d608   # 6 instructions; loads
+spin main 140d75c 140d790   # 6 instructions; loads
+spin main 140d8e4 140d918   # 6 instructions; loads
+spin main 140da6c 140daa0   # 6 instructions; loads
+spin main 140dbf4 140dc28   # 6 instructions; loads
+spin main 140dd7c 140ddb0   # 6 instructions; loads
+spin main 140df04 140df38   # 6 instructions; loads
+spin main 140e08c 140e0c0   # 6 instructions; loads
+spin main 140e214 140e248   # 6 instructions; loads
+spin main 140e39c 140e3d0   # 6 instructions; loads
+spin main 140e524 140e558   # 6 instructions; loads
+spin main 140e6ac 140e6e0   # 6 instructions; loads
+spin main 140e834 140e868   # 6 instructions; loads
+spin main 140e9bc 140e9f0   # 6 instructions; loads
+spin main 140eb44 140eb78   # 6 instructions; loads
+spin main 140eccc 140ed00   # 6 instructions; loads
+spin main 140ee54 140ee88   # 6 instructions; loads
+spin main 140efdc 140f010   # 6 instructions; loads
+spin main 140f164 140f198   # 6 instructions; loads
+spin main 140f2ec 140f320   # 6 instructions; loads
+spin main 140f474 140f4a8   # 6 instructions; loads
+spin main 140f5fc 140f630   # 6 instructions; loads
+spin main 140f784 140f7b8   # 6 instructions; loads
+spin main 140f90c 140f940   # 6 instructions; loads
+spin main 140fa94 140fac8   # 6 instructions; loads
+spin main 140fc1c 140fc50   # 6 instructions; loads
+spin main 140fda4 140fdd8   # 6 instructions; loads
+spin main 140ff2c 140ff60   # 6 instructions; loads
+spin main 14100b4 14100e8   # 6 instructions; loads
+spin main 141023c 1410270   # 6 instructions; loads
+spin main 14103c4 14103f8   # 6 instructions; loads
+spin main 141054c 1410580   # 6 instructions; loads
+spin main 14106d4 1410708   # 6 instructions; loads
+spin main 141085c 1410890   # 6 instructions; loads
+spin main 14109e4 1410a18   # 6 instructions; loads
+spin main 1410b6c 1410ba0   # 6 instructions; loads
+spin main 1410cf4 1410d28   # 6 instructions; loads
+spin main 1410e7c 1410eb0   # 6 instructions; loads
+spin main 1411004 1411038   # 6 instructions; loads
+spin main 141118c 14111c0   # 6 instructions; loads
+spin main 1411314 1411348   # 6 instructions; loads
+spin main 141149c 14114d0   # 6 instructions; loads
+spin main 1411624 1411658   # 6 instructions; loads
+spin main 14117ac 14117e0   # 6 instructions; loads
+spin main 1411934 1411968   # 6 instructions; loads
+spin main 1411abc 1411af0   # 6 instructions; loads
+spin main 1411c44 1411c78   # 6 instructions; loads
+spin main 1411dcc 1411e00   # 6 instructions; loads
+spin main 1411f54 1411f88   # 6 instructions; loads
+spin main 14120dc 1412110   # 6 instructions; loads
+spin main 1412264 1412298   # 6 instructions; loads
+spin main 14123ec 1412420   # 6 instructions; loads
+spin main 1412574 14125a8   # 6 instructions; loads
+spin main 14126fc 1412730   # 6 instructions; loads
+spin main 1412884 14128b8   # 6 instructions; loads
+spin main 1412a0c 1412a40   # 6 instructions; loads
+spin main 1412b94 1412bc8   # 6 instructions; loads
+spin main 1412d1c 1412d50   # 6 instructions; loads
+spin main 1412ea4 1412ed8   # 6 instructions; loads
+spin main 141302c 1413060   # 6 instructions; loads
+spin main 14131b4 14131e8   # 6 instructions; loads
+spin main 141333c 1413370   # 6 instructions; loads
+spin main 14134c4 14134f8   # 6 instructions; loads
+spin main 141364c 1413680   # 6 instructions; loads
+spin main 14137d4 1413808   # 6 instructions; loads
+spin main 141395c 1413990   # 6 instructions; loads
+spin main 1413ae4 1413b18   # 6 instructions; loads
+spin main 1413c6c 1413ca0   # 6 instructions; loads
+spin main 1413df4 1413e28   # 6 instructions; loads
+spin main 1413f7c 1413fb0   # 6 instructions; loads
+spin main 1414104 1414138   # 6 instructions; loads
+spin main 141428c 14142c0   # 6 instructions; loads
+spin main 1414414 1414448   # 6 instructions; loads
+spin main 141b8cc 141b900   # 6 instructions; loads
+spin main 141ba74 141baa8   # 6 instructions; loads
+spin main 141bc1c 141bc50   # 6 instructions; loads
+spin main 141bdc0 141bdf4   # 6 instructions; loads
+spin main 141bf64 141bf98   # 6 instructions; loads
+spin main 141c108 141c13c   # 6 instructions; loads
+spin main 141c2ac 141c2e0   # 6 instructions; loads
+spin main 141c450 141c484   # 6 instructions; loads
+spin main 141c5f4 141c628   # 6 instructions; loads
+spin main 141c798 141c7cc   # 6 instructions; loads
+spin main 141c93c 141c970   # 6 instructions; loads
+spin main 141cae0 141cb14   # 6 instructions; loads
+spin main 141cc84 141ccb8   # 6 instructions; loads
+spin main 141ce28 141ce5c   # 6 instructions; loads
+spin main 141cfcc 141d000   # 6 instructions; loads
+spin main 141d170 141d1a4   # 6 instructions; loads
+spin main 141d314 141d348   # 6 instructions; loads
+spin main 141d4b8 141d4ec   # 6 instructions; loads
+spin main 141d65c 141d690   # 6 instructions; loads
+spin main 141d800 141d834   # 6 instructions; loads
+spin main 141d9a4 141d9d8   # 6 instructions; loads
+spin main 141db48 141db7c   # 6 instructions; loads
+spin main 141dcec 141dd20   # 6 instructions; loads
+spin main 141de90 141dec4   # 6 instructions; loads
+spin main 141e034 141e068   # 6 instructions; loads
+spin main 141e1d8 141e20c   # 6 instructions; loads
+spin main 141e37c 141e3b0   # 6 instructions; loads
+spin main 141e520 141e554   # 6 instructions; loads
+spin main 141e6c4 141e6f8   # 6 instructions; loads
+spin main 141e868 141e89c   # 6 instructions; loads
+spin main 141ea0c 141ea40   # 6 instructions; loads
+spin main 141ebb0 141ebe4   # 6 instructions; loads
+spin main 141ed54 141ed88   # 6 instructions; loads
+spin main 141eef8 141ef2c   # 6 instructions; loads
+spin main 141f09c 141f0d0   # 6 instructions; loads
+spin main 141f240 141f274   # 6 instructions; loads
+spin main 141f3e4 141f418   # 6 instructions; loads
+spin main 141f588 141f5bc   # 6 instructions; loads
+spin main 141f72c 141f760   # 6 instructions; loads
+spin main 141f8d0 141f904   # 6 instructions; loads
+spin main 141fa74 141faa8   # 6 instructions; loads
+spin main 141fc18 141fc4c   # 6 instructions; loads
+spin main 141fdbc 141fdf0   # 6 instructions; loads
+spin main 141ff60 141ff94   # 6 instructions; loads
+spin main 1420104 1420138   # 6 instructions; loads
+spin main 14202a8 14202dc   # 6 instructions; loads
+spin main 142044c 1420480   # 6 instructions; loads
+spin main 14205f0 1420624   # 6 instructions; loads
+spin main 1420794 14207c8   # 6 instructions; loads
+spin main 1420938 142096c   # 6 instructions; loads
+spin main 1420adc 1420b10   # 6 instructions; loads
+spin main 1420c80 1420cb4   # 6 instructions; loads
+spin main 1420e24 1420e58   # 6 instructions; loads
+spin main 1420fc8 1420ffc   # 6 instructions; loads
+spin main 142116c 14211a0   # 6 instructions; loads
+spin main 1421310 1421344   # 6 instructions; loads
+spin main 14214b4 14214e8   # 6 instructions; loads
+spin main 1421658 142168c   # 6 instructions; loads
+spin main 14217fc 1421830   # 6 instructions; loads
+spin main 14219a0 14219d4   # 6 instructions; loads
+spin main 1421b44 1421b78   # 6 instructions; loads
+spin main 1421ce8 1421d1c   # 6 instructions; loads
+spin main 1421e8c 1421ec0   # 6 instructions; loads
+spin main 1422030 1422064   # 6 instructions; loads
+spin main 14221d4 1422208   # 6 instructions; loads
+spin main 1422378 14223ac   # 6 instructions; loads
+spin main 142251c 1422550   # 6 instructions; loads
+spin main 14226c0 14226f4   # 6 instructions; loads
+spin main 1422864 1422898   # 6 instructions; loads
+spin main 1422a08 1422a3c   # 6 instructions; loads
+spin main 1422bac 1422be0   # 6 instructions; loads
+spin main 1422d50 1422d84   # 6 instructions; loads
+spin main 1422ef4 1422f28   # 6 instructions; loads
+spin main 1423098 14230cc   # 6 instructions; loads
+spin main 142323c 1423270   # 6 instructions; loads
+spin main 14233e0 1423414   # 6 instructions; loads
+spin main 1423584 14235b8   # 6 instructions; loads
+spin main 1423728 142375c   # 6 instructions; loads
+spin main 14238cc 1423900   # 6 instructions; loads
+spin main 1423a70 1423aa4   # 6 instructions; loads
+spin main 1423c2c 1423c60   # 6 instructions; loads
+spin main 142423c 1424270   # 6 instructions; loads
+spin main 1426308 142633c   # 6 instructions; loads
+spin main 1426490 14264c4   # 6 instructions; loads
+spin main 1428290 14282c4   # 6 instructions; loads
+spin main 14333a4 14333d8   # 6 instructions; loads
+spin main 1438dd8 1438e0c   # 6 instructions; loads
+spin main 1438fc8 1438ffc   # 6 instructions; loads
+spin main 1439160 1439194   # 6 instructions; loads
+spin main 143a3fc 143a430   # 6 instructions; loads
+spin main 143c714 143c748   # 6 instructions; loads
+spin main 143cf0c 143cf40   # 6 instructions; loads
+spin main 143fb3c 143fb70   # 6 instructions; loads
+spin main 1441c68 1441c9c   # 6 instructions; loads
+spin main 1441df0 1441e24   # 6 instructions; loads
+spin main 1442ba0 1442bd4   # 6 instructions; loads
+spin main 1442d9c 1442dd0   # 6 instructions; loads
+spin main 1442f20 1442f54   # 6 instructions; loads
+spin main 14430b4 14430e8   # 6 instructions; loads
+spin main 14440ac 14440e0   # 6 instructions; loads
+spin main 1444e5c 1444e90   # 6 instructions; loads
+spin main 1448338 144836c   # 6 instructions; loads
+spin main 144aa1c 144aa50   # 6 instructions; loads
+spin main 144ff20 144ff54   # 6 instructions; loads
+spin main 1450158 145018c   # 6 instructions; loads
+spin main 1450858 145088c   # 6 instructions; loads
+spin main 1450a58 1450a8c   # 6 instructions; loads
+spin main 14518d8 145190c   # 6 instructions; loads
+spin main 145233c 1452370   # 6 instructions; loads
+spin main 146fbf0 146fc24   # 6 instructions; loads
+spin main 146fd8c 146fdc0   # 6 instructions; loads
+spin main 146ff18 146ff4c   # 6 instructions; loads
+spin main 14700a4 14700d8   # 6 instructions; loads
+spin main 1470230 1470264   # 6 instructions; loads
+spin main 14703bc 14703f0   # 6 instructions; loads
+spin main 1470544 1470578   # 6 instructions; loads
+spin main 14718c8 14718fc   # 6 instructions; loads
+spin main 1471a54 1471a88   # 6 instructions; loads
+spin main 14735c8 14735fc   # 6 instructions; loads
+spin main 1473754 1473788   # 6 instructions; loads
+spin main 1476290 14762c4   # 6 instructions; loads
+spin main 14765dc 1476610   # 6 instructions; loads
+spin main 1476760 1476794   # 6 instructions; loads
+spin main 14768e4 1476918   # 6 instructions; loads
+spin main 1476a74 1476aa8   # 6 instructions; loads
+spin main 1478bc8 1478bfc   # 6 instructions; loads
+spin main 147c9c0 147c9f4   # 6 instructions; loads
+spin main 147cb5c 147cb90   # 6 instructions; loads
+spin main 1480070 14800a4   # 6 instructions; loads
+spin main 1487638 148766c   # 6 instructions; loads
+spin main 148cbd4 148cc08   # 6 instructions; loads
+spin main 148d340 148d374   # 6 instructions; loads
+spin main 148ec80 148ecb4   # 6 instructions; loads
+spin main 148ed68 148ed9c   # 6 instructions; loads
+spin main 149652c 1496560   # 6 instructions; loads
+spin main 149a088 149a0bc   # 6 instructions; loads
+spin main 149a16c 149a1a0   # 6 instructions; loads
+spin main 14a31e8 14a321c   # 6 instructions; loads
+spin main 14a3500 14a3534   # 6 instructions; loads
+spin main 14a37bc 14a37f0   # 6 instructions; loads
+spin main 14a3d20 14a3d54   # 6 instructions; loads
+spin main 14a3fac 14a3fe0   # 6 instructions; loads
+spin main 14a4214 14a4248   # 6 instructions; loads
+spin main 14a4f88 14a4fbc   # 6 instructions; loads
+spin main 14a50f4 14a5128   # 6 instructions; loads
+spin main 14a57d0 14a5804   # 6 instructions; loads
+spin main 14a5980 14a59b4   # 6 instructions; loads
+spin main 14a5aa0 14a5ae0   # 6 instructions; loads
+spin main 14a7190 14a71c4   # 6 instructions; loads
+spin main 14a9808 14a983c   # 6 instructions; loads
+spin main 14aa0b0 14aa0f0   # 6 instructions; loads
+spin main 14aafb8 14aafec   # 6 instructions; loads
+spin main 14abab8 14abaec   # 6 instructions; loads
+spin main 14abc54 14abc88   # 6 instructions; loads
+spin main 14abe14 14abe48   # 6 instructions; loads
+spin main 14ac05c 14ac090   # 6 instructions; loads
+spin main 14ac29c 14ac2d0   # 6 instructions; loads
+spin main 14ac598 14ac5cc   # 6 instructions; loads
+spin main 14ac878 14ac8ac   # 6 instructions; loads
+spin main 14acaa0 14acad4   # 6 instructions; loads
+spin main 14acd28 14acd5c   # 6 instructions; loads
+spin main 14acf98 14acfcc   # 6 instructions; loads
+spin main 14ad200 14ad234   # 6 instructions; loads
+spin main 14ad484 14ad4b8   # 6 instructions; loads
+spin main 14ad710 14ad744   # 6 instructions; loads
+spin main 14ad940 14ad974   # 6 instructions; loads
+spin main 14adb04 14adb38   # 6 instructions; loads
+spin main 14add54 14add88   # 6 instructions; loads
+spin main 14adedc 14adf10   # 6 instructions; loads
+spin main 14ae064 14ae098   # 6 instructions; loads
+spin main 14ae1f8 14ae22c   # 6 instructions; loads
+spin main 14ae410 14ae444   # 6 instructions; loads
+spin main 14ae598 14ae5cc   # 6 instructions; loads
+spin main 14ae720 14ae754   # 6 instructions; loads
+spin main 14ae8a8 14ae8dc   # 6 instructions; loads
+spin main 14aea30 14aea64   # 6 instructions; loads
+spin main 14b06bc 14b06f0   # 6 instructions; loads
+spin main 14b0894 14b08c8   # 6 instructions; loads
+spin main 14b16e0 14b1714   # 6 instructions; loads
+spin main 14b1edc 14b1f10   # 6 instructions; loads
+spin main 14b9588 14b95bc   # 6 instructions; loads
+spin main 14bb988 14bb9bc   # 6 instructions; loads
+spin main 14bbd4c 14bbd80   # 6 instructions; loads
+spin main 14bbef8 14bbf2c   # 6 instructions; loads
+spin main 14bc0a4 14bc0d8   # 6 instructions; loads
+spin main 14bc884 14bc8b8   # 6 instructions; loads
+spin main 14be7a8 14be7dc   # 6 instructions; loads
+spin main 14bea6c 14beaa0   # 6 instructions; loads
+spin main 14bfc28 14bfc5c   # 6 instructions; loads
+spin main 14c0300 14c0334   # 6 instructions; loads
+spin main 14c0af0 14c0b24   # 6 instructions; loads
+spin main 14c1878 14c18ac   # 6 instructions; loads
+spin main 14c3d68 14c3d9c   # 6 instructions; loads
+spin main 14c3ef0 14c3f24   # 6 instructions; loads
+spin main 14c71c8 14c71fc   # 6 instructions; loads
+spin main 14c7350 14c7384   # 6 instructions; loads
+spin main 14c74d8 14c750c   # 6 instructions; loads
+spin main 14dc05c 14dc090   # 6 instructions; loads
+spin main 14dfe70 14dfea4   # 6 instructions; loads
+spin main 14e0008 14e003c   # 6 instructions; loads
+spin main 14e2258 14e228c   # 6 instructions; loads
+spin main 14e23e0 14e2414   # 6 instructions; loads
+spin main 14e3d58 14e3d8c   # 6 instructions; loads
+spin main 14e73d0 14e7404   # 6 instructions; loads
+spin main 14e78c8 14e78fc   # 6 instructions; loads
+spin main 14e7aec 14e7b20   # 6 instructions; loads
+spin main 14e7d10 14e7d44   # 6 instructions; loads
+spin main 14e8454 14e8488   # 6 instructions; loads
+spin main 14e85ec 14e8620   # 6 instructions; loads
+spin main 14e8900 14e8934   # 6 instructions; loads
+spin main 14e8a84 14e8ab8   # 6 instructions; loads
+spin main 14e8c08 14e8c3c   # 6 instructions; loads
+spin main 14e8e18 14e8e4c   # 6 instructions; loads
+spin main 14e8fa0 14e8fd4   # 6 instructions; loads
+spin main 14e9128 14e915c   # 6 instructions; loads
+spin main 14e92b0 14e92e4   # 6 instructions; loads
+spin main 14e9438 14e946c   # 6 instructions; loads
+spin main 14e95c0 14e95f4   # 6 instructions; loads
+spin main 14e9748 14e977c   # 6 instructions; loads
+spin main 14e98d0 14e9904   # 6 instructions; loads
+spin main 14e9a60 14e9a94   # 6 instructions; loads
+spin main 14e9bf0 14e9c24   # 6 instructions; loads
+spin main 14ee4c8 14ee4fc   # 6 instructions; loads
+spin main 14ee5ac 14ee5e0   # 6 instructions; loads
+spin main 14eec10 14eec44   # 6 instructions; loads
+spin main 14eede0 14eee14   # 6 instructions; loads
+spin main 14eefe0 14ef014   # 6 instructions; loads
+spin main 14ef220 14ef254   # 6 instructions; loads
+spin main 14f4ae4 14f4b18   # 6 instructions; loads
+spin main 14f4fb0 14f4fe4   # 6 instructions; loads
+spin main 14f83d4 14f8408   # 6 instructions; loads
+spin main 14face4 14fad18   # 6 instructions; loads
+spin main 14fc9b4 14fc9e8   # 6 instructions; loads
+spin main 14ff760 14ff794   # 6 instructions; loads
+spin main 14ff8e0 14ff914   # 6 instructions; loads
+spin main 14ffa78 14ffaac   # 6 instructions; loads
+spin main 1501f20 1501f54   # 6 instructions; loads
+spin main 15020a0 15020d4   # 6 instructions; loads
+spin main 1502238 150226c   # 6 instructions; loads
+spin main 1508458 150848c   # 6 instructions; loads
+spin main 1509f84 1509fb8   # 6 instructions; loads
+spin main 150a3ac 150a3e0   # 6 instructions; loads
+spin main 150a530 150a564   # 6 instructions; loads
+spin main 150a628 150a65c   # 6 instructions; loads
+spin main 150a818 150a84c   # 6 instructions; loads
+spin main 150a9a0 150a9d4   # 6 instructions; loads
+spin main 150ab30 150ab64   # 6 instructions; loads
+spin main 150b290 150b2c4   # 6 instructions; loads
+spin main 151f434 151f468   # 6 instructions; loads
+spin main 151f7c8 151f7fc   # 6 instructions; loads
+spin main 1521ed4 1521f08   # 6 instructions; loads
+spin main 15220b0 15220e4   # 6 instructions; loads
+spin main 1525454 1525488   # 6 instructions; loads
+spin main 152bb98 152bbcc   # 6 instructions; loads
+spin main 152bda0 152bdd4   # 6 instructions; loads
+spin main 152bfa8 152bfdc   # 6 instructions; loads
+spin main 152c1c0 152c1f4   # 6 instructions; loads
+spin main 152d108 152d13c   # 6 instructions; loads
+spin main 152d310 152d344   # 6 instructions; loads
+spin main 152d518 152d54c   # 6 instructions; loads
+spin main 152d730 152d764   # 6 instructions; loads
+spin main 152f3f0 152f424   # 6 instructions; loads
+spin main 152f5f8 152f62c   # 6 instructions; loads
+spin main 152f800 152f834   # 6 instructions; loads
+spin main 152fa18 152fa4c   # 6 instructions; loads
+spin main 15316c8 15316fc   # 6 instructions; loads
+spin main 15333c4 15333f8   # 6 instructions; loads
+spin main 15349cc 1534a00   # 6 instructions; loads
+spin main 1534b50 1534b84   # 6 instructions; loads
+spin main 15357c8 15357fc   # 6 instructions; loads
+spin main 1535d90 1535dc4   # 6 instructions; loads
+spin main 1535f18 1535f4c   # 6 instructions; loads
+spin main 15360a0 15360d4   # 6 instructions; loads
+spin main 1537058 153708c   # 6 instructions; loads
+spin main 15371f8 153722c   # 6 instructions; loads
+spin main 15374cc 1537500   # 6 instructions; loads
+spin main 1537668 153769c   # 6 instructions; loads
+spin main 153974c 1539780   # 6 instructions; loads
+spin main 15398d4 1539908   # 6 instructions; loads
+spin main 1539a5c 1539a90   # 6 instructions; loads
+spin main 1539be4 1539c18   # 6 instructions; loads
+spin main 1539d6c 1539da0   # 6 instructions; loads
+spin main 1539ef4 1539f28   # 6 instructions; loads
+spin main 153a07c 153a0b0   # 6 instructions; loads
+spin main 153a204 153a238   # 6 instructions; loads
+spin main 153a38c 153a3c0   # 6 instructions; loads
+spin main 153a514 153a548   # 6 instructions; loads
+spin main 153a69c 153a6d0   # 6 instructions; loads
+spin main 153a824 153a858   # 6 instructions; loads
+spin main 153a9ac 153a9e0   # 6 instructions; loads
+spin main 153ab34 153ab68   # 6 instructions; loads
+spin main 153acbc 153acf0   # 6 instructions; loads
+spin main 153ae44 153ae78   # 6 instructions; loads
+spin main 153afcc 153b000   # 6 instructions; loads
+spin main 153b154 153b188   # 6 instructions; loads
+spin main 153b2dc 153b310   # 6 instructions; loads
+spin main 153b464 153b498   # 6 instructions; loads
+spin main 153b5ec 153b620   # 6 instructions; loads
+spin main 153b774 153b7a8   # 6 instructions; loads
+spin main 153b8fc 153b930   # 6 instructions; loads
+spin main 153ba84 153bab8   # 6 instructions; loads
+spin main 153bc0c 153bc40   # 6 instructions; loads
+spin main 153bd94 153bdc8   # 6 instructions; loads
+spin main 153bf1c 153bf50   # 6 instructions; loads
+spin main 153c0a4 153c0d8   # 6 instructions; loads
+spin main 153c22c 153c260   # 6 instructions; loads
+spin main 153c3b4 153c3e8   # 6 instructions; loads
+spin main 153c53c 153c570   # 6 instructions; loads
+spin main 153c6c4 153c6f8   # 6 instructions; loads
+spin main 153c84c 153c880   # 6 instructions; loads
+spin main 153c9d4 153ca08   # 6 instructions; loads
+spin main 153cb5c 153cb90   # 6 instructions; loads
+spin main 153cce4 153cd18   # 6 instructions; loads
+spin main 153ce6c 153cea0   # 6 instructions; loads
+spin main 153cff4 153d028   # 6 instructions; loads
+spin main 153d17c 153d1b0   # 6 instructions; loads
+spin main 153d304 153d338   # 6 instructions; loads
+spin main 153d48c 153d4c0   # 6 instructions; loads
+spin main 153d614 153d648   # 6 instructions; loads
+spin main 153d79c 153d7d0   # 6 instructions; loads
+spin main 153d924 153d958   # 6 instructions; loads
+spin main 153daac 153dae0   # 6 instructions; loads
+spin main 153dc34 153dc68   # 6 instructions; loads
+spin main 153ddbc 153ddf0   # 6 instructions; loads
+spin main 153df44 153df78   # 6 instructions; loads
+spin main 153e0cc 153e100   # 6 instructions; loads
+spin main 153e254 153e288   # 6 instructions; loads
+spin main 153e3dc 153e410   # 6 instructions; loads
+spin main 153e564 153e598   # 6 instructions; loads
+spin main 153e6ec 153e720   # 6 instructions; loads
+spin main 153e874 153e8a8   # 6 instructions; loads
+spin main 153e9fc 153ea30   # 6 instructions; loads
+spin main 153eb84 153ebb8   # 6 instructions; loads
+spin main 153ed0c 153ed40   # 6 instructions; loads
+spin main 153ee94 153eec8   # 6 instructions; loads
+spin main 153f01c 153f050   # 6 instructions; loads
+spin main 153f150 153f184   # 6 instructions; loads
+spin main 153f2d8 153f30c   # 6 instructions; loads
+spin main 153f460 153f494   # 6 instructions; loads
+spin main 153f5e8 153f61c   # 6 instructions; loads
+spin main 153fa30 153fa64   # 6 instructions; loads
+spin main 15451cc 1545200   # 6 instructions; loads
+spin main 1545354 1545388   # 6 instructions; loads
+spin main 15454dc 1545510   # 6 instructions; loads
+spin main 1545664 1545698   # 6 instructions; loads
+spin main 15457ec 1545820   # 6 instructions; loads
+spin main 1545974 15459a8   # 6 instructions; loads
+spin main 1545afc 1545b30   # 6 instructions; loads
+spin main 1545c84 1545cb8   # 6 instructions; loads
+spin main 1545e0c 1545e40   # 6 instructions; loads
+spin main 1545f94 1545fc8   # 6 instructions; loads
+spin main 154611c 1546150   # 6 instructions; loads
+spin main 15462a4 15462d8   # 6 instructions; loads
+spin main 154642c 1546460   # 6 instructions; loads
+spin main 15465b4 15465e8   # 6 instructions; loads
+spin main 154673c 1546770   # 6 instructions; loads
+spin main 15468c4 15468f8   # 6 instructions; loads
+spin main 1546a4c 1546a80   # 6 instructions; loads
+spin main 1546bd4 1546c08   # 6 instructions; loads
+spin main 1546d5c 1546d90   # 6 instructions; loads
+spin main 1546ef0 1546f24   # 6 instructions; loads
+spin main 154707c 15470b0   # 6 instructions; loads
+spin main 1547208 154723c   # 6 instructions; loads
+spin main 1547394 15473c8   # 6 instructions; loads
+spin main 1547528 154755c   # 6 instructions; loads
+spin main 154765c 1547690   # 6 instructions; loads
+spin main 15477fc 1547830   # 6 instructions; loads
+spin main 1547988 15479bc   # 6 instructions; loads
+spin main 154da60 154da94   # 6 instructions; loads
+spin main 154ec1c 154ec50   # 6 instructions; loads
+spin main 15504ec 1550520   # 6 instructions; loads
+spin main 1552fec 1553020   # 6 instructions; loads
+spin main 1553174 15531a8   # 6 instructions; loads
+spin main 15532fc 1553330   # 6 instructions; loads
+spin main 1553484 15534b8   # 6 instructions; loads
+spin main 155360c 1553640   # 6 instructions; loads
+spin main 1553794 15537c8   # 6 instructions; loads
+spin main 155391c 1553950   # 6 instructions; loads
+spin main 1553aa4 1553ad8   # 6 instructions; loads
+spin main 1553c2c 1553c60   # 6 instructions; loads
+spin main 1553db4 1553de8   # 6 instructions; loads
+spin main 1553f3c 1553f70   # 6 instructions; loads
+spin main 15540c4 15540f8   # 6 instructions; loads
+spin main 155424c 1554280   # 6 instructions; loads
+spin main 15543d4 1554408   # 6 instructions; loads
+spin main 155455c 1554590   # 6 instructions; loads
+spin main 15546e4 1554718   # 6 instructions; loads
+spin main 155486c 15548a0   # 6 instructions; loads
+spin main 15549f4 1554a28   # 6 instructions; loads
+spin main 1554b7c 1554bb0   # 6 instructions; loads
+spin main 1554d04 1554d38   # 6 instructions; loads
+spin main 1554e8c 1554ec0   # 6 instructions; loads
+spin main 1555014 1555048   # 6 instructions; loads
+spin main 155519c 15551d0   # 6 instructions; loads
+spin main 15552d0 1555304   # 6 instructions; loads
+spin main 155545c 1555490   # 6 instructions; loads
+spin main 155a944 155a978   # 6 instructions; loads
+spin main 155aacc 155ab00   # 6 instructions; loads
+spin main 155ac54 155ac88   # 6 instructions; loads
+spin main 155addc 155ae10   # 6 instructions; loads
+spin main 155af64 155af98   # 6 instructions; loads
+spin main 155b0ec 155b120   # 6 instructions; loads
+spin main 155b274 155b2a8   # 6 instructions; loads
+spin main 155b480 155b4b4   # 6 instructions; loads
+spin main 156cc28 156cc5c   # 6 instructions; loads
+spin main 156e764 156e798   # 6 instructions; loads
+spin main 16223b0 16223bc   # 4 instructions; loads
+spin main 1622644 1622650   # 4 instructions; loads
+spin main 1622e50 1622e5c   # 4 instructions; loads
+spin main 16230e8 16230f4   # 4 instructions; loads
+spin main 16285a4 16285b0   # 4 instructions; loads
+spin main 162888c 1628898   # 4 instructions; loads
+spin main 1644514 1644554   # 6 instructions; loads
+spin main 166108c 16610c0   # 6 instructions; loads
+spin main 1661388 16613bc   # 6 instructions; loads
+spin main 1673ad8 1673b0c   # 6 instructions; loads
+spin main 16e6c2c 16e6c38   # 4 instructions; loads
+spin main 17496a0 1749760   # 9 instructions; loads
+spin main 1754dd8 1754e08   # 8 instructions; loads
+spin main 1757be0 1757dd0   # 6 instructions; loads
+spin main 1a37d60 1a37d90   # 3 instructions; loads
+spin main 1a38000 1a38030   # 3 instructions; loads
+spin main 1ac0a54 1ac0a84   # 3 instructions; loads
+spin main 1b3a520 1b3a550   # 3 instructions; loads
+# subsdk0: 12 spin waits
+spin subsdk0 1710 172c   # 8 instructions; loads
+spin subsdk0 26ae4 26b70   # 6 instructions; loads
+spin subsdk0 bc9b0 bca84   # 12 instructions; loads
+spin subsdk0 bcaac bcb38   # 8 instructions; loads
+spin subsdk0 bcb50 bcb9c   # 6 instructions; loads
+spin subsdk0 bcc50 bcd24   # 12 instructions; loads
+spin subsdk0 bcd4c bcdd8   # 8 instructions; loads
+spin subsdk0 bcdf0 bce3c   # 6 instructions; loads
+spin subsdk0 1ae77c 1ae78c   # 5 instructions; loads
+spin subsdk0 1bf6e8 1bf714   # 4 instructions; loads
+spin subsdk0 1c1004 1c1048   # 6 instructions; loads
+spin subsdk0 1c4318 1c43dc   # 9 instructions; loads
+# sdk: 10 spin waits
+spin sdk 1e878 1ea78   # 15 instructions; loads
+spin sdk 100f50 100fac   # 5 instructions; loads
+spin sdk 194510 194594   # 19 instructions; loads
+spin sdk 1945f0 194674   # 19 instructions; loads
+spin sdk 1947b8 194890   # 20 instructions; loads
+spin sdk 2d0bd4 2d0bf4   # 9 instructions; loads
+spin sdk 33fbe4 33fc14   # 13 instructions; loads
+spin sdk 371f48 372118 372120 372130   # 51 instructions; loads
+spin sdk 3723fc 372530 372540   # 33 instructions; loads
+spin sdk 372548 3725a4 3725b4   # 28 instructions; loads
+
+# Aiming (the bow and the other aimed actions): main+0x12ca20 and main+0x12cdc4 read the aim's step from the left stick
+# (controller slots 0x98, 0xa0) and fall back to the right stick (0xa8, 0xb0) only while the left one rests, so walking
+# stick input moved the aim. The two branches that skip the fallback are removed: only the right stick steers the aim.
+set  aimstick ACR_PATCH_AIMSTICK 1
+site aimstick main 12cd0c 540001e5 d503201f   # b.pl -> nop
+site aimstick main 12cd14 540001a5 d503201f
+site aimstick main 12ce70 540001e5 d503201f
+site aimstick main 12ce78 540001a5 d503201f
+site aimstick main 12cf8c 540001e5 d503201f
+site aimstick main 12cf94 540001a5 d503201f
+# Hit-stop (issue #20, the Flurry Rush). A hit pauses its actor with a modifier object (vtable main+0x263f520, Link's at
+# +0x128): main+0x1403b0 starts it {+8 duration, +0xc speed, +0x18 first-update flag}, and main+0x140e30 multiplies the
+# animation's speed by every active modifier's speed (getter main+0x140410). In the Flurry Rush the stop (speed 0.01)
+# starts at frame 16 of each blow and the blow ends at frame 17. At 30 fps one update steps 2 frames, 15 to 17: the blow
+# ended in the same update, so the stop was never seen. At 60 the update ending at 16 started it, and the last frame
+# then crawled at 0.01, 100 updates (1.7 s) between the second blow and the third. The stop now takes hold once the 30 Hz
+# frame it started in is over: the getter adds the 30 Hz ratio (page +0) to a count at +0x1c (padding, zeroed by the
+# start) and gives 1.0 while the count is below 1. At 30 fps the count is 1 at the first read, so nothing changes.
+set  hitstop ACR_PATCH_HITSTOP 1
+site hitstop main 1403c0 39006008 f9000c08   # strb w8,[x0,#0x18] -> str x8,[x0,#0x18]: the flag, and +0x1c = 0
+site hitstop main 140410 bd400c00 bd400c00 @page:x17 bd401c1e bd40023f 1e3f2bde bd001c1e 1e2e101f 7ebee7fd 2e601ffd 1e2043a0   # speed; count += ratio; 1.0 while count < 1

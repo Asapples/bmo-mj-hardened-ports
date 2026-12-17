@@ -1,0 +1,5 @@
+#!/bin/sh
+# Enable once per clone:  git config core.hooksPath .githooks
+# Windows: "python3" is often the Microsoft Store stub, the py launcher is the real one.
+if command -v py >/dev/null 2>&1; then set -- py -3; else set -- python3; fi
+exec "$@" "$(git rev-parse --show-toplevel)/tools/check_content.py" --staged

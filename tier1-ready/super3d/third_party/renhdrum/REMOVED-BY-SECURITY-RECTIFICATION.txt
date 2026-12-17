@@ -1,0 +1,25 @@
+Security Rectification Notice
+=============================
+
+Original file removed: third_party/renhdrum/renhdrum.dll
+Original file size:    823808 bytes
+Original SHA-256:      c6859c17ad0f9f689ffa00028ab0066454d199c25a98e3fb68f136d1d0049669
+Upstream project:      RenHDrum v0.5.0 (MIT OR Apache-2.0) by Three-Dola
+Upstream repository:   https://github.com/trzz1214/RenHDrum
+
+Reason for removal:
+This unverified precompiled Windows PE binary (.dll) was committed directly into
+the source tree and is not required for compilation. At runtime on Windows,
+runtime/src/dualsense_haptics.cpp loads renhdrum.dll optionally via LoadLibraryW
+and automatically falls back to standard DualSense rumble when the DLL is absent.
+
+How to restore DualSense voice-coil HD rumble (optional, Windows):
+1. Download the official RenHDrum 0.5.0 Windows release from:
+   https://github.com/trzz1214/RenHDrum/releases
+   (or build renhdrum.dll from upstream source).
+2. Verify the SHA-256 checksum of the downloaded renhdrum.dll against the
+   upstream release checksum (for 0.5.0:
+   c6859c17ad0f9f689ffa00028ab0066454d199c25a98e3fb68f136d1d0049669).
+3. Place the verified renhdrum.dll either at third_party/renhdrum/renhdrum.dll
+   before running CMake (which copies it on Windows when present) or directly
+   beside the compiled Super3D executable.

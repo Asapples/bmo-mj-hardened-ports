@@ -1,0 +1,25 @@
+# When the person who opened an issue answers it, the ball is back with us: "needs info" and "stale" come off, so the
+# stale workflow (stale.yml) doesn't remind them again 4 days later while they're the ones waiting. A maintainer adds
+# "needs info" back when we ask for something new.
+name: Reporter replied
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  unlabel:
+    if: >
+      !github.event.issue.pull_request &&
+      github.event.comment.user.login == github.event.issue.user.login &&
+      (contains(github.event.issue.labels.*.name, 'needs info') || contains(github.event.issue.labels.*.name, 'stale'))
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+        run: gh issue edit "$NUM" --repo "$REPO" --remove-label "needs info" --remove-label "stale"

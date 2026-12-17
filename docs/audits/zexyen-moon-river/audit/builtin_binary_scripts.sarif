@@ -1,0 +1,905 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-BinaryScripts",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "binary-magic-archive",
+              "shortDescription": {
+                "text": "binary-magic-archive"
+              }
+            },
+            {
+              "id": "binary-magic-elf",
+              "shortDescription": {
+                "text": "binary-magic-elf"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/block-buffer/c3187e1b666a4bc4/out/libblock_buffer-c3187e1b666a4bc4.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/cfg-if/afd2352edd22e21e/out/libcfg_if-afd2352edd22e21e.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/const-oid/950d7de3076e4861/out/libconst_oid-950d7de3076e4861.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/cpufeatures/7e17c1cacc7d5aa0/out/libcpufeatures-7e17c1cacc7d5aa0.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/crossbeam-deque/291b575044a15cef/out/libcrossbeam_deque-291b575044a15cef.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/crossbeam-deque/dee634e85a72dcd3/out/build_script_build"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/crossbeam-epoch/6b40ce63b2c6ed52/out/build_script_build"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/crossbeam-epoch/dd694eb7dd83af7d/out/libcrossbeam_epoch-dd694eb7dd83af7d.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/crossbeam-utils/7dfb130c1d37ade4/out/build_script_build"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/crossbeam-utils/80186e3a052da0f7/out/libcrossbeam_utils-80186e3a052da0f7.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/crypto-common/c0be75a07e9e85c0/out/libcrypto_common-c0be75a07e9e85c0.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/digest/de8660933d741ecc/out/libdigest-de8660933d741ecc.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/either/5c30cab558ba2e97/out/libeither-5c30cab558ba2e97.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/equivalent/75fbfd84d32b4f92/out/libequivalent-75fbfd84d32b4f92.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/foldhash/2de8ec0da8dcdba8/out/libfoldhash-2de8ec0da8dcdba8.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/hashbrown/049225664ac41919/out/libhashbrown-049225664ac41919.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/hybrid-array/b002acbc50d878e5/out/libhybrid_array-b002acbc50d878e5.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/indexmap/411cc6012ba8c28a/out/libindexmap-411cc6012ba8c28a.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/itoa/c63dca2e0ca7524b/out/libitoa-c63dca2e0ca7524b.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/lz4_flex/b722565ae5fc82a1/out/liblz4_flex-b722565ae5fc82a1.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/memchr/98a32f5ea24d0a98/out/libmemchr-98a32f5ea24d0a98.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/rayon-core/7ae0ab60df235b73/out/build_script_build"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/rayon-core/e8315ab293ea008b/out/librayon_core-e8315ab293ea008b.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/rayon/04164976e344b628/out/librayon-04164976e344b628.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/serde_core/213c3adecedcf436/out/build_script_build"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/serde_core/253d803ef2673997/out/libserde_core-253d803ef2673997.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/serde_json/7bb00419f4f8e9b1/out/build_script_build"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/serde_json/7eab4a12985e7a99/out/libserde_json-7eab4a12985e7a99.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/sha2/715bc35f598955d3/out/libsha2-715bc35f598955d3.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/typenum/8f40553624654c60/out/libtypenum-8f40553624654c60.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/wtbuild/5f0ad465ac0c8311/out/wtbuild"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/wtbuild/97ecf255ab1329da/out/wtbuild-97ecf255ab1329da"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/zmij/076f33ffdb99488e/out/libzmij-076f33ffdb99488e.rlib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/build/zmij/5ce20b3a9171ebfa/out/build_script_build"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-elf",
+          "level": "error",
+          "message": {
+            "text": "Detected ELF binary magic bytes (0x7F E L F)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/wtbuild/target/release/wtbuild"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "7f454c46020101000000000000000000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        }
+      ]
+    }
+  ]
+}

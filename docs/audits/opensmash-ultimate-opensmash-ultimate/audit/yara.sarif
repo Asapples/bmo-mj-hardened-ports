@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "yara-x",
+          "version": "yara-x-cli 1.25.0",
+          "rules": [
+            {
+              "id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+              "shortDescription": {
+                "text": "yara:security_gate_obfuscated_powershell_or_download_exec"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "yara:security_gate_obfuscated_powershell_or_download_exec",
+          "level": "error",
+          "message": {
+            "text": "YARA-X rule 'security_gate_obfuscated_powershell_or_download_exec' matched ssbu-recomp/tools/net/oci_lobby_cloudshell.sh."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ssbu-recomp/tools/net/oci_lobby_cloudshell.sh"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "security_gate_obfuscated_powershell_or_download_exec"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "yara-x"
+          }
+        }
+      ]
+    }
+  ]
+}

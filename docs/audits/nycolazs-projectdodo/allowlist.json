@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/Nycolazs/ProjectDodo.git",
+  "commit_sha": "5a75cd638e790cea5b241b4c806404a3195779fc",
+  "entries": [
+    {
+      "id": "allow-ci-workflow-yara",
+      "rule_id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+      "file": ".github/workflows/build.yml",
+      "pattern": "security_gate_obfuscated_powershell_or_download_exec",
+      "reason": "GitHub Actions CI workflow (never executed during local builds on BMO/MJ) installs rustup from sh.rustup.rs and clang 18 from apt.llvm.org.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-ci-workflow-rustup",
+      "rule_id": "script-curl-pipe-shell",
+      "file": ".github/workflows/build.yml",
+      "pattern": "https://sh.rustup.rs | sh",
+      "reason": "GitHub Actions CI workflow step installing official rustup; never executed during local builds.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-ci-workflow-llvm",
+      "rule_id": "script-curl-pipe-shell",
+      "file": ".github/workflows/build.yml",
+      "pattern": "https://apt.llvm.org/llvm.sh | sudo bash",
+      "reason": "GitHub Actions Linux CI step installing official LLVM 18 apt repo; never executed during local builds.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-zstd-declare",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_Declare(zstd URL https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz URL_HASH SHA256=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+      "reason": "Official facebook/zstd v1.5.7 release tarball pinned by SHA-256.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-url-zstd",
+      "rule_id": "build-external-url",
+      "file": "CMakeLists.txt",
+      "pattern": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+      "reason": "Official facebook/zstd v1.5.7 GitHub release URL.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-zstd-available",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_MakeAvailable(zstd)",
+      "reason": "Populates verified SHA-256 pinned facebook/zstd dependency.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-spirv-cross-declare",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_Declare(spirv_cross GIT_REPOSITORY https://github.com/KhronosGroup/SPIRV-Cross.git GIT_TAG vulkan-sdk-1.4.309.0",
+      "reason": "Official KhronosGroup/SPIRV-Cross pinned to tag vulkan-sdk-1.4.309.0.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-url-spirv-cross",
+      "rule_id": "build-external-url",
+      "file": "CMakeLists.txt",
+      "pattern": "https://github.com/KhronosGroup/SPIRV-Cross.git",
+      "reason": "Official KhronosGroup/SPIRV-Cross GitHub repository URL.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-spirv-cross-available",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_MakeAvailable(spirv_cross)",
+      "reason": "Populates verified KhronosGroup/SPIRV-Cross dependency.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-adrenotools-declare",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_Declare(adrenotools GIT_REPOSITORY https://github.com/bylaws/libadrenotools.git GIT_TAG 8fae8ce254dfc1344527e05301e43f37dea2df80",
+      "reason": "Android-only bylaws/libadrenotools pinned to exact 40-char commit SHA; unused on Windows x64 builds.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-url-adrenotools",
+      "rule_id": "build-external-url",
+      "file": "CMakeLists.txt",
+      "pattern": "https://github.com/bylaws/libadrenotools.git",
+      "reason": "Android-only bylaws/libadrenotools GitHub URL pinned to 40-char SHA.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-adrenotools-available",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_MakeAvailable(adrenotools)",
+      "reason": "Populates Android-only libadrenotools dependency.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-mbedtls-declare",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_Declare(mbedtls URL https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2 URL_HASH SHA256=a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d1",
+      "reason": "Official Mbed-TLS/mbedtls v3.6.7 release archive pinned by SHA-256.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-url-mbedtls",
+      "rule_id": "build-external-url",
+      "file": "CMakeLists.txt",
+      "pattern": "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2",
+      "reason": "Official Mbed-TLS/mbedtls v3.6.7 GitHub release URL.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-mbedtls-available",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_MakeAvailable(mbedtls)",
+      "reason": "Populates verified SHA-256 pinned Mbed-TLS/mbedtls dependency.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-cmake-git-describe",
+      "rule_id": "cmake-execute-process",
+      "file": "CMakeLists.txt",
+      "pattern": "execute_process(COMMAND git describe --always --dirty",
+      "reason": "Read-only git describe invocation to embed version string at configure time.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-readme-rustup-yara",
+      "rule_id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+      "file": "README.md",
+      "pattern": "security_gate_obfuscated_powershell_or_download_exec",
+      "reason": "Documentation-only Markdown code block showing official rustup installation command; never executed by build.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-readme-rustup-snippet",
+      "rule_id": "script-curl-pipe-shell",
+      "file": "README.md",
+      "pattern": "https://sh.rustup.rs | sh",
+      "reason": "Documentation-only Markdown snippet in README.md line 270; never executed by build.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-linux-xdg-user-dir-popen",
+      "rule_id": "sg-c-system-call",
+      "file": "launcher/desktop.cpp",
+      "pattern": "popen(\"xdg-user-dir DESKTOP 2>/dev/null\", \"r\")",
+      "reason": "Linux-only static command querying XDG Desktop folder; not compiled on Windows.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-imgui-declare",
+      "rule_id": "cmake-fetchcontent",
+      "file": "launcher/launcher.cmake",
+      "pattern": "FetchContent_Declare(nx_imgui URL https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz)",
+      "reason": "Official ocornut/imgui release tag v1.91.9.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-url-imgui",
+      "rule_id": "build-external-url",
+      "file": "launcher/launcher.cmake",
+      "pattern": "https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz",
+      "reason": "Official ocornut/imgui GitHub release archive URL.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-imgui-available",
+      "rule_id": "cmake-fetchcontent",
+      "file": "launcher/launcher.cmake",
+      "pattern": "FetchContent_MakeAvailable(nx_imgui)",
+      "reason": "Populates verified ocornut/imgui dependency.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-launcher-cmake-git-describe",
+      "rule_id": "cmake-execute-process",
+      "file": "launcher/launcher.cmake",
+      "pattern": "execute_process(COMMAND git describe --always --dirty",
+      "reason": "Read-only git describe invocation to embed launcher version string.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-luau-declare",
+      "rule_id": "cmake-fetchcontent",
+      "file": "modkit/CMakeLists.txt",
+      "pattern": "FetchContent_Declare(luau URL https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz URL_HASH SHA256=810b13d1480a7a2efa66fe356d7e551d2ba3548823a69a4df5a6597f2beb35e5",
+      "reason": "Official luau-lang/luau v0.748 release tarball pinned by SHA-256.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-url-luau",
+      "rule_id": "build-external-url",
+      "file": "modkit/CMakeLists.txt",
+      "pattern": "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz",
+      "reason": "Official luau-lang/luau v0.748 GitHub release URL.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-luau-available",
+      "rule_id": "cmake-fetchcontent",
+      "file": "modkit/CMakeLists.txt",
+      "pattern": "FetchContent_MakeAvailable(luau)",
+      "reason": "Populates verified SHA-256 pinned luau-lang/luau dependency.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-gitleaks-fp-luau-types",
+      "rule_id": "generic-api-key",
+      "file": "modkit/games/acnh/types-3.0.3.luau",
+      "pattern": "types-3.0.3.luau",
+      "reason": "Verified Gitleaks false positive on line 946 struct layout metadata (heldKeys=\"0x0 Keys\", consumedKeys=\"0x3c Keys\"); not a secret.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-linux-fontconfig-popen",
+      "rule_id": "sg-c-system-call",
+      "file": "runtime/src/hle_pl.cpp",
+      "pattern": "popen(\"fc-match -s -f '%{file}\\\\n' 'sans-serif:fontformat=TrueType' 2>/dev/null\", \"r\")",
+      "reason": "Linux-only static command querying TrueType font path via fontconfig; not compiled on Windows.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-gitleaks-fp-online-diag",
+      "rule_id": "generic-api-key",
+      "file": "runtime/src/online_diag.h",
+      "pattern": "online_diag.h",
+      "reason": "Verified Gitleaks false positive on line 191 public hostname constant kGameApiHost = \"api.hac.lp1.acbaa.srv.nintendo.net\"; not a secret.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-rustendo-oauth-shellexecute",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "runtime/src/rustendo_client.cpp",
+      "pattern": "ShellExecuteA(nullptr, \"open\", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL)",
+      "reason": "Verified OAuth PKCE browser-open fallback (#elif defined(_WIN32), bypassed when NX_HAVE_SDL3 uses SDL_OpenURL); only invoked from line 723 with percent-encoded authorize URL.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-rust-cmake-error-url",
+      "rule_id": "build-external-url",
+      "file": "rust/rust.cmake",
+      "pattern": "https://rustup.rs",
+      "reason": "Verified line 50 is a CMake message(FATAL_ERROR ...) hint string pointing users to rustup.rs; performs no network download.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-msbuild-shader-patch-python",
+      "rule_id": "msbuild-exec-task",
+      "file": "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj",
+      "pattern": "apply_patch.py",
+      "reason": "Verified local MSBuild pre-compile target applies in-repo unified diffs to Ryujinx shader translator sources using local tools/maxwell/apply_patch.py.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-msbuild-shader-patch-posix",
+      "rule_id": "msbuild-exec-task",
+      "file": "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj",
+      "pattern": "Command=\"patch --quiet --forward",
+      "reason": "Verified POSIX-only MSBuild pre-compile target applying in-repo unified diffs to Ryujinx shader translator sources.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    }
+  ]
+}

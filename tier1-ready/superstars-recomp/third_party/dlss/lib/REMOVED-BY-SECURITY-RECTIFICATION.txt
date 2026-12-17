@@ -1,0 +1,18 @@
+Removed by security rectification: unverified precompiled static library stripped from source tree.
+
+Original file: third_party/dlss/lib/nvsdk_ngx_d.lib
+Original size: 4090658 bytes
+Original SHA-256: bc43df9ec032004fde681d3e3afd01cde239e03a0125b822e88674c84287f99c
+
+Impact:
+Not required for compilation or gameplay. CMakeLists.txt automatically uses
+NX_HAVE_DLSS_DYN=1 when this static library is absent, compiling
+runtime/src/nvn/nvn_temporal.cpp against the headers in third_party/dlss/include/
+and dynamically loading _nvngx.dll via LoadLibraryW/GetProcAddress at runtime.
+
+Official upstream fetch instructions:
+If static NGX stub linking under MSVC is explicitly desired, obtain
+nvsdk_ngx_d.lib from the official NVIDIA DLSS SDK repository:
+  https://github.com/NVIDIA/DLSS (lib/Windows_x86_64/x64/nvsdk_ngx_d.lib)
+Verify its SHA-256 and place it in this directory; CMakeLists.txt will detect
+its presence automatically.

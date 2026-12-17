@@ -1,0 +1,749 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-BuildHooks",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "cmake-execute-process",
+              "shortDescription": {
+                "text": "cmake-execute-process"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 26,
+                  "snippet": {
+                    "text": "execute_process( COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tools/generate_sources.py\" --source \"${MGS_ROOT}\" --output \"${CMAKE_CURRENT_BINARY_DIR}/mgs_sources.cmake\" --config \"${CMAKE_CURRENT_SOURCE_DIR}/config/stages.json\" RESULT_VARIABLE source_result )"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 143,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_video_config_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/video_config_helpers.inc\" RESULT_VARIABLE video_config_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 158,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_video_effects_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/video_effects_helpers.inc\" RESULT_VARIABLE video_effects_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 179,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_wide_environment_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/wide_environment_helpers.inc\" RESULT_VARIABLE wide_environment_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 202,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_visibility_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/visibility_helpers.inc\" RESULT_VARIABLE visibility_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 226,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_footprint_effect_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}\" COMMAND_ERROR_IS_FATAL ANY)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 426,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_fog_sort_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/fog_sort_helpers.inc\" RESULT_VARIABLE fog_sort_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 444,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_fog_visibility_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/fog_visibility_helpers.inc\" RESULT_VARIABLE fog_visibility_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 463,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_scene_material_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/scene_material_helpers.inc\" RESULT_VARIABLE scene_material_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 493,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_${fork_fixture}_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/${fork_fixture}_helpers.inc\" RESULT_VARIABLE fork_fixture_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 515,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_widescreen_clip_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/widescreen_clip_helpers.inc\" RESULT_VARIABLE widescreen_clip_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 584,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_${check}_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/${check}_helpers.inc\" RESULT_VARIABLE player_check_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 618,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_item_callback_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/item_callback_helpers.inc\" RESULT_VARIABLE item_callback_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 642,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_chaff_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/chaff_helpers.inc\" RESULT_VARIABLE chaff_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 674,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_overlay_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/overlay-test\" RESULT_VARIABLE overlay_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 713,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_environment_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/environment_helpers.inc\" RESULT_VARIABLE environment_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 727,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_${recovered}_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/${recovered}_helpers.inc\" RESULT_VARIABLE recovered_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 823,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_camera_capture_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/camera_capture_helpers.inc\" RESULT_VARIABLE camera_capture_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 874,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_claymore_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/claymore_helpers.inc\" RESULT_VARIABLE claymore_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 888,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_s03d_commander_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/s03d_commander_helpers.inc\" RESULT_VARIABLE s03d_commander_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 933,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_mantis_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/mantis_helpers.inc\" RESULT_VARIABLE mantis_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 948,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_ninja_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/ninja_helpers.inc\" RESULT_VARIABLE ninja_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 964,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_hind_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/hind_helpers.inc\" RESULT_VARIABLE hind_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 975,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_tower_demo_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/tower_demo_helpers.inc\" RESULT_VARIABLE tower_demo_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 988,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_lens_flare_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/lens_flare_helpers.inc\" RESULT_VARIABLE lens_flare_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 1000,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_rappel_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/rappel_helpers.inc\" RESULT_VARIABLE rappel_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 1008,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_rope_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/rope_helpers.inc\" RESULT_VARIABLE rope_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 1017,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_jeep_packets_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/jeep_packets.inc\" RESULT_VARIABLE jeep_packets_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 1044,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tests/prepare_valcan_test.py\" --output \"${CMAKE_CURRENT_BINARY_DIR}/valcan_navigation.inc\" RESULT_VARIABLE valcan_test_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-TrojanPrompt",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "llm-prompt-injection",
+              "shortDescription": {
+                "text": "llm-prompt-injection"
+              }
+            },
+            {
+              "id": "unicode-bidi-control",
+              "shortDescription": {
+                "text": "unicode-bidi-control"
+              }
+            },
+            {
+              "id": "unicode-tag-invisible",
+              "shortDescription": {
+                "text": "unicode-tag-invisible"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+202B RIGHT-TO-LEFT EMBEDDING."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/Mods/DFPS/DFPS 1.5.4.zip"
+                },
+                "region": {
+                  "startLine": 11932,
+                  "snippet": {
+                    "text": "'\\ufffd~}\\ufffd\\ufffd\\u202b7\\ufffd\\xaa\\x17>\\ufffd)\\ufffd#y\\x1b\\x1f\\ufffd\\t\\ufffd\\\\\\u2c2e\\ufffd\\ufffd\\ufffd~>\\ufffd\\ufffdpR\\x16;iS|\\ufffd\\ufffd3Q\\u03a1\\ufffd\\ufffd\\ufffd&#\\ufffd\\ufffd\\ufffd\\ufffdN\\ufffd\\ufffd6'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+2068 FIRST STRONG ISOLATE."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/Mods/DFPS/DFPS 1.5.5 (Beta 3).zip"
+                },
+                "region": {
+                  "startLine": 10622,
+                  "snippet": {
+                    "text": "'\\u2068V\\x1f\\ufffd\\ufffd{\\ufffd\\ufffd\\u02b3z\\x07Q\\ufffd9\\ufffd6'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "llm-prompt-injection",
+          "level": "error",
+          "message": {
+            "text": "Potential LLM prompt-injection directive (hidden-system-tag)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/settings/Applied Settings/AMD/0100F2C0115B6000.ini"
+                },
+                "region": {
+                  "startLine": 103,
+                  "snippet": {
+                    "text": "[System]"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt"
+          }
+        },
+        {
+          "ruleId": "llm-prompt-injection",
+          "level": "error",
+          "message": {
+            "text": "Potential LLM prompt-injection directive (hidden-system-tag)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/settings/Applied Settings/High End Nvidia/0100F2C0115B6000.ini"
+                },
+                "region": {
+                  "startLine": 103,
+                  "snippet": {
+                    "text": "[System]"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt"
+          }
+        },
+        {
+          "ruleId": "llm-prompt-injection",
+          "level": "error",
+          "message": {
+            "text": "Potential LLM prompt-injection directive (hidden-system-tag)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/settings/Applied Settings/Nvidia/0100F2C0115B6000.ini"
+                },
+                "region": {
+                  "startLine": 103,
+                  "snippet": {
+                    "text": "[System]"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt"
+          }
+        },
+        {
+          "ruleId": "llm-prompt-injection",
+          "level": "error",
+          "message": {
+            "text": "Potential LLM prompt-injection directive (hidden-system-tag)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/settings/Applied Settings/Steamdeck/0100F2C0115B6000.ini"
+                },
+                "region": {
+                  "startLine": 103,
+                  "snippet": {
+                    "text": "[System]"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt"
+          }
+        },
+        {
+          "ruleId": "unicode-tag-invisible",
+          "level": "error",
+          "message": {
+            "text": "Invisible Unicode Tag block characters (U+E0000-U+E007F) detected (count=1, decoded_ascii='?')."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/GUI/LogoAnimation/Logo_Active_1.png"
+                },
+                "region": {
+                  "startLine": 21151,
+                  "snippet": {
+                    "text": "?"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+202D LEFT-TO-RIGHT OVERRIDE."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/GUI/LogoAnimation/Logo_Active_2.png"
+                },
+                "region": {
+                  "startLine": 7387,
+                  "snippet": {
+                    "text": "'\\ufffdrc\\ufffdm\\ufffdO\\ufffd\\ufffd\\ufffd\\u0447Os\\ufffd\\ufffd0\\ufffd\\ufffd*\\ufffd\\ufffdL\\ufffd\\x03b\\u202d\\ufffd\\x13`\\ufffd\\ufffd'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+2067 RIGHT-TO-LEFT ISOLATE."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/GUI/LogoAnimation/Logo_Active_6.png"
+                },
+                "region": {
+                  "startLine": 203,
+                  "snippet": {
+                    "text": "'\\ufffd4{\\x04y\\ufffdy\\ufffd\\x11\\ufffd\\x19\\ufffd<\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\x19%5YQ\\x11\\u0464H),\\ufffde\\ufffdg6\\ufffd\\ufffd\\x86\\ufffdf\\u0553\\ufffdC\\ufffd\\u2067\\x00\\ufffd'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+2067 RIGHT-TO-LEFT ISOLATE."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/GUI/Ryujinx_BG.png"
+                },
+                "region": {
+                  "startLine": 8340,
+                  "snippet": {
+                    "text": "'a^\\ufffdm\\ufffd\\x19)\\ufffd\\ufffd\\ufffd\\x03\\ufffd\\ufffdR\\ufffd\\ufffd\\x07\\ufffdm\\ufffd\\x19*\\ufffdy-\\ufffd\\x08\\x11;\\ufffd\\ufffd\\ufffdobb\\ufffd\\ufffd\\u0706\\ufffd^\\u2067\\ufffd\\ufffd\\ufffd8^\\ufffdA\\ufffd\\ufffd\\ufffd%D\\ufffdc\\ufffd?\\ufffd\\ufffd\\xb7\\u0209\\ufffd\\\\Cr\\ufffd2\\ufffd\\u02b5\\ufffd\\ufffd&\\u0107\\ufffd*wx\\ufffd\\x16\\ufffd\\ufffd'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+202A LEFT-TO-RIGHT EMBEDDING."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/GUI/browse.png"
+                },
+                "region": {
+                  "startLine": 3689,
+                  "snippet": {
+                    "text": "'\\x11\\ufffd\\ufffd\\ufffd\\x19\\ufffdCw\\ufffd$\\ufffd\\x16+\\ufffd\\ufffd\\x00X\\u034f\\ufffdMu\\ufffd_\\ufffd\\x11\\ufffd\\ufffdY\\u202aR\\ufffd\\x19\\x11'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+2066 LEFT-TO-RIGHT ISOLATE."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/GUI/optimizer_logo.png"
+                },
+                "region": {
+                  "startLine": 2787,
+                  "snippet": {
+                    "text": "']7\\x17\\ufffd\\ufffd\\ufffd\\ufffd\\u01dcd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffdC\\ufffd\\x00\\u0624\\x13\\ufffd\\ufffd\\x03#\\ufffd\\ufffd\\x1b\\ufffd\\ufffd\\ufffdG!\\ufffd\\\\\\ufffd\\x05vf@\\ufffd\\u2066\\ufffd\\ufffd\\u60de\\ufffd\\ufffdok\\x16\\u015e\\ufffd\\x0fi\\ufffd\\ufffdx\\x00>\\ufffdr'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/GUI/optimizer_logo_active.png"
+                },
+                "region": {
+                  "startLine": 22170,
+                  "snippet": {
+                    "text": "\"\\ufffd\\ufffd\\ufffd\\x13\\x07w\\ufffd\\ufffd;i\\ufffd'\\ufffd\\ufffd\\u200f\\ufffdr\\ufffd'W\\ufffdG\\ufffdq\\ufffd\\ufffdsa\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd5m\\ufffd\\ufffdc\\ufffd}v\\ufffd\\x0f\\ufffd\\t\\x05\\x00\\x07\\x10\\ufffd\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        },
+        {
+          "ruleId": "unicode-bidi-control",
+          "level": "error",
+          "message": {
+            "text": "Trojan Source BiDi control character(s) detected: U+202C POP DIRECTIONAL FORMATTING."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/PatchInfo/Tears Of The Kingdom OLD/UltraCam/exefs/subsdk3"
+                },
+                "region": {
+                  "startLine": 690,
+                  "snippet": {
+                    "text": "'\\ufffd\\x06\"\\x17\\ufffd\\ufffd\\x06\\x11\\ufffd\\ufffd\\x06B\\x1b\\ufffd\\u0494$\\x15\\ufffd\\x04!\\x01\\x00\\ufffd!t+\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd!\\u075fRap\\ufffd\\ufffd\\x04\\u202c\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd@\\ufffd\\ufffd\\ufffd@k$\\x15\\ufffd'"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt",
+            "allowlistable": false
+          }
+        }
+      ]
+    }
+  ]
+}

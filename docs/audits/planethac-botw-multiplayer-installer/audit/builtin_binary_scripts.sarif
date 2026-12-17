@@ -1,0 +1,274 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-BinaryScripts",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "script-powershell-download-exec",
+              "shortDescription": {
+                "text": "script-powershell-download-exec"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AdnvancedMode/AdvancedMode.cs"
+                },
+                "region": {
+                  "startLine": 120,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(setup.pyCoustumUri, \"python3.exe\");"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AdnvancedMode/AdvancedMode.cs"
+                },
+                "region": {
+                  "startLine": 138,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(downloadUrl[pyDwn], \"python3.exe\");"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AdnvancedMode/AdvancedMode.cs"
+                },
+                "region": {
+                  "startLine": 161,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(setup.cemuCoustumUri, \"cemu.zip\");"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AdnvancedMode/AdvancedMode.cs"
+                },
+                "region": {
+                  "startLine": 183,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(downloadUrl[cemuDwn], \"cemu.zip\");"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AdnvancedMode/AdvancedMode.cs"
+                },
+                "region": {
+                  "startLine": 223,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(setup.modFileUri, @\"BOTW-COOP\\tmp\\mod-data.zip\");"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AdnvancedMode/AdvancedMode.cs"
+                },
+                "region": {
+                  "startLine": 302,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(\"https://cdn.discordapp.com/attachments/1113599857630908540/1124419427400683581/BOTW.multiplayer_1.0.4_files__setup_tutorial.zip\", @\"BOTW-COOP\\tmp\\mod-data.zip\");"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AdnvancedMode/AdvancedMode.cs"
+                },
+                "region": {
+                  "startLine": 389,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(setup.gameFileUri, \"gamedata.zip\");"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Program.cs"
+                },
+                "region": {
+                  "startLine": 90,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(gSettings.sourceURL);"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Program.cs"
+                },
+                "region": {
+                  "startLine": 172,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(\"https://www.python.org/ftp/python/3.11.2/python-3.11.2-amd64.exe\", @\"BOTW-COOP\\py-tmp\\python-setup.exe\");"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "script-powershell-download-exec",
+          "level": "error",
+          "message": {
+            "text": "Detected PowerShell remote download-and-execute pattern."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Program.cs"
+                },
+                "region": {
+                  "startLine": 212,
+                  "snippet": {
+                    "text": "webClient.DownloadFile(\"https://cemu.info/releases/cemu_1.26.2.zip\", \"cemu.zip\");"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        }
+      ]
+    }
+  ]
+}

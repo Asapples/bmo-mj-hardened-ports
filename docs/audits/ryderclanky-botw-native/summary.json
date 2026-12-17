@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/ryderclanky/BotW-Native.git",
+  "commit_sha": "c24309b0d904d369feab6909776cb230ad3949f8",
+  "tree_sha256": "132a9b0e36441b129b8f137e882720477991acf58fda27c765646bdafd96f98c",
+  "stage1_manifest_path": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [
+    {
+      "url": "https://github.com/KhronosGroup/glslang.git",
+      "domain": "github.com",
+      "file": "CMakeLists.txt",
+      "line": 153
+    },
+    {
+      "url": "https://github.com/libsdl-org/SDL.git",
+      "domain": "github.com",
+      "file": "CMakeLists.txt",
+      "line": 130
+    }
+  ],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 6,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "passed",
+      "version": "8.30.1",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 11,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-rerun/ryderclanky-botw-native/audit/yara.sarif"
+  },
+  "findings": [],
+  "allowlisted": [
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 129,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(SDL GIT_REPOSITORY https://github.com/libsdl-org/SDL.git GIT_TAG release-3.4.10 GIT_SHALLOW TRUE)",
+      "urls": [
+        "https://github.com/libsdl-org/SDL.git"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-fetchcontent-sdl-declare",
+      "allowlist_reason": "Official libsdl-org/SDL repository pinned to release tag release-3.4.10."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 130,
+      "message": "External URL in CMake build file (github.com): https://github.com/libsdl-org/SDL.git",
+      "snippet": "https://github.com/libsdl-org/SDL.git",
+      "urls": [
+        "https://github.com/libsdl-org/SDL.git"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-url-sdl",
+      "allowlist_reason": "Official libsdl-org/SDL GitHub repository URL."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 133,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(SDL)",
+      "allowlist_entry_id": "allow-fetchcontent-sdl-available",
+      "allowlist_reason": "Populates verified libsdl-org/SDL dependency declared above."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 152,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(glslang GIT_REPOSITORY https://github.com/KhronosGroup/glslang.git GIT_TAG 15.1.0 GIT_SHALLOW TRUE)",
+      "urls": [
+        "https://github.com/KhronosGroup/glslang.git"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-fetchcontent-glslang-declare",
+      "allowlist_reason": "Official KhronosGroup/glslang shader compiler repository pinned to tag 15.1.0."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 153,
+      "message": "External URL in CMake build file (github.com): https://github.com/KhronosGroup/glslang.git",
+      "snippet": "https://github.com/KhronosGroup/glslang.git",
+      "urls": [
+        "https://github.com/KhronosGroup/glslang.git"
+      ],
+      "domains": [
+        "github.com"
+      ],
+      "allowlist_entry_id": "allow-url-glslang",
+      "allowlist_reason": "Official KhronosGroup/glslang GitHub repository URL."
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "CMakeLists.txt",
+      "line": 156,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(glslang)",
+      "allowlist_entry_id": "allow-fetchcontent-glslang-available",
+      "allowlist_reason": "Populates verified KhronosGroup/glslang dependency declared above."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/classic_main.cpp",
+      "line": 1049,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(alert_owner(), L\"open\", (root / \"save\").c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-classic-launcher-open-save",
+      "allowlist_reason": "Verified Win32 launcher button opens local user save directory."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/classic_main.cpp",
+      "line": 1213,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(alert_owner(), L\"open\", p.c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-classic-launcher-open-folder",
+      "allowlist_reason": "Verified Win32 launcher open_folder() helper opens a local directory."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/classic_main.cpp",
+      "line": 1975,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "else ShellExecuteW(hwnd, L\"open\", p.c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-classic-launcher-open-log",
+      "allowlist_reason": "Verified Win32 launcher button (ID_LOG_FILE) opens local runtime.log."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/classic_main.cpp",
+      "line": 2879,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(hwnd, L\"open\", L\"cmd.exe\", cmd, nullptr, SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-classic-launcher-msys2-helper",
+      "allowlist_reason": "Verified interactive Setup Assistant button installs official MSYS2.MSYS2 via winget and standard UCRT64 pacman packages; never invoked during automated CMake/Ninja builds."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/installer.cpp",
+      "line": 245,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(g_ins.hwnd, L\"open\", launcher_exe.c_str(), L\"--setup\", launcher_exe.parent_path().c_str(), SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-installer-launch-setup",
+      "allowlist_reason": "Verified installer launches local sibling launcher executable with --setup flag when user checks launch checkbox."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/main.cpp",
+      "line": 282,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(A.wnd, L\"open\", p.wstring().c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-launcher-open-folder",
+      "allowlist_reason": "Verified Win32 launcher open_folder() opens local game or user directory."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/main.cpp",
+      "line": 711,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(A.wnd, L\"open\", L\"cmd.exe\", cmd.c_str(), nullptr, SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-launcher-msys2-helper",
+      "allowlist_reason": "Verified interactive UI button installs official MSYS2.MSYS2 via winget and standard UCRT64 pacman packages; never invoked during automated CMake/Ninja builds."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/main.cpp",
+      "line": 1230,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "case ID_TC_LINK: ShellExecuteW(w, L\"open\", L\"https://www.msys2.org/\", nullptr, nullptr, SW_SHOWNORMAL); break;",
+      "allowlist_entry_id": "allow-launcher-msys2-url",
+      "allowlist_reason": "Verified Win32 UI button opens official https://www.msys2.org/ documentation page."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/main.cpp",
+      "line": 1251,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "if (is_file(log)) ShellExecuteW(w, L\"open\", log.wstring().c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-launcher-open-log",
+      "allowlist_reason": "Verified Win32 UI button opens local runtime.log file."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "launcher/main.cpp",
+      "line": 1255,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "case ID_CLASSIC: ShellExecuteW(w, L\"open\", (exe_dir() / L\"BotWLauncherClassic.exe\").wstring().c_str(), nullptr, exe_dir().wstring().c_str(), SW_SHOWNORMAL); break;",
+      "allowlist_entry_id": "allow-launcher-open-classic",
+      "allowlist_reason": "Verified Win32 UI button opens local sibling BotWLauncherClassic.exe."
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "runtime/cemu/Cafe/HW/Latte/Renderer/Metal/MetalCommon.h",
+      "line": 125,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "int res = system(command.c_str());",
+      "allowlist_entry_id": "allow-cemu-metal-xcrun-system",
+      "allowlist_reason": "Upstream Cemu macOS Metal renderer helper for xcrun AIR shader cache; not compiled on Windows Vulkan builds."
+    }
+  ],
+  "verdict": "PASS"
+}

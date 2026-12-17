@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/Planethac/BOTW-Multiplayer-Installer.git",
+  "commit_sha": "5d7c2d433464235fac15ce26c3b62c59ffd9b54c",
+  "tree_sha256": "55c0149e45daebec529af25b8d53aad162a388c4939f4441e0126860aa31941c",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 10,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "passed",
+      "version": "8.30.1",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "passed",
+      "version": "1.172.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/planethac-botw-multiplayer-installer/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "AdnvancedMode/AdvancedMode.cs",
+      "line": 120,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(setup.pyCoustumUri, \"python3.exe\");"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "AdnvancedMode/AdvancedMode.cs",
+      "line": 138,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(downloadUrl[pyDwn], \"python3.exe\");"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "AdnvancedMode/AdvancedMode.cs",
+      "line": 161,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(setup.cemuCoustumUri, \"cemu.zip\");"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "AdnvancedMode/AdvancedMode.cs",
+      "line": 183,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(downloadUrl[cemuDwn], \"cemu.zip\");"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "AdnvancedMode/AdvancedMode.cs",
+      "line": 223,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(setup.modFileUri, @\"BOTW-COOP\\tmp\\mod-data.zip\");"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "AdnvancedMode/AdvancedMode.cs",
+      "line": 302,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(\"https://cdn.discordapp.com/attachments/1113599857630908540/1124419427400683581/BOTW.multiplayer_1.0.4_files__setup_tutorial.zip\", @\"BOTW-COOP\\tmp\\mod-data.zip\");"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "AdnvancedMode/AdvancedMode.cs",
+      "line": 389,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(setup.gameFileUri, \"gamedata.zip\");"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "Program.cs",
+      "line": 90,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(gSettings.sourceURL);"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "Program.cs",
+      "line": 172,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(\"https://www.python.org/ftp/python/3.11.2/python-3.11.2-amd64.exe\", @\"BOTW-COOP\\py-tmp\\python-setup.exe\");"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "Program.cs",
+      "line": 212,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "webClient.DownloadFile(\"https://cemu.info/releases/cemu_1.26.2.zip\", \"cemu.zip\");"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

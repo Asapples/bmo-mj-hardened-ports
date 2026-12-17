@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/daniel-madrid-07/weeping-of-the-empire.git",
+  "commit_sha": "8c61da913b8a0d905f365d7766c970eee37628c1",
+  "tree_sha256": "f99fd48a4e4d8251c9efa629020f21d11095462250d9dfbd3845daa3b3747f93",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 4,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 6,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 10,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "engine/runtime/nvn/vulkan/exec.c",
+      "line": 5115,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/staging/engine/runtime/nvn/vulkan/exec.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "engine/runtime/pc_amiibo.cpp",
+      "line": 145,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "const bool ok = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L\"open\", from_u8(dirs[0]).c_str(), nullptr, nullptr,\n                                                            SW_SHOWNORMAL)) > 32;"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "engine/runtime/pc_mods_ui.cpp",
+      "line": 54,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "const bool ok = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L\"open\", mods_scan::from_u8(dir).c_str(), nullptr,\n                                                            nullptr, SW_SHOWNORMAL)) > 32;"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "engine/third_party/imgui/imgui.cpp",
+      "line": 4584,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/staging/engine/third_party/imgui/imgui.cpp.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "engine/third_party/libvpx/lib/vpx.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "engine/third_party/libvpx/lib/vpx.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "engine/third_party/libvpx/lib/vpx.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "engine/third_party/opus/lib/opus.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "engine/third_party/opus/lib/opus.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "engine/third_party/opus/lib/opus.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "engine/third_party/zstd/common/xxhash.h",
+      "line": 4913,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/staging/engine/third_party/zstd/common/xxhash.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "engine/third_party/zstd/common/xxhash.h",
+      "line": 4962,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/staging/engine/third_party/zstd/common/xxhash.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "engine/tools/recomp/gen.py",
+      "line": 1212,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "exec(f'def i_{_m}(self, a, ops): return self._load(a, ops, \"{_m}\")')"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "engine/tools/recomp/gen.py",
+      "line": 1214,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "exec(f'def i_{_m}(self, a, ops): return self._store(a, ops, \"{_m}\")')"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "engine/tools/test_zstd_fallback.py",
+      "line": 31,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "exec('import ctypes, ctypes.util, os, shutil, sys\\n' + src[start:end], ns)"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "games/totk/engine/totk_engine.c",
+      "line": 775,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "if (system(line) != 0) {"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-subprocess-shell",
+      "severity": "error",
+      "file": "pipeline/toolchain.py",
+      "line": 60,
+      "message": "Python invokes subprocess with shell=True or os.system.",
+      "snippet": "out = subprocess.run(f'\"{vcvars}\" >nul && set', shell=True, capture_output=True, text=True, env=env)"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-subprocess-shell",
+      "severity": "error",
+      "file": "recomp/toolchain.py",
+      "line": 62,
+      "message": "Python invokes subprocess with shell=True or os.system.",
+      "snippet": "out = subprocess.run(f'cmd /s /c \"\"{bat}\" >nul && set\"', capture_output=True, text=True, shell=True).stdout"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/builder/builder.py",
+      "line": 241,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/staging/tools/builder/builder.py.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/builder/gui/Builder.cs",
+      "line": 1260,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/daniel-madrid-07-weeping-of-the-empire/staging/tools/builder/gui/Builder.cs.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "tools/builder/lock_wheels.py",
+      "line": 34,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "return eval(re.search(r'^VENV_PACKAGES = (\\[.*?\\])', src, re.M | re.S)[1])   # (a literal list; build.py imports too much)"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-subprocess-shell",
+      "severity": "error",
+      "file": "tools/builder/test_tidy.py",
+      "line": 124,
+      "message": "Python invokes subprocess with shell=True or os.system.",
+      "snippet": "subprocess_ok = os.system(f'cmd /c mklink /J \"{os.path.join(w3, \"extracted\", \"v100\")}\" \"{os.path.join(shared, \"v100\")}\" >nul') == 0"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

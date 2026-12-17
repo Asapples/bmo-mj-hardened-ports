@@ -1,0 +1,105 @@
+# Changelog
+
+All notable changes to **SuperstarsRecomp** are documented in this file.
+Whenever a fix or feature is verified locally, add 1 bullet under `## [Unreleased]` with its `#issue` number (if applicable) and commit atomically.
+
+## [Unreleased]
+
+## [0.7.0-beta.1] - 2026-12-16
+
+### Fixed
+- **Local Play "multiple players are using the same save data" between PCs (`#28`):** `svcGetInfo(RandomEntropy)` (`runtime/src/svc_process.cpp`) returned the constant `0x1234567890ABCDEF ^ sub`, so the SDK's random generator produced the same values on every install and new saves on different PCs got the same IDs. It now returns 4 values drawn once per process from `std::random_device`.
+- **Button font regeneration on SteamOS / Arch / Fedora (`#34`):** `upgrade_button_font()` (`runtime/src/platform_linux.cpp`) only looked for its base font at Debian / Ubuntu paths (`/usr/share/fonts/truetype/...`), so on a Steam Deck or Steam Machine a `shared_5.ttf` missing a glyph set could never be rebuilt at run time. It now also tries `/usr/share/fonts/noto`, `TTF`, `liberation` and `dejavu-sans-fonts`, the places `tools/setup_game.py` already checks.
+- **Slow Local Play over Wi-Fi (`#35`):** in a LAN room, `nn::socket::SendTo` broadcasts (the game's per-frame sync packets) now also go straight to each player as unicasts (`runtime/src/hle_net.cpp`, `runtime/src/lan_unicast.h`), because Wi-Fi access points hold broadcast frames back and release them in bursts (measured p99 gap 281 ms vs 56 ms for unicast), which made the game wait for other players' packets and run slowly at 60 fps. The real broadcast still goes out every second, and on every packet while a player has not been heard for 500 ms; Online Lobby relay traffic is unchanged; `NX_LAN_UNICAST=0` turns it off.
+- **Steam Deck / Steam Controller button prompts (`#33`):** under Steam Input the Valve controllers report no SDL gamepad type, so Automatic button icons fell back to blank Keyboard keycaps. `detect_gamepad_style()` (`runtime/src/platform_linux_input.cpp`, `runtime/src/platform_win.cpp`, shared rules in `runtime/src/gamepad_style.h`) now checks the controller name first, then the SDL type, then the USB ids, and gives any other gamepad Xbox prompts; new `Steam Deck` (5) and `Steam Controller` (6) icon styles draw monochrome A/B/X/Y in Xbox positions with L1/R1, L2/R2 and Menu / View in the in-game atlas (`runtime/src/nvn/nvn_button_icons.cpp`), the button font (`tools/fonts/make_button_font.py`, set 0xE240..0xE24F) and the menus.
+- **In-game button icons showed the wrong face button (`#33`):** the Xbox, PlayStation and Steam icon atlases (`runtime/src/nvn/nvn_button_icons.cpp`) labelled each game action with the button at its Switch position and ignored the controller bindings, so on the default Nintendo-position preset an Xbox pad showed "(B) Back" for the button on its south (A) face. Each cell is now drawn as the physical button its action is bound to (`runtime/src/button_labels.h`), and a preset switch or remap redraws the atlases on a worker thread and swaps them in at the next draw outside a render pass, without a restart.
+- **F1 overlay hints named the wrong face button (`#33`):** the overlay hints and controller diagram (`runtime/src/overlay/overlay_ui.cpp`) used fixed Xbox / PlayStation / Steam labels, but the overlay acts on the game's buttons after the bindings, so on the default Nintendo-position preset an Xbox pad showed "A Select" for what is its B button. They now name the physical buttons the game's A, B, X, Y, L, R and + are bound to (`runtime/src/button_labels.h`).
+
+### Added
+- **Online Lobby health & stats telemetry (`tools/lobby_server.py`, `tools/lobby_stats.py`):** added privacy-safe UDP stats query (`PKT_STATS_REQ 0x09` / `PKT_STATS_RESP 0x89`) with optional `--stats-file` JSON persistence across restarts (tracking active public/private rooms, concurrent players, peaks, cumulative rooms/sessions, hashed in-memory unique IPs, and relayed packets) plus a local 1-command checker (`python tools/lobby_stats.py`).
+
+## [0.6.3] - 2026-12-14
+
+### Fixed
+- **Automatic game library ABI rebuild detection in launcher:** unconditionally probe `game_lib_path()` in `check_status()` (`runtime/src/launcher/launcher.cpp`) and use `fs::equivalent()` instead of raw `/` vs `\` string comparison so Windows users upgrading across ABI bumps (e.g. `v0.6.1` -> `v0.6.2`) are automatically directed to rebuild instead of seeing `Ready` and hitting a fatal layout mismatch at launch.
+
+## [0.6.2] - 2026-12-14
+
+### Fixed
+- **CI release notes race:** ensured the `windows-x64` release job applies the release title and notes via `gh release edit` when `linux-x64` creates the GitHub Release first.
+- **Stale pre-v0.6.0 game library rebuild:** bumped `kGameLibAbi` from `1` to `2` in `runtime/include/nx/gamelib.h` so users upgrading from `v0.5.x` automatically rebuild their compiled game library with the `volatile` `nx::ld` PhysX spinlock fix (`main_00C7E130`).
+- **Crash log preservation:** guarded `nx.log.prev` rotation in `runtime/src/loader.cpp` so short launcher/updater boots cannot overwrite a real previous crash log while `session.lock` is pending.
+- **Fiber cancellation unwind crash (`SR-446868`):** replaced C++ `throw FiberCancelException{}` unwinding across guest DLLs in `__cxa_throw` with direct `nx::cancel_current_fiber()` switch back to the root fiber, preventing `0x20474343` / `0xC00000FF` (`STATUS_BAD_FUNCTION_TABLE`) crashes on scene/effect transitions.
+- **4-player manual keyboard assignment & controller support guard:** deferred Player 1 keyboard fallback merging until after all 4 player slots are assigned in `runtime/src/platform_win.cpp` and `runtime/src/platform_linux_input.cpp` so assigning the keyboard to another player never duplicates keyboard inputs onto Player 1, and guarded null output pointers in `ShowControllerSupport` (`runtime/src/hle_hid.cpp`).
+- **PhysX un-staged kinematic actor crash (`SR-97A6BC`, `SR-9D6244`, `SR-5A31C7`, `SR-A57BA5`, `SR-6ABCE4`):** guarded `NpRigidDynamic::setKinematicTarget` and `nn::bezel::RigidBody::SetKinematicTarget` in `runtime/src/loader.cpp` via multi-version AArch64 pattern scanning so actors not yet added to a `PxScene` (`Scb::Body::mScene == NULL`) fall back to `setGlobalPose(..., true)` instead of faulting on `NULL + 0x2210` inside `Scb::Body::setKinematicTarget` (e.g. *Balloon Burst* `nro_hsmg210` and *Mass Meteor* `nro_hsmg705`).
+- **NRO ABI-mismatch silent-null crash (`nro_hsmn00+18c`):** updated `nx_nro_table()` in `tools/gamebuild.py` to return `nullptr` (`*count = 0`) when `host->layout != nx::gamelib_layout()` and made `load_nro_dll` / `load_nro_so` in `runtime/src/hle_ro.cpp` fail cleanly with an explicit rebuild error instead of loading dynamic NROs with a zeroed `g_host` table.
+- **Post-unload dynamic NRO vtable UAF (`nro_hsmg210`, `nro_hsmg705`):** deferred memory/table reclamation in `unload_dynamic_module()` (`runtime/src/loader.cpp`, round-robin `kMaxRetiredNros = 8` buffer) and reused the retired NRO's exact virtual address slot on immediate reloads (e.g. Practice → Minigame transitions) so delayed `EntityBuilder::Build()` virtual destructor/listener calls after `UnloadModule` no longer access unmapped NRO vtables (`main+629a08`).
+- **Null-safe `strlen` in minigame skeleton init (`nro_hsmg705`):** registered `NX_HLE("strlen", mps_strlen)` in `games/mps/game.cpp` returning `0` on null pointers, preventing a crash in `AstronautModel::AstronautModel` → `InitSkelAnim` → `ComConstrained::Update` (`main+5ae6f0`) when `strlen(NULL)` is reached without guest stack unwind side effects.
+- **Cooperative guest C++ stack unwinding & character clone leak (`#26`, `nro_hsmg210`, `nro_hsmg705`):** added `.eh_frame` LSDA call-site parsing (`recomp/ehframe.py`, `analysis.py`, `recompiler.py`) and register-preserving unwind epilogues (`recomp/emit.py`) with `CPU::unwinding` (`runtime/include/nx/cpu.h`, `kGameLibAbi = 3` in `runtime/include/nx/gamelib.h`) + `_Unwind_Resume` HLE (`games/mps/game.cpp`) so cancelled Bezel fibers run all guest RAII destructors cleanly without leaking duplicate character models.
+- **Windows HDR Alt+Tab dimming & DLSS/DLAA fast-motion stability:** chained `VK_FULL_SCREEN_EXCLUSIVE_DISALLOWED_EXT` via `VK_EXT_full_screen_exclusive` on Windows swapchain creation (`runtime/src/nvn/nvn_vk.cpp`) to prevent DXGI exclusive-fullscreen HDR mode switches on Alt+Tab, flagged `NVSDK_NGX_DLSS_Feature_Flags_MVLowRes` in `runtime/src/nvn/nvn_temporal.cpp`, and added a 5×5 ultra-coarse search stage (`±42 px` at 1080p / `±84 px` at 4K) to `runtime/shaders/mv_flow.comp` so fast camera pans keep valid optical-flow motion vectors.
+
+### Added
+- **Discord report fetcher & triage (`tools/fetch_reports.py`):** incremental CLI tool to download Discord crash/bug embeds and `.log` attachments locally into `private/discord_reports/` and build an automatic `SUMMARY.md` grouped by version, GPU, NRO, and failure signature.
+
+## [0.6.1] - 2026-12-13
+
+### Fixed
+- **Vulkan/NVN GPU hang, UAF & sync fixes (`#5`, `#9`, `#10`, `#11`, `#12`, `#14`, `#18`, `#19`, `#21`):** moved dummy view fallbacks, `FragSsbo` pipeline barriers, and button atlas layout transitions out of active render passes; replaced blocking `vkDeviceWaitIdle()` destruction in Intel depth-only placeholder views and button atlas uploads with deferred retirement; switched present semaphores to dynamic per-image acquisition with fence-retired cleanup (`VUID-vkQueueSubmit-pSignalSemaphores-00067`); fixed host-format sizing and 3D depth bounds/underflow in `replay_copy_buf_to_tex()`; synchronized `Texture::image` access and deferred snapshot resets under a dedicated lock; wired pool/static-buffer invalidation into `FragSsbo` cache; and tightened `descriptor_array_shrunk()` layout counts (`OpSpecConstant` / `OpTypeRuntimeArray`). **Tested on an NVIDIA GeForce RTX 2060** at locked 60 FPS across `nro_hsmg439`, `nro_hsmg501`, `nro_hsmg203`, `nro_hsbd01`, and `nro_hsmg428` (`#5`), with 0 runtime errors under Vulkan Validation Layers (`VK_LAYER_KHRONOS_validation` + `NX_GPU_CHECKPOINTS=1`).
+
+## [0.6.0] - 2026-12-13
+
+### Added
+- **1-Click Discord Crash & Bug Reporting:** Automatic unexpected-exit detection (`session.lock`), sanitized diagnostic reports in `crash_reports/`, and 1-click upload via the Vercel bridge (`tools/report-bridge/`) from the Crash Recovery modal or `F1 → System → Diagnostics & Saves`.
+- **Dynamic Discord Rich Presence:** Live display for all 105 minigames, all 5 boards, Mt. Minigames modes, Village Square locations, and Online Lobby player counts.
+- **In-Game Save Backup Manager & Emulator Save Importer:** Restore from the last 5 automatic snapshots (`save_backups/`) or import saves from Eden, Yuzu, Suyu, Sudachi, Citron, Ryujinx, Ryubing, or a custom folder.
+- **Launcher Update Screen with Changelog:** Automatic release update prompt displaying formatted release notes and download/install progress.
+- **GPU Hang Diagnostics:** Added `GpuPhaseScope`, batch/set/upload context, `device_fault`, and `nv_checkpoints` logging in `runtime/src/nvn/nvn_vk.cpp` to pinpoint remaining GPU hangs (`#9`–`#12`, `#14`, `#18`, `#19`, `#21`).
+
+### Fixed
+- **Tiled Light-List 16×16 Artifacts (#7):** Fixed dark/coloured 16×16 squares in *Hot Rope Jump* and *Spotlight Swim* at locked 60 FPS (`85c5db2`) and improved integer-texture SPIR-V patching (including *Mario's Puzzle Party*).
+- **Resolution-Switch GPU Hang (#13) & Missing Textures (#16):** Stabilized descriptor array handling (`shrink_descriptor_arrays`) and repeated live resolution changes.
+- **Opening GPU Hang (#20, #24):** Resolved `nro_op` hang reports.
+- **Controller Hotplug & 2nd Controller Detection (#22):** Re-signaled `npad` style-set updates on plug/unplug and refined keyboard/controller player assignment.
+- **Broader CPU Compatibility (x86-64-v2):** Lowered baseline target from AVX2 to `x86-64-v2` (SSE4.2 + CMPXCHG16B) to prevent illegal-instruction crashes on older CPUs.
+- **Concurrency & Online P2P Stability:** Fixed guest spinlock hoisting under `-O2` (`nx::ld`) and added bidirectional P2P endpoint detection with a 5s pong freshness window.
+- **Faster One-Time Setup & RecompLauncher:** Single-pass shader extraction, faster NRO/ExeFS compilation, RecompLauncher manifest fixes, and optional `prod.keys` for already-extracted `exefs/romfs` folders.
+
+## [0.5.1] - 2026-12-07
+- Added crash recovery modal (`crash_recovery.cpp`), automatic save backups (`save_backups/`), and adaptive on-screen keyboard (`swkbd`).
+- Fixed Online Mode crash after `swkbd` (`#8`) and Linux/Steam Deck portable sysroot linker scripts (`#2`, `#6`, `bd61799`).
+
+## [0.5.0] - 2026-12-06
+- Added NVIDIA DLSS/DLAA, native FSR 3 / Temporal AA, updated graphics presets, Ultrawide fixes, zero-config Online Multiplayer (`v0.5.0-beta.1`), faster updater, and Linux CI fixes.
+
+## [0.4.4] - 2026-12-04
+- Added built-in public Online Lobby & UDP Relay server (`77.113.253.141:49153`, no VPN required) and Linux packaging/input fixes.
+
+## [0.4.3] - 2026-12-04
+- Fixed RecompLauncher Windows Easy Setup script path, per-game `prod.keys` picker, and Title ID verification (PR `#1`).
+
+## [0.4.2] - 2026-12-03
+- Fixed Local Play / LAN / Online Lobby discovery, joining & `StateChangeEvent`; added Launcher Updates panel and Linux CI `libxtst-dev` fix.
+
+## [0.4.1] - 2026-12-03
+- Fixed Local Play room creation/joining (LDN layout, IPv4 byte order, sockets, `GetSecurityParameter`) and Linux thread priority stubs.
+
+## [0.4.0] - 2026-12-03
+- Added dynamic in-game button prompts (Nintendo / Xbox / PlayStation / Keyboard), 2× optical-flow Frame Generation, major performance fixes, and dedicated Online tab.
+
+## [0.3.0] - 2026-12-02
+- Added Online Lobby & Relay, NIS/CAS/SMAA upscaling, Linux/Steam Deck AppImage, and optional launcher updates.
+
+## [0.2.3] - 2026-12-02
+- Added 4-tap supersampling, live internal resolution scaling, editable player name, PlayStation controller detection, and fixed launcher resize crash.
+
+## [0.2.2] - 2026-12-02
+- Fixed window size overflow (`4096×1728`), DPI order, and aspect-preserving 16:9 pillarboxing.
+
+## [0.2.1] - 2026-12-01
+- Added full RecompLauncher schema validation, root `recomplauncher.json`, and official badge.
+
+## [0.2.0] - 2026-12-01
+- Added 120 FPS Frame Gen prototype, Ryujinx-style controller mapper, Ultrawide prototype, LAN LDN, `swkbd`, v1.1.x support, and Discord RPC.
+
+## [0.1.0] - 2026-12-01
+- Initial public release of **SuperstarsRecomp** (static recompilation, Vulkan NVN `NEAR_IS_ZERO` depth, raw SDK 11/12 compute shaders, DRS lock, and native Windows `.nsp`/`.xci` launcher).

@@ -1,0 +1,52 @@
+/* The setup window (880 x 620): a side rail with the steps, one screen at a time. */
+body.setup { flex-direction: row; min-height: 100vh; }
+.side { width: 230px; flex: none; display: flex; flex-direction: column; gap: 2rem; padding: 1.6rem 1.3rem; border-right: 1px solid var(--line);
+  background: radial-gradient(140% 70% at 0% 0%, color-mix(in srgb, var(--accent) 16%, var(--surface)) 0%, var(--surface) 60%); }
+.side .chip { margin-top: auto; align-self: flex-start; }
+.side-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; counter-reset: s; }
+.side-steps li { counter-increment: s; display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0.6rem; border-radius: 9px; color: var(--muted); font-weight: 550; transition: all 0.25s; }
+.side-steps li::before { content: counter(s); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid var(--line-2); font-size: 0.8rem; flex: none; transition: all 0.25s; }
+.side-steps li.active { color: var(--text); background: var(--surface-2); }
+.side-steps li.active::before { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.side-steps li.passed { color: var(--text); }
+.side-steps li.passed::before { content: "✓"; background: var(--ok); border-color: var(--ok); color: #04170e; }
+
+.screens { flex: 1; min-width: 0; padding: 2.2rem 2.4rem 1.6rem; display: flex; }
+.screen { flex: 1; display: flex; flex-direction: column; gap: 0.6rem; animation: enter 0.35s ease-out; min-height: 0; }
+@keyframes enter { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.screen h1 { font-size: 1.75rem; }
+.lead { color: var(--muted); font-size: 1rem; margin: 0 0 0.6rem; }
+.hero-logo { display: block; width: 5.25rem; height: 5.25rem; margin-bottom: 0.4rem;
+  filter: drop-shadow(0 12px 32px color-mix(in srgb, var(--accent) 38%, transparent)); }
+.perks { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.perks li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.perks b { font-size: 0.98rem; }
+.perks span { color: var(--muted); font-size: 0.84rem; }
+.note { background: color-mix(in srgb, var(--ok) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent); border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.9rem; }
+.actions { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; padding-top: 1rem; }
+
+.field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.4rem; }
+.field > label { flex-direction: row; justify-content: space-between; align-items: baseline; color: var(--text); font-weight: 600; font-size: 0.95rem; }
+.field > label small { color: var(--muted); font-weight: 400; font-size: 0.82rem; }
+.pick { display: flex; gap: 0.5rem; }
+.pick input { font-family: var(--mono); font-size: 0.85rem; }
+.space { font-size: 0.84rem; margin: 0; min-height: 1.2em; color: var(--muted); }
+.space.ok { color: var(--ok); }
+.space.warn { color: var(--warn); }
+.space.bad { color: var(--bad); }
+label.check { flex-direction: row; align-items: center; gap: 0.6rem; color: var(--text); font-size: 0.95rem; cursor: pointer; margin-top: 0.3rem; }
+label.check input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+p.error:empty { display: none; }
+
+.big-pct { margin-top: 0.8rem; }
+.big-pct b { font-size: 3.4rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.bar.failed i { animation: none; background: var(--bad); }
+.checklist { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.checklist li { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.92rem; transition: color 0.2s; }
+.checklist li::before { content: ""; width: 1.05rem; height: 1.05rem; border-radius: 50%; border: 1px solid var(--line-2); flex: none; transition: all 0.2s; }
+.checklist li[data-state="running"] { color: var(--text); }
+.checklist li[data-state="running"]::before { border-color: var(--accent); border-top-color: transparent; animation: spin 0.8s linear infinite; }
+.checklist li[data-state="done"] { color: var(--text); }
+.checklist li[data-state="done"]::before { content: "✓"; display: grid; place-items: center; font-size: 0.7rem; background: var(--ok); border-color: var(--ok); color: #04170e; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.done-mark.big { width: 4.2rem; height: 4.2rem; font-size: 2rem; margin-bottom: 0.4rem; }

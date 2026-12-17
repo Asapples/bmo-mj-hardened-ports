@@ -1,0 +1,1715 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "main_window.h"
+#include "setup_validate.h"
+
+#include <algorithm>
+#include <cmath>
+#include <QJsonObject>
+#include <QJsonDocument>
+#include <QGuiApplication>
+#include <QScreen>
+#include "multiplayer_page.h"
+#include "controller_mapper.h"
+#include "mii_editor.h"
+
+#include <QDesktopServices>
+#include <QUrl>
+
+#include "ctgp_ceremony.h"
+#include "ctgp_convert.h"
+#include "setup_page.h"
+#include "storage_page.h"
+#include "updater.h"
+
+#include <QThread>
+#include <QTimer>
+
+#include <QApplication>
+#include <QCheckBox>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QCoreApplication>
+#include <QComboBox>
+#include <QDir>
+#include <QFile>
+#include <QCloseEvent>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QFormLayout>
+#include <QInputDialog>
+#include <QHBoxLayout>
+#include <QHeaderView>
+#include <QLabel>
+#include <QLineEdit>
+#include <QListWidget>
+#include <QMessageBox>
+#include <QPlainTextEdit>
+#include <QProgressBar>
+#include <QThread>
+#include <QPushButton>
+#include <QFrame>
+#include <QGroupBox>
+#include <QToolButton>
+#include <QRegularExpression>
+#include <QScrollArea>
+#include <QSettings>
+#include <QSignalBlocker>
+#include <QSpinBox>
+#include <QTabWidget>
+#include <QTableWidget>
+#include <QVBoxLayout>
+
+namespace {
+
+// Values are suyu's enum indices (src/common/settings_enums.h), in enum order.
+// The picture sizes the emulated GPU's multipliers stand for (1x = 1080p docked), listed as pixels instead of multiples.
+const QStringList kResolutions{"480 x 270",   "960 x 540",   "1440 x 810",  "1920 x 1080 (1080p)", "2400 x 1350",   "2880 x 1620", "3840 x 2160 (4K)",
+                               "5760 x 3240", "7680 x 4320", "9600 x 5400", "11520 x 6480",        "13440 x 7560", "15360 x 8640"};
+const QStringList kAspects{"16:9", "4:3", "21:9", "16:10", "32:9", "Stretch to window"};
+const QStringList kFilters{"Nearest", "Bilinear", "Bicubic", "Gaussian", "Lanczos", "ScaleForce",
+                           "AMD FSR", "Area", "Zero-tangent", "B-spline", "Mitchell", "Spline-1",
+                           "MMPX", "SGSR", "SGSR edge"};
+const QStringList kAntiAliasing{"None", "FXAA", "SMAA"};
+const QStringList kVSync{"Off (immediate)", "Mailbox", "FIFO (vsync)", "FIFO relaxed"};
+const QStringList kFullscreenModes{"Borderless window", "Exclusive"};
+const QStringList kConsoleModes{"Low", "High"};
+
+// Emulated console language. Index order is the suyu SDL `Language` enum, one-to-one with
+// suyu's `available_language_codes` (the LanguageCode the console reports to the game at boot).
+// The default (index 1, English US) matches suyu's own default when no config exists yet.
+const QStringList kConsoleLanguages{
+    "Japanese",
+    "English (US)",
+    "French",
+    "German",
+    "Italian",
+    "Spanish (Spain)",
+    "Chinese",
+    "Korean",
+    "Dutch",
+    "Portuguese",
+    "Russian",
+    "Chinese (Taiwan, traditional)",
+    "English (UK)",
+    "French (Canada)",
+    "Spanish (Latin America)",
+    "Chinese (simplified)",
+    "Chinese (traditional)",
+    "Portuguese (Brazil)",
+    "Polish",
+    "Thai",
+};
+
+constexpr int kFsrFilterIndex = 6; // ScalingFilter::Fsr
+
+const QString kRenderer = QStringLiteral("Renderer");
+const QString kCore = QStringLiteral("Core");
+const QString kSystem = QStringLiteral("System");
+const QString kControls = QStringLiteral("Controls");
+
+// Every tab scrolls instead of clipping: a tiled or small window must never cut a page off.
+QWidget* scrolled(QWidget* page) {
+    auto* area = new QScrollArea;
+    area->setWidgetResizable(true);
+    area->setFrameShape(QFrame::NoFrame);
+    area->setWidget(page);
+    return area;
+}
+
+QComboBox* makeCombo(const QStringList& items) {
+    auto* combo = new QComboBox;
+    // The lists are plain English in the source; their translations sit in the MainWindow context (app/i18n).
+    for (const QString& item : items) combo->addItem(QCoreApplication::translate("MainWindow", item.toUtf8().constData()));
+    return combo;
+}
+
+} // namespace
+
+MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
+    setWindowTitle(QStringLiteral("KartRecomp"));
+    resize(820, 600);
+
+    // Each setting in one place: Setup (game files, build), Play, Storage (where the game is kept; file clean-up settings later),
+    // Graphics (everything the in-game menu also has), Controllers, Mods (with DLC), Miis, Online play.
+    tabs = new QTabWidget;
+    tabs->setUsesScrollButtons(true);
+    setup_page = new SetupPage;
+    tabs->addTab(scrolled(setup_page), tr("Setup"));
+    connect(setup_page, &SetupPage::playRequested, this, &MainWindow::launch); // one place starts the game
+    tabs->addTab(scrolled(buildPlayTab()), tr("Play"));
+    tabs->addTab(scrolled(storage_page = new StoragePage), tr("Storage")); // beside Setup and Play: a full device needs it first
+    tabs->addTab(scrolled(buildGraphicsTab()), tr("Graphics"));
+    tabs->addTab(scrolled(buildControllersTab()), tr("Controllers"));
+    tabs->addTab(scrolled(buildModsTab()), tr("Mods"));
+    tabs->addTab(buildMiiTab(), tr("Miis"));
+    tabs->addTab(scrolled(multiplayer_page = new MultiplayerPage), tr("Online play"));
+    connect(setup_page, &SetupPage::buildingChanged, storage_page, [this](bool building) { storage_page->setLocked(building || game.state() != QProcess::NotRunning); });
+    storage_page->setBusyCheck([this] { return importing || setup_page->isBuilding() || game.state() != QProcess::NotRunning; });
+    connect(storage_page, &StoragePage::importedFiles, this, [this](bool game_files, bool mods) {
+        if (game_files) setup_page->refreshInstalled(); // the files are in the content folder now: the Setup page shows them
+        if (mods) {
+            refreshMods();
+            syncTextMerge();
+        }
+    });
+    connect(storage_page, &StoragePage::movingChanged, this, [this](bool moving) { // every other page reads or writes the files that move
+        for (int i = 0; i < tabs->count(); ++i)
+            if (tabs->widget(i) != tabs->currentWidget()) tabs->setTabEnabled(i, !moving);
+    });
+    setCentralWidget(tabs);
+
+    QSettings prefs;
+    QString root = prefs.value(QStringLiteral("game_root")).toString();
+    if (root.isEmpty()) {
+        root = GamePackage::findDefaultRoot();
+    }
+    // No game folder anywhere (an installed launcher, the AppImage, a fresh Windows folder): the data lives in the XDG folders and the
+    // game is the prebuilt engine plus the modules the Setup page builds. A developer checkout keeps its game folder.
+#ifdef Q_OS_WIN
+    // Windows has no game-folder build: the download is always the engine plus the modules the Setup page builds. A folder
+    // remembered from an older launcher (or picked on the Play tab) made Play look for <folder>\mk8d.exe, which never exists,
+    // and say "Cannot start" after a successful build. Only a folder that really holds that executable keeps the old mode.
+    if (!root.isEmpty() && !QFileInfo(GamePackage(root).executable()).isFile()) root.clear();
+#endif
+    // The AppImage is always the installed game: a game folder remembered by a developer launcher (same settings file) made it
+    // start that folder's old binary instead of the user's built game.
+    if (!qEnvironmentVariableIsEmpty("APPIMAGE")) root.clear();
+    if (root.isEmpty() || !qEnvironmentVariableIsEmpty("KARTRECOMP_INSTALLED")) {
+        const BuilderPaths builder = BuilderPaths::Detect();
+        package = GamePackage::Installed(DataLayout::Default(), DataLayout::ConfigRoot(), builder.engine, builder.engineVersion);
+        root = package.root();
+    }
+    QString home = prefs.value(QStringLiteral("suyu_home")).toString();
+    if (home.isEmpty()) {
+        home = GamePackage::findDefaultSuyuHome(root);
+    }
+    root_edit->setText(root);
+    home_edit->setText(home);
+    if (package.isInstalled()) {
+        // Nothing to browse for: the folders are fixed, the Setup page picks the user's files.
+        root_edit->setReadOnly(true);
+        home_edit->setReadOnly(true);
+        home_edit->setText(tr("(set on the Setup page)"));
+        tabs->setCurrentIndex(IsBuilt(DataLayout::Default(), BuilderPaths::Detect().engineVersion) ? 1 : 0);
+        connect(setup_page, &SetupPage::builtChanged, this, [this] { reloadPackage(); });
+    }
+    reloadPackage();
+    connectAutoSave();
+
+    // Updates from the project's GitHub releases: checked at start-up at most once a day, or with the button on the Play tab.
+    updater = new Updater(this);
+    connect(updater, &Updater::log, this, [this](const QString& line) { log_view->appendPlainText(line); });
+    // Under RecompLauncher (it sets RECOMPLAUNCHER=1) the launcher installs and updates the game: no self-update here.
+    const bool under_recomplauncher = qEnvironmentVariable("RECOMPLAUNCHER") == QLatin1String("1");
+    if (!under_recomplauncher) QTimer::singleShot(1500, this, [this] { updater->check(true); });
+
+    connect(&game, &QProcess::readyReadStandardOutput, this, [this] {
+        appendLog(QString::fromUtf8(game.readAllStandardOutput()));
+    });
+    connect(&game, &QProcess::stateChanged, this, [this](QProcess::ProcessState state) {
+        const bool running = state != QProcess::NotRunning;
+        setup_page->setGameRunning(running);
+        play_button->setEnabled(!running);
+        stop_button->setEnabled(running);
+        // The game rewrites its whole config on exit, so edits made while it runs would
+        // be lost. Lock them, then re-read whatever the game saved.
+        graphics_page->setEnabled(!running);
+        mii_editor->setLocked(running);
+        controller_mapper->setLocked(running);
+        storage_page->setLocked(running || setup_page->isBuilding());
+        refreshMods();
+        if (!running) {
+            refreshControllers();
+            loadSettings();
+            loadOverlay();
+        }
+    });
+    connect(&game, &QProcess::finished, this, [this](int code, QProcess::ExitStatus) {
+        QString summary = tr("Game exited (code %1).").arg(code);
+        if (code == 4 || code == 5) summary += QLatin1Char(' ') + tr("The built game does not match this engine, or is missing: build it again on the Setup page.");
+        QFile report(package.coverageReport());
+        if (report.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            for (const auto& line : QString::fromUtf8(report.readAll()).split(QLatin1Char('\n'))) {
+                if (line.contains(QLatin1String("static -> JIT")) ||
+                    line.contains(QLatin1String("blocks per transition"))) {
+                    summary += QLatin1Char('\n') + line.trimmed();
+                }
+            }
+        }
+        appendLog(summary + QLatin1Char('\n'));
+        status_label->setText(summary);
+    });
+}
+
+void MainWindow::closeEvent(QCloseEvent* event) {
+    if (setup_page->isBuilding()) {
+        const auto answer = QMessageBox::question(this, tr("Build running"),
+            tr("The game is still being built. Stop the build and close? (Building again resumes where it stopped.)"));
+        if (answer != QMessageBox::Yes) {
+            event->ignore();
+            return;
+        }
+        setup_page->stopAndWait();
+    }
+    if (storage_page->isMoving()) {
+        QMessageBox::information(this, tr("Storage"), tr("The game is being moved. Wait until it is done, or cancel it on the Storage tab."));
+        event->ignore();
+        return;
+    }
+    QMainWindow::closeEvent(event);
+}
+
+MainWindow::~MainWindow() {
+    if (game.state() != QProcess::NotRunning) {
+        game.terminate();
+        game.waitForFinished(5000);
+    }
+}
+
+QWidget* MainWindow::buildPlayTab() {
+    auto* page = new QWidget;
+    auto* form = new QFormLayout;
+    form->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+
+    // Shape of the picture. 0-4: the game drawn in that shape (KARTRECOMP_ASPECT; the game's own cameras get the shape through tuning
+    // points, see docs/NATIVE_ENGINE.md, and the launcher makes UI layouts for it, aspect_ui.h), so nothing is stretched; 16:10 keeps
+    // the 16:9 width and shows more above and below. 5-6: the 16:9 picture stretched (the config's aspect_ratio). 16:10 kept index 4.
+    wide_combo = makeCombo({tr("16:9 (standard)"), tr("Match the screen"), tr("21:9 (ultrawide)"), tr("32:9 (super ultrawide)"),
+                            tr("16:10 (Steam Deck)"), tr("4:3 (16:9 stretched)"), tr("Stretch to window")});
+    wide_combo->setToolTip(tr("16:10, 21:9, 32:9 and matching the screen: the game is drawn in that shape, not stretched, and the "
+                              "menus and HUD are laid out for it (made from your game's files when you choose it). Needs a game "
+                              "built with this version (Setup, Build): an older build stays 16:9. 4:3 and Stretch stretch the 16:9 "
+                              "picture."));
+    wide_combo->setCurrentIndex(QSettings().value(QStringLiteral("ultrawide"), 0).toInt());
+    connect(wide_combo, &QComboBox::currentIndexChanged, this, [this](int i) {
+        QSettings().setValue(QStringLiteral("ultrawide"), i <= 3 ? i : 0);
+        // The config's fit-to-window value (Settings::AspectRatio: 16:9, 4:3, 21:9, 16:10, 32:9, Stretch); saved with the config.
+        if (aspect_combo) aspect_combo->setCurrentIndex(i == 4 ? 3 : i == 5 ? 1 : i == 6 ? 5 : 0);
+        syncTextMerge(); // makes (or removes) the UI layouts for the new shape
+    });
+    form->addRow(tr("Aspect ratio:"), wide_combo);
+
+    native_res_combo = makeCombo({tr("720p"), tr("1080p"), tr("1440p"), tr("4K (2160p)")});
+    native_res_combo->setToolTip(
+        tr("The size of the final picture, the HUD included. The 3D scene can be drawn smaller and upscaled (Graphics tab)."));
+    native_res_combo->setCurrentIndex(QSettings().value(QStringLiteral("native_output_resolution"), 2).toInt());
+    connect(native_res_combo, &QComboBox::currentIndexChanged, this,
+            [](int index) { QSettings().setValue(QStringLiteral("native_output_resolution"), index); });
+    form->addRow(tr("Resolution:"), native_res_combo);
+
+    // One row for the window: the old Fullscreen check box (not remembered) and the Display tab's fullscreen mode.
+    window_combo = makeCombo({tr("Window"), tr("Fullscreen (borderless)"), tr("Fullscreen (exclusive)")});
+    window_combo->setCurrentIndex(qBound(0, QSettings().value(QStringLiteral("window_mode"), 0).toInt(), 2));
+    connect(window_combo, &QComboBox::currentIndexChanged, this, [this](int i) {
+        QSettings().setValue(QStringLiteral("window_mode"), i);
+        if (i > 0 && fullscreen_mode_combo) fullscreen_mode_combo->setCurrentIndex(i == 2 ? 1 : 0); // saved with the config
+    });
+    form->addRow(tr("Window:"), window_combo);
+
+    language_combo = makeCombo(kConsoleLanguages);
+    language_combo->setCurrentIndex(1); // English (US) until the config says otherwise: a save before loadSettings must not write Japanese
+    language_combo->setToolTip(
+        tr("The language the game runs in. It can also be changed in game, which overrides this. Not every text is translated, "
+           "so another language can still fall back to English in places."));
+    form->addRow(tr("Game language:"), language_combo);
+
+    audio_combo = makeCombo({tr("Stereo"), tr("5.1 surround")});
+    audio_combo->setToolTip(tr("5.1: the game mixes for six speakers, as a console set to 5.1 does. With fewer speakers the system mixes "
+                               "it down, so it is safe to leave on."));
+    audio_combo->setCurrentIndex(QSettings().value(QStringLiteral("audio_surround"), false).toBool() ? 1 : 0);
+    connect(audio_combo, &QComboBox::currentIndexChanged, this, [](int index) { QSettings().setValue(QStringLiteral("audio_surround"), index == 1); });
+    form->addRow(tr("Audio:"), audio_combo);
+
+    auto* ingame_note = new QLabel(tr("In game, F10 (or L3 + R3 on a controller) opens the settings menu; it shares its settings with "
+                                      "this launcher."));
+    ingame_note->setWordWrap(true);
+
+    status_label = new QLabel;
+    status_label->setWordWrap(true);
+    play_button = new QPushButton(tr("Play"));
+    play_button->setMinimumHeight(40);
+    play_button->setMinimumWidth(140);
+    stop_button = new QPushButton(tr("Stop"));
+    stop_button->setEnabled(false);
+    connect(play_button, &QPushButton::clicked, this, &MainWindow::launch);
+    connect(stop_button, &QPushButton::clicked, this, [this] { game.terminate(); });
+    auto* buttons = new QHBoxLayout;
+    // The game's save and the Mii database live in plain folders of their own (<data root>/saves, <data root>/miis).
+    auto* saves_button = new QPushButton(tr("Open saves folder"));
+    saves_button->setToolTip(tr("Your game save (userdata.dat). Copy it to back it up."));
+    connect(saves_button, &QPushButton::clicked, this, [this] {
+        QDir().mkpath(package.savesDir());
+        QDesktopServices::openUrl(QUrl::fromLocalFile(package.savesDir()));
+    });
+    buttons->addWidget(saves_button);
+    auto* update_button = new QPushButton(tr("Check for updates"));
+    connect(update_button, &QPushButton::clicked, this, [this] { updater->check(false); });
+    buttons->addWidget(update_button);
+    if (qEnvironmentVariable("RECOMPLAUNCHER") == QLatin1String("1")) { // RecompLauncher installs and updates the game
+        update_button->setText(tr("RecompLauncher keeps this up to date"));
+        update_button->setEnabled(false);
+    }
+    // Which releases the launcher offers: full releases only, or betas as well (they are tried by testers first and can be rough).
+    auto* channel_combo = new QComboBox;
+    channel_combo->addItem(tr("Updates: releases only"), QStringLiteral("release"));
+    channel_combo->addItem(tr("Updates: releases and betas"), QStringLiteral("beta"));
+    channel_combo->setToolTip(tr("Betas are test versions: they arrive earlier and may have bugs. Switching back to releases only keeps what you "
+                                 "have; the launcher offers the next full release."));
+    if (qEnvironmentVariable("RECOMPLAUNCHER") == QLatin1String("1")) channel_combo->setEnabled(false);
+    channel_combo->setCurrentIndex(Updater::channel() == QLatin1String("beta") ? 1 : 0);
+    connect(channel_combo, &QComboBox::currentIndexChanged, this, [this, channel_combo] {
+        Updater::setChannel(channel_combo->currentData().toString());
+        updater->check(false); // answers at once, so the choice is visible
+    });
+    buttons->addWidget(channel_combo);
+    buttons->addStretch();
+    buttons->addWidget(stop_button);
+    buttons->addWidget(play_button);
+
+    // Advanced: folders, CPU and allocator options, developer tools. Folded away; the choices still apply when hidden.
+    auto* advanced_toggle = new QToolButton;
+    advanced_toggle->setText(tr("Advanced"));
+    advanced_toggle->setCheckable(true);
+    advanced_toggle->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    advanced_toggle->setArrowType(Qt::RightArrow);
+    advanced_toggle->setAutoRaise(true);
+    auto* advanced = new QWidget;
+    advanced->hide();
+    connect(advanced_toggle, &QToolButton::toggled, this, [advanced, advanced_toggle](bool on) {
+        advanced->setVisible(on);
+        advanced_toggle->setArrowType(on ? Qt::DownArrow : Qt::RightArrow);
+    });
+    auto* adv_form = new QFormLayout(advanced);
+    adv_form->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+    const auto pathRow = [this](QLineEdit*& edit, const QString& title) {
+        auto* row = new QHBoxLayout;
+        edit = new QLineEdit;
+        edit->setMinimumWidth(120);
+        auto* browse = new QPushButton(tr("Browse…"));
+        row->addWidget(edit, 1);
+        row->addWidget(browse);
+        connect(browse, &QPushButton::clicked, this, [this, edit, title] {
+            const QString dir = QFileDialog::getExistingDirectory(this, title, edit->text());
+            if (!dir.isEmpty()) {
+                edit->setText(dir);
+                reloadPackage();
+            }
+        });
+        connect(edit, &QLineEdit::editingFinished, this, [this] { reloadPackage(); });
+        return row;
+    };
+    adv_form->addRow(tr("Game folder:"), pathRow(root_edit, tr("Select your built game folder")));
+    adv_form->addRow(tr("Keys + firmware:"), pathRow(home_edit, tr("Select the suyu data folder with your keys")));
+#ifdef Q_OS_LINUX
+    pin_combo = makeCombo({tr("Off (default)"), tr("On")});
+    pin_combo->setToolTip(
+        tr("Pins each of the game's main threads (and the renderer's) to its own CPU, so the caches stay warm. It helps a little in "
+           "heavy moments. Leave it off if the CPU is busy with other programs. Needs 6 or more CPU threads."));
+    pin_combo->setCurrentIndex(QSettings().value(QStringLiteral("pin_cpu_threads"), 0).toInt());
+    pin_combo->setEnabled(QThread::idealThreadCount() >= 6);
+    connect(pin_combo, &QComboBox::currentIndexChanged, this,
+            [](int index) { QSettings().setValue(QStringLiteral("pin_cpu_threads"), index); });
+    adv_form->addRow(tr("Pin CPU threads:"), pin_combo);
+    malloc_check = new QCheckBox(tr("Faster memory allocator (tcmalloc, if installed)"));
+    malloc_check->setToolTip(tr("Preloads gperftools' tcmalloc: worth several fps in split-screen races. Install the gperftools package "
+                                "(libtcmalloc_minimal.so.4) to use it."));
+    malloc_check->setChecked(QSettings().value(QStringLiteral("use_tcmalloc"), true).toBool());
+    connect(malloc_check, &QCheckBox::toggled, this, [](bool on) { QSettings().setValue(QStringLiteral("use_tcmalloc"), on); });
+    adv_form->addRow(malloc_check);
+#endif
+    nvn_capture_check = new QCheckBox(tr("Record graphics trace (developer, slower)"));
+    nvn_capture_check->setToolTip(tr("Logs the game's NVN graphics calls to user/log (nvn_trace.txt, nvn_frames.csv and two-frame captures "
+                                     "every 30 s)."));
+    adv_form->addRow(nvn_capture_check);
+#ifdef Q_OS_LINUX
+    appimage_button = new QPushButton(tr("Package as AppImage…"));
+    appimage_button->setToolTip(tr("Packs the game built on this PC into one AppImage for this PC (never share it: it contains the "
+                                   "translated game code)."));
+    connect(appimage_button, &QPushButton::clicked, this, &MainWindow::packageAppImage);
+    adv_form->addRow(appimage_button);
+#endif
+
+    log_view = new QPlainTextEdit;
+    log_view->setReadOnly(true);
+    log_view->setMaximumBlockCount(2000);
+    log_view->setMinimumHeight(120);
+
+    auto* layout = new QVBoxLayout(page);
+    layout->addLayout(form);
+    layout->addWidget(ingame_note);
+    layout->addLayout(buttons);
+    layout->addWidget(status_label);
+    appimage_progress = new QProgressBar;
+    appimage_progress->setRange(0, 3);
+    appimage_progress->setFormat(tr("Packaging: step %v of %m"));
+    appimage_progress->hide();
+    layout->addWidget(appimage_progress);
+    layout->addWidget(advanced_toggle);
+    layout->addWidget(advanced);
+    layout->addWidget(new QLabel(tr("Output:")));
+    layout->addWidget(log_view, 1);
+    createConfigWidgets(page);
+    return page;
+}
+
+// Values of the game's config file (sdl2-config.ini) the launcher keeps as they are, plus the ones other rows drive. None is shown:
+// the emulated GPU's settings (internal resolution, filter, its FSR sharpening, anti-aliasing) are unused; the fit-to-window aspect
+// follows the Aspect ratio row, the fullscreen mode the Window row; VSync is the renderer's present mode (Graphics tab), the config's
+// use_vsync is not read by the native renderer.
+void MainWindow::createConfigWidgets(QWidget* parent) {
+    resolution_combo = makeCombo(kResolutions);
+    aspect_combo = makeCombo(kAspects);
+    filter_combo = makeCombo(kFilters);
+    aa_combo = makeCombo(kAntiAliasing);
+    vsync_combo = makeCombo(kVSync);
+    fullscreen_mode_combo = makeCombo(kFullscreenModes);
+    fsr_sharpness_spin = new QSpinBox;
+    fsr_sharpness_spin->setRange(0, 200);
+    for (QWidget* w : {static_cast<QWidget*>(resolution_combo), static_cast<QWidget*>(aspect_combo), static_cast<QWidget*>(filter_combo),
+                       static_cast<QWidget*>(aa_combo), static_cast<QWidget*>(vsync_combo), static_cast<QWidget*>(fullscreen_mode_combo),
+                       static_cast<QWidget*>(fsr_sharpness_spin)}) {
+        w->setParent(parent);
+        w->hide();
+    }
+}
+
+QWidget* MainWindow::buildControllersTab() {
+    controller_mapper = new ControllerMapper;
+    return controller_mapper;
+}
+
+QWidget* MainWindow::buildMiiTab() {
+    mii_editor = new MiiEditor;
+    return mii_editor;
+}
+
+// DLC (add-on content) from the player's own dump, on the Mods tab: data only, passed to the game with --content-dlc.
+QWidget* MainWindow::buildDlcBox() {
+    auto* page = new QGroupBox(tr("DLC"));
+    auto* layout = new QVBoxLayout(page);
+    auto* note = new QLabel(tr("Add-on content (NSP files) from your own dump, such as the Booster Course Pass. No rebuild is needed."));
+    note->setWordWrap(true);
+    dlc_list = new QListWidget;
+    auto* add = new QPushButton(tr("Add DLC…"));
+    auto* remove = new QPushButton(tr("Remove selected"));
+    connect(add, &QPushButton::clicked, this, [this] {
+        const auto files = QFileDialog::getOpenFileNames(this, tr("Add DLC"), {},
+                                                         tr("NSP files (*.nsp)"));
+        QDir().mkpath(package.dlcDir());
+        for (const auto& f : files) {
+            const QString target = QDir(package.dlcDir()).filePath(QFileInfo(f).fileName());
+            // A hard link costs no space when the file is on the same drive; copy otherwise.
+            if (!QFile::exists(target) && !QFile::link(f, target) && !QFile::copy(f, target)) {
+                QMessageBox::warning(this, tr("DLC"), tr("Could not add %1").arg(f));
+            }
+        }
+        refreshDlc();
+    });
+    connect(remove, &QPushButton::clicked, this, [this] {
+        for (auto* item : dlc_list->selectedItems()) {
+            QFile::remove(QDir(package.dlcDir()).filePath(item->text()));
+        }
+        refreshDlc();
+    });
+    auto* buttons = new QHBoxLayout;
+    buttons->addWidget(add);
+    buttons->addWidget(remove);
+    buttons->addStretch();
+    layout->addWidget(note);
+    dlc_list->setMaximumHeight(90);
+    layout->addWidget(dlc_list);
+    layout->addLayout(buttons);
+    return page;
+}
+
+void MainWindow::reloadPackage() {
+    if (!package.isInstalled()) {
+        package.setRoot(root_edit->text().trimmed());
+        package.setSuyuHome(home_edit->text().trimmed());
+        QSettings prefs;
+        prefs.setValue(QStringLiteral("game_root"), package.root());
+        prefs.setValue(QStringLiteral("suyu_home"), package.suyuHome());
+    }
+
+    const QString problems = package.problems();
+    status_label->setText(problems.isEmpty() ? tr("Ready.") : problems);
+    play_button->setEnabled(problems.isEmpty() && game.state() == QProcess::NotRunning);
+    ModAddon::SetConfigFile(package.configFile()); // the disabled-mods list lives in the game's config, wherever this layout keeps it
+    loadSettings();
+    refreshDlc();
+    refreshControllers();
+    loadOverlay();
+    refreshMods();
+    mii_editor->setPaths(package.miisDir(), package.nandMiiDatabase());
+    mii_editor->setEngine(package.executable(), package.launchArguments(false), package.launchEnvironment(), package.workingDirectory(),
+                          package.hasFirmware());
+}
+
+void MainWindow::loadSettings() {
+    const QSignalBlocker guard(this);
+    loading_settings = true;
+    config.load(package.configFile());
+    // Defaults match suyu's own when the game has not written a config yet.
+    resolution_combo->setCurrentIndex(config.intValue(kRenderer, QStringLiteral("resolution_setup"), 3));
+    aspect_combo->setCurrentIndex(config.intValue(kRenderer, QStringLiteral("aspect_ratio"), 0));
+    filter_combo->setCurrentIndex(config.intValue(kRenderer, QStringLiteral("scaling_filter"), 1));
+    aa_combo->setCurrentIndex(config.intValue(kRenderer, QStringLiteral("anti_aliasing"), 0));
+    vsync_combo->setCurrentIndex(config.intValue(kRenderer, QStringLiteral("use_vsync"), 2));
+    fullscreen_mode_combo->setCurrentIndex(
+        config.intValue(kRenderer, QStringLiteral("fullscreen_mode"), 0));
+    docked_combo->setCurrentIndex(config.intValue(kSystem, QStringLiteral("use_docked_mode"), 1));
+    // Index order is suyu's `Language` enum / `available_language_codes`; default 1 = English (US), suyu's own default.
+    language_combo->setCurrentIndex(config.intValue(kSystem, QStringLiteral("language_index"), 1));
+    limit_check->setChecked(config.boolValue(kCore, QStringLiteral("use_speed_limit"), true));
+    limit_spin->setValue(config.intValue(kCore, QStringLiteral("speed_limit"), 100));
+    limit_spin->setEnabled(limit_check->isChecked());
+    // Stored as the slider position: suyu's default is 25 (0 = off, 200 = maximum).
+    fsr_sharpness_spin->setValue(config.intValue(kRenderer, QStringLiteral("fsr_sharpening_slider"), 25));
+    fsr_sharpness_spin->setEnabled(filter_combo->currentIndex() == kFsrFilterIndex);
+    // The Play tab's Aspect ratio row shows the one value: a stretched shape from the config, else the ultrawide choice. An old
+    // config's 21:9 / 32:9 "fit in the window" (a stretched 16:9 picture) becomes the real ultrawide of that shape.
+    if (wide_combo) {
+        const QSignalBlocker block(wide_combo);
+        const int fit = aspect_combo->currentIndex();
+        int ultrawide = QSettings().value(QStringLiteral("ultrawide"), 0).toInt();
+        if (fit == 2 || fit == 4) {
+            ultrawide = fit == 2 ? 2 : 3;
+            QSettings().setValue(QStringLiteral("ultrawide"), ultrawide);
+            aspect_combo->setCurrentIndex(0);
+        }
+        wide_combo->setCurrentIndex(fit == 3 ? 4 : fit == 1 ? 5 : fit == 5 ? 6 : qBound(0, ultrawide, 3));
+    }
+    loading_settings = false;
+}
+
+bool MainWindow::saveSettings() {
+    if (!config.isLoaded()) {
+        return true; // first launch: nothing to edit yet, the game writes its defaults
+    }
+    config.setInt(kRenderer, QStringLiteral("resolution_setup"), resolution_combo->currentIndex());
+    config.setInt(kRenderer, QStringLiteral("aspect_ratio"), aspect_combo->currentIndex());
+    config.setInt(kRenderer, QStringLiteral("scaling_filter"), filter_combo->currentIndex());
+    config.setInt(kRenderer, QStringLiteral("anti_aliasing"), aa_combo->currentIndex());
+    config.setInt(kRenderer, QStringLiteral("use_vsync"), vsync_combo->currentIndex());
+    config.setInt(kRenderer, QStringLiteral("fullscreen_mode"), fullscreen_mode_combo->currentIndex());
+    config.setInt(kSystem, QStringLiteral("use_docked_mode"), docked_combo->currentIndex());
+    // Read by the engine at every boot (ISettingsServer::GetLanguageCode): the console language until changed here or in game.
+    config.setInt(kSystem, QStringLiteral("language_index"), language_combo->currentIndex());
+    config.setBool(kCore, QStringLiteral("use_speed_limit"), limit_check->isChecked());
+    config.setInt(kCore, QStringLiteral("speed_limit"), limit_spin->value());
+    config.setInt(kRenderer, QStringLiteral("fsr_sharpening_slider"), fsr_sharpness_spin->value());
+    return config.save();
+}
+
+void MainWindow::applySettingsNow() {
+    if (loading_settings || game.state() != QProcess::NotRunning) {
+        return;
+    }
+    fsr_sharpness_spin->setEnabled(filter_combo->currentIndex() == kFsrFilterIndex);
+    // Re-read first so anything the game wrote since we loaded is kept.
+    IniFile fresh;
+    if (!fresh.load(package.configFile())) {
+        status_label->setText(tr("Launch the game once so it creates its config; settings can be "
+                                 "changed after that."));
+        return;
+    }
+    config = fresh;
+    if (!saveSettings()) {
+        status_label->setText(tr("Could not write %1").arg(package.configFile()));
+    }
+}
+
+void MainWindow::connectAutoSave() {
+    for (auto* combo : {resolution_combo, aspect_combo, filter_combo, aa_combo, vsync_combo,
+                        fullscreen_mode_combo, docked_combo, language_combo}) {
+        connect(combo, &QComboBox::currentIndexChanged, this, &MainWindow::applySettingsNow);
+    }
+    connect(limit_check, &QCheckBox::toggled, this, &MainWindow::applySettingsNow);
+    connect(limit_spin, &QSpinBox::valueChanged, this, &MainWindow::applySettingsNow);
+    // The rows the in-game menu shares: written to its settings file too, so the game starts with what is shown here.
+    connect(native_res_combo, &QComboBox::currentIndexChanged, this,
+            [this](int index) { saveSharedRow(QStringLiteral("resolution"), index + 1); });
+    connect(docked_combo, &QComboBox::currentIndexChanged, this,
+            [this](int index) { saveSharedRow(QStringLiteral("graphics"), index == 1 ? 2 : 1); });
+    const auto speed = [this] { saveSharedRow(QStringLiteral("speed_percent"), limit_check->isChecked() ? limit_spin->value() : 0); };
+    connect(limit_check, &QCheckBox::toggled, this, speed);
+    connect(limit_spin, &QSpinBox::valueChanged, this, speed);
+    connect(fsr_sharpness_spin, &QSpinBox::valueChanged, this, &MainWindow::applySettingsNow);
+}
+
+void MainWindow::refreshDlc() {
+    dlc_list->clear();
+    for (const auto& f : package.dlcFiles()) {
+        dlc_list->addItem(QFileInfo(f).fileName());
+    }
+}
+
+void MainWindow::refreshControllers() {
+    // The engine answers `--input-capture` before it loads any game, so the plain launch environment is enough.
+    controller_mapper->setPaths(package.configFile(), package.executable(), package.workingDirectory(), package.launchEnvironment());
+}
+
+QProcessEnvironment MainWindow::launchEnvironment() const {
+    auto env = package.launchEnvironment();
+    // The shader list Setup prepared from: the engine prepares it again by itself when the graphics driver has changed since.
+    if (QFile stamp(QDir(package.root()).filePath(QStringLiteral("module/module.json"))); stamp.open(QIODevice::ReadOnly)) {
+        const QString update = QJsonDocument::fromJson(stamp.readAll()).object().value(QLatin1String("update")).toString();
+        const QString list = QFileInfo(HotListFor(BuilderPaths::Detect().hotList, update)).dir().filePath(QStringLiteral("pipelines.txt"));
+        if (!update.isEmpty() && QFileInfo::exists(list)) env.insert(QStringLiteral("KARTRECOMP_PIPELINE_LIST"), list);
+    }
+    {
+        env.insert(QStringLiteral("KARTRECOMP_NATIVE_GPU"), QStringLiteral("native")); // the only renderer
+        static const int kHeights[] = {720, 1080, 1440, 2160};
+        env.insert(QStringLiteral("KARTRECOMP_NATIVE_HEIGHT"),
+                   QString::number(kHeights[qBound(0, native_res_combo->currentIndex(), 3)]));
+        // "Match screen" passes the screen's own number: the engine's "auto" reads the window as it opens, which is not yet the
+        // final size (a 621x646 start window gave a 0.6 picture on a 16:9 screen).
+        static const char* const kShapes[] = {"", "", "64:27", "32:9"};
+        const int shape = wide_combo && wide_combo->currentIndex() <= 3 ? qMax(0, wide_combo->currentIndex()) : 0;
+        if (shape >= 2) env.insert(QStringLiteral("KARTRECOMP_ASPECT"), QLatin1String(kShapes[shape]));
+        if (shape == 1 && wantedUiAspect() > 0.0)
+            env.insert(QStringLiteral("KARTRECOMP_ASPECT"), QString::number(wantedUiAspect(), 'f', 6));
+        // The ultrawide UI layouts are squeezed for one aspect: the game uses exactly that one and stretches its UI to the picture.
+        if (const double ui = wantedUiAspect(); ui > 0.0 && ModAddon::HasAspectUi(package.root())) {
+            env.insert(QStringLiteral("KARTRECOMP_ASPECT"), QString::number(ui, 'f', 6));
+            env.insert(QStringLiteral("KARTRECOMP_UI_WIDE"), QStringLiteral("1"));
+        }
+    }
+#ifdef Q_OS_LINUX
+    if (pin_combo && pin_combo->currentIndex() == 1 && QThread::idealThreadCount() >= 6) {
+        // Guest cores 0-3 on four CPUs and the render thread on the next, leaving CPUs 0-1 (or 0) free
+        // for the desktop, audio and the rest of the system.
+        const int first = QThread::idealThreadCount() >= 8 ? 2 : 1;
+        env.insert(QStringLiteral("KARTRECOMP_PIN"),
+                   QStringLiteral("%1,%2,%3,%4").arg(first).arg(first + 1).arg(first + 2).arg(first + 3));
+        env.insert(QStringLiteral("KARTRECOMP_PIN_RENDER"), QString::number(first + 4));
+    }
+#endif
+#ifdef Q_OS_LINUX
+    if (malloc_check && malloc_check->isChecked()) {
+        for (const QString& lib : {QStringLiteral("/usr/lib/libtcmalloc_minimal.so.4"), QStringLiteral("/usr/lib64/libtcmalloc_minimal.so.4"),
+                                   QStringLiteral("/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4")}) {
+            if (QFileInfo::exists(lib)) {
+                env.insert(QStringLiteral("LD_PRELOAD"), lib);
+                break;
+            }
+        }
+    }
+#endif
+    if (audio_combo && audio_combo->currentIndex() == 1) env.insert(QStringLiteral("KARTRECOMP_AUDIO_CHANNELS"), QStringLiteral("6"));
+    if (multiplayer_page) multiplayer_page->apply(env);
+    if (nvn_capture_check->isChecked()) {
+        env.insert(QStringLiteral("KARTRECOMP_NVN_TRACE"), QStringLiteral("1"));
+        env.insert(QStringLiteral("KARTRECOMP_NVN_CAPTURE"), QStringLiteral("every=1800,frames=2"));
+    }
+    return env;
+}
+
+bool MainWindow::launchWithoutWindow() {
+    const QString problems = package.problems();
+    if (!problems.isEmpty()) {
+        QMessageBox::warning(nullptr, tr("Cannot start"), problems + QStringLiteral("\n\n") + tr("Open the launcher without --nolauncher to fix this."));
+        return false;
+    }
+    headless = true;
+    connect(&game, &QProcess::finished, qApp, [](int code, QProcess::ExitStatus) { QCoreApplication::exit(code); });
+    connect(&game, &QProcess::errorOccurred, qApp, [](QProcess::ProcessError e) {
+        if (e == QProcess::FailedToStart) QCoreApplication::exit(1);
+    });
+    // Mod texts or menus that need merging for this game version are merged first (in the background); then the game starts.
+    connect(this, &MainWindow::importFinished, qApp, [this](bool ok, const QString& error) {
+        if (!start_after_merge) return;
+        start_after_merge = false;
+        if (!ok) {
+            QMessageBox::warning(nullptr, tr("Cannot start"), tr("Preparing your mods failed: %1").arg(error));
+            QCoreApplication::exit(1);
+            return;
+        }
+        QTimer::singleShot(0, qApp, [this] {
+            launch();
+            if (game.state() == QProcess::NotRunning && !start_after_merge) QCoreApplication::exit(1);
+        });
+    });
+    launch();
+    // start() is asynchronous: Starting counts; so does a merge that starts the game when it is done.
+    return game.state() != QProcess::NotRunning || start_after_merge;
+}
+
+void MainWindow::launch() {
+    const QString problems = package.problems();
+    if (!problems.isEmpty()) {
+        QMessageBox::warning(this, tr("Cannot start"), problems);
+        return;
+    }
+    if (multiplayer_page && !multiplayer_page->problem().isEmpty()) {
+        QMessageBox::warning(this, tr("Multiplayer"), multiplayer_page->problem());
+        return;
+    }
+    // Settings are re-read first so edits made by the game since the last load survive.
+    IniFile fresh;
+    if (fresh.load(package.configFile())) {
+        config = fresh;
+    }
+    if (window_combo && window_combo->currentIndex() > 0) fullscreen_mode_combo->setCurrentIndex(window_combo->currentIndex() == 2 ? 1 : 0);
+    if (!package.fixDataPaths() || !saveSettings()) {
+        QMessageBox::warning(this, tr("Settings"), tr("Could not write %1").arg(package.configFile()));
+        return;
+    }
+    // Without the launcher nobody can answer: the mods stay as they were set in the launcher.
+    if (!headless && !resolveCtgpConflict(false, false)) return;
+    // Menu archives from mods are made for one update (nearly always 3.0.x); on 4.0.1 the game stalled on them at its first loading
+    // screen. They are merged onto the installed update's own archives (the "!Merged menus" mod), like the texts below. Merged mod texts
+    // are made from the game's own texts, which differ between updates (3.0.4 / 4.0.1): texts merged for another update stall the game at
+    // its first loading screen, so they are re-merged first. Either way the game starts by itself when the merge is done (at most two
+    // merges per press of Play, so a merge that does not fix things cannot loop).
+    if (importing && !headless) { // something is still being prepared: the game starts when it is done
+        start_after_merge = true;
+        status_label->setText(tr("Preparing your mods… the game starts when it is done."));
+        return;
+    }
+    // The ultrawide UI layouts are made when the Aspect ratio row changes; a start without the window (--play) or an old config may
+    // not have them yet: they are made first as well.
+    const double ui_aspect = wantedUiAspect();
+    const bool aspect_missing = ui_aspect > 0.0 && !package.root().isEmpty() && ModAddon::NeedsAspectUi(package.root(), ui_aspect);
+    if (!package.root().isEmpty() && !importing && merges_this_start < 2 &&
+        (ModAddon::NeedsMenuMerge(package.root()) || ModAddon::NeedsTextMerge(package.root()) || aspect_missing)) {
+        const bool menus = ModAddon::NeedsMenuMerge(package.root());
+        start_after_merge = true;
+        ++merges_this_start;
+        syncTextMerge();
+        status_label->setText(menus ? tr("Adapting your menu mods to this game version… the game starts when it is done.")
+                                    : tr("Updating the merged mod texts for this game version… the game starts when it is done."));
+        return;
+    }
+    merges_this_start = 0;
+    log_view->clear();
+    game.setWorkingDirectory(package.workingDirectory());
+    auto env = launchEnvironment();
+    game.setProcessEnvironment(env);
+    game.setProcessChannelMode(QProcess::MergedChannels);
+    game.start(package.executable(), package.launchArguments(force_fullscreen || (window_combo && window_combo->currentIndex() > 0)));
+    status_label->setText(tr("Running…"));
+}
+
+
+#ifdef Q_OS_LINUX
+// The AppImage keeps nothing of the user's in its own (read-only) folder: data in $XDG_DATA_HOME/kartrecomp, settings in
+// $XDG_CONFIG_HOME/kartrecomp (see packaging/AppRun). This fills those from the game folder the first time (links for the big
+// files, copies for saves and settings), writes the launcher's choices to launch.env, then runs packaging/make-appimage.sh.
+void MainWindow::packageAppImage() {
+    const QString app_dir = QCoreApplication::applicationDirPath();
+    QString script;
+    for (const QString& c : {QStringLiteral("../../packaging/make-appimage.sh"), QStringLiteral("../packaging/make-appimage.sh"),
+                             QStringLiteral("packaging/make-appimage.sh")}) {
+        if (QFileInfo::exists(QDir(app_dir).filePath(c))) {
+            script = QDir(app_dir).absoluteFilePath(c);
+            break;
+        }
+    }
+    if (script.isEmpty() || !QFileInfo::exists(package.executable())) {
+        QMessageBox::warning(this, tr("AppImage"), tr("Needs the built game (%1) and packaging/make-appimage.sh.").arg(package.executable()));
+        return;
+    }
+    const QString home = QDir::homePath();
+    const QString out = QFileDialog::getExistingDirectory(this, tr("Where should the AppImage go?"), QDir(home).filePath(QStringLiteral("Applications")));
+    if (out.isEmpty()) return;
+    const auto xdg = [&](const char* var, const char* fallback) {
+        const QString v = qEnvironmentVariable(var);
+        return QDir(v.isEmpty() ? QDir(home).filePath(QLatin1String(fallback)) : v).filePath(QStringLiteral("kartrecomp"));
+    };
+    const QDir data(xdg("XDG_DATA_HOME", ".local/share")), conf(xdg("XDG_CONFIG_HOME", ".config"));
+    const QDir game_dir(package.root());
+    QDir().mkpath(data.filePath(QStringLiteral("content/dlc")));
+    QDir().mkpath(conf.path());
+    const auto link = [](const QString& target, const QString& at) {
+        if (QFileInfo::exists(target) && !QFileInfo(at).exists() && !QFileInfo(at).isSymLink()) QFile::link(target, at);
+    };
+    link(package.baseNsp(), data.filePath(QStringLiteral("content/base.nsp")));
+    link(package.updateNsp(), data.filePath(QStringLiteral("content/update-3.0.4.nsp")));
+    for (const auto& dlc : QDir(package.dlcDir()).entryInfoList({QStringLiteral("*.nsp")}, QDir::Files)) {
+        link(dlc.absoluteFilePath(), data.filePath(QStringLiteral("content/dlc/") + dlc.fileName()));
+    }
+    link(game_dir.filePath(QStringLiteral("mods")), data.filePath(QStringLiteral("mods")));
+    // Saves (and the rest of the emulated NAND) are copied once; the firmware next to them is linked from the installed suyu.
+    const QDir suyu(QDir(package.suyuHome()).filePath(QStringLiteral("suyu")));
+    if (!data.exists(QStringLiteral("system/nand"))) {
+        QDir().mkpath(data.filePath(QStringLiteral("system")));
+        const QString dev_nand = QFileInfo::exists(game_dir.filePath(QStringLiteral("user/system/nand"))) ? QStringLiteral("user/system/nand") : QStringLiteral("user/nand");
+        QProcess::execute(QStringLiteral("cp"), {QStringLiteral("-a"), game_dir.filePath(dev_nand), data.filePath(QStringLiteral("system/nand"))});
+        const QString fw = data.filePath(QStringLiteral("system/nand/system/Contents"));
+        if (QFileInfo::exists(suyu.filePath(QStringLiteral("nand/system/Contents")))) {
+            QDir(fw).removeRecursively(); // the game folder's copy has no firmware in it
+            QFile::link(suyu.filePath(QStringLiteral("nand/system/Contents")), fw);
+        }
+    }
+    if (!data.exists(QStringLiteral("keys/prod.keys")) && suyu.exists(QStringLiteral("keys"))) {
+        QProcess::execute(QStringLiteral("cp"), {QStringLiteral("-a"), suyu.filePath(QStringLiteral("keys")), data.filePath(QStringLiteral("keys"))});
+    }
+    for (const QString& f : {QStringLiteral("sdl2-config.ini"), QStringLiteral("kartrecomp_overlay.ini")}) {
+        if (!conf.exists(f)) QFile::copy(game_dir.filePath(QStringLiteral("user/config/") + f), conf.filePath(f));
+    }
+    // The launcher's renderer / resolution / pinning choices, read by AppRun.
+    QFile env_file(conf.filePath(QStringLiteral("launch.env")));
+    if (env_file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        const auto env = launchEnvironment();
+        for (const QString& key : env.keys()) {
+            if (key.startsWith(QLatin1String("KARTRECOMP_"))) env_file.write((key + QLatin1Char('=') + env.value(key) + QLatin1Char('\n')).toUtf8());
+        }
+    }
+    log_view->clear();
+    appimage_button->setEnabled(false);
+    status_label->setText(tr("Packaging…"));
+    appimage_progress->setValue(0);
+    appimage_progress->show();
+    auto* proc = new QProcess(this);
+    proc->setProcessChannelMode(QProcess::MergedChannels);
+    // make-appimage.sh prints "[n/3] what it is doing" before each step.
+    connect(proc, &QProcess::readyRead, this, [this, proc] {
+        const QString text = QString::fromUtf8(proc->readAll()).trimmed();
+        log_view->appendPlainText(text);
+        static const QRegularExpression step(QStringLiteral("\\[(\\d)/3\\] ([^\\n]*)"));
+        for (auto it = step.globalMatch(text); it.hasNext();) {
+            const auto m = it.next();
+            appimage_progress->setValue(m.captured(1).toInt() - 1);
+            status_label->setText(tr("Packaging: %1…").arg(m.captured(2)));
+        }
+    });
+    connect(proc, &QProcess::finished, this, [this, proc, out](int code) {
+        appimage_button->setEnabled(true);
+        appimage_progress->setValue(code == 0 ? 3 : appimage_progress->value());
+        if (code != 0) appimage_progress->hide();
+        status_label->setText(code == 0 ? tr("AppImage written to %1").arg(QDir(out).filePath(QStringLiteral("KartRecomp-x86_64.AppImage")))
+                                        : tr("Packaging failed (see the output)."));
+        proc->deleteLater();
+    });
+    proc->start(QStringLiteral("bash"), {script, package.root(), out});
+}
+#endif
+
+using ModAddon::IsHiResMod;
+
+QWidget* MainWindow::buildGraphicsTab() {
+    // Everything the in-game menu (F10) also has. Shared both ways: a change in game is saved and shown here; a change here is what
+    // the game starts with. Locked while the game runs.
+    auto* page = graphics_page = new QWidget;
+    auto* form = new QFormLayout(page);
+    form->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+
+    docked_combo = makeCombo({tr("Low (handheld effects)"), tr("High (docked effects)")});
+    docked_combo->setToolTip(tr("High uses the game's full effects, Low its lighter ones (the console's docked and handheld modes). The "
+                                "resolution does not change with it."));
+    form->addRow(tr("Quality:"), docked_combo);
+
+    upscaler_combo = new QComboBox;
+    upscaler_combo->setToolTip(tr("Upscales (or, at 100%, anti-aliases) the 3D picture; the HUD is never upscaled. FSR 3 and DLSS are plugins "
+                                  "found in the game's plugins folder; DLSS needs an NVIDIA GPU."));
+    form->addRow(tr("Upscaler:"), upscaler_combo);
+#if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
+    dlss_button = new QPushButton(tr("Set up NVIDIA DLSS..."));
+#ifdef Q_OS_WIN
+    dlss_button->setToolTip(tr("For NVIDIA GPUs. Downloads NVIDIA's DLSS SDK to this PC and builds a small plugin here, because NVIDIA's "
+                               "files cannot be shipped with the game. Needs the Microsoft C++ Build Tools (free) and an internet connection."));
+#else
+    dlss_button->setToolTip(tr("For NVIDIA GPUs. Downloads NVIDIA's DLSS SDK to this PC and builds a small plugin here, because NVIDIA's "
+                               "files cannot be shipped with the game. Needs a C++ compiler and the Vulkan headers."));
+#endif
+    connect(dlss_button, &QPushButton::clicked, this, &MainWindow::setupDlss);
+    form->addRow(QString(), dlss_button);
+#endif
+    scale_combo = makeCombo({QString(), QString(), QString(), QString(), QString(), QString(), QString(), QString()});
+    scale_combo->setToolTip(tr("The size the 3D scene is drawn at (the HUD stays at the output resolution). Smaller than the output "
+                               "resolution needs a temporal upscaler."));
+    {
+        // The real picture size of every choice instead of a percentage; follows the Play tab's resolution.
+        const auto refresh = [this] {
+            static const int kHeights[] = {720, 1080, 1440, 2160};
+            const int h = kHeights[native_res_combo ? qBound(0, native_res_combo->currentIndex(), 3) : 2];
+            const auto size = [h](double f) { return QStringLiteral("%1 x %2").arg(qRound(h * 16.0 / 9.0 * f)).arg(qRound(h * f)); };
+            const QString labels[] = {tr("Off: %1 (the output resolution)").arg(size(1.0)),
+                                      tr("%1 (DLAA / native anti-aliasing)").arg(size(1.0)),
+                                      tr("%1 (quality)").arg(size(2.0 / 3.0)),
+                                      tr("%1 (balanced)").arg(size(0.58)),
+                                      tr("%1 (performance)").arg(size(0.5)),
+                                      tr("%1 (ultra performance)").arg(size(1.0 / 3.0)),
+                                      tr("%1 (supersampling)").arg(size(1.5)),
+                                      tr("%1 (supersampling)").arg(size(2.0))};
+            for (int i = 0; i < scale_combo->count() && i < 8; ++i) scale_combo->setItemText(i, labels[i]);
+        };
+        refresh();
+        if (native_res_combo) connect(native_res_combo, &QComboBox::currentIndexChanged, this, refresh);
+    }
+    form->addRow(tr("3D render scale:"), scale_combo);
+    sharpness_combo = makeCombo({tr("Off"), tr("Low"), tr("Medium"), tr("High")});
+    form->addRow(tr("Sharpening:"), sharpness_combo);
+    // Temporal upscalers switch jitter on themselves; the value is kept (in-game menu row) but not shown here.
+    jitter_check = new QCheckBox;
+    jitter_check->setParent(page);
+    jitter_check->hide();
+
+    // Frame rate = frame generation: the game itself always runs 60 steps a second; higher rates are frames drawn between them.
+    framegen_combo = new QComboBox;
+    framegen_combo->setToolTip(tr("Above 60, the renderer draws extra frames between the game's own (frame generation); the game's speed "
+                                  "does not change and the HUD is drawn over every frame. Needs a temporal upscaler (FSR 3 is chosen when "
+                                  "none is) and a display at least that fast for 180/240."));
+    connect(framegen_combo, &QComboBox::activated, this, [this](int index) {
+        if (framegen_ids.value(index) == QLatin1String("off")) return;
+        const QString up = upscaler_ids.value(upscaler_combo->currentIndex());
+        if (up != QLatin1String("off") && up != QLatin1String("fsr1")) return;
+        const int want = upscaler_ids.indexOf(QStringLiteral("fsr3"));
+        if (want < 0) {
+            QMessageBox::information(this, tr("Frame rate"), tr("Rates above 60 need the FSR 3 or DLSS upscaler plugin."));
+            framegen_combo->setCurrentIndex(qMax(0, framegen_ids.indexOf(QStringLiteral("off"))));
+            return;
+        }
+        upscaler_combo->setCurrentIndex(want);
+    });
+    form->addRow(tr("Frame rate:"), framegen_combo);
+
+    present_combo = makeCombo({tr("On, low latency (mailbox)"), tr("On (FIFO)"), tr("Off (tearing)")});
+    form->addRow(tr("VSync:"), present_combo);
+
+    hdr_check = new QCheckBox(tr("HDR10 output (needs the display in HDR mode)"));
+    form->addRow(hdr_check);
+    hdr_paper_combo = makeCombo({tr("100 nits"), tr("150 nits"), tr("203 nits (standard)"), tr("250 nits"), tr("300 nits")});
+    hdr_peak_combo = makeCombo({tr("400 nits"), tr("600 nits"), tr("800 nits"), tr("1000 nits"), tr("1500 nits"), tr("2000 nits"),
+                                tr("3000 nits"), tr("4000 nits")});
+    hdr_peak_combo->setToolTip(tr("Set this to your display's real peak brightness (its HDR spec or the Windows HDR calibration value)."));
+    // Highlights: how fast the parts of the scene brighter than the game's SDR range rise towards the peak (the sun, lights,
+    // sparks, glints). The rest of the picture keeps the game's own colours at paper white.
+    hdr_highlights_combo = makeCombo({tr("Off (SDR picture)"), tr("Subtle"), tr("Natural"), tr("Strong")});
+    hdr_colour_combo = makeCombo({tr("Game (as graded)"), tr("Vivid (deeper, more saturated)")});
+    form->addRow(tr("HDR paper white:"), hdr_paper_combo);
+    form->addRow(tr("HDR peak brightness:"), hdr_peak_combo);
+    form->addRow(tr("HDR highlights:"), hdr_highlights_combo);
+    form->addRow(tr("HDR colours:"), hdr_colour_combo);
+
+    ultra_check = new QCheckBox(tr("Ultra quality"));
+    ultra_check->setToolTip(tr("16x texture filtering on surfaces and shadow maps twice as large per side. Costs some speed, most on weak "
+                               "GPUs; shadow detail applies from the next course."));
+    form->addRow(ultra_check);
+    // The high-resolution models pack (the user's own download): imported here as an ordinary mod, switched on and off here.
+    hires_check = new QCheckBox(tr("High-resolution character and kart models"));
+    hires_import_button = new QPushButton(tr("Import the pack..."));
+    hires_label = new QLabel;
+    hires_label->setWordWrap(true);
+    {
+        auto* row = new QHBoxLayout;
+        row->addWidget(hires_check);
+        row->addWidget(hires_import_button);
+        row->addStretch();
+        form->addRow(row);
+        form->addRow(hires_label);
+    }
+    connect(hires_import_button, &QPushButton::clicked, this, &MainWindow::importHiRes);
+    connect(hires_check, &QCheckBox::clicked, this, [this](bool on) {
+        for (const auto& m : ModAddon::ListMods(package.root()))
+            if (IsHiResMod(m.name)) {
+                QString error;
+                if (!ModAddon::SetModEnabled(package.root(), m.name, on, &error)) QMessageBox::warning(this, tr("Graphics"), error);
+            }
+        refreshHiRes();
+        refreshMods();
+    });
+
+    fps_check = new QCheckBox(tr("Show an FPS counter"));
+    form->addRow(fps_check);
+
+    // Game speed: 100 % is normal; the check box off = no limit (as fast as the PC can).
+    limit_check = new QCheckBox(tr("Limit to"));
+    limit_spin = new QSpinBox;
+    limit_spin->setRange(10, 400);
+    limit_spin->setSuffix(QStringLiteral(" %"));
+    connect(limit_check, &QCheckBox::toggled, limit_spin, &QSpinBox::setEnabled);
+    auto* speed_row = new QHBoxLayout;
+    speed_row->addWidget(limit_check);
+    speed_row->addWidget(limit_spin);
+    speed_row->addStretch();
+    form->addRow(tr("Game speed:"), speed_row);
+
+    auto* note = new QLabel(tr("The same settings as the in-game menu (F10): a change in game is saved here too. 3-4 player split-screen "
+                               "draws each view at 30 fps unless the game was built with \"60 fps split-screen\" (Setup)."));
+    note->setWordWrap(true);
+    form->addRow(note);
+
+    const auto save = [this] { saveOverlay(); };
+    for (auto* combo : {upscaler_combo, scale_combo, sharpness_combo, framegen_combo, hdr_paper_combo, hdr_peak_combo, hdr_highlights_combo,
+                        hdr_colour_combo, present_combo}) {
+        connect(combo, &QComboBox::currentIndexChanged, this, save);
+    }
+    for (auto* check : {jitter_check, hdr_check, fps_check, ultra_check}) {
+        connect(check, &QCheckBox::toggled, this, save);
+    }
+    connect(hdr_check, &QCheckBox::toggled, this, [this](bool on) {
+        hdr_paper_combo->setEnabled(on);
+        hdr_peak_combo->setEnabled(on);
+        hdr_highlights_combo->setEnabled(on);
+        hdr_colour_combo->setEnabled(on);
+    });
+    return page;
+}
+
+void MainWindow::refreshHiRes() {
+    if (!hires_check) return;
+    bool found = false, on = false;
+    for (const auto& m : ModAddon::ListMods(package.root()))
+        if (IsHiResMod(m.name)) found = true, on = m.enabled;
+    const QSignalBlocker block(hires_check);
+    hires_check->setEnabled(found);
+    hires_check->setChecked(found && on);
+    hires_import_button->setText(found ? tr("Import again...") : tr("Import the pack..."));
+    hires_label->setText(found ? tr("The pack is imported. It replaces the characters' and karts' models with sharper ones, like the game's own "
+                                    "models: any other mod that changes a character or kart still wins over it.")
+                               : tr("Your own copy of the \"High Resolution Models\" pack (a zip or its folder). It is imported like any "
+                                    "other mod and only replaces character and kart models."));
+}
+
+void MainWindow::importHiRes() {
+    const QString zip = QFileDialog::getOpenFileName(this, tr("Select the High Resolution Models zip"), {}, tr("Zip files (*.zip)"));
+    if (zip.isEmpty()) return;
+    const QString root = package.root();
+    runImport([zip, root](QString* error, const std::function<bool(int, int, const QString&)>& progress) {
+        return ModAddon::ImportModZip(zip, root, error, progress);
+    });
+}
+
+void MainWindow::setupDlss() {
+#if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
+#ifdef Q_OS_WIN
+    const QString script = QStringLiteral("install-windows.ps1");
+#else
+    const QString script = QStringLiteral("install-linux.sh");
+#endif
+    const QString app = QCoreApplication::applicationDirPath();
+    QString src;
+    for (const QString& c : {app + "/../lib/kartrecomp/plugin-src/dlss", app + "/../../plugins/dlss", app + "/plugin-src/dlss", app + "/plugins/dlss"}) {
+        if (QFileInfo::exists(c + "/" + script) && QFileInfo::exists(c + "/kr_upscaler_dlss.cpp")) {
+            src = QDir::cleanPath(c);
+            break;
+        }
+    }
+    if (src.isEmpty()) {
+        QMessageBox::warning(this, tr("NVIDIA DLSS"), tr("The DLSS plugin source is not part of this install."));
+        return;
+    }
+    const QString dest = DataLayout::Default().pluginsDir();
+    if (QMessageBox::question(this, tr("Set up NVIDIA DLSS"),
+                              tr("This downloads NVIDIA's DLSS SDK (github.com/NVIDIA/DLSS) to this PC, builds a small plugin with your C++ "
+                                 "compiler and installs it in:\n%1\n\nNVIDIA's files stay on this PC; they are never part of the game's download. "
+                                 "It works on NVIDIA GPUs with a current driver. Continue?").arg(dest)) != QMessageBox::Yes) {
+        return;
+    }
+    auto* dialog = new QDialog(this);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->setWindowTitle(tr("Set up NVIDIA DLSS"));
+    dialog->resize(720, 420);
+    auto* lay = new QVBoxLayout(dialog);
+    auto* log = new QPlainTextEdit;
+    log->setReadOnly(true);
+    lay->addWidget(log, 1);
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
+    buttons->button(QDialogButtonBox::Close)->setEnabled(false);
+    lay->addWidget(buttons);
+    connect(buttons, &QDialogButtonBox::rejected, dialog, &QDialog::close);
+    auto* proc = new QProcess(dialog);
+    proc->setProcessChannelMode(QProcess::MergedChannels);
+    connect(proc, &QProcess::readyRead, log, [proc, log] { log->appendPlainText(QString::fromLocal8Bit(proc->readAll()).trimmed()); });
+    connect(proc, &QProcess::finished, dialog, [this, proc, log, buttons](int code, QProcess::ExitStatus) {
+        log->appendPlainText(code == 0 ? tr("\nFinished.") : tr("\nFailed (exit code %1). Fix what is listed above and try again.").arg(code));
+        buttons->button(QDialogButtonBox::Close)->setEnabled(true);
+        if (code == 0) loadOverlay();
+    });
+    connect(proc, &QProcess::errorOccurred, dialog, [log, buttons](QProcess::ProcessError) {
+#ifdef Q_OS_WIN
+        log->appendPlainText(QStringLiteral("Could not start PowerShell to run the setup script."));
+#else
+        log->appendPlainText(tr("Could not start the setup script (is bash installed?)."));
+#endif
+        buttons->button(QDialogButtonBox::Close)->setEnabled(true);
+    });
+    dialog->show();
+#ifdef Q_OS_WIN
+    proc->start(QStringLiteral("powershell.exe"), {QStringLiteral("-NoProfile"), QStringLiteral("-ExecutionPolicy"), QStringLiteral("Bypass"), QStringLiteral("-File"),
+                                                   QDir::toNativeSeparators(src + "/" + script), QStringLiteral("-Src"), QDir::toNativeSeparators(src),
+                                                   QStringLiteral("-Dest"), QDir::toNativeSeparators(dest)});
+#else
+    proc->start(QStringLiteral("bash"), {src + "/" + script, src, dest});
+#endif
+#endif
+}
+
+void MainWindow::loadOverlay() {
+    loading_settings = true;
+    const QSignalBlocker b1(upscaler_combo), b2(scale_combo), b3(sharpness_combo), b4(framegen_combo), b5(hdr_paper_combo), b6(hdr_peak_combo),
+        b7(present_combo), b8(jitter_check), b9(hdr_check), b10(fps_check), b11(ultra_check), b12(hdr_highlights_combo), b13(hdr_colour_combo);
+    overlay.load(package.overlayFile());
+
+    upscaler_ids = QStringList{QStringLiteral("off"), QStringLiteral("fsr1")} + FindPluginIds(package.pluginsParent(), QStringLiteral("upscaler"), {DataLayout::Default().pluginsDir()});
+    upscaler_combo->clear();
+    for (const auto& id : upscaler_ids) {
+        upscaler_combo->addItem(id == QLatin1String("off")    ? tr("Off")
+                                : id == QLatin1String("fsr1") ? tr("FSR 1 (spatial)")
+                                : id == QLatin1String("fsr3") ? tr("FSR 3.1 (temporal)")
+                                : id == QLatin1String("dlss") ? tr("NVIDIA DLSS")
+                                                              : id);
+    }
+    upscaler_combo->setCurrentIndex(qMax(0, upscaler_ids.indexOf(overlay.value(QStringLiteral("upscaler"), QStringLiteral("off")))));
+
+    framegen_ids = QStringList{QStringLiteral("off"), QStringLiteral("builtin"), QStringLiteral("builtin3"), QStringLiteral("builtin4")} + FindPluginIds(package.pluginsParent(), QStringLiteral("framegen"), {DataLayout::Default().pluginsDir()});
+    if (!framegen_ids.contains(QStringLiteral("fsr3")) && FindPluginIds(package.pluginsParent(), QStringLiteral("upscaler"), {DataLayout::Default().pluginsDir()}).contains(QStringLiteral("fsr3"))) {
+        framegen_ids << QStringLiteral("fsr3"); // the FSR 3 library carries its frame generation
+    }
+    framegen_combo->clear();
+    for (const auto& id : framegen_ids) {
+        framegen_combo->addItem(id == QLatin1String("off")        ? tr("60 fps (the game's own)")
+                                : id == QLatin1String("builtin")  ? tr("120 fps (built-in frame generation)")
+                                : id == QLatin1String("builtin3") ? tr("180 fps (built-in frame generation)")
+                                : id == QLatin1String("builtin4") ? tr("240 fps (built-in frame generation)")
+                                : id == QLatin1String("fsr3")     ? tr("120 fps (FSR 3 frame generation)")
+                                : id == QLatin1String("dlss")     ? tr("120 fps (NVIDIA DLSS frame generation)")
+                                                                  : tr("120 fps (%1)").arg(id));
+    }
+    framegen_combo->setCurrentIndex(qMax(0, framegen_ids.indexOf(overlay.value(QStringLiteral("framegen"), QStringLiteral("off")))));
+
+    scale_combo->setCurrentIndex(qBound(0, overlay.intValue(QStringLiteral("quality"), 0), scale_combo->count() - 1));
+    sharpness_combo->setCurrentIndex(qBound(0, overlay.intValue(QStringLiteral("sharpness"), 3), 3));
+    jitter_check->setChecked(overlay.intValue(QStringLiteral("jitter"), 0) != 0);
+    hdr_check->setChecked(overlay.intValue(QStringLiteral("hdr"), 0) != 0);
+    hdr_paper_combo->setCurrentIndex(qBound(0, overlay.intValue(QStringLiteral("hdr_paper"), 1), 4));
+    hdr_peak_combo->setCurrentIndex(qBound(0, overlay.intValue(QStringLiteral("hdr_peak"), 0), 7));
+    hdr_highlights_combo->setCurrentIndex(qBound(0, overlay.intValue(QStringLiteral("hdr_highlights"), 2), 3));
+    hdr_colour_combo->setCurrentIndex(qBound(0, overlay.intValue(QStringLiteral("hdr_colour"), 0), 1));
+    hdr_paper_combo->setEnabled(hdr_check->isChecked());
+    hdr_peak_combo->setEnabled(hdr_check->isChecked());
+    hdr_highlights_combo->setEnabled(hdr_check->isChecked());
+    hdr_colour_combo->setEnabled(hdr_check->isChecked());
+    present_combo->setCurrentIndex(qBound(0, overlay.intValue(QStringLiteral("present"), 0), 2));
+    fps_check->setChecked(overlay.intValue(QStringLiteral("fps"), 0) != 0);
+    ultra_check->setChecked(overlay.intValue(QStringLiteral("ultra"), 0) != 0);
+    loading_settings = false;
+    loadSharedRows();
+}
+
+// The in-game menu (F10) has its own Output resolution, Graphics quality and Speed limit rows. A choice there is saved in the overlay
+// settings file and wins, so the Play and Graphics tabs show it (and a change here is written there too): before, the launcher kept
+// showing its own value after the game had changed it.
+namespace {
+constexpr int kSpeedSteps[] = {50, 75, 100, 125, 150, 200};
+}
+
+void MainWindow::loadSharedRows() {
+    if (!native_res_combo || !docked_combo || !limit_check || !limit_spin) return;
+    const QSignalBlocker b1(native_res_combo), b2(docked_combo), b3(limit_check), b4(limit_spin);
+    const bool was_loading = loading_settings;
+    loading_settings = true;
+    // resolution: 0 = launcher setting, 1..4 = 720p, 1080p, 1440p, 4K (the launcher's own order).
+    if (const int r = overlay.intValue(QStringLiteral("resolution"), 0); r >= 1 && r <= 4) {
+        native_res_combo->setCurrentIndex(r - 1);
+        QSettings().setValue(QStringLiteral("native_output_resolution"), r - 1);
+    }
+    // graphics: 0 = launcher setting, 1 = low (handheld), 2 = high (docked); the launcher's combo is handheld 0, docked 1.
+    if (const int g = overlay.intValue(QStringLiteral("graphics"), 0); g == 1 || g == 2) docked_combo->setCurrentIndex(g == 2 ? 1 : 0);
+    // speed_percent: 0 = no limit, otherwise one of the menu's steps; anything else leaves the launcher's value in charge.
+    const int sp = overlay.intValue(QStringLiteral("speed_percent"), -1);
+    if (sp == 0) {
+        limit_check->setChecked(false);
+    } else if (std::find(std::begin(kSpeedSteps), std::end(kSpeedSteps), sp) != std::end(kSpeedSteps)) {
+        limit_check->setChecked(true);
+        limit_spin->setValue(sp);
+    }
+    limit_spin->setEnabled(limit_check->isChecked());
+    loading_settings = was_loading;
+}
+
+void MainWindow::saveSharedRow(const QString& key, int value) {
+    if (loading_settings || game.state() != QProcess::NotRunning || package.root().isEmpty()) return;
+    overlay.load(package.overlayFile());
+    overlay.setInt(key, value);
+    if (!overlay.save()) status_label->setText(tr("Could not write %1").arg(overlay.path()));
+}
+
+void MainWindow::saveOverlay() {
+    if (loading_settings || game.state() != QProcess::NotRunning || package.root().isEmpty()) return;
+    // Re-read first, so anything the game saved since (the speed limit, the resolution rows) is kept.
+    overlay.load(package.overlayFile());
+    overlay.setValue(QStringLiteral("upscaler"), upscaler_ids.value(upscaler_combo->currentIndex(), QStringLiteral("off")));
+    overlay.setValue(QStringLiteral("framegen"), framegen_ids.value(framegen_combo->currentIndex(), QStringLiteral("off")));
+    overlay.setInt(QStringLiteral("quality"), scale_combo->currentIndex());
+    overlay.setInt(QStringLiteral("sharpness"), sharpness_combo->currentIndex());
+    overlay.setInt(QStringLiteral("jitter"), jitter_check->isChecked() ? 1 : 0);
+    overlay.setInt(QStringLiteral("hdr"), hdr_check->isChecked() ? 1 : 0);
+    overlay.setInt(QStringLiteral("hdr_paper"), hdr_paper_combo->currentIndex());
+    overlay.setInt(QStringLiteral("hdr_peak"), hdr_peak_combo->currentIndex());
+    overlay.setInt(QStringLiteral("hdr_highlights"), hdr_highlights_combo->currentIndex());
+    overlay.setInt(QStringLiteral("hdr_colour"), hdr_colour_combo->currentIndex());
+    overlay.setInt(QStringLiteral("present"), present_combo->currentIndex());
+    overlay.setInt(QStringLiteral("fps"), fps_check->isChecked() ? 1 : 0);
+    overlay.setInt(QStringLiteral("ultra"), ultra_check->isChecked() ? 1 : 0);
+    if (!overlay.save()) {
+        status_label->setText(tr("Could not write %1").arg(overlay.path()));
+    }
+}
+
+QWidget* MainWindow::buildModsTab() {
+    auto* page = new QWidget;
+    auto* layout = new QVBoxLayout(page);
+    auto* note = new QLabel(tr("Mods for the game. Standard Mario Kart 8 Deluxe data mods work: a folder or zip with a romfs (and exefs) folder, "
+                               "in the usual layouts (plain, Atmosphere's atmosphere/contents/..., or yuzu's load/...). Their files are layered over "
+                               "the game's own. Code patches (exefs, IPS) cannot be applied to this recompiled build and are marked. Imported mods "
+                               "are kept with the game (see the Storage tab)."));
+    note->setWordWrap(true);
+    mods_list = new QListWidget;
+    mod_details = new QLabel;
+    mod_details->setWordWrap(true);
+    mod_details->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    mod_progress = new QProgressBar;
+    mod_progress->hide();
+
+    mod_import_button = new QPushButton(tr("Convert CTGP DX zip…"));
+    mod_add_folder_button = new QPushButton(tr("Add mod folder…"));
+    mod_add_zip_button = new QPushButton(tr("Add mod zip…"));
+    mod_toggle_button = new QPushButton(tr("Disable"));
+    mod_remove_button = new QPushButton(tr("Remove"));
+    mod_recomp_button = new QPushButton(tr("About this conversion"));
+    mod_data_button = new QPushButton(tr("Update CTGP DX data…"));
+    mod_data_button->setToolTip(tr("Your CTGP DX was added by an older launcher: its data lacks the music sets, so the in-race music switch and the "
+                                   "now-playing banner cannot work. Choose the CTGP DX zip again to read them (the tracks are not copied again)."));
+    connect(mod_data_button, &QPushButton::clicked, this, [this] { updateCtgpData(); });
+    connect(mods_list, &QListWidget::currentRowChanged, this, [this] { refreshMods(); });
+    // Each mod has its own check box: ticking turns it on, clearing turns it off (the folder is renamed, nothing is deleted).
+    connect(mods_list, &QListWidget::itemChanged, this, [this](QListWidgetItem* item) {
+        if (importing || game.state() != QProcess::NotRunning) return;
+        const int row = mods_list->row(item);
+        const bool want = item->checkState() == Qt::Checked;
+        QString error;
+        bool ok = true;
+        // CTGP's extra cups only run with every other mod off (modded drivers, karts and tracks crash races beside them):
+        // turning one side on turns the other side off, after asking.
+        if (want && !resolveCtgpConflict(row == 0, row != 0)) {
+            const QSignalBlocker block(mods_list);
+            item->setCheckState(Qt::Unchecked);
+            return;
+        }
+        if (row == 0) {
+            if (ModAddon::CtgpState(package.root()) != ModAddon::State::NotImported) ok = ModAddon::SetCtgpEnabled(package.root(), want, &error);
+        } else if (row - 1 < mod_entries.size() && mod_entries[row - 1].enabled != want) {
+            ok = ModAddon::SetModEnabled(package.root(), mod_entries[row - 1].name, want, &error);
+        }
+        if (!ok) QMessageBox::warning(this, tr("Mods"), error);
+        refreshMods();
+        syncTextMerge();
+    });
+    connect(mod_import_button, &QPushButton::clicked, this, &MainWindow::importCtgp);
+    connect(mod_add_folder_button, &QPushButton::clicked, this, [this] {
+        const QString dir = QFileDialog::getExistingDirectory(this, tr("Select a mod folder (or a folder of mods)"));
+        if (dir.isEmpty()) return;
+        // A folder that is itself a mod, or a folder holding several mods (one per sub-folder).
+        QStringList sources;
+        const QDir d(dir);
+        const bool is_mod = QFileInfo(d.filePath(QStringLiteral("romfs"))).isDir() || QFileInfo(d.filePath(QStringLiteral("exefs"))).isDir() ||
+                            QFileInfo(d.filePath(QStringLiteral("atmosphere"))).isDir();
+        if (is_mod) sources << dir;
+        else for (const auto& sub : d.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name)) sources << d.filePath(sub);
+        const QString root = package.root();
+        runImport([sources, root](QString* error, const std::function<bool(int, int, const QString&)>& progress) {
+            bool any = false;
+            for (const auto& s : sources) {
+                QString e;
+                if (ModAddon::ImportModFolder(s, root, &e, progress)) any = true;
+                else if (!e.contains(QLatin1String("No romfs or exefs")) && error) *error += e + QLatin1Char('\n'); // sub-folders that are not mods stay quiet
+            }
+            if (!any && error && error->isEmpty()) *error = QStringLiteral("No mods found in that folder.");
+            return any || (error && !error->isEmpty());
+        });
+    });
+    connect(mod_add_zip_button, &QPushButton::clicked, this, [this] {
+        const QStringList zips = QFileDialog::getOpenFileNames(this, tr("Select mod zips"), {}, tr("Zip files (*.zip)"));
+        if (zips.isEmpty()) return;
+        const QString root = package.root();
+        runImport([zips, root](QString* error, const std::function<bool(int, int, const QString&)>& progress) {
+            bool any = false;
+            for (const auto& z : zips) {
+                QString e;
+                if (ModAddon::ImportModZip(z, root, &e, progress)) any = true;
+                else if (error) *error += QFileInfo(z).fileName() + QStringLiteral(": ") + e + QLatin1Char('\n');
+            }
+            return any;
+        });
+    });
+    connect(mod_toggle_button, &QPushButton::clicked, this, [this] {
+        QString error;
+        const int row = mods_list->currentRow();
+        bool ok = true;
+        if (row <= 0) {
+            const bool enable = ModAddon::CtgpState(package.root()) == ModAddon::State::Disabled;
+            ok = ModAddon::SetCtgpEnabled(package.root(), enable, &error);
+        } else if (row - 1 < mod_entries.size()) {
+            const auto& m = mod_entries[row - 1];
+            ok = ModAddon::SetModEnabled(package.root(), m.name, !m.enabled, &error);
+        }
+        if (!ok) QMessageBox::warning(this, tr("Mods"), error);
+        refreshMods();
+        syncTextMerge();
+    });
+    connect(mod_remove_button, &QPushButton::clicked, this, [this] {
+        const int row = mods_list->currentRow();
+        const QString name = row <= 0 ? tr("CTGP DX") : (row - 1 < mod_entries.size() ? mod_entries[row - 1].name : QString{});
+        if (name.isEmpty() || QMessageBox::question(this, tr("Remove mod"), tr("Delete %1 from the game folder?").arg(name)) != QMessageBox::Yes) return;
+        QString error;
+        const bool ok = row <= 0 ? ModAddon::RemoveCtgp(package.root(), &error) : ModAddon::RemoveMod(package.root(), name, &error);
+        if (!ok) QMessageBox::warning(this, tr("Mods"), error);
+        refreshMods();
+        syncTextMerge();
+    });
+    connect(mod_recomp_button, &QPushButton::clicked, this, [this] {
+        QMessageBox::information(this, tr("CTGP DX"), ModAddon::CodeRecompBlocker(mod_info));
+    });
+    connect(this, &MainWindow::importProgress, this, [this](int done, int total, const QString& name) {
+        mod_progress->setMaximum(total);
+        mod_progress->setValue(done);
+        mod_progress->setFormat(QStringLiteral("%1 / %2  %3").arg(done).arg(total).arg(name));
+    });
+    connect(this, &MainWindow::importFinished, this, [this](bool ok, const QString& error) {
+        importing = false;
+        mod_progress->hide();
+        if (!ok || !error.isEmpty()) QMessageBox::warning(this, tr("Import"), error.isEmpty() ? tr("Nothing was imported.") : error);
+        refreshMods();
+        syncTextMerge();
+        if (start_after_merge && !headless && !importing) { // Play was pressed while the mods were being prepared
+            start_after_merge = false;
+            if (ok) QTimer::singleShot(0, this, [this] { launch(); });
+        }
+    });
+
+    auto* buttons = new QHBoxLayout;
+    buttons->addWidget(mod_add_folder_button);
+    buttons->addWidget(mod_add_zip_button);
+    buttons->addWidget(mod_import_button);
+    buttons->addStretch();
+    auto* buttons2 = new QHBoxLayout;
+    buttons2->addWidget(mod_toggle_button);
+    buttons2->addWidget(mod_remove_button);
+    buttons2->addStretch();
+    buttons2->addWidget(mod_recomp_button);
+    buttons2->addWidget(mod_data_button);
+    layout->addWidget(note);
+    layout->addWidget(mods_list, 1);
+    layout->addWidget(mod_details);
+    layout->addWidget(mod_progress);
+    layout->addLayout(buttons);
+    layout->addLayout(buttons2);
+    layout->addWidget(buildDlcBox());
+    return page;
+}
+
+void MainWindow::refreshMods() {
+    refreshHiRes();
+    const QString root = package.root();
+    const bool have_root = !root.isEmpty();
+    const bool idle = !importing && game.state() == QProcess::NotRunning;
+    const int keep_row = mods_list->currentRow();
+    const QSignalBlocker block(mods_list);
+    mods_list->clear();
+    const auto ctgp = have_root ? ModAddon::CtgpState(root) : ModAddon::State::NotImported;
+    // While the game runs the boxes are shown but cannot be clicked: mods are read when the game starts and the game rewrites
+    // its config (which holds the on/off list) when it quits, so a change now would be lost.
+    const auto add_item = [this, idle](const QString& text, bool checkable, bool checked) {
+        auto* item = new QListWidgetItem(text);
+        item->setFlags(checkable && idle ? item->flags() | Qt::ItemIsUserCheckable : item->flags() & ~Qt::ItemIsUserCheckable);
+        if (checkable) item->setCheckState(checked ? Qt::Checked : Qt::Unchecked);
+        mods_list->addItem(item);
+    };
+    add_item(ctgp == ModAddon::State::NotImported ? tr("CTGP DX  (not imported)")
+             : ctgp == ModAddon::State::Enabled   ? tr("CTGP DX")
+                                                  : tr("CTGP DX  (off)"),
+             ctgp != ModAddon::State::NotImported, ctgp == ModAddon::State::Enabled);
+    mod_entries = have_root ? ModAddon::ListMods(root) : QList<ModAddon::ModEntry>{};
+    for (const auto& m : mod_entries) {
+        add_item(m.name + (m.has_exefs ? tr("  [has code patches]") : QString{}), true, m.enabled);
+    }
+    mods_list->setCurrentRow(qBound(0, keep_row < 0 ? 0 : keep_row, mods_list->count() - 1));
+    const int row = mods_list->currentRow();
+
+    QString text;
+    bool selected_enabled = true, selected_exists = true;
+    if (row <= 0) {
+        switch (ctgp) {
+        case ModAddon::State::NotImported:
+            text = tr("CTGP DX is not added yet. Choose your own CTGP Deluxe zip (the release for Mario Kart 8 Deluxe, the one with an "
+                      "atmosphere/contents folder) and its 16 cups and 64 tracks are added next to the game's own, with CTGP's cup screen, names, "
+                      "pictures and music. None of the game's courses are changed. On the cup screen, L / R scroll to the CTGP cups.");
+            selected_exists = false;
+            break;
+        case ModAddon::State::Enabled:
+        case ModAddon::State::Disabled: {
+            selected_enabled = ctgp == ModAddon::State::Enabled;
+            text = selected_enabled ? tr("CTGP DX: added, enabled. 16 more cups on the cup screen (L / R scroll to them); the game's own courses are untouched.")
+                                    : tr("CTGP DX: added, turned off (the game plays normally).");
+            text += QLatin1Char('\n') + ModAddon::CodeRecompBlocker(mod_info);
+            break;
+        }
+        }
+    } else if (row - 1 < mod_entries.size()) {
+        const auto& m = mod_entries[row - 1];
+        selected_enabled = m.enabled;
+        text = tr("%1: %2, %3 files (%4 MB).").arg(m.name, m.enabled ? tr("enabled") : tr("disabled")).arg(m.files).arg(m.bytes / (1024 * 1024));
+        text += QLatin1Char('\n') + (m.has_romfs ? tr("Data (romfs): applied over the game's files.") : tr("No romfs data."));
+        if (m.has_exefs) text += QLatin1Char('\n') + tr("Code patches (exefs): this recompiled build cannot apply them, so they are ignored.");
+    } else {
+        selected_exists = false;
+    }
+    if (game.state() != QProcess::NotRunning)
+        text = tr("<b>The game is running.</b> Quit it to change mods: they are read when the game starts.") + QStringLiteral("<br>") +
+               text.toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br>"));
+    else if (importing) text = tr("Importing… the list unlocks when it is done.") + QLatin1Char('\n') + text;
+    mod_details->setTextFormat(game.state() != QProcess::NotRunning ? Qt::RichText : Qt::PlainText);
+    mod_details->setText(text);
+    mod_import_button->setEnabled(have_root && idle);
+    mod_add_folder_button->setEnabled(have_root && idle);
+    mod_add_zip_button->setEnabled(have_root && idle);
+    mod_toggle_button->setEnabled(idle && selected_exists);
+    mod_toggle_button->setText(selected_enabled ? tr("Disable") : tr("Enable"));
+    mod_remove_button->setEnabled(idle && selected_exists);
+    // An older import has no music sets, cup icons or ceremony files in its data: offered only then.
+    const QString ctgp_dir = QDir(root).filePath(QStringLiteral("mods/%1/CTGP DX Cups").arg(QLatin1String(ModAddon::kMk8dTitleId)));
+    mod_data_button->setVisible(row <= 0 && ctgp != ModAddon::State::NotImported && have_root &&
+                                (!CtgpConvert::TablesCurrent(ctgp_dir) || !CtgpCeremony::UpToDate(ctgp_dir)));
+    mod_data_button->setEnabled(idle);
+    mod_recomp_button->setEnabled(row <= 0 && ctgp != ModAddon::State::NotImported);
+    mod_recomp_button->setToolTip(tr("Shows why the pack's code cannot be recompiled into this build yet."));
+}
+
+void MainWindow::runImport(const std::function<bool(QString*, const std::function<bool(int, int, const QString&)>&)>& job) {
+    importing = true;
+    import_cancel = false;
+    mod_progress->setValue(0);
+    mod_progress->show();
+    refreshMods();
+    QThread* worker = QThread::create([this, job] {
+        QString error;
+        const bool ok = job(&error, [this](int done, int total, const QString& name) {
+            emit importProgress(done, total, name);
+            return !import_cancel.load();
+        });
+        emit importFinished(ok, error);
+    });
+    connect(worker, &QThread::finished, worker, &QObject::deleteLater);
+    worker->start();
+}
+
+namespace {
+
+// Reads the game's own UI/<lang>/message.sarc files (no mods, update applied) into `dir`; the game exits after writing them.
+bool DumpVanillaUi(const QString& exe, const QString& workDir, const QStringList& args, QProcessEnvironment env, const QString& dir, QString* error) {
+    QDir(dir).removeRecursively();
+    QProcess dump;
+    env.insert(QStringLiteral("KARTRECOMP_ROMFS_DUMP"), QStringLiteral("tree=UI=%1/UI=message.sarc").arg(dir));
+    env.insert(QStringLiteral("KARTRECOMP_NO_MODS"), QStringLiteral("1"));
+    dump.setProcessEnvironment(env);
+    dump.setWorkingDirectory(workDir);
+    dump.start(exe, args);
+    if (!dump.waitForFinished(240000) || dump.exitCode() != 0) {
+        if (error) *error = QStringLiteral("Could not read the game's message files (is the game package set up?)");
+        return false;
+    }
+    return true;
+}
+
+// Reads the game's own menu archives (UI/cmn/*.sarc, no mods) into `dir`/UI/cmn for the menu merge.
+bool DumpVanillaMenus(const QString& exe, const QString& workDir, const QStringList& args, QProcessEnvironment env, const QString& dir, QString* error) {
+    QProcess dump;
+    env.insert(QStringLiteral("KARTRECOMP_ROMFS_DUMP"), QStringLiteral("tree=UI/cmn=%1/UI/cmn").arg(dir));
+    env.insert(QStringLiteral("KARTRECOMP_NO_MODS"), QStringLiteral("1"));
+    dump.setProcessEnvironment(env);
+    dump.setWorkingDirectory(workDir);
+    dump.start(exe, args);
+    if (!dump.waitForFinished(240000) || dump.exitCode() != 0 || !QFileInfo::exists(QDir(dir).filePath(QStringLiteral("UI/cmn/menu.sarc")))) {
+        if (error) *error = QStringLiteral("Could not read the game's menu files (is the game package set up?)");
+        return false;
+    }
+    return true;
+}
+
+// The game's Booster Course Pass trophy (Trophy/C1_1, from the DLC) into `dir`/Trophy/C1_1, for CTGP's ceremony trophies.
+bool DumpVanillaTrophy(const QString& exe, const QString& workDir, const QStringList& args, QProcessEnvironment env, const QString& dir, QString* error) {
+    QProcess dump;
+    env.insert(QStringLiteral("KARTRECOMP_ROMFS_DUMP"), QStringLiteral("tree=Trophy/C1_1=%1/Trophy/C1_1").arg(dir));
+    env.insert(QStringLiteral("KARTRECOMP_NO_MODS"), QStringLiteral("1"));
+    dump.setProcessEnvironment(env);
+    dump.setWorkingDirectory(workDir);
+    dump.start(exe, args);
+    // Without the DLC there is no such trophy: not an error, the cups then keep the game's own trophies.
+    if (!dump.waitForFinished(240000)) {
+        if (error) *error = QStringLiteral("Could not read the game's trophy files");
+        return false;
+    }
+    return true;
+}
+
+QString MenuBaseline() {
+    return QDir(QFileInfo(BuilderPaths::Detect().hotList).absolutePath()).filePath(QStringLiteral("ui_cmn_hashes.txt"));
+}
+
+} // namespace
+
+void MainWindow::syncTextMerge() {
+    const QString root = package.root();
+    if (importing || root.isEmpty()) return;
+    const bool text = ModAddon::NeedsTextMerge(root), menus = ModAddon::NeedsMenuMerge(root);
+    const double aspect = wantedUiAspect();
+    if (!text && !menus) {
+        QString error;
+        if (!ModAddon::HasTextConflict(root)) ModAddon::UpdateTextMerge(root, {}, &error); // removes a stale merged copy when the conflict is gone
+        ModAddon::UpdateMenuMerge(root, {}, {}, &error, nullptr); // same for menus (only removes when nothing needs merging)
+        if (aspect <= 0.0 && ModAddon::NeedsAspectUi(root, 0.0)) ModAddon::UpdateAspectUi(root, 0.0, {}, &error); // back to 16:9
+        if (aspect <= 0.0 || !ModAddon::NeedsAspectUi(root, aspect)) return;
+    }
+    const QStringList args = package.launchArguments(false);
+    const auto env = package.launchEnvironment();
+    const QString exe = package.executable(), workDir = package.workingDirectory();
+    runImport([root, args, env, exe, workDir, text, menus, aspect](QString* error, const std::function<bool(int, int, const QString&)>& progress) {
+        const QString vanilla = ModAddon::VanillaUiDir(root);
+        if (text) {
+            progress(0, 2, QStringLiteral("merging mod texts"));
+            if (!QFileInfo::exists(QDir(vanilla).filePath(QStringLiteral("UI/USen/message.sarc"))) && !DumpVanillaUi(exe, workDir, args, env, vanilla, error)) return false;
+            if (!ModAddon::UpdateTextMerge(root, vanilla, error)) return false;
+        }
+        if (menus) {
+            progress(1, 2, QStringLiteral("adapting menu mods to this game version"));
+            if (!QFileInfo::exists(QDir(vanilla).filePath(QStringLiteral("UI/cmn/menu.sarc"))) && !DumpVanillaMenus(exe, workDir, args, env, vanilla, error)) return false;
+            if (!ModAddon::UpdateMenuMerge(root, vanilla, MenuBaseline(), error, nullptr)) return false;
+        }
+        // The ultrawide UI starts from the archives above (merged menus, mods), so it is made last.
+        if (aspect > 0.0 && ModAddon::NeedsAspectUi(root, aspect)) {
+            progress(1, 2, QStringLiteral("making the UI layouts for the aspect ratio"));
+            if (!QFileInfo::exists(QDir(vanilla).filePath(QStringLiteral("UI/cmn/menu.sarc"))) && !DumpVanillaMenus(exe, workDir, args, env, vanilla, error)) return false;
+            if (!ModAddon::UpdateAspectUi(root, aspect, vanilla, error)) return false;
+        }
+        progress(2, 2, QStringLiteral("done"));
+        return true;
+    });
+}
+
+double MainWindow::wantedUiAspect() const {
+    if (!wide_combo) return 0.0;
+    switch (wide_combo->currentIndex()) {
+    case 1: { // match the screen
+        const QScreen* screen = QGuiApplication::primaryScreen();
+        if (!screen) return 0.0;
+        const QSize sz = screen->size();
+        const double a = sz.height() > 0 ? static_cast<double>(sz.width()) / sz.height() : 0.0;
+        if (std::abs(a - 16.0 / 9.0) < 0.01) return 0.0;                      // a 16:9 screen needs nothing
+        return a >= 1.59 ? a : 0.0;                                             // 16:10 (Steam Deck) and wider; 4:3 stays letterboxed
+    }
+    case 2: return 64.0 / 27.0;
+    case 3: return 32.0 / 9.0;
+    case 4: return 16.0 / 10.0;
+    default: return 0.0;
+    }
+}
+
+// CTGP DX's cups and other mods exclude each other. Returns false when the user keeps things as they were / cancels.
+// `ctgp_wanted` = the user just ticked CTGP, `other_wanted` = another mod was just ticked; both false = the game is about to start.
+bool MainWindow::resolveCtgpConflict(bool ctgp_wanted, bool other_wanted) {
+    const QString root = package.root();
+    if (ModAddon::CtgpState(root) == ModAddon::State::NotImported) return true;
+    const bool ctgp_on = ctgp_wanted || ModAddon::CtgpState(root) == ModAddon::State::Enabled;
+    QStringList others;
+    for (const auto& m : ModAddon::ListMods(root)) {
+        // The high-resolution models only replace character and kart models: nothing CTGP's cups rely on.
+        if (m.enabled && !IsHiResMod(m.name)) others << m.name;
+    }
+    if (!ctgp_on || (others.isEmpty() && !other_wanted)) return true;
+    if (ctgp_wanted) {
+        const auto answer = QMessageBox::question(this, tr("CTGP DX"),
+            tr("CTGP DX's cups only work with every other mod turned off.\n\nTurn off these mods?\n\n%1").arg(others.join(QLatin1Char('\n'))));
+        if (answer != QMessageBox::Yes) return false;
+        for (const auto& name : others) ModAddon::SetModEnabled(root, name, false, nullptr);
+        refreshMods();
+        syncTextMerge();
+        return true;
+    }
+    const auto answer = QMessageBox::question(this, tr("CTGP DX"),
+        tr("CTGP DX's cups only work with every other mod turned off.\n\nTurn CTGP DX off and keep your other mods?"));
+    if (answer != QMessageBox::Yes) return false;
+    ModAddon::SetCtgpEnabled(root, false, nullptr);
+    refreshMods();
+    syncTextMerge();
+    return true;
+}
+
+void MainWindow::updateCtgpData() {
+    const QString zip = QFileDialog::getOpenFileName(this, tr("Select the CTGP DX zip"), {}, tr("Zip files (*.zip)"));
+    if (zip.isEmpty()) return;
+    const QString root = package.root();
+    const QString out = QDir(root).filePath(QStringLiteral("mods/%1/CTGP DX Cups").arg(QLatin1String(ModAddon::kMk8dTitleId)));
+    QString error;
+    if (!CtgpConvert::RefreshTables(zip, out, &error)) {
+        QMessageBox::warning(this, tr("CTGP DX"), error);
+        return;
+    }
+    appendLog(tr("CTGP DX data updated from %1\n").arg(QFileInfo(zip).fileName()));
+    // The ceremony files (background of the first track, trophy with the cup's emblem) are made from the game's own files.
+    const QStringList args = package.launchArguments(false);
+    const auto env = package.launchEnvironment();
+    const QString exe = package.executable(), workDir = package.workingDirectory();
+    runImport([root, out, args, env, exe, workDir](QString* err, const std::function<bool(int, int, const QString&)>& progress) {
+        const QString tmp = ModAddon::VanillaUiDir(root);
+        if (!QFileInfo::exists(QDir(tmp).filePath(QStringLiteral("UI/cmn/menu.sarc"))) && !DumpVanillaMenus(exe, workDir, args, env, tmp, err)) return false;
+        if (qEnvironmentVariable("KARTRECOMP_CTGP_TROPHIES") == QLatin1String("1") && !QFileInfo::exists(QDir(tmp).filePath(QStringLiteral("Trophy/C1_1/C1_1.szs"))) && !DumpVanillaTrophy(exe, workDir, args, env, tmp, err)) return false;
+        return CtgpCeremony::Build(out, tmp, err, progress);
+    });
+}
+
+void MainWindow::importCtgp() {
+    const QString zip = QFileDialog::getOpenFileName(this, tr("Select the CTGP DX zip"), {}, tr("Zip files (*.zip)"));
+    if (zip.isEmpty()) return;
+    const auto info = ModAddon::AnalyzeCtgpPack(zip);
+    if (!info.valid) {
+        QMessageBox::warning(this, tr("CTGP DX"), info.error);
+        return;
+    }
+    mod_info = info;
+    if (QMessageBox::question(this, tr("Add CTGP DX"),
+                              tr("This adds CTGP DX's 64 tracks as extra cups. None of the game's own courses are changed or replaced.\n\n%1\n\n"
+                                 "It takes a few minutes and about 6 GB (the tracks are 4.6 GB, a cached copy of the game's menu files 1.3 GB). Continue?").arg(ModAddon::CodeRecompBlocker(info))) != QMessageBox::Yes) return;
+    const QString root = package.root();
+    const QString out = QDir(root).filePath(QStringLiteral("mods/%1/CTGP DX Cups").arg(QLatin1String(ModAddon::kMk8dTitleId)));
+    // Where the converted mod goes; an older conversion (or a disabled one) is replaced.
+    const QStringList args = package.launchArguments(false);
+    const auto env = package.launchEnvironment();
+    const QString exe = package.executable(), workDir = package.workingDirectory();
+    runImport([zip, root, out, args, env, exe, workDir](QString* error, const std::function<bool(int, int, const QString&)>& progress) {
+        // The game's own message files come from the game itself (it can list and extract its RomFS), so the names are edited in the user's copy.
+        const QString tmp = ModAddon::VanillaUiDir(root);
+        if (!DumpVanillaUi(exe, workDir, args, env, tmp, error)) return false;
+        CtgpConvert::Options options;
+        QFile::remove(QDir(root).filePath(QStringLiteral("extra_cups.txt"))); // the old in-game "Extra cup" list is not used any more
+        // The game's own menu archives, for CTGP's cup screen and race HUD layouts (merged member by member).
+        if (!QFileInfo::exists(QDir(tmp).filePath(QStringLiteral("UI/cmn/menu.sarc"))) && !DumpVanillaMenus(exe, workDir, args, env, tmp, error)) return false;
+        options.vanilla_cmn_dir = QDir(tmp).filePath(QStringLiteral("UI/cmn"));
+        options.baseline_path = MenuBaseline();
+        QString old_error;
+        ModAddon::SetModEnabled(root, QStringLiteral("CTGP DX (tracks)"), false, &old_error); // the old slot-replacing conversion must not stay on
+        if (!CtgpConvert::Convert(zip, tmp, out, options, error, progress)) return false;
+        // The Grand Prix ceremony of the cups: the first track's picture as background, the DLC trophy with the cup's emblem.
+        if (qEnvironmentVariable("KARTRECOMP_CTGP_TROPHIES") == QLatin1String("1") && !QFileInfo::exists(QDir(tmp).filePath(QStringLiteral("Trophy/C1_1/C1_1.szs"))) && !DumpVanillaTrophy(exe, workDir, args, env, tmp, error)) return false;
+        return CtgpCeremony::Build(out, tmp, error);
+    });
+}
+
+void MainWindow::appendLog(const QString& text) {
+    // suyu colours its console output; strip the ANSI escapes for the log view.
+    static const QRegularExpression ansi(QStringLiteral("\x1b\\[[0-9;]*m"));
+    QString clean = text;
+    clean.remove(ansi);
+    log_view->moveCursor(QTextCursor::End);
+    log_view->insertPlainText(clean);
+    log_view->moveCursor(QTextCursor::End);
+}
+
+void MainWindow::showTab(const QString& title_part) {
+    for (int i = 0; i < tabs->count(); ++i)
+        if (tabs->tabText(i).compare(title_part, Qt::CaseInsensitive) == 0) return tabs->setCurrentIndex(i); // exact title first
+    for (int i = 0; i < tabs->count(); ++i)
+        if (tabs->tabText(i).contains(title_part, Qt::CaseInsensitive)) tabs->setCurrentIndex(i);
+}

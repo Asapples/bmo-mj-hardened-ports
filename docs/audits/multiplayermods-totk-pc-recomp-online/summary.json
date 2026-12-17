@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/MultiplayerMods/totk-pc-recomp-online.git",
+  "commit_sha": "0114ba496c0eceeb0b5c66dd416ac4c1e1b490aa",
+  "tree_sha256": "2528a249221f9b2b11abd957a0326971c45719d7d95c6348009f8f6890913dcd",
+  "stage1_manifest_path": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 1,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/audit/yara.sarif"
+  },
+  "findings": [],
+  "allowlisted": [
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "runtime/platform/win32.c",
+      "line": 1572,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(NULL, L\"open\", arg, NULL, NULL, SW_SHOWNORMAL);",
+      "allowlist_entry_id": "allow-win32-open-folder",
+      "allowlist_reason": "Verified inherited upstream plat_open_folder() helper opens a verified local directory in Windows Explorer."
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/third_party/imgui/imgui.cpp",
+      "line": 4162,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-rerun/multiplayermods-totk-pc-recomp-online/staging/runtime/third_party/imgui/imgui.cpp.",
+      "snippet": "REDACTED",
+      "allowlist_entry_id": "allow-gitleaks-fp-imgui-keys",
+      "allowlist_reason": "Verified inherited upstream Gitleaks false positive on line 4162 standard Dear ImGui keyboard enum loop (ImGuiKey_0..ImGuiKey_9); not a secret."
+    }
+  ],
+  "verdict": "PASS"
+}

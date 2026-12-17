@@ -1,0 +1,18 @@
+Removed by security rectification: unverified precompiled binary blob stripped from source tree.
+
+Original file: third_party/renhdrum/renhdrum.dll
+Original size: 823808 bytes
+Original SHA-256: c6859c17ad0f9f689ffa00028ab0066454d199c25a98e3fb68f136d1d0049669
+
+Impact:
+Not required for compilation or gameplay. runtime/src/dualsense_haptics.cpp loads
+renhdrum.dll dynamically at runtime from beside the executable and gracefully
+falls back to standard rumble when the DLL is absent.
+
+Official upstream fetch instructions:
+Download renhdrum.dll (v0.5.0, ABI 0.5.x) from the official upstream GitHub release:
+  https://github.com/trzz1214/RenHDrum/releases/tag/v0.5.0
+Verify the downloaded file against the release SHA256SUMS.txt (expected SHA-256:
+c6859c17ad0f9f689ffa00028ab0066454d199c25a98e3fb68f136d1d0049669) or build from
+source, then place renhdrum.dll in this directory. CMakeLists.txt will copy it
+next to the built Windows executable automatically when present.

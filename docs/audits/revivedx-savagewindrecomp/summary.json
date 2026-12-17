@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/Revivedx/SavageWindRecomp.git",
+  "commit_sha": "2e40abc5497fac3239592e7412a964d42472c3e6",
+  "tree_sha256": "9be3096416e39afc76d47769f23f9785f41bca7f40193647f9aa30ed2661f829",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 14,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 5,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 4,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 4,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "findings",
+      "version": "0.72.0",
+      "finding_count": 2,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "findings",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 3,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+      "severity": "error",
+      "file": ".github/workflows/discussion-moderation.yml",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_obfuscated_powershell_or_download_exec' matched .github/workflows/discussion-moderation.yml.",
+      "snippet": "security_gate_obfuscated_powershell_or_download_exec"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-iex",
+      "severity": "error",
+      "file": ".github/workflows/discussion-moderation.yml",
+      "line": 48,
+      "message": "Detected PowerShell dynamic execution (Invoke-Expression / IEX).",
+      "snippet": "/\\b(iex|invoke-expression)\\b[\\s\\S]{0,40}\\b(irm|iwr|invoke-restmethod|invoke-webrequest|curl|wget)\\b/i,"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": ".github/workflows/discussion-moderation.yml",
+      "line": 49,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "/\\b(irm|iwr|invoke-restmethod|invoke-webrequest)\\b[^\\n]{0,200}\\|\\s*(iex|invoke-expression)\\b/i,"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-iex",
+      "severity": "error",
+      "file": ".github/workflows/discussion-moderation.yml",
+      "line": 49,
+      "message": "Detected PowerShell dynamic execution (Invoke-Expression / IEX).",
+      "snippet": "/\\b(irm|iwr|invoke-restmethod|invoke-webrequest)\\b[^\\n]{0,200}\\|\\s*(iex|invoke-expression)\\b/i,"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+      "severity": "error",
+      "file": ".github/workflows/malware-comments.yml",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_obfuscated_powershell_or_download_exec' matched .github/workflows/malware-comments.yml.",
+      "snippet": "security_gate_obfuscated_powershell_or_download_exec"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-curl-pipe-shell",
+      "severity": "error",
+      "file": ".github/workflows/malware-comments.yml",
+      "line": 2,
+      "message": "Detected remote script piped directly into a shell interpreter.",
+      "snippet": "# iex (irm \"...\") in PowerShell or curl ... | sh: spam accounts post them as fake fixes on bug reports. A note in the"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-iex",
+      "severity": "error",
+      "file": ".github/workflows/malware-comments.yml",
+      "line": 2,
+      "message": "Detected PowerShell dynamic execution (Invoke-Expression / IEX).",
+      "snippet": "# iex (irm \"...\") in PowerShell or curl ... | sh: spam accounts post them as fake fixes on bug reports. A note in the"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-iex",
+      "severity": "error",
+      "file": ".github/workflows/malware-comments.yml",
+      "line": 28,
+      "message": "Detected PowerShell dynamic execution (Invoke-Expression / IEX).",
+      "snippet": "/\\b(iex|invoke-expression)\\b[\\s\\S]{0,40}\\b(irm|iwr|invoke-restmethod|invoke-webrequest|curl|wget)\\b/i,"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": ".github/workflows/malware-comments.yml",
+      "line": 29,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "/\\b(irm|iwr|invoke-restmethod|invoke-webrequest)\\b[^\\n]{0,200}\\|\\s*(iex|invoke-expression)\\b/i,"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-iex",
+      "severity": "error",
+      "file": ".github/workflows/malware-comments.yml",
+      "line": 29,
+      "message": "Detected PowerShell dynamic execution (Invoke-Expression / IEX).",
+      "snippet": "/\\b(irm|iwr|invoke-restmethod|invoke-webrequest)\\b[^\\n]{0,200}\\|\\s*(iex|invoke-expression)\\b/i,"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "runtime/hle/pl.c",
+      "line": 132,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "FILE *f = popen(cmd, \"r\");"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/nvn/vulkan/exec.c",
+      "line": 2800,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/revivedx-savagewindrecomp/staging/runtime/nvn/vulkan/exec.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "runtime/platform/windows_update.c",
+      "line": 1533,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(h, L\"open\", L\"\" RELEASES_PAGE, NULL, NULL, SW_SHOWNORMAL);"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "runtime/steam_shortcuts.c",
+      "line": 326,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "if (ShellExecuteExW(&s) && s.hProcess) {"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "runtime/ui/i18n/he.inc",
+      "line": 954,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "'T(\"Sets the draw distance, shadows, upscaler, anti-aliasing, texture filtering and the Advanced options at once. Potato: for weak PCs (nearer, smaller shadows, FSR 1, the effects off). Original: as on'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "runtime/ui/i18n/he.inc",
+      "line": 968,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "'T(\"Your graphics card can\\'t read the picture it is drawing, so water, waterfalls, rain and glass refract a copy of it. Automatic and Fast: a new copy once a frame for each effect. Exact: a new copy wh'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "runtime/ui/i18n/he.inc",
+      "line": 1082,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "'T(\"Windows or an antivirus blocked a file while building. Add this folder as an exclusion in your antivirus and choose Set up game files.\", \"\\u200fWindows \\u05d0\\u05d5 \\u05d0\\u05e0\\u05d8\\u05d9-\\u05d5\\u05d9\\u05e8\\u05d5\\u05e1 \\u05d7\\u05e1\\u05de\\u05d5 \\u05e7\\u05d5\\u05d1\\u05e5 \\u05d1\\u05de\\u05d4\\u05dc\\u05da \\u05d4\\u05d1\\u05e0\\u05d9\\u05d9\\u05d4. \\u05d4\\u05d5\\u05e1\\u05d9\\u05e4\\u05d5 \\u05d0\\u05ea \\u05d4\\u05ea'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "runtime/ui/i18n/he.inc",
+      "line": 1100,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "'T(\"Adds two entries to your Steam library: Savage Wind, which goes straight into the game, and Savage Wind Configuration. Steam closes for a moment and opens again. Do it again if you move this folder'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "runtime/ui/i18n/he.inc",
+      "line": 1101,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "'T(\"Added to Steam: Savage Wind (straight into the game) and Savage Wind Configuration.\", \"\\u05e0\\u05d5\\u05e1\\u05e3 \\u05dc-Steam: \\u200fSavage Wind (\\u05d9\\u05e9\\u05e8 \\u05dc\\u05de\\u05e9\\u05d7\\u05e7) \\u05d5-Savage Wind Configuration.\")'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_obfuscated_powershell_or_download_exec",
+      "severity": "error",
+      "file": "runtime/ui/launcher.mm",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_obfuscated_powershell_or_download_exec' matched runtime/ui/launcher.mm.",
+      "snippet": "security_gate_obfuscated_powershell_or_download_exec"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-powershell-download-exec",
+      "severity": "error",
+      "file": "runtime/ui/launcher.mm",
+      "line": 1639,
+      "message": "Detected PowerShell remote download-and-execute pattern.",
+      "snippet": "std::string cmd = test ? test : \"irm '\" SWMM_LATEST \"install.ps1' | iex\";  // (i18n-skip: a command)"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "script-curl-pipe-shell",
+      "severity": "error",
+      "file": "runtime/ui/launcher.mm",
+      "line": 1643,
+      "message": "Detected remote script piped directly into a shell interpreter.",
+      "snippet": "\"then curl --proto '=https' -LsSf \\\"$u\\\"; else wget -qO- \\\"$u\\\"; fi | sh\";  // (i18n-skip)"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tests/test_textures_format.c",
+      "line": 46,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/revivedx-savagewindrecomp/staging/tests/test_textures_format.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "third_party/imgui/docs/CHANGELOG.txt",
+      "line": 1645,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/revivedx-savagewindrecomp/staging/third_party/imgui/docs/CHANGELOG.txt.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "third_party/imgui/imgui.cpp",
+      "line": 4163,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/revivedx-savagewindrecomp/staging/third_party/imgui/imgui.cpp.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "DS-0002",
+      "severity": "error",
+      "file": "tools/linux/Containerfile",
+      "line": 1,
+      "message": "Artifact: tools/linux/Containerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "DS-0026",
+      "severity": "note",
+      "file": "tools/linux/Containerfile",
+      "line": 1,
+      "message": "Artifact: tools/linux/Containerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "tools/test_shaders.c",
+      "line": 24,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "if (system(cmd) == 0) ok++; else { bad++; printf(\"%s: METAL COMPILE FAIL (see %s.err)\\n\", argv[i], out); }"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

@@ -1,0 +1,67 @@
+name: Discord release announcement
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post the release to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
+          ROLE: ${{ secrets.DISCORD_RELEASE_ROLE_ID }}
+          COLOR: ${{ vars.DISCORD_EMBED_COLOR }}
+        shell: python
+        run: |
+          import json, os, re, urllib.request
+
+          webhook = os.environ.get("WEBHOOK", "")
+          if not webhook:
+              print("DISCORD_RELEASE_WEBHOOK is not set, skipping.")
+              raise SystemExit(0)
+          role = os.environ.get("ROLE", "")
+          color = int(os.environ.get("COLOR") or 15763968)
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
+          r, repo = event["release"], event["repository"]["name"]
+          version = r["tag_name"]
+
+          # A short announcement, not the release notes: the bold title of each change in the notes' Added /
+          # Improved / Fixed sections, and the link to the release.
+          sections = {"added": "New", "improved": "Improved", "fixed": "Fixed"}
+          section, changes = None, []
+          for line in (r.get("body") or "").splitlines():
+              m = re.match(r"#{2,3}\s+(.+)", line)
+              if m:
+                  section = sections.get(m.group(1).strip().lower())
+                  continue
+              m = section and re.match(r"-\s+\*\*(.+?)\*\*\s*(\(#\d+\))?", line)
+              if m:
+                  changes.append(f"- {section}: {m.group(1).rstrip(':')}" + (f" {m.group(2)}" if m.group(2) else ""))
+
+          parts = [f"**{repo} {version} is out!**"]
+          if changes:
+              more = ["- and more"] if len(changes) > 15 else []
+              parts.append("\n".join(["What's new:"] + changes[:15] + more))
+          parts.append("To update, run the new setup and pick **Update** on your install: saves and settings are kept.")
+          parts.append(f"**[Download and full notes]({r['html_url']})**")
+
+          payload = {
+              "username": repo,
+              "content": f"<@&{role}>" if role else None,
+              "allowed_mentions": {"roles": [role] if role else []},
+              "embeds": [{
+                  "title": f"{repo} {version}"[:256],
+                  "url": r["html_url"],
+                  "color": color,
+                  "description": "\n\n".join(parts)[:4000],
+                  "footer": {"text": "Pre-release" if r.get("prerelease") else "Release"},
+                  "timestamp": r.get("published_at"),
+              }],
+          }
+          req = urllib.request.Request(webhook, data=json.dumps(payload).encode(), method="POST",
+                                       headers={"Content-Type": "application/json",
+                                                "User-Agent": "github-release-announcer"})
+          urllib.request.urlopen(req).read()
+          print("Posted", repo, version)

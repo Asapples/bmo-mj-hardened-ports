@@ -1,0 +1,138 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "fullName": "Trivy Vulnerability Scanner",
+          "informationUri": "https://github.com/aquasecurity/trivy",
+          "name": "Trivy",
+          "rules": [
+            {
+              "id": "GHSA-rhfx-m35p-ff5j",
+              "name": "LanguageSpecificPackageVulnerability",
+              "shortDescription": {
+                "text": "`IterMut` violates Stacked Borrows by invalidating internal pointer"
+              },
+              "fullDescription": {
+                "text": "Affected versions of this crate contain a soundness issue in the `IterMut` iterator implementation. The `IterMut::next` and `IterMut::next_back` methods temporarily create an exclusive reference to the key when dereferencing the internal node pointer.\n\nThis invalidates the shared pointer held by the internal `HashMap`, violating Stacked Borrows rules."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://github.com/advisories/GHSA-rhfx-m35p-ff5j",
+              "help": {
+                "text": "Vulnerability GHSA-rhfx-m35p-ff5j\nSeverity: LOW\nPackage: lru\nFixed Version: 0.16.3\nLink: [GHSA-rhfx-m35p-ff5j](https://github.com/advisories/GHSA-rhfx-m35p-ff5j)\nAffected versions of this crate contain a soundness issue in the `IterMut` iterator implementation. The `IterMut::next` and `IterMut::next_back` methods temporarily create an exclusive reference to the key when dereferencing the internal node pointer.\n\nThis invalidates the shared pointer held by the internal `HashMap`, violating Stacked Borrows rules.",
+                "markdown": "**Vulnerability GHSA-rhfx-m35p-ff5j**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|lru|0.16.3|[GHSA-rhfx-m35p-ff5j](https://github.com/advisories/GHSA-rhfx-m35p-ff5j)|\n\nAffected versions of this crate contain a soundness issue in the `IterMut` iterator implementation. The `IterMut::next` and `IterMut::next_back` methods temporarily create an exclusive reference to the key when dereferencing the internal node pointer.\n\nThis invalidates the shared pointer held by the internal `HashMap`, violating Stacked Borrows rules."
+              },
+              "properties": {
+                "cvssv40_baseScore": 2.7,
+                "cvssv40_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:U",
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-45784",
+              "name": "LanguageSpecificPackageVulnerability",
+              "shortDescription": {
+                "text": "rust-openssl: rust-openssl: Heap Corruption from Incorrect Buffer Sizing"
+              },
+              "fullDescription": {
+                "text": "rust-openssl provides OpenSSL bindings for the Rust programming language. From 0.10.50 until 0.10.80, CipherCtxRef::cipher_update_inplace in openssl/src/cipher_ctx.rs incorrectly sized output buffers when used with AES key-wrap-with-padding ciphers EVP_aes_{128,192,256}_wrap_pad. For a non-multiple-of-8 input, OpenSSL writes up to 7 bytes past the end of the caller's buffer or Vec, producing attacker-controllable heap corruption when the plaintext length is attacker-influenced. This issue is fixed in version 0.10.80."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-45784",
+              "help": {
+                "text": "Vulnerability CVE-2026-45784\nSeverity: MEDIUM\nPackage: openssl\nFixed Version: 0.10.80\nLink: [CVE-2026-45784](https://avd.aquasec.com/nvd/cve-2026-45784)\nrust-openssl provides OpenSSL bindings for the Rust programming language. From 0.10.50 until 0.10.80, CipherCtxRef::cipher_update_inplace in openssl/src/cipher_ctx.rs incorrectly sized output buffers when used with AES key-wrap-with-padding ciphers EVP_aes_{128,192,256}_wrap_pad. For a non-multiple-of-8 input, OpenSSL writes up to 7 bytes past the end of the caller's buffer or Vec, producing attacker-controllable heap corruption when the plaintext length is attacker-influenced. This issue is fixed in version 0.10.80.",
+                "markdown": "**Vulnerability CVE-2026-45784**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|openssl|0.10.80|[CVE-2026-45784](https://avd.aquasec.com/nvd/cve-2026-45784)|\n\nrust-openssl provides OpenSSL bindings for the Rust programming language. From 0.10.50 until 0.10.80, CipherCtxRef::cipher_update_inplace in openssl/src/cipher_ctx.rs incorrectly sized output buffers when used with AES key-wrap-with-padding ciphers EVP_aes_{128,192,256}_wrap_pad. For a non-multiple-of-8 input, OpenSSL writes up to 7 bytes past the end of the caller's buffer or Vec, producing attacker-controllable heap corruption when the plaintext length is attacker-influenced. This issue is fixed in version 0.10.80."
+              },
+              "properties": {
+                "cvssv40_baseScore": 5.1,
+                "cvssv40_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            }
+          ],
+          "version": "0.72.0"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "GHSA-rhfx-m35p-ff5j",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Package: lru\nInstalled Version: 0.12.5\nVulnerability GHSA-rhfx-m35p-ff5j\nSeverity: LOW\nFixed Version: 0.16.3\nLink: [GHSA-rhfx-m35p-ff5j](https://github.com/advisories/GHSA-rhfx-m35p-ff5j)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1357,
+                  "startColumn": 1,
+                  "endLine": 1364,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "Cargo.lock: lru@0.12.5"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-45784",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Package: openssl\nInstalled Version: 0.10.79\nVulnerability CVE-2026-45784\nSeverity: MEDIUM\nFixed Version: 0.10.80\nLink: [CVE-2026-45784](https://avd.aquasec.com/nvd/cve-2026-45784)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1486,
+                  "startColumn": 1,
+                  "endLine": 1498,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "Cargo.lock: openssl@0.10.79"
+              }
+            }
+          ]
+        }
+      ],
+      "columnKind": "utf16CodeUnits",
+      "originalUriBaseIds": {
+        "ROOTPATH": {
+          "uri": "file:///private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/staging/"
+        }
+      }
+    }
+  ]
+}

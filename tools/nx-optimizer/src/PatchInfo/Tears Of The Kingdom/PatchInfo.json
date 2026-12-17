@@ -1,0 +1,16 @@
+{
+    "Name" : "Tears Of The Kingdom 3.5.0",
+    "Mod_Version" : "Version 3.5.0",
+    "ID" : "0100F2C0115B6000",
+    "ModName" : "!!!!TOTK Optimizer",
+    "ModConfig" : "UltraCam/TOTK/Config",
+    "Config" : "Options.json",
+    "ModFolder" : "UltraCam",
+    "Versions" : ["1.1.0", "1.1.1", "1.1.2", "1.2.0", "1.2.1", "1.4.0", "1.4.1", "1.4.2", "1.4.3"],
+    "benchmarks" : true,
+    "benchmarks_version" : 2,
+    "benchmarks_file" : "UltraCam/TOTK/Benchmark",
+    "EmulationScale" : false,
+    "Cheats" : true,
+    "SD" : true
+}

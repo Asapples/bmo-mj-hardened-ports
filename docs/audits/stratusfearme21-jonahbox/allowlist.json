@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/StratusFearMe21/jonahbox.git",
+  "commit_sha": "765605084fc3e85f3c4e0e523b827c46fe053dc9",
+  "entries": [
+    {
+      "id": "allow-cargo-lock-lru-stacked-borrows",
+      "rule_id": "GHSA-rhfx-m35p-ff5j",
+      "file": "Cargo.lock",
+      "pattern": "Package: lru",
+      "reason": "Transitive LOW (CVSS 2.7) Stacked Borrows lint soundness advisory in lru 0.12.5 pulled only by ratatui 0.26.3 terminal UI; Tailnet-only deployment and recommended for cargo update in build fork.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-cargo-lock-openssl-unused-windows",
+      "rule_id": "CVE-2026-45784",
+      "file": "Cargo.lock",
+      "pattern": "Package: openssl",
+      "reason": "Transitive MEDIUM advisory in openssl 0.10.79 pulled only by native-tls 0.2.18 (Linux/Unix-only; Windows target compiles against SChannel, and native-tls never invokes CipherCtxRef::cipher_update_inplace with EVP_aes_*_wrap_pad). Recommended for cargo update in build fork.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    }
+  ]
+}

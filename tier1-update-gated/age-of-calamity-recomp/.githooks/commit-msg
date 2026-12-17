@@ -1,0 +1,6 @@
+#!/bin/sh
+# Enabled with the pre-commit hook (git config core.hooksPath .githooks): the commits carry no co-author lines.
+if grep -qi '^co-authored-by:' "$1"; then
+    echo "commit-msg: remove the Co-authored-by line" >&2
+    exit 1
+fi

@@ -1,0 +1,17 @@
+{
+  "version": "1.25.0",
+  "matches": [
+    {
+      "rule": "security_gate_obfuscated_powershell_or_download_exec",
+      "file": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/staging/.github/workflows/discussion-moderation.yml"
+    },
+    {
+      "rule": "security_gate_obfuscated_powershell_or_download_exec",
+      "file": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/staging/.github/workflows/malware-comments.yml"
+    },
+    {
+      "rule": "security_gate_obfuscated_powershell_or_download_exec",
+      "file": "/private/tmp/sg-audit-runs/revivedx-savagewindrecomp/staging/runtime/ui/launcher.mm"
+    }
+  ]
+}

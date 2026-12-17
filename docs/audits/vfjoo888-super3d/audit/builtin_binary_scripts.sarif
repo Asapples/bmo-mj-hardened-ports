@@ -1,0 +1,80 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-BinaryScripts",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "binary-extension-disallowed",
+              "shortDescription": {
+                "text": "binary-extension-disallowed"
+              }
+            },
+            {
+              "id": "binary-magic-pe",
+              "shortDescription": {
+                "text": "binary-magic-pe"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "binary-extension-disallowed",
+          "level": "error",
+          "message": {
+            "text": "Disallowed compiled binary extension '.dll' found in source tree."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "third_party/renhdrum/renhdrum.dll"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "third_party/renhdrum/renhdrum.dll"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-pe",
+          "level": "error",
+          "message": {
+            "text": "Detected Windows PE executable/library magic bytes (MZ)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "third_party/renhdrum/renhdrum.dll"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "4d5a90000300000004000000ffff0000"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        }
+      ]
+    }
+  ]
+}

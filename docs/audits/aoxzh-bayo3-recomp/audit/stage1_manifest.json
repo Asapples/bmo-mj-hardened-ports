@@ -1,0 +1,3384 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/aoxzh/bayo3-recomp.git",
+  "commit_sha": "ae66f1fdb7518d0eeac6bb830867185266991724",
+  "tree_sha256": "e6012dd4b213b924c23d3d0ae411a196f5ba0f722cb81602a0cc3c4594fe13c2",
+  "commit_metadata": {
+    "sha": "ae66f1fdb7518d0eeac6bb830867185266991724",
+    "author_name": "aoxzh",
+    "author_email": "aoxzh@users.noreply.github.com",
+    "author_date": "2026-12-01T01:39:39+09:00",
+    "subject": "Sync from private 4fd5220"
+  },
+  "submodules": [],
+  "git_ls_files": [
+    "100644 f503e9ba544507989e435e56422ef95472db5fb3 0\t.github/ISSUE_TEMPLATE/bug.yml",
+    "100644 a500082d3cf3d56c814e3332c73a78e9acbdd7ff 0\t.github/workflows/ci.yml",
+    "100644 3120fe0e2c3dc1152cc2da5a61fed96cf9cebd77 0\t.gitignore",
+    "100644 677f218268e110e2158d58467bb673c6e98c1b31 0\tAGENTS.md",
+    "100644 662acd04132355bb931d48ff545a79952743d78d 0\tCITATION.cff",
+    "100644 e2bab10a4021c32f2f19d4524f0fb58e13747806 0\tCMakeLists.txt",
+    "100644 f288702d2fa16d3cdf0035b15a9fcbc552cd88e7 0\tLICENSE",
+    "100644 f651665202c43ee0a9f1d8713c59854bb244dad9 0\tLICENSE-MIT",
+    "100644 a956ed704a9020c05acafc9f6260a1ac96322c85 0\tNOTICE",
+    "100644 900e76a8eec79317c9e7ee71f166e455babf6855 0\tREADME.en.md",
+    "100644 6290205198805fd22b6f83a6a293c5b2ff5a8f38 0\tREADME.ja.md",
+    "100644 536d71eb768cf00d0e04c11081106866bc246127 0\tREADME.md",
+    "100644 e3eaa01a5da4d681af936cca55f46b91ceb9ff45 0\tREADME.zh-CN.md",
+    "100644 233a8e1a90c6dbb7742fc5325d26d9e40c69272c 0\tandroid/build_bayonetta3.ps1",
+    "100644 76107f35b0613e8666fef77f1bc8b43a3a257169 0\tandroid/build_bayonetta3.sh",
+    "100644 451cd06c83e5c04527fc0635ad2fce6ca593371f 0\tandroid/build_ondevice_apk.py",
+    "100644 24e625bc176e5bc03c5ec6c9466a7a0d055d6ce2 0\tandroid/ondevice/dlmain.c",
+    "100644 97adc340a6676c126a62bb72cd2f2de18fdf5214 0\tandroid/ondevice/loader.c",
+    "100644 2e5e513823e68a4625c0f10169181e97f75d48b3 0\tandroid/ondevice/pyexe.c",
+    "100644 4f6ff492801bb95cb786d78db7b4a7a1dc0000f7 0\tandroid/ondevice/python/lz4/__init__.py",
+    "100644 9527baeb55415901486704f18c221a7d122c71e0 0\tandroid/ondevice/python/lz4/block.py",
+    "100644 6c579af50bc0161a7ce2c05cc285e0281ea896a0 0\tcmake/NXSanitizers.cmake",
+    "100644 38e5960c5f4f6ef11e0d265bd90b8055594f07b5 0\tconfig/b3.conf.example",
+    "100644 94d49c355a43a5f09e0b3e2b5b3eb05742997f6b 0\tconfig/bayonetta3-1.2.0-prog1.json",
+    "100644 10b33842b6aa6ee8260fc8a03bfbf77bb900e759 0\tconfig/bayonetta3-1.2.0.json",
+    "100644 657dde71a854e557286638838dd4b9f4369bcbbd 0\tconfig/upstream-bayonetta3-1.2.0-prog1.json",
+    "100644 880332f30c87437e655cf442ad19dbf664415ad0 0\tconfig/upstream-bayonetta3-1.2.0.json",
+    "100644 8d5901d707bbbfcfbfcb4747d28b42dee5761324 0\tdocs/AGENT-REPRODUCTION.md",
+    "100644 4a7881a7e0405b729cde8354c619ce1ed9dc876c 0\tdocs/BUILD.md",
+    "100644 65652186c5aad275347ba2595d4136c050211d90 0\tdocs/CONTRIBUTING.md",
+    "100644 f288702d2fa16d3cdf0035b15a9fcbc552cd88e7 0\tdocs/LICENSE-GPL-3.0.txt",
+    "100644 4fab4ccde4444ed36eb5445d27ddb61ba5c6fb86 0\tdocs/LICENSING.md",
+    "100644 d547dc48991b9f5ec458b22767b538042c9cc4b5 0\tdocs/PERFORMANCE.md",
+    "100644 3b3d1ef2b4c1451d1a0fb78651c1243d25877131 0\tdocs/PLAYING.md",
+    "100644 08f338b2bfe0cd12ccca9b124305e5436999848c 0\tdocs/TECHNICAL-DIRECTION.md",
+    "100644 05b21c51e70c7577dc010bb4221451f4d3c9115c 0\tdocs/UPSTREAM_PROVENANCE.json",
+    "100644 989cf29cceee1fd04eaa217bbec2a6b82381fd11 0\tdocs/WITCH-TIME-NOTICES.md",
+    "100644 2888ca60a10f2a79446b874e59bc0ae78197260c 0\tdocs/images/android-touch-controls.jpg",
+    "100644 65194e63f4318f97b7b34325a078e570b11075d3 0\tdocs/images/chapter8-gameplay.png",
+    "100644 a459cb78e20a12410b3e6a4752795ed25898d5cb 0\tdocs/images/launcher-android.jpg",
+    "100644 236bbf5b6547ae98ea31605406a3acc4f5d205c9 0\tdocs/images/launcher-controller.png",
+    "100644 e16b1b44937c9f58c45735b6fd0fc0b90c91927f 0\tdocs/images/launcher-desktop-home.jpg",
+    "100644 01fe29d9853ca011f52a5df0daafa199db0aecb9 0\tdocs/images/launcher-desktop-settings.jpg",
+    "100644 c7f0885feb3307952bca6b9caeb8ef3ec3d65ebf 0\tdocs/images/opening-render.png",
+    "100644 ad15cfbfc3265b219c4db73011511be40cd89240 0\tdocs/images/title-screen.png",
+    "100644 1265aa1eba2ec3fb84337c0f419a602905862466 0\tgames/bayonetta3/AndroidManifest.xml",
+    "100644 bcc9a036c5b6ea915e755a9fd107dafe3dbb96a2 0\tgames/bayonetta3/game.cpp",
+    "100644 8f981ccdadb42b056c3e5957f44dc66e1fb77c0a 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/ChipInfo.java",
+    "100644 77e24d4d98a614e2c2c8fc8219108ec168e889fa 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/Config.java",
+    "100644 fe584e83162cccc71a7a66e092813133fa3fca16 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/DataCheck.java",
+    "100644 f4c9d7a345af05eb478f618b46c63363a4bd6a84 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/DeviceCheck.java",
+    "100644 009676a50e2d56db3510bf0fa7b94702b703da05 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/GameActivity.java",
+    "100644 88bf3acd5386277aa23ccd61d9e28dc1fe50edee 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/GameImport.java",
+    "100644 b72a6d69208249c14d754689b1c843e429171cda 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/LauncherActivity.java",
+    "100644 4ef89dbf799949c9afb57b210c371cc1853d8349 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/Report.java",
+    "100644 52af0a47a61e14b083a6d48a7bb7bc46774ec27d 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/Setup.java",
+    "100644 02ee8bc9414d01c7f5ded3f6655a94b62d4756a7 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/SetupActivity.java",
+    "100644 7f895f1cd6beeea87188afd84ed6822798f78765 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/SetupService.java",
+    "100644 7f0cc121b192fb2c26c4355854b37bf62bed0f53 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/Storage.java",
+    "100644 843d55a43373a4f2bcd08d7c8ad4ba81f8c14224 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/SupportProvider.java",
+    "100644 5c72df319426c5e3723fef3d71da91c4d729ae32 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/Tr.java",
+    "100644 0c913adb48545288e3016b22af1c7c51913d0623 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/TrText.java",
+    "100644 b8546fae11a15767672183a98e4dd3143a8f0c57 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/Ui.java",
+    "100644 bb67a77ecfbee3706872da8d71d523c873007ba7 0\tgames/bayonetta3/java/io/github/bayonetta3recomp/Updates.java",
+    "100644 9cadb90f09e59de5328c1b5cec12a66cbca86747 0\tgames/bayonetta3/res/drawable-nodpi/ic_launcher_art.png",
+    "100644 4be0ad6f1f93ebd87f28514aabbf8e1fe13b1d05 0\tgames/bayonetta3/res/mipmap-anydpi/ic_launcher.xml",
+    "100644 9a1b701471aaa57280f2f34de39471181f0d5089 0\tgames/bayonetta3/res/xml/game_mode_config.xml",
+    "100644 30131c28e3ba19a7b5311f2959c7119683303462 0\tgames/bayonetta3prog1/game.cpp",
+    "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\trecomp/__init__.py",
+    "100644 f9687fd61e52115d65ac26e364792777cbf32129 0\trecomp/__main__.py",
+    "100644 e52ab25efa46b4bcb00f1ad65506a585b3a25bb2 0\trecomp/analysis.py",
+    "100644 4fb728298a772060f527c26b411430bb928e3e6f 0\trecomp/b3_hooks.py",
+    "100644 b149d84a724228be0bd6b4283f180bbca066e636 0\trecomp/ehframe.py",
+    "100644 42e230ead7b897180114523e6d2e2a1e32207225 0\trecomp/emit.py",
+    "100644 d5b0ef587319ef53bc381b359d7ab11d82882caa 0\trecomp/emit_ext.py",
+    "100644 0dc391f25d138adfdcd1d61bc37b11a01cbe84a4 0\trecomp/emit_fp.py",
+    "100644 688569e74648a0f3a78db6668e932f849b45a634 0\trecomp/emit_int.py",
+    "100644 62354bf40f2329b85d296ad38e1986dde4a761aa 0\trecomp/emit_neon.py",
+    "100644 9cf08fce7c3eac53a55dba5d41dddd3edfd28250 0\trecomp/emit_neon_wide.py",
+    "100644 c49216a9c8769c40d638b0abd14ad12b0bd27c35 0\trecomp/emit_vldst.py",
+    "100644 2fe363b8eea89d534ec9073c62ef8295bc4945e3 0\trecomp/nso.py",
+    "100644 3cd92e97ff269e603bdf172ad4d8fd03317ad943 0\trecomp/patches.py",
+    "100644 a7c6c7e3151965dcbb8b948447b69c538b87792a 0\trecomp/stats.py",
+    "100644 1853e488000d8cccc9b1d56b5b384078bd8ab4bd 0\trequirements-bayonetta3.txt",
+    "100644 d46a1042556967827807fa1d8893a7c706e5b711 0\truntime/include/nx/b3_debug.h",
+    "100644 b26982349fcb6f9d43ee16fd8f7b176a05c1a183 0\truntime/include/nx/b3_film_grain.h",
+    "100644 91158a4d22074daad0f3dc2a7515c0b1b6f65d30 0\truntime/include/nx/b3_fps_counters.h",
+    "100644 21efc0e28cff72ead0c78b97a3696ba733052803 0\truntime/include/nx/b3_guest_fastpaths.h",
+    "100644 432c6358d59745d481dc32bdacfeb4554652dda1 0\truntime/include/nx/b3_model_lod.h",
+    "100644 d59a2413ed7631895892a39e44fc9dcf4510e3fb 0\truntime/include/nx/b3_scene_clock.h",
+    "100644 9112fd65fe48b9e2136277e5f2300f62d3e76ed8 0\truntime/include/nx/cpu.h",
+    "100644 e04f0ce114f201b54d64367f261787e114003681 0\truntime/include/nx/game.h",
+    "100644 505762a446ab5db86a9e654a7baba7a5481f6aeb 0\truntime/include/nx/module.h",
+    "100644 ab5ff3095fe6336a07a8f4dbd561acdfa779585c 0\truntime/include/nx/neon_tbl.h",
+    "100644 d808bfd73b505396983636307cef9a40874c2cfd 0\truntime/include/nx/runtime.h",
+    "100644 bf3ea08c6fb2f9eb5cf992df6b26d8a425038d6e 0\truntime/shaders/present.frag",
+    "100644 80c74bae93af939feed5d752567af58fb1893988 0\truntime/shaders/present.vert",
+    "100644 61d48fdf955afceabd1e107dae2307630dda2856 0\truntime/shaders/stencil_bits.spvasm",
+    "100644 2528ac65a61d0f6f75b99247a09d6ac8a1f3bdc3 0\truntime/src/LICENSE.Vulkan-Headers",
+    "100644 8491025ea0af97de6b2d0d67a274e1b9782c6bbb 0\truntime/src/audio_playback.h",
+    "100644 5e52d989320d797f69eeebd143b683f3b9ea05f7 0\truntime/src/audio_playback_timeline.h",
+    "100644 ec96153fabdd20aee176faca52a5cd867823db81 0\truntime/src/b3_debug.cpp",
+    "100644 ab390fdce5e7cefba225896acc4662c4c461ab1a 0\truntime/src/b3_film_grain.cpp",
+    "100644 a14b07ad1eea311849e99c67342d5e2c5b7216a5 0\truntime/src/b3_fps_counters.cpp",
+    "100644 32df92a6db77e937de9867cfd792e5185df97644 0\truntime/src/b3_guest_fastpaths.cpp",
+    "100644 db6a853fa0c9e72f0efe50285e5c219ce82aa5da 0\truntime/src/b3_model_lod.cpp",
+    "100644 07b5602a74a55a4b00f22d83478dd2b4f8488627 0\truntime/src/b3_scene_clock.cpp",
+    "100644 9844ffa25b3223d82c7c4d3343e19a7bcaab3380 0\truntime/src/code_preload.cpp",
+    "100644 4909336d3ba980141d760f522ef4193b62589963 0\truntime/src/frame_stats.cpp",
+    "100644 1e0ef09d52323e963fdbc3b7f4aa5baa87ab4c89 0\truntime/src/hle_audio.cpp",
+    "100644 6047617e03fa52c6da891325ee262ab1f6e984c1 0\truntime/src/hle_fiber.cpp",
+    "100644 1919001f0bdf98dd667a4e6056ae91fcee5ec505 0\truntime/src/hle_fs.cpp",
+    "100644 09d86364496877dff686f928f628031c83223496 0\truntime/src/hle_hid.cpp",
+    "100644 b8609311afd2de0076f950943215131a93d0bcd5 0\truntime/src/hle_movie.cpp",
+    "100644 dfa0ec8a93517bb119ea806b8c3d74f773b7d810 0\truntime/src/hle_movie_api.cpp",
+    "100644 3b0c1372919023ded364831b264c50850ecf96e6 0\truntime/src/hle_net.cpp",
+    "100644 f5f0c70291b082b0c1322beba6f64c151ae99bbb 0\truntime/src/hle_pl.cpp",
+    "100644 16ea074ae7101fad3af20077b7613fda04cffea0 0\truntime/src/hle_ro.cpp",
+    "100644 18ebbc7525166b0b4dfc3ef7467229d16e561db2 0\truntime/src/hle_vi.cpp",
+    "100644 5be0e9aa14669d27d5f72fadc5a797e8e6026816 0\truntime/src/input_script.cpp",
+    "100644 e588decf130b1268dee4d292ec128bf919387ad5 0\truntime/src/ipc.cpp",
+    "100644 4ce85f7890b0c82c98ffe866f38f42804306d4cc 0\truntime/src/ipc.h",
+    "100644 b8533772d65811d6b5824bded894b61d709d8bce 0\truntime/src/kernel.cpp",
+    "100644 1ca32946f119b9bb7005b37341a32249d725200a 0\truntime/src/kernel.h",
+    "100644 94f24a3d10a610ef0c826a4bbf603c6416bbd6ee 0\truntime/src/kernel_state.h",
+    "100644 240da5b2af7fa0138599479e6d55399d624f0aed 0\truntime/src/kernel_watch.cpp",
+    "100644 533399717f285b8f594595bafd5e90cd8b34dc59 0\truntime/src/language.cpp",
+    "100644 0fc2556e19d58257cfd36b4df990b34b886573ee 0\truntime/src/language.h",
+    "100644 91466cbef696c9c021fc3b8071964f2648853952 0\truntime/src/language_locale.h",
+    "100644 82487a9eec8d3fafc1bfeb7b61b7bead159adf1b 0\truntime/src/loader.cpp",
+    "100644 da2c02dc99785166b98904b9a18947c7484e81f4 0\truntime/src/main.cpp",
+    "100644 274144afddbba68d7619dddbd3e1efd180307307 0\truntime/src/memguard_android.cpp",
+    "100644 7fba964d515f6c5271f532a895b0e9e52129f1e8 0\truntime/src/memguard_linux.cpp",
+    "100644 dbc3d0a7af1e3a073abdb5a6c493301d31118edf 0\truntime/src/memguard_mac.cpp",
+    "100644 6de8be8643e94142ec6c667043ac6f382b791b4a 0\truntime/src/memguard_win.cpp",
+    "100644 1f68703e12b0b77503389e485bf318b1dbc134f4 0\truntime/src/memory.cpp",
+    "100644 f6bceedec77ca50f74824a3b571f86c0dbb7a4dc 0\truntime/src/movie.cpp",
+    "100644 064db4cac46850bfe1959c4c6ad0e8eddca6021e 0\truntime/src/movie.h",
+    "100644 38b866edec5fd5511d1211236c77a8b624043c2e 0\truntime/src/movie_android.cpp",
+    "100644 4bd3211e6f5d6ad4d106eb651fb1091d199345e3 0\truntime/src/movie_android.h",
+    "100644 b62f595d73c9802eda193d4e3c1d9cef046244e6 0\truntime/src/movie_decoder_pipe.h",
+    "100644 efc3347a1a3e4ef54f446432f4978f1a22cea783 0\truntime/src/movie_frame_source.h",
+    "100644 23ad058b17f231fea9d7b48db5ea4c2f91ac9f93 0\truntime/src/movie_host_decoder.cpp",
+    "100644 00aa3b46cc8f756c1aff3277a73ce28f0433fd62 0\truntime/src/movie_host_decoder.h",
+    "100644 526a7915858ba960892dd1354a31f457d03e652a 0\truntime/src/movie_host_queue.h",
+    "100644 1bdd438acdb1794c72a0a8f80d8026dcc6bf157b 0\truntime/src/movie_timing.h",
+    "100644 f17e2d96426e64053834e2c815ffe799c27dc6a4 0\truntime/src/movie_win.cpp",
+    "100644 7079f0d5c10653e86a9c18f327713d7287bba85b 0\truntime/src/movie_win.h",
+    "100644 94034c7ea9e9232872d5164f0827557e1c4d71ca 0\truntime/src/nv_os_sem.h",
+    "100644 c011511a4ab6bd2bc901608e6b4c0fad95fc410f 0\truntime/src/nvn/LICENSE.Pillow",
+    "100644 4d085ad40523cc1734b36c8384b1d135350f8482 0\truntime/src/nvn/nvn.h",
+    "100644 536d3cf5c0413f4ef4875245fb4ca5f1b0ed560b 0\truntime/src/nvn/nvn_astc.cpp",
+    "100644 9512a1f6b24acdbe18a8f3b3aede7ab679a26115 0\truntime/src/nvn/nvn_astc.h",
+    "100644 66090f0b1f5a2f86a4b010cceefbef764c90bcbb 0\truntime/src/nvn/nvn_astc_bc7.cpp",
+    "100644 d4125894c5366ba2fbabb78e98e4ad9b60db90d3 0\truntime/src/nvn/nvn_astc_bc7.h",
+    "100644 c64b1e902e8fb1ab35a4c62fda19a72e41230408 0\truntime/src/nvn/nvn_astc_cache.h",
+    "100644 0333285d68c2fc5510791a3a94710de92892df6c 0\truntime/src/nvn/nvn_bc.cpp",
+    "100644 25a6fa4c3645fc2f27fc6ea951b2e037775c27ec 0\truntime/src/nvn/nvn_bc7_encode.cpp",
+    "100644 19ec472efe5c0dcb7d97db723d6abb498c18cfbd 0\truntime/src/nvn/nvn_bc7_encode.h",
+    "100644 2ca23d3cc05307222b934a36cc920a5b430cbac3 0\truntime/src/nvn/nvn_binds.cpp",
+    "100644 dc7db1f98c49ae2ca275a023d0c5dca231438b6d 0\truntime/src/nvn/nvn_buffer_copy.cpp",
+    "100644 a45cd1e87d4a2744f14f3570a93f23e4424da7d3 0\truntime/src/nvn/nvn_buffer_copy.h",
+    "100644 cc8504082265df9ab79666b1ae0e41009264a3d6 0\truntime/src/nvn/nvn_caps.cpp",
+    "100644 2753dfb74d62742e658902eeb82d71226a55da70 0\truntime/src/nvn/nvn_clears.cpp",
+    "100644 ed51e7ffc54489cd2576d752323eff42593c077e 0\truntime/src/nvn/nvn_cmd.cpp",
+    "100644 2ae3b33d2a3b79bd6c6648d405028a43f5491a50 0\truntime/src/nvn/nvn_cmd_replay.cpp",
+    "100644 26e460fa7796b49324d22d370ead7567a0ba5ef1 0\truntime/src/nvn/nvn_cmd_replay.h",
+    "100644 fd4123c0682fe3c50d6daa2929f62d9b46f38d6c 0\truntime/src/nvn/nvn_compute_keep.h",
+    "100644 37fd43df323067c48bb0892814cf89fb43fde898 0\truntime/src/nvn/nvn_copy.cpp",
+    "100644 b3cd59b89d37f2a358a97d0339d52d43185338d6 0\truntime/src/nvn/nvn_copy_behind.h",
+    "100644 45ef620882e0ea2d4c8a02c646cdd087123e0bd7 0\truntime/src/nvn/nvn_debug.cpp",
+    "100644 cd4cf5e20b522e21edaeace64dc076f252acf7c7 0\truntime/src/nvn/nvn_dedup.cpp",
+    "100644 5f11a262bcd76eeeaea50235103b02ca38931172 0\truntime/src/nvn/nvn_descriptor_template.h",
+    "100644 bcfb0544a59933837a88db4ba53de076534f120f 0\truntime/src/nvn/nvn_device.cpp",
+    "100644 e1be59936968f1e5c3b4a73daf1c117e00204b26 0\truntime/src/nvn/nvn_draw.cpp",
+    "100644 e5572164baba3f1bca01df027afae5d0d6a9e03b 0\truntime/src/nvn/nvn_draw_frame_stats.h",
+    "100644 8ec9e53c55515577db5dcad633eb7b1d60a7c910 0\truntime/src/nvn/nvn_draw_state.cpp",
+    "100644 a101265a9181daa1db4d374d9fd0978f32c89f18 0\truntime/src/nvn/nvn_draw_state.h",
+    "100644 66740cdeda90e89920666b2eb7ee76ceec5a3730 0\truntime/src/nvn/nvn_draw_trace.cpp",
+    "100644 8b0d8250cafd42d4bd5c913bdbe595bcb07194bd 0\truntime/src/nvn/nvn_dummy.cpp",
+    "100644 3c26ac373e48098319dd3847dc7b52a3655f6e1d 0\truntime/src/nvn/nvn_enums.cpp",
+    "100644 8af9918f48b54cea64d556e418d92e9f48eddfc5 0\truntime/src/nvn/nvn_format.cpp",
+    "100644 061cd0a094ee1afd0932217d6d80a565752b02c2 0\truntime/src/nvn/nvn_frame_overlay.cpp",
+    "100644 33674c60d2b84657082f541d323171ed23e7286a 0\truntime/src/nvn/nvn_frame_parts.h",
+    "100644 dd990edb7bb69cca5f5b2e7ce3d4d5a09d4c8711 0\truntime/src/nvn/nvn_frames.cpp",
+    "100644 d899f190cf0bfa57d5350d3aebf218b517a45ef8 0\truntime/src/nvn/nvn_fsr_spirv.inc",
+    "100644 d98de45132d3f35bc0b6f99d01da157638bf1107 0\truntime/src/nvn/nvn_gpu_busy.cpp",
+    "100644 0884c96c35aee4e62da772c6d510d4ad0e6d7913 0\truntime/src/nvn/nvn_gpu_pick.cpp",
+    "100644 79b614ef8012ab6589847fe0aa6caae79742281f 0\truntime/src/nvn/nvn_gpu_pick.h",
+    "100644 95fc15f733284493d6e1b9d8c940442bc1e13841 0\truntime/src/nvn/nvn_image.cpp",
+    "100644 0c5604c7089d3c5bfb7ebb24a0e0b6b9c31d7230 0\truntime/src/nvn/nvn_image_retire.h",
+    "100644 1d3586f8fdb93921886d2dd587b25273329c23a2 0\truntime/src/nvn/nvn_incarnation.cpp",
+    "100644 b49575c56d48fd0f59d53cac9673f58d2bbae547 0\truntime/src/nvn/nvn_indirect.cpp",
+    "100644 f43a8871953a67f5e724999da074dcb01be9ad60 0\truntime/src/nvn/nvn_indirect.h",
+    "100644 c7c94f4959a9df77379b44669219c463e0f76ff0 0\truntime/src/nvn/nvn_janitor.cpp",
+    "100644 56f96d0dd7fdd26004d82e8787caee2f65c7314f 0\truntime/src/nvn/nvn_kept.cpp",
+    "100644 e6321271932d36346bdcb81b183f82153825d508 0\truntime/src/nvn/nvn_mask_clear.cpp",
+    "100644 35faf039766aae1969580f09517916f1f9f6d92c 0\truntime/src/nvn/nvn_merge.h",
+    "100644 50a0ddf2c221af23aca48214c60d202b631e38a1 0\truntime/src/nvn/nvn_objects.cpp",
+    "100644 b46405063850a602a028fc9891f50156c86234d9 0\truntime/src/nvn/nvn_pipeline.cpp",
+    "100644 ab00d9ecf50f9ea3bcc884f5f8dca1ef83a04d71 0\truntime/src/nvn/nvn_pipeline.h",
+    "100644 feaa7c006358db93c97759a0629ea76610ab83b8 0\truntime/src/nvn/nvn_pipeline_cache.cpp",
+    "100644 5007773b98cffef370b0e09186000c078e07f134 0\truntime/src/nvn/nvn_present.cpp",
+    "100644 f61fbe2e9dcc4fbe3cd623594e37a9943386a652 0\truntime/src/nvn/nvn_program.cpp",
+    "100644 0b5f1857de631d70a5dbd8b4b120687c7f9ff876 0\truntime/src/nvn/nvn_queue.cpp",
+    "100644 cbe9b9b1b564c3acd06ec20e8816b6f9c54780f6 0\truntime/src/nvn/nvn_raster.cpp",
+    "100644 34488332e29a1930b3a9fafe4b28c814b0505865 0\truntime/src/nvn/nvn_renderpass.cpp",
+    "100644 0247f6ad645ff0c6e3f055e2cb226b410bf7796a 0\truntime/src/nvn/nvn_replay.cpp",
+    "100644 33379a5573e8cd044ac317757f657710a2706e32 0\truntime/src/nvn/nvn_sampler.cpp",
+    "100644 62e581013f52b271d0213a8452080254d0f58439 0\truntime/src/nvn/nvn_sampler_objects.cpp",
+    "100644 1a35457a044629471135eda1ee09c867a257c0d3 0\truntime/src/nvn/nvn_sets.cpp",
+    "100644 2e052a6d375c6bda41d59a0a75b8cd58491a57f9 0\truntime/src/nvn/nvn_shaders.cpp",
+    "100644 5983865673b679f7e7752ddfa590940edc07725b 0\truntime/src/nvn/nvn_shaders.h",
+    "100644 49a7d3dabf1722debf7ee02b1d9ea43f235c1b2a 0\truntime/src/nvn/nvn_spirv_alpha.cpp",
+    "100644 20da4a7c441e8ca6f4d2f7ab433b12b4d8982dae 0\truntime/src/nvn/nvn_spirv_clip.cpp",
+    "100644 6b361425866f2afaf7a04e14c37c7ef8f1d0287f 0\truntime/src/nvn/nvn_spirv_patch.cpp",
+    "100644 ee692c6a28f729d1689bf1b3be1d4b28676eab5c 0\truntime/src/nvn/nvn_spirv_precision.h",
+    "100644 b49613bb385973b47ee9ff8f4fa456ca117e682e 0\truntime/src/nvn/nvn_spirv_reflect.cpp",
+    "100644 bad4f8a504bd6d52feffe81a2f9efb8177006e90 0\truntime/src/nvn/nvn_spirv_shuffle.h",
+    "100644 39c614bd962212edc0785b4658b0b9aa0bc051e1 0\truntime/src/nvn/nvn_state.cpp",
+    "100644 37119b49cfb0194c7d770b5d2f577aa766f11688 0\truntime/src/nvn/nvn_stencil.cpp",
+    "100644 72f6e07aa0942df9de80eb0092e506cd3d8ecab9 0\truntime/src/nvn/nvn_submit_diag.h",
+    "100644 a5106ae2bb2495eb9bd48759e10cfacb568b48f5 0\truntime/src/nvn/nvn_tex_prep.cpp",
+    "100644 fa8cd8de6da411dd5897e7d3bf758d08942fc10c 0\truntime/src/nvn/nvn_tex_prep.h",
+    "100644 11960d26900b557c87e99bc6f748a84d53c2c7b4 0\truntime/src/nvn/nvn_texture_layout.cpp",
+    "100644 b87666b595bcec8b8058111e9272b39666ceae65 0\truntime/src/nvn/nvn_texture_span.h",
+    "100644 39ba25cd9ca1bf2bb9718caa67ea8429a4652e25 0\truntime/src/nvn/nvn_tiling.cpp",
+    "100644 892c1f53d2e90cd5633b50b1f0f4a68457cee216 0\truntime/src/nvn/nvn_tiling.h",
+    "100644 c4e7aa6c7d95e9af1d3ea2d9bd5f275d077a96d7 0\truntime/src/nvn/nvn_trace.cpp",
+    "100644 4c52947538982307b6c377cc6d1ba49d535e7b26 0\truntime/src/nvn/nvn_ultrawide.cpp",
+    "100644 b63863ad8dfc8aa5911bb158a9000b0bce6a1996 0\truntime/src/nvn/nvn_ultrawide.h",
+    "100644 35fd5257e5f5dbafc2807bfefcc10e4cb5ba29e0 0\truntime/src/nvn/nvn_upload.cpp",
+    "100644 53003d1be99b2778fe2cb4fe4ec35efedf26ef9d 0\truntime/src/nvn/nvn_vk.cpp",
+    "100644 1083532754a4e324c2da2c4ccecfafc3e670bf99 0\truntime/src/nvn/nvn_vk.h",
+    "100644 9166a5e01cf9491d36809583167ba8dcafc18907 0\truntime/src/nvn/nvn_worker.cpp",
+    "100644 c7353a69486a1ff5c6b284b03b7e6dfd610af3bd 0\truntime/src/nvn/nvn_written.cpp",
+    "100644 968e993c1d3142ea5a540f71d23871fd5244b4de 0\truntime/src/nvn/nvn_zcull.cpp",
+    "100644 d44a894144d4f43f4e9086229866d3dd6e8fced2 0\truntime/src/nvn/nvn_zcull.h",
+    "100644 ed3b9d3ea0058b6edcb4c36e1a12ae50880406b7 0\truntime/src/pad_config.h",
+    "100644 74be00abe3980e89ffd1974fb83a6b14ab3e30d7 0\truntime/src/pad_rumble.h",
+    "100644 d1f05e01e6ba8cf912f6df0ceba81168c7236c22 0\truntime/src/page_watch.cpp",
+    "100644 5445760a9064e91cbb0f9aad45093d3785e25bcb 0\truntime/src/perf_hint.cpp",
+    "100644 c02b0dad90be7bc6abedc07969b4997f27879e8c 0\truntime/src/platform.h",
+    "100644 2bd10a9f5702e30e947488a76e4f5d77a01fda0c 0\truntime/src/platform_android.cpp",
+    "100644 82d08069c31bdd975e4e68c6ea4c04caa745b741 0\truntime/src/platform_android.h",
+    "100644 65ad0c8a7f93c1d7539aa2e9660bf7e9f4efe2ef 0\truntime/src/platform_android_audio.cpp",
+    "100644 ef7cc6fcde9ed349fd0f9d9120050bf69cbb7423 0\truntime/src/platform_android_input.cpp",
+    "100644 3b309a85a10eb19055ce5d7ab49a866df9de0f00 0\truntime/src/platform_android_rumble.cpp",
+    "100644 f2c9dee8602b46d43bdf2b8aa8450f303af12687 0\truntime/src/platform_linux.cpp",
+    "100644 9b992fb60bf40c0e278a909b867c6b9a667a2e8a 0\truntime/src/platform_mac.cpp",
+    "100644 28ad439085d7ab7c9a63600ea50ccc1712620654 0\truntime/src/platform_win.cpp",
+    "100644 e114e8b9bb7b8bbf498699db58154f22559c8074 0\truntime/src/png_write.h",
+    "100644 1473c619fd891813dd9668cafd4d5fad8f7c7d28 0\truntime/src/render_scale.h",
+    "100644 e4650e2f6c5692b6646b45f78dee4659ab45c436 0\truntime/src/sampler.cpp",
+    "100644 fec2438b20d9fca847040db4e67614c838b0776e 0\truntime/src/screenshot.h",
+    "100644 4116c81f09ec02f00fe9af4f19269ebef8a2a5d4 0\truntime/src/settings_live.cpp",
+    "100644 94310f4bc05ef271dbc9877832656c2cb0e3bbf1 0\truntime/src/shaders_spv.h",
+    "100644 1295e747fdaaa55e568a301ef825e5872db3c8c3 0\truntime/src/svc_account.cpp",
+    "100644 81f892d35b7bce477d811a7b98ad0e6e361f9845 0\truntime/src/svc_am.cpp",
+    "100644 48b2a492b44acdeaf844063d1fd68ccfad036ef0 0\truntime/src/svc_misc.cpp",
+    "100644 7b6cdfd71eddfe77506b80d638a5808459650791 0\truntime/src/svc_nv.cpp",
+    "100644 d023fd89892051fa7b8fdb104f9d14c88b308796 0\truntime/src/svc_opus.cpp",
+    "100644 05979b554e86a0fc8d7f74860a5847e6b9de8315 0\truntime/src/svc_process.cpp",
+    "100644 215bcdf069b415936f9d5f329b4cc8ff57848c15 0\truntime/src/svc_set.cpp",
+    "100644 a88972740d467ea226dba5ef30da984346349530 0\truntime/src/svc_time.cpp",
+    "100644 7b8367012aa30d692c53428802e078dca9006706 0\truntime/src/touch_art.cpp",
+    "100644 a07bfe6967ff101700d59d5d70dd2c6383727201 0\truntime/src/touch_art.h",
+    "100644 33e84cd50f5af1fa8f38a04c630ad78b36e8bfea 0\truntime/src/touch_layout.cpp",
+    "100644 11f37d45f4a2cd89a88b161d9bf6e771ff8c43f8 0\truntime/src/touch_layout.h",
+    "100644 cdea7fc27b0de9bb75d564d4e083280c25546c3b 0\truntime/src/touch_zones.h",
+    "100644 2f4c92452ad5ce317539d45e8066f2379fc66ef1 0\truntime/src/users.cpp",
+    "100644 92c00df74cc4bae952d3e6434d46d066204ecf33 0\truntime/src/users.h",
+    "100644 75d74952772afbc4a2fd584da9674b16ae90efe3 0\truntime/src/vk_bridge.cpp",
+    "100644 7639983d3d5d2c56db4eb6adf4aa44c433e5d251 0\truntime/src/vk_bridge.h",
+    "100644 7d1008736a22a7ff196dc5d9f8b686a0059a47af 0\truntime/src/vk_bridge_shared.h",
+    "100644 56dda476eb86ae4ec86efb227588d021bc6ab587 0\truntime/src/vk_gen.cpp",
+    "100644 4de2cd4b17ad2392b845b872d665ccdd729cb0bd 0\truntime/src/vk_gen.h",
+    "100644 3aaf447e559d0c92afb489ed40fb030d53492161 0\truntime/src/vk_present.cpp",
+    "100644 e74493bbf249560a84dd247b6dfab41b6b7e617c 0\truntime/src/vk_present.h",
+    "100644 8eb404895504f1ac7afb6073cfb6e6f860b827ff 0\truntime/src/vk_swapchain.cpp",
+    "100644 49b77f701dddb6491928a31dd99340517190449c 0\truntime/src/write_watch.cpp",
+    "100644 8b8f2ea0b0825723bb11aae20531c2f0fb3fd901 0\tscripts/b3_accept.sh",
+    "100644 7d146fd5a7cdbf7b7d80e880aedfdbce590f81fb 0\tscripts/b3_battle.sh",
+    "100644 8e16aab030c2d60f8aecbcaee35a8958594b047f 0\tscripts/b3_bench.sh",
+    "100644 5bd2ad1b337e9a83a6b18e7e1925341ae4fb8106 0\tscripts/b3_experiment.sh",
+    "100644 2089b4497d26ae815ab760266b7afde99f73a6cd 0\tscripts/b3_install_shortcut.sh",
+    "100644 ce8e7364b1d820e2d7f28b0a15bc2a723dab97c9 0\tscripts/b3_launcher.sh",
+    "100644 bead90e19bb80bc3114e61620df2cd4e082f9a90 0\tscripts/b3_mac_build.sh",
+    "100644 4723e8416f1797f960a31d9a2b34f45afc524ff1 0\tscripts/b3_mac_run.sh",
+    "100644 9f61fb83f56486adccac8fcff245dc5c38a18eec 0\tscripts/b3_play.sh",
+    "100644 b0909946b16e485895a984364b04c361fec066e5 0\tscripts/b3_preflight.sh",
+    "100644 8410fd5e6c85c3e624fb129ff1fc027e3d9ff99f 0\tscripts/b3_replay.sh",
+    "100644 5cf60846bec7b0be72b7ae6eb1d6b4896a8260ce 0\tscripts/b3_win_launcher.cmd",
+    "100644 5c3453c4490a11b45680411e23e4bc99fa12a0a1 0\tscripts/b3_win_play.sh",
+    "100644 f99a6daea95642ac1928304e310667b3644663af 0\tscripts/b3_win_run.sh",
+    "100644 afbb3fb4a933162ba123ea832f0ab246982c8dbc 0\tscripts/build_linux.sh",
+    "100644 14c984649a1434272fdb2e5602475b4572bba0fd 0\tscripts/lib/b3_common.sh",
+    "100644 762799e451cf715d76e5051061bd9944bf6e54b2 0\tscripts/lib/b3_gpu_clock.sh",
+    "100644 925945cf5dd2c678eec0b77679aef8dee95ceda6 0\tscripts/run_linux.sh",
+    "100644 583d648f2d4f0a7e98205bfb998a6ab49ddc990f 0\tscripts/ubsan_smoke.sh",
+    "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\ttests/__init__.py",
+    "100644 97d2eb74c5c2db819eab2ebd64a7980bd3784574 0\ttests/account_service_test.cpp",
+    "100644 6b83c8a6302af3632b45f16613dfd9b80b3a7613 0\ttests/am_lifecycle_test.cpp",
+    "100644 97de401c0a1630c8dd4f94530ef63c3b657c7054 0\ttests/aoc_nso_audit.py",
+    "100644 057ae4cc6c133bd7749cd65654d111819c0be902 0\ttests/astc_check.py",
+    "100644 fe82cb3526794bcc25086dd2219141303cac9c84 0\ttests/astc_test.cpp",
+    "100644 f5033e34384c37330f3cadbd97c6d17cafa81fd0 0\ttests/audio_nso_audit.py",
+    "100644 52a871edf092847b0ff902f3a57c10319dfc7095 0\ttests/audio_out_test.cpp",
+    "100644 e61bb44d4e1a3f05570a9f521a55ef73e3655a8a 0\ttests/audio_playback_test.cpp",
+    "100644 5f1c67a39f202a1c3f5a23418049058e2415a72d 0\ttests/audio_playback_test.py",
+    "100644 74db02dbcf126f102a0868d0488f3f358650fefc 0\ttests/audio_sdl_playback_test.cpp",
+    "100644 f0ac3349d1b527402ac47f10084bd7caacbcb67b 0\ttests/audio_sdl_playback_test.py",
+    "100644 e142b6b77bc35a853b9ee3d2a7520b9af6c39377 0\ttests/b3_debug_test.cpp",
+    "100644 be8f3eebe860e1897f7977577839e64665163e89 0\ttests/b3_debug_test.py",
+    "100644 3230db10632e50dafeb6964c22c648eb50fc5b70 0\ttests/b3_generation_hooks_test.py",
+    "100644 ae83eb6528a308d714bad23f9337c8977d8ba63b 0\ttests/b3_guest_fastpaths_test.cpp",
+    "100644 ad45e43ccd161af2cdb90b1bb638684e1cd3f31b 0\ttests/b3_guest_fastpaths_test.py",
+    "100644 e260a81bd465dd26e92d839d715a15e8a8226bf9 0\ttests/b3_scene_clock_test.cpp",
+    "100644 db7b70e34579b01056dbb89588d7c7f99a8e1e68 0\ttests/b3_scene_clock_test.py",
+    "100644 99a06570ec375e92a7f76582fcbeb19921ff303e 0\ttests/bayonetta3_fiber_test.cpp",
+    "100644 8c736eb2d9dc7f0feaa71b7034571745cc9da421 0\ttests/bayonetta3_fiber_test.py",
+    "100644 15ad580c9e68a9d6216afb024073c4cc4e4f1883 0\ttests/bayonetta3_fs_abi.py",
+    "100644 60e628b0232715930f2d62d4d629ae98ef34ebf4 0\ttests/bayonetta3_fs_test.cpp",
+    "100644 4ff0735ba18b12c1bbca4c0869b57262ecfda23a 0\ttests/bayonetta3_hid_abi.py",
+    "100644 8c621328aa1e711d8788786ae40ba3b842f6ca76 0\ttests/bayonetta3_hid_test.cpp",
+    "100644 360f2bfaccf99574b4dba1ec90798480dceadeef 0\ttests/bayonetta3_nvn_alpha_test.cpp",
+    "100644 daf5b76d66a789f692ac05dd6d63d5fb122e6aa1 0\ttests/bayonetta3_nvn_alpha_test.py",
+    "100644 0ba1460d423323642fdeab700eeb71b927759d8c 0\ttests/bayonetta3_nvn_astc_cache_test.cpp",
+    "100644 56ba14f34e2ab0dee2674159a05d87b017846ec1 0\ttests/bayonetta3_nvn_astc_cache_test.py",
+    "100644 83e30067c8c23503ff85b3c3423917d41d1641ce 0\ttests/bayonetta3_nvn_buffer_copy_sdk.py",
+    "100644 bf9a1e48814dd33f8da639fa47c8d986f878b6cc 0\ttests/bayonetta3_nvn_buffer_copy_test.cpp",
+    "100644 904c05aa70b00c4714b102dcc3b416ebe155baf0 0\ttests/bayonetta3_nvn_buffer_copy_test.py",
+    "100644 305cc65908d8c9269c6955bef92abebc652b77b4 0\ttests/bayonetta3_nvn_command_test.cpp",
+    "100644 640089d31b9980adb135d91ecd037e72ebe009cc 0\ttests/bayonetta3_nvn_command_test.py",
+    "100644 46b42ecce0ec89b2a08fbf0e50baf71765a5b97d 0\ttests/bayonetta3_nvn_copy_behind_test.cpp",
+    "100644 846628fedb808359b754e0d5d2a0af905c3b5a87 0\ttests/bayonetta3_nvn_dedup_test.cpp",
+    "100644 fffffb6fa931d2bdb5f95d290fbdca546fc32f8f 0\ttests/bayonetta3_nvn_dedup_test.py",
+    "100644 e6e96329751685e693d63dbea86af80a187a3b7b 0\ttests/bayonetta3_nvn_device_sdk.py",
+    "100644 39f57057d4690e67037a046b3f6c280a54f79dda 0\ttests/bayonetta3_nvn_device_test.cpp",
+    "100644 ae5e93bc187181e321c60bf10df73e001738594f 0\ttests/bayonetta3_nvn_dispatch_test.cpp",
+    "100644 12e4456e4f3d4877872dd2418954bb6e11dbd775 0\ttests/bayonetta3_nvn_fence_test.cpp",
+    "100644 fece05ec122887afd824f5111b3ead8d1d49a790 0\ttests/bayonetta3_nvn_fence_test.py",
+    "100644 35dc64fbc0ed3615aceaf4c282ce1fb19bb8719e 0\ttests/bayonetta3_nvn_format_test.cpp",
+    "100644 447bf1b581caac9a69291dceb0e93a913ae3c080 0\ttests/bayonetta3_nvn_format_test.py",
+    "100644 569a142bbc656da0eb7a8b4ad04e8d04924db3ed 0\ttests/bayonetta3_nvn_frame_parts_test.cpp",
+    "100644 9d1c4f17611f174eb72e6916ef6cc15b941d71f8 0\ttests/bayonetta3_nvn_frame_parts_test.py",
+    "100644 dae00af3a54cfa1882d5f16ef9ca469765bafdf4 0\ttests/bayonetta3_nvn_host_consumers_test.cpp",
+    "100644 62eb45930fc2bd23a12dc75952f6080b3374fade 0\ttests/bayonetta3_nvn_host_consumers_test.py",
+    "100644 0289ce1b44587d84bea8b1d1164c6c9430484cfe 0\ttests/bayonetta3_nvn_image_retire_test.cpp",
+    "100644 ffb2c4e0b3aba484f51037106ca574eaff0d5fe6 0\ttests/bayonetta3_nvn_image_retire_test.py",
+    "100644 7cb0c2a7b1fd2d2d79c2b05fc47f65fc909b6507 0\ttests/bayonetta3_nvn_indirect_sdk.py",
+    "100644 37f1550bf670589ea142eade2a1e6773a97fbb81 0\ttests/bayonetta3_nvn_indirect_test.cpp",
+    "100644 37f45da0c3a132e0f023d6b0d839cee61f580fb7 0\ttests/bayonetta3_nvn_indirect_test.py",
+    "100644 64d170fbfbd2a7e1ca4f3c38b00a0e5289c1b7bb 0\ttests/bayonetta3_nvn_merge_test.cpp",
+    "100644 5896fccae96d47785807a0d6cb8d5327e051462b 0\ttests/bayonetta3_nvn_merge_test.py",
+    "100644 a213cd2c484fc70d4c7a21921f80dea0e64880ce 0\ttests/bayonetta3_nvn_pad_config_test.cpp",
+    "100644 529e3f39b26031ead4b3697c75aeeb4801536596 0\ttests/bayonetta3_nvn_pad_config_test.py",
+    "100644 c3e438f84b4697c0c6d2f8aa2d1e7be5cae2d40b 0\ttests/bayonetta3_nvn_pipeline_test.cpp",
+    "100644 df8177f70f962023f1d74d1148d2ff4a0201e671 0\ttests/bayonetta3_nvn_pipeline_test.py",
+    "100644 5b0b74e972b9535dc16ffbd9472b0aa9e607309f 0\ttests/bayonetta3_nvn_precision_test.cpp",
+    "100644 bfa3d42339f894884270168a211a147ab93752ed 0\ttests/bayonetta3_nvn_precision_test.py",
+    "100644 9a08605a2bea3b3a2c866da898f7b5ad321a0a33 0\ttests/bayonetta3_nvn_program_test.cpp",
+    "100644 fcd5130c36ac3bf3ad073e78dee8c5821c8749f8 0\ttests/bayonetta3_nvn_program_test.py",
+    "100644 43e06286938e1829e9ee735fccedee0db9cb9c2d 0\ttests/bayonetta3_nvn_record_batch_test.cpp",
+    "100644 de9169802275960334bb93e86d6db8984c21bc90 0\ttests/bayonetta3_nvn_record_batch_test.py",
+    "100644 5971b2d02e1db3e2a6b021dbe1ceb05cd10152e5 0\ttests/bayonetta3_nvn_record_compact_bench.cpp",
+    "100644 c6bc7d61a857e931cbdd6113ac6bb0aae10bde4e 0\ttests/bayonetta3_nvn_render_scale_test.cpp",
+    "100644 5a775e072daf88fe94cff1874c3c3c7dee236eb8 0\ttests/bayonetta3_nvn_render_scale_test.py",
+    "100644 c0ee01672686ac3ac03b835f73e3b5027c3b63a3 0\ttests/bayonetta3_nvn_sdk_abi.py",
+    "100644 f3f4e76114f4273a8835a5116aca6f1a4557b534 0\ttests/bayonetta3_nvn_stage_binding_test.cpp",
+    "100644 aa27d9a5a56f008ceda39e1e03adaa409c5b393b 0\ttests/bayonetta3_nvn_stage_binding_test.py",
+    "100644 c06a20aa9644aee9dbf6a23d90874fa3dec8e217 0\ttests/bayonetta3_nvn_tex_prep_test.cpp",
+    "100644 f530166ce3d79d21cb2095c4030c7266b39d7a5c 0\ttests/bayonetta3_nvn_tex_prep_test.py",
+    "100644 1a353ea5b9ca23d3082fde4ca1492da36e7c1f58 0\ttests/bayonetta3_nvn_touch_zones_test.cpp",
+    "100644 bd7edeaccd8efed8167fa22dd7e335f2b80fde33 0\ttests/bayonetta3_nvn_touch_zones_test.py",
+    "100644 a925be58c7019bafd900593dc412b779079d5ced 0\ttests/bayonetta3_nvn_volume_sdk.py",
+    "100644 c91a78675f7afca2614f9da0521515bd882e2b6b 0\ttests/bayonetta3_nvn_zcull_sdk.py",
+    "100644 fabbbdf354c9c35ead20f82c3206099b1a089251 0\ttests/bayonetta3_nvn_zcull_test.cpp",
+    "100644 bb614a39649630d29e1456c514d21f4e238c5b2e 0\ttests/bayonetta3_nvn_zcull_test.py",
+    "100644 2185db9a8a7349715f61cb65ce3235718b2b2833 0\ttests/bayonetta3_tessellation_sdk.py",
+    "100644 cb729bb5dd377780fce12eaf6a1bbc452f35cda5 0\ttests/bc7_encode_test.cpp",
+    "100644 0528683ecbae914d5f66d3c7577ee80331b14b8d 0\ttests/difftest.py",
+    "100644 dc3b4915a64c70a6bd54eabe3777de8ed4057a4d 0\ttests/difftest_bayonetta3.py",
+    "100644 c888cebef1b38629b8ee3a2d78b9151923eb8718 0\ttests/generated_math_test.py",
+    "100644 70b06024ce95aea0362e666862b77762b6cf421f 0\ttests/gpu_pick_test.cpp",
+    "100644 4bb82f15a8c8f17b1f8e1cc41892e968c8a0f8db 0\ttests/language_locale_test.cpp",
+    "100644 cc963ba518cedfbf139cf5d05b1d29c1a24f7a07 0\ttests/language_locale_test.py",
+    "100644 28027deab5368b5c2c19a1eac7e0ad0ab27ec16f 0\ttests/memguard_test.cpp",
+    "100644 71615b8ef47f414f37ee11d90e080d04067819a0 0\ttests/movie_decoder_pipe_test.cpp",
+    "100644 13f67ecb793b46eb0941c4d85a59cc8c4916b832 0\ttests/movie_decoder_pipe_test.py",
+    "100644 0eb891bdd696b3851e43c4f9653fd11eb5428ee6 0\ttests/movie_frame_source_test.cpp",
+    "100644 c560158cdadd91c72806ff651fb62e852d5f589d 0\ttests/movie_frame_source_test.py",
+    "100644 a103198746943221eef87774ed20c6156d954d84 0\ttests/movie_host_queue_test.cpp",
+    "100644 9f43f4afd41972529e5a9addc715b5fa004ec7d2 0\ttests/movie_host_queue_test.py",
+    "100644 81e87f066edda4d60a285405ded24a399f50f403 0\ttests/movie_ledger_test.cpp",
+    "100644 a9ec127a92574e75b760ca779809b0a445d552d2 0\ttests/movie_timing_test.cpp",
+    "100644 6b4e8ddcc028610f72e9ed6e25b18fc4d4f1fa42 0\ttests/movie_timing_test.py",
+    "100644 ffc0761ddc094857445e4936c2c7b160af48ed25 0\ttests/neon_tbl_test.py",
+    "100644 3dcdde3eaefeccd07a662cae9729fe1b4e23fa8d 0\ttests/nv_os_sem_test.cpp",
+    "100644 c11cc47af41b2b335f8dd52aa282e27f23f41470 0\ttests/nvn_astc_partition_test.cpp",
+    "100644 b6ccda5f0489e8e6f047ef594d6a0f213f7c9993 0\ttests/nvn_astc_partition_test.py",
+    "100644 74317273d1888903a2f781a22a0018c58c3a9023 0\ttests/nvn_astc_upload_test.cpp",
+    "100644 5ebae983cc401b19b2e1a52535587596d3e754f0 0\ttests/nvn_astc_upload_test.py",
+    "100644 1909150e7feab2fbc79bc5556efcadcfd6448560 0\ttests/nvn_compute_keep_test.cpp",
+    "100644 ea255d1006031f7d1bd2b6a2219ecab5a1652213 0\ttests/nvn_compute_keep_test.py",
+    "100644 ed17d8b5f1fc6cfa970361de3e1de60abb654e5b 0\ttests/nvn_descriptor_resolve_test.cpp",
+    "100644 a2a7c7091af83b86c13a23b2c7e57c7376f276f6 0\ttests/nvn_descriptor_resolve_test.py",
+    "100644 5b2f4aab6cc1d96e4e50566a1ed4a69c6b1ed23f 0\ttests/nvn_descriptor_templates_test.comp",
+    "100644 671aa8288c2727efcdca0ecddb097916f176fe4e 0\ttests/nvn_descriptor_templates_test.cpp",
+    "100644 1a7819bc4860859966b129b87742bf46830530d6 0\ttests/nvn_descriptor_templates_test.py",
+    "100644 71ea1d0ea4c8380c36b921bb30e43a5fe169badb 0\ttests/nvn_descriptor_templates_vulkan_test.cpp",
+    "100644 4e70869807184b3e2107216390ac1e8ab361124b 0\ttests/nvn_draw_frame_stats_test.cpp",
+    "100644 0a6713941a24c5b800bf41b0e137657f87ca335b 0\ttests/nvn_draw_frame_stats_test.py",
+    "100644 c00b6fa3409bf448cb8dd5c90caf7ee6ad6d3c0e 0\ttests/nvn_host_import_test.cpp",
+    "100644 ec98a2429b3a87013e4c3f680a722a9dc50db274 0\ttests/nvn_host_import_test.py",
+    "100644 72420f6dcc1c2f407e79b795cb79d552160e8ebe 0\ttests/nvn_replay_fence_poll_test.cpp",
+    "100644 289dcbcf0ebe00e9944190f5ad2688b795d04511 0\ttests/nvn_replay_fence_poll_test.py",
+    "100644 cb5033036cd9cbafb5a8c4e011c98fba5686f8ff 0\ttests/nvn_sdl_gamepad_test.cpp",
+    "100644 08562ff716815e85cd13e4eca15e8b53fc711725 0\ttests/nvn_sdl_gamepad_test.py",
+    "100644 fa7f158461f422bb4517b9cc603cf7aa71dbb14d 0\ttests/nvn_sync_submit_test.cpp",
+    "100644 f3ef19feae4f08ccb5e7bf4aabb2f60903668d89 0\ttests/nvn_sync_submit_test.py",
+    "100644 8970df994999a1eba460a5c5317bfa4f61a5cbd7 0\ttests/nvn_texture_span_integration_test.cpp",
+    "100644 4fc0c73c2604df7e3779dd934ec4378122d62a44 0\ttests/nvn_texture_span_test.cpp",
+    "100644 8532c9e6e94e67d90b254be6e63e79e409f3296d 0\ttests/nvn_texture_span_test.py",
+    "100644 4d5e05eea635c5f62d0257a472d2a522cf51c838 0\ttests/nvn_writeback_pool_test.cpp",
+    "100644 5160074b5dcf1d425dc3a7b75b8666d0957fcb9e 0\ttests/nvn_writeback_pool_test.py",
+    "100644 fed991f869b0af0a4b4684658e2a97b515de20fc 0\ttests/opus_nso_audit.py",
+    "100644 9b35bfd1b4e28007e36b89dc0a45c09d71d6dd30 0\ttests/opus_service_test.cpp",
+    "100644 d370257dc9a55b7d65271ed62590dbba8fa257a1 0\ttests/png_write_test.cpp",
+    "100644 ee37628a60990b6a808a193bc96264a17b3256bd 0\ttests/png_write_test.py",
+    "100644 9d611e26febe8dd7b3cca3ab994b4564a544893f 0\ttests/recomp_analysis_test.py",
+    "100644 f7c677ba7b82dc907325cfdc1f000154a6259d85 0\ttests/recomp_local_regs_test.py",
+    "100644 b5090de2fe8ae517fed5404198e4a088bdd8c704 0\ttests/recomp_patches_test.py",
+    "100644 c5b8e59824b66322b6d3671ca4a224efcc7169db 0\ttests/shader_cache_test.cpp",
+    "100644 11b0f5a9097a8273b6fe0be6a5eb566995c5c5e3 0\ttests/spirv_shuffle_xor_test.cpp",
+    "100644 df53a2e12a71b004bd75331c388d09719d3f6c92 0\ttests/spirv_shuffle_xor_test.py",
+    "100644 36b92c5a19f0a4c7341f24b35111354929229bc5 0\ttests/test_b3_autodrive.py",
+    "100644 9cf0b0a2c2efcef43e4c201171745da94ec08d91 0\ttests/test_b3_battle.py",
+    "100644 dd44e66db32a668133001736c4f558f34be5bdf5 0\ttests/test_b3_dump.py",
+    "100644 26d38fc0f42247dc8c53965d945acee177eaa96d 0\ttests/test_b3_launcher_config.py",
+    "100644 612e1bb27cd8cbf0a40ca4633da1b8804fdae9dd 0\ttests/test_b3_launcher_sdl.py",
+    "100644 c06fcd0078a5eccab744dd6f949fd7cf7cbb514c 0\ttests/test_b3_launcher_task.py",
+    "100644 83969f087ce8c079a29c83d4387f054e724a1887 0\ttests/test_b3_phone.py",
+    "100644 9e8e5b3b06d8edc1f862bcd2b7c511add6d214f2 0\ttests/test_b3_report.py",
+    "100644 91ea19962ddf5037f9771e49522743f8a011a944 0\ttests/test_b3_spec.py",
+    "100644 65034e7e697dcdef36f2cda1488ee578df5d8603 0\ttests/test_b3_update.py",
+    "100644 a241f103476d90080ff26ac769937e89e6d6e732 0\ttests/test_b3_win.py",
+    "100644 e20df60a7ac9455970bf7627af66824bc18538db 0\ttests/test_bayonetta3_prepare.py",
+    "100644 30d37cbad9d520e6598419c6558d550433ddadec 0\ttests/test_cross_platform_harness.py",
+    "100644 dfa2b573020072f38b41880de94f769b55478c91 0\ttests/test_launcher_i18n.py",
+    "100644 ddd5ba1a0918e7ad34d24c68b2427d3ac021f687 0\ttests/tiling_test.cpp",
+    "100644 c31206bbd180b3cc6514ea54e530391f0b315531 0\ttests/ubsan/ubsan_ub_smoke.cpp",
+    "100644 df33c9e4bc5a1785378e4fad5e7f9e02a37d8cc4 0\ttests/visual_regress_test.py",
+    "100644 ab08c23fd5ca4c511ef83279e4832c3c8d46115d 0\ttools/acceptance_status.py",
+    "100644 296396d8fc9d4ba9a4fa0d705e2b74819c583593 0\ttools/android/movie_probe.cpp",
+    "100644 31633e6be8dca549077717bb63061268853e5137 0\ttools/android_profile_report.py",
+    "100644 7bc93bca2c0c89db3901006a322a77e26af3c139 0\ttools/apply_code_patches.py",
+    "100644 ea9905b0c136aba85c97025216264a0b244736bb 0\ttools/b3_autodrive.py",
+    "100644 b104da168fac1a952ca3d77cd44825666904b844 0\ttools/b3_bug_sweep.py",
+    "100644 c51c68e3146baac9a92d4f2bff1e55dd4320d2e3 0\ttools/b3_data.py",
+    "100644 90d547be488240eda2b033d5212df2c732dfe843 0\ttools/b3_drm_sample.py",
+    "100644 5c95fae8b4dee896086470a618707f17e21ff4c3 0\ttools/b3_dump.py",
+    "100644 e5e11601c2c66945886f806fc9a0ed4681b7e4ee 0\ttools/b3_headless_drive.py",
+    "100644 b709cb40483db50b95d914cc013d74c8a495b62b 0\ttools/b3_host_import_probe.cpp",
+    "100644 d44370cf2a495311e8071b8c3298dfd5843845b8 0\ttools/b3_hw_sample.py",
+    "100644 94f6064fdfa040b339784ba24485d436eaa6b76d 0\ttools/b3_i18n.py",
+    "100644 847f37f643108024d75a07d433ccc17e12b7a949 0\ttools/b3_i18n_text.py",
+    "100644 039f8ca3be7bd7eaf4916c2306805879fa85a400 0\ttools/b3_launcher.py",
+    "100644 6e09c8f31cc2e60acfba7bba1f6542ff31248f13 0\ttools/b3_launcher_config.py",
+    "100644 0867ff4702966848e8bea3468277100a885688d9 0\ttools/b3_phone.py",
+    "100644 261b60db3b593a6d7e1c85ef6f98d5f61759266e 0\ttools/b3_probe.py",
+    "100644 83fb5aab49c2b22e3b5a8251cb5668803bc76b54 0\ttools/b3_probe_wmb.py",
+    "100644 3462918fcf90a914e881dfd29bffd5165a6a7d2e 0\ttools/b3_report.py",
+    "100644 3c8af770945696496e2a49d1101d2c0f4b4aaf7c 0\ttools/b3_romfs_localize.py",
+    "100644 9d55b781b288ab83d8fcea88900e80637eb2acfb 0\ttools/b3_save_pin.sh",
+    "100644 2ee0de912f5e959dc091e711a74d490575df629c 0\ttools/b3_spec.py",
+    "100644 0d9484943ff12201db14b46f4b60a55ac94c6f0f 0\ttools/b3_submit_report.py",
+    "100644 51cf1f748e1c2dcac52180e19bc30436d880dc93 0\ttools/b3_update.py",
+    "100644 992c7d79f1f4f6f960b8038146b8de77c9d3fc4e 0\ttools/b3_win.py",
+    "100644 6ea82919161c7cbab072363d4d877409f0b71114 0\ttools/bayonetta3_release_blocked.py",
+    "100644 ebf57e613a906e38bc191a522a2777b113823031 0\ttools/bayonetta3_shaders.py",
+    "100644 cc4b89bf2380ac1c9ab8995b81007f5680292d86 0\ttools/bayonetta3_shaders/Directory.Build.props",
+    "100644 b5b2c4fa418383dd533a1bb9b187170fb9445e59 0\ttools/bayonetta3_shaders/Disassemble.cs",
+    "100644 818ddd76058d49f42eed9c0ecb580777c7f87d7e 0\ttools/bayonetta3_shaders/LICENSE.Ryujinx",
+    "100644 f651665202c43ee0a9f1d8713c59854bb244dad9 0\ttools/bayonetta3_shaders/LICENSE.SMW",
+    "100644 4883fb9efca250114a70ffbd97aca0e835b631e2 0\ttools/bayonetta3_shaders/LICENSE.bayonetta3-mobile",
+    "100644 e98c7620fff706c032c62d120eef265c4d9ee408 0\ttools/bayonetta3_shaders/LICENSE.d2r-mobile",
+    "100644 b513870264c524bca42e44d93c1480cced6fde1e 0\ttools/bayonetta3_shaders/Program.cs",
+    "100644 174ff0babaacd2e10eadb1442dec20871316a6fe 0\ttools/bayonetta3_shaders/ShaderHarness.csproj",
+    "100644 47fe71a10314934ca16bd6bd3698f4453a7e4a53 0\ttools/bayonetta3_shaders/StaticGpuAccessor.cs",
+    "100644 98d2adb5190e4d9989d6b08c2ff818c92e4d5758 0\ttools/bayonetta3_shaders/kraken_worker_ooz.cpp",
+    "100644 00022c0712e4b481f2c4363d96bce15490483d9f 0\ttools/bayonetta3_shaders/ooz_posix/SDKDDKVer.h",
+    "100644 f57f06ae8df7c46af9f7554c104d83d8e97ff18f 0\ttools/bayonetta3_shaders/ooz_posix/Windows.h",
+    "100644 04772e08790ad2ff6000e9aebd03777ed0035256 0\ttools/bayonetta3_shaders/ooz_posix/intrin.h",
+    "100644 00022c0712e4b481f2c4363d96bce15490483d9f 0\ttools/bayonetta3_shaders/ooz_posix/tchar.h",
+    "100644 f85fc72edfc3b993afc717718f125fefeffa4a0a 0\ttools/bayonetta3_shaders/test_legacy.py",
+    "100644 ea87a7a409e965e55b823ea0578ffa339235a0e1 0\ttools/bayonetta3_shaders/verify.cpp",
+    "100644 5a67accc5e1b77920064094d23e8c2c7d222abc8 0\ttools/bayonetta3_shaders_analyze.py",
+    "100644 0b329b068a79994bff415b164371ab1162f79d54 0\ttools/bc/compare.py",
+    "100644 0d93b1c2ffcfe6e8900ce7ad1a89b06b7fc28fef 0\ttools/bc/derive.py",
+    "100644 388dcad0db6298629c0891ed334cc2ba4c427589 0\ttools/bc/harness.cpp",
+    "100644 f1b08c2fdfc89918056ab937bae9f17468cb933c 0\ttools/bc/pil_bc.py",
+    "100644 688853de0c2d99fa5e9cb90c93b2b95e5abade69 0\ttools/build_android_toolset.py",
+    "100644 3f3a5a0dce576caf58f4e0018fc2afe5b5ccf06d 0\ttools/build_opus_android.sh",
+    "100644 e0599952d48b5e8dc636fe7af14ff237e98ea527 0\ttools/build_opus_win.sh",
+    "100644 7a03e3d11e7e844a900dda0cf627a1b23633b3bd 0\ttools/build_toolset.py",
+    "100644 eccb19ef50a347c592d3375fdc0962a92b9f84f7 0\ttools/capture.ps1",
+    "100644 9dcd49097896672ff62a1d7daebe9311b653d9dc 0\ttools/capture_burst.ps1",
+    "100644 4c2edc5ccd95fabe07ab9d7a9aa402d5190e6c64 0\ttools/detect_explode.py",
+    "100644 56041760197c45355fa0d045fcc1c96bf46b7ba4 0\ttools/find_glitches.py",
+    "100644 200d19396053b8678c23f87c97143fdc30412efa 0\ttools/find_haze_flicker.py",
+    "100644 a152e66d916201e71f8e2355290df505990707b4 0\ttools/fonts/make_button_font.py",
+    "100644 6e2608ceb0977bdfb10b1ccea78035a7270b7d3b 0\ttools/frames.py",
+    "100644 ff331b0302be0481c6994c76918706fef175eb40 0\ttools/gen_shaders.py",
+    "100644 c40b3ebacf8858be69f4ce91624d6c3a0c91fc31 0\ttools/gen_spirv_inc.py",
+    "100644 1be9525280a672758f6e2c7d7355a00c37b48eeb 0\ttools/gen_vk.py",
+    "100644 31d1c7a3f94f8e0650c6dc629e6e6ee3b722df9c 0\ttools/intel/bigmem.c",
+    "100644 9188f96692b43ec5a17e08fc16349cf1124d4af0 0\ttools/intel/callers.py",
+    "100644 f707b724af0794938eef135aa78ee1a6542ba225 0\ttools/intel/fp16clamp.py",
+    "100644 b7314f5997680ddf5457f2976b7e8de76efcf197 0\ttools/intel/incl.py",
+    "100644 fa88e099ac8078aa9b478521058e48ef2812f351 0\ttools/intel/infclamp.py",
+    "100644 20310828f6cba820941059f0b9c354551554e18b 0\ttools/intel/nancoord.py",
+    "100644 5931b1fda7eb387cd4240ef9b5d77a453e2a0d1c 0\ttools/intel/nansan.py",
+    "100644 84311abd48d9e5629eef2666b0086dc0b6bc1230 0\ttools/intel/nanvis.py",
+    "100644 5cd057f6bc29d429666bddbe852da3b205b4ad0a 0\ttools/intel/nminmax.py",
+    "100644 acd36815ec8acedeb6f8a5d5e4e545a32d73165a 0\ttools/intel/resolve.py",
+    "100644 8b0e63ae97ef8d66231c0f8b8af18eec78adb224 0\ttools/intel/sum.py",
+    "100644 cda35050fadb5c0b7ec2f152547bf06097481ab7 0\ttools/intel/zinit.py",
+    "100644 e78d82083d415c134f11d858b74ddc1c64ed0b92 0\ttools/launcher_assets/background.jpg",
+    "100644 d8d0fbf305d676ea3f8e251fa3f87df290fcfe97 0\ttools/launcher_assets/icon.png",
+    "100644 008523e069406466068ed366354d67889afc5af5 0\ttools/maxwell/apply_patch.py",
+    "100644 9cb962f760bd2ce89ad62b418d6f52685d0b4ba8 0\ttools/maxwell/bntx.py",
+    "100644 7beb375074af74c9accb6c67905c94a44227f73c 0\ttools/maxwell/containers.py",
+    "100644 5ea32dcef2d96de8efb380fcccb2de73a4833f9f 0\ttools/maxwell/exefs_shaders.py",
+    "100644 e0e483783b5d90006e33470579e870cd80c97e42 0\ttools/maxwell/spirv_harness/Directory.Build.props",
+    "100644 cd2647e4d578147534b963038289af84f5d4bdf1 0\ttools/maxwell/spirv_harness/Program.cs",
+    "100644 9a7dced8a1bb153f9c30f8464f8da4bd747ac446 0\ttools/maxwell/spirv_harness/SpirvHarness.csproj",
+    "100644 d6c6f100dfb4fc5ec1b7e104e1c6d459f02a5eb5 0\ttools/maxwell/spirv_harness/StaticGpuAccessor.cs",
+    "100644 8f1a0e28eda700ffbfe3b305390ea9409407698e 0\ttools/maxwell/spirv_harness/msl_check.swift",
+    "100644 6f6faa282d11d319bbaf1831921b22ff1e1586cb 0\ttools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj",
+    "100644 730c819e6c44ba21948bcd73ec1bd66c95053989 0\ttools/maxwell/spirv_harness/translator/mov-quad-mask.patch",
+    "100644 774183bebcb198572bc12cda73e6bc519c87af24 0\ttools/maxwell/spirv_harness/translator/spirv-else-if.patch",
+    "100644 f867734387c78c5917299ea2a9bab241647affb3 0\ttools/maxwell/spirv_harness/translator/spirv-fmz.patch",
+    "100644 cb4b6e1789bac89fad2ccbe8eede26968b72f524 0\ttools/maxwell/spirv_harness/translator/spirv-nan.patch",
+    "100644 368d8a3000a70d29358ad436b141a7c10268375e 0\ttools/movie_frame_match.py",
+    "100644 c278d0fbe12bf2e809a07f16f86ebe84a1a5b963 0\ttools/movie_vtables.py",
+    "100644 6bebb4935ef3b13c4c2c8663681c7b7f472de77a 0\ttools/nso2bin.py",
+    "100644 8726a20a0c94a66a2c5b57d45182f78219b37659 0\ttools/phone_thermal_wait.py",
+    "100644 946df586cda77242f3a1eb8e3457f2307dea75ca 0\ttools/prepare_bayonetta3.py",
+    "100644 57d056fbf06b61d2d8e5b0bc980e45f60907a139 0\ttools/probe.py",
+    "100644 d85d12525500cb34bdd8bc2e3907faab3884ad7c 0\ttools/refresh_b3_hooks.py",
+    "100644 3b6cacfd4b39890f7cf6bd5936bb62dd6bae61e5 0\ttools/refresh_neon_tbl.py",
+    "100644 9f6c6db0dab6eb19b96137458079530cbf306f01 0\ttools/regress_visual.sh",
+    "100644 324cba594d11f918191907676a99deed2fea51d0 0\ttools/shaders/fsr/LICENSE.AMD",
+    "100644 a48658da4dbf4f5cdb7a42498be7a76f3dbe72fb 0\ttools/shaders/fsr/easu.frag",
+    "100644 acbe99824d692552865470087d8d4b17125a11e2 0\ttools/shaders/fsr/rcas.frag",
+    "100644 5ee1f3fc13878e5c34939386976cf41fe0cab28b 0\ttools/symbolize.py",
+    "100644 fb61a532214df069a2dd8709bb73dd6f708f6932 0\ttools/test_kraken_worker.py",
+    "100644 23a98669253f4f95d47e8ead8f4c45128751bea6 0\ttools/test_shader_harness.py",
+    "100644 799bba97e4e79cfc379d06a114fe49ad27e6b9c5 0\ttools/visual_baseline.json",
+    "100644 4a94268f80705bda2bfaf6b1823b646a8c3925d6 0\ttools/visual_regress.py"
+  ],
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.yml",
+      "size": 1041,
+      "sha256": "26be5c93c0bf155cbaca1c515aeafdfb16c29a8c6e099d4ad98f3cc796cca259"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "size": 11095,
+      "sha256": "e1d08c0588c2ed8d65bc9cda95431376d7309c5a316b4b2a45662bf082893654"
+    },
+    {
+      "path": ".gitignore",
+      "size": 885,
+      "sha256": "9f21e8908f3d0ab7c953f7b1d2511c079b51f408fdd416aa4465c084eb0ce328"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 4176,
+      "sha256": "17482d0cef79e5c45b8e189acc623b11aa1c0894f47a3ebc50faed3ecb62870c"
+    },
+    {
+      "path": "CITATION.cff",
+      "size": 790,
+      "sha256": "82204b49dc5adddcbbc8f2e9b56837764dc94bee078cf1ce08c5ee56bc2be7a0"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "size": 35351,
+      "sha256": "c625e343f886d2687cc628971af460c9c5a344dde4f9d49150cec149ed03d476"
+    },
+    {
+      "path": "LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "size": 1067,
+      "sha256": "6466066caf0162b4af89a3108a778843fa21f98dc8a0bc254fe08ededd04faa3"
+    },
+    {
+      "path": "NOTICE",
+      "size": 2261,
+      "sha256": "1bd509a65a0c46f951c596dbae528a294408a71e3fdb5a1a97c92e0acc20cbca"
+    },
+    {
+      "path": "README.en.md",
+      "size": 19511,
+      "sha256": "d61005f8c0fd11b24e7fc376b744869cc2b1531facaf827a5913a6ce999e5634"
+    },
+    {
+      "path": "README.ja.md",
+      "size": 37652,
+      "sha256": "f0ab812dc6f92e97b00fa21bc4196c5e2acb0655c8e5a6718e149e8bc73a523a"
+    },
+    {
+      "path": "README.md",
+      "size": 27921,
+      "sha256": "74946c5be17805ebc56ac14b18b640b074942965d3b368e366faff8bab1aab3b"
+    },
+    {
+      "path": "README.zh-CN.md",
+      "size": 26634,
+      "sha256": "9994655cbd77f472fab73d41dee1007aeda6d5d2f055f432db6edd15f83df643"
+    },
+    {
+      "path": "android/build_bayonetta3.ps1",
+      "size": 8893,
+      "sha256": "00399ca7eabe5fc29251f1a12b99657d071d88e28118972af809ad2e6a69ed6b"
+    },
+    {
+      "path": "android/build_bayonetta3.sh",
+      "size": 9726,
+      "sha256": "e5433f4591675ab30a406d100ad417be5a4aa86e8ae1f7d6534571875f4c8b09"
+    },
+    {
+      "path": "android/build_ondevice_apk.py",
+      "size": 10150,
+      "sha256": "4a92b0ec756c96bbf1ff52a72fa04e6951438a4504bc3433f095e378f8f2a488"
+    },
+    {
+      "path": "android/ondevice/dlmain.c",
+      "size": 1463,
+      "sha256": "4e7d763465f77c0ec18b8d73f3a8d99f4ed92368bf8632f07ddbbf7295efe0bd"
+    },
+    {
+      "path": "android/ondevice/loader.c",
+      "size": 1848,
+      "sha256": "c3ab7165a3b68d9fc2147f282b9d91c7c41408e6ae171a32462c513a057fc0c2"
+    },
+    {
+      "path": "android/ondevice/pyexe.c",
+      "size": 440,
+      "sha256": "58563f830b4dbb4a3d8ffa5fa55db41a2b016dfeb2cd540361e0a28dee8e7c6d"
+    },
+    {
+      "path": "android/ondevice/python/lz4/__init__.py",
+      "size": 128,
+      "sha256": "0c73e389fd2bed64c97b959b569d276b8c00cc48b557e1955915d3197f23900f"
+    },
+    {
+      "path": "android/ondevice/python/lz4/block.py",
+      "size": 2140,
+      "sha256": "fc65565ff4513695b2a40f1061e11ef86b85e9c9aca59375d4894ae46b5948dc"
+    },
+    {
+      "path": "cmake/NXSanitizers.cmake",
+      "size": 19117,
+      "sha256": "7d7bc0c7244aeb71623113fd67e96133691c69aed5660e237a27facefcf6652c"
+    },
+    {
+      "path": "config/b3.conf.example",
+      "size": 6259,
+      "sha256": "22f9b99f6160deb95c0d6148728b82fbaa4b80194e55d43dcc3db3899efb502c"
+    },
+    {
+      "path": "config/bayonetta3-1.2.0-prog1.json",
+      "size": 1410,
+      "sha256": "fa6f297031f916696833a9784f14d782fb58b82a0865e3ebc974184511a9484d"
+    },
+    {
+      "path": "config/bayonetta3-1.2.0.json",
+      "size": 1521,
+      "sha256": "8b6204419c8912e9f6697457535465098c72f69edd4fef77eabb598d0e6add3c"
+    },
+    {
+      "path": "config/upstream-bayonetta3-1.2.0-prog1.json",
+      "size": 695,
+      "sha256": "6912230240081c3738c3365ec3170fdb1cd104c7cf87667745166ebab7e6272d"
+    },
+    {
+      "path": "config/upstream-bayonetta3-1.2.0.json",
+      "size": 953,
+      "sha256": "532ae47f9e21d6f43e899f2a8c89b0927b91d49224a14397053bc58eb6d9c373"
+    },
+    {
+      "path": "docs/AGENT-REPRODUCTION.md",
+      "size": 6473,
+      "sha256": "a5eacdf17d1d06acb31f2a277a43b13e917c982012cf7ec1ded6b27f3edb47dc"
+    },
+    {
+      "path": "docs/BUILD.md",
+      "size": 21661,
+      "sha256": "9b9bd5d9c9c0599690e40b77f4f2f63ef88fb7015e1b0d5709342db1258f01dc"
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "size": 3311,
+      "sha256": "eadbb47303f92bc021dba3ff054954f2f38c4e9a707ba3bb2a4b75fe6ed8b07c"
+    },
+    {
+      "path": "docs/LICENSE-GPL-3.0.txt",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "docs/LICENSING.md",
+      "size": 4873,
+      "sha256": "0eebd6db2dfac54231e3d53364559ce89f774565583f215835c7168aeaa87bea"
+    },
+    {
+      "path": "docs/PERFORMANCE.md",
+      "size": 8498,
+      "sha256": "cc1480fe69435219af0e841d33724fe1943dd0ac49e0419b37374119f36c9656"
+    },
+    {
+      "path": "docs/PLAYING.md",
+      "size": 34619,
+      "sha256": "a59507e162a6b4da37269502bb5b5901bb6abdddb3bc61103c41a6f1bfcbdde7"
+    },
+    {
+      "path": "docs/TECHNICAL-DIRECTION.md",
+      "size": 10254,
+      "sha256": "b8fe551ae0afd8a58bd6c28110d2f1e46c20bab91a5a94704815c95ee87e482f"
+    },
+    {
+      "path": "docs/UPSTREAM_PROVENANCE.json",
+      "size": 447,
+      "sha256": "3fd4efd0d115acc2d24855a034010e062eb9a3e7155439c170a74f7e72e0228c"
+    },
+    {
+      "path": "docs/WITCH-TIME-NOTICES.md",
+      "size": 5967,
+      "sha256": "13472109c62e3ba60dd20a3b266a75f057ed96c75dcd88a381a724cbd31d18a5"
+    },
+    {
+      "path": "docs/images/android-touch-controls.jpg",
+      "size": 194761,
+      "sha256": "59f207efc96de307765ed2ae0dc603283c261553042f25c436f3a98a5b0193a7"
+    },
+    {
+      "path": "docs/images/chapter8-gameplay.png",
+      "size": 548061,
+      "sha256": "6dd43ac886a94babbf70e1037ce5d7a5f40c4ac53f28db0126d1e75b098bf246"
+    },
+    {
+      "path": "docs/images/launcher-android.jpg",
+      "size": 153495,
+      "sha256": "67d8ee55d149c7cdc4a2e314ff1ba59a33cd8504b0a6b6525d07d2a75624b6cd"
+    },
+    {
+      "path": "docs/images/launcher-controller.png",
+      "size": 62508,
+      "sha256": "76ff0401d1552f26a2e4f7448ffafd34ab2de0b83a8fbc6a65e31d1ada863b16"
+    },
+    {
+      "path": "docs/images/launcher-desktop-home.jpg",
+      "size": 241384,
+      "sha256": "0208ef8f6ac2a0cf03f527f397a181314e7fb2eb5573840cc489fc79bde41091"
+    },
+    {
+      "path": "docs/images/launcher-desktop-settings.jpg",
+      "size": 148230,
+      "sha256": "a46c643eb8e00e3756512938f2b0079f1f22aced7f20d43bced50419e9b8e4cf"
+    },
+    {
+      "path": "docs/images/opening-render.png",
+      "size": 304816,
+      "sha256": "3a5fe04da06340c95dd624c3665b79829f27b3a0beeb9be330a6b749513cb1ac"
+    },
+    {
+      "path": "docs/images/title-screen.png",
+      "size": 731017,
+      "sha256": "cf391245555f338b8fabff83d61457727c8be4529c44fcf52604478e54946130"
+    },
+    {
+      "path": "games/bayonetta3/AndroidManifest.xml",
+      "size": 6004,
+      "sha256": "faa582522b980e50f67bff12bb6eb354dd8c51032bb3c6a166a1ba1161bd528e"
+    },
+    {
+      "path": "games/bayonetta3/game.cpp",
+      "size": 425,
+      "sha256": "94abd95799aabf00bdbd1e494088c761b2482fd55a378d2f429d333b69f8d38f"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/ChipInfo.java",
+      "size": 3481,
+      "sha256": "66973939e441f32ee4bf9a74e78051ed5ddd9d280ac5ff0f21e28c48437546c0"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/Config.java",
+      "size": 4952,
+      "sha256": "bdd9901e0ad1eeb16a23ce34ffc4ed6599078b4831bd3e729dfc360199d25604"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/DataCheck.java",
+      "size": 4983,
+      "sha256": "6ac00c0111e5201fcd3ac8ad027c30a8408eeb3a629230acb7cf58b2760ac3d3"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/DeviceCheck.java",
+      "size": 7151,
+      "sha256": "d0a7b132c9c76148db4e74af85e3032e7caa5fc4afeea75e70dd6a429bd61698"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/GameActivity.java",
+      "size": 11637,
+      "sha256": "306ad71ae2047d360e84ec52d8b346aa5fa30e80ea7920692ec9259c20ad8a53"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/GameImport.java",
+      "size": 5886,
+      "sha256": "b7dc5476cca7b4394764eecf5c4da3be78bb3cb5d1ef5553f20fcd05d40f0da0"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/LauncherActivity.java",
+      "size": 62059,
+      "sha256": "e73f9a648c214e78903f49f7f418877ff241c6006750f512f236994e539f9129"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/Report.java",
+      "size": 11435,
+      "sha256": "f978cde5ac10c01413ff3da7692b34a745d5221934aa10029622caddb0581230"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/Setup.java",
+      "size": 15662,
+      "sha256": "d0d2d6f722cafe57aeefec09de4ec6cff368057c2292a537f6edc81d72d38ea3"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/SetupActivity.java",
+      "size": 8046,
+      "sha256": "88873ad482f7be6ad19e0cce76302bba82fb03852f8f73acf1186f7ace170d9d"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/SetupService.java",
+      "size": 5108,
+      "sha256": "cb17eb09f8919fe03fe59337fd951b8fb907a312a04b35a986872693c059772f"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/Storage.java",
+      "size": 7869,
+      "sha256": "f4f7d2e44f3e9c55818e162b9ad5db018736e29705b9658e2be3fb3c330a8951"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/SupportProvider.java",
+      "size": 3084,
+      "sha256": "fe76915354e32b9b2389cb782eb06c129ef94b42314879dd09daf7823978b783"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/Tr.java",
+      "size": 1445,
+      "sha256": "d07c03cf67f14fd791d915fd429c9260a14d7095f2767d54a99765722d352bd1"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/TrText.java",
+      "size": 36956,
+      "sha256": "64b68f49af85faae77c1ba490f2308d115132727abb508174416c4c37a6f78b5"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/Ui.java",
+      "size": 8906,
+      "sha256": "98bb2290ca6d7fa39fb36d982f1a3342dd60a2a5ed7141eae11041b3df131119"
+    },
+    {
+      "path": "games/bayonetta3/java/io/github/bayonetta3recomp/Updates.java",
+      "size": 8537,
+      "sha256": "fe43a2cc4c82c3762dcc46a446b8bb5bc0c0627bab1cf5c5b7138ca792be08cd"
+    },
+    {
+      "path": "games/bayonetta3/res/drawable-nodpi/ic_launcher_art.png",
+      "size": 233937,
+      "sha256": "a556c75ddb55cf340197e532faf4994788538ac6dde8c63b4c80b1d74dd44618"
+    },
+    {
+      "path": "games/bayonetta3/res/mipmap-anydpi/ic_launcher.xml",
+      "size": 372,
+      "sha256": "f81d193237a092c9e56ca47454eba80e5f5c3b07d9991cce2ff65c031f75957a"
+    },
+    {
+      "path": "games/bayonetta3/res/xml/game_mode_config.xml",
+      "size": 676,
+      "sha256": "2575f5764df282e22f148d1f2426e56120e25314a73bc70942432bb8e70e0b6f"
+    },
+    {
+      "path": "games/bayonetta3prog1/game.cpp",
+      "size": 1086,
+      "sha256": "7655c51ff71a3a7fa4dd1908b78887321e4e55b534a7a31e114767972092413c"
+    },
+    {
+      "path": "recomp/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "recomp/__main__.py",
+      "size": 7026,
+      "sha256": "4e3e2f0e0e84fae60e287bf5e0bbbcb2ea9607e9f274e8a9c481b9304730ec05"
+    },
+    {
+      "path": "recomp/analysis.py",
+      "size": 19998,
+      "sha256": "d47ef12d9a8ddc88b00317a521e43b6953385989a1c409a3dd8f920121c7e678"
+    },
+    {
+      "path": "recomp/b3_hooks.py",
+      "size": 10367,
+      "sha256": "130c548870a7ff0855a7708fc5274fc7e724a08cb3c61d8d59dc1851a50dd236"
+    },
+    {
+      "path": "recomp/ehframe.py",
+      "size": 4158,
+      "sha256": "6590d2921315edd04c006d8ae0df94bd82cbdb99af83eadeae2e2e7651e4e85d"
+    },
+    {
+      "path": "recomp/emit.py",
+      "size": 26654,
+      "sha256": "670103705abc0f148b5f95319428ac2d17a659bccbdb430b0f1685f244d81dab"
+    },
+    {
+      "path": "recomp/emit_ext.py",
+      "size": 13042,
+      "sha256": "d9d735f9bf43cd857f1033bbc06804a8c385e8ac3cbda62ce27645fca6f31e0d"
+    },
+    {
+      "path": "recomp/emit_fp.py",
+      "size": 10092,
+      "sha256": "ec58701600c7963a20a7491ed17723f7e33c38a08f375128552ea15f3c6134e4"
+    },
+    {
+      "path": "recomp/emit_int.py",
+      "size": 16174,
+      "sha256": "8c56306e31cd29bcd2a16769436180512cfd1b3260330c30b3b4aacfae53b8d2"
+    },
+    {
+      "path": "recomp/emit_neon.py",
+      "size": 14440,
+      "sha256": "198dbb77977bd76b284d87e4eb6abcbf72b35bcfe8991684639820244fdf3869"
+    },
+    {
+      "path": "recomp/emit_neon_wide.py",
+      "size": 15787,
+      "sha256": "e261d7251d204348508c8d110d270ae7d181fffa8b4609788b590de78a868331"
+    },
+    {
+      "path": "recomp/emit_vldst.py",
+      "size": 3971,
+      "sha256": "91f14710305ae7e3efe3796677d1beb69b883760d2d311267525070b7a8f0f2c"
+    },
+    {
+      "path": "recomp/nso.py",
+      "size": 5719,
+      "sha256": "028e132bbce6a085d5d0fea79504e1b37ee347c588eeaa7637fa335e33d9086e"
+    },
+    {
+      "path": "recomp/patches.py",
+      "size": 8032,
+      "sha256": "3d795b5f1a0bb94c138e23d4b7c0462eaf38d410ff121aae29fc1281f407d1d8"
+    },
+    {
+      "path": "recomp/stats.py",
+      "size": 1785,
+      "sha256": "9c3df6fb290cf64b73fd10d225a80a85d7e56422ab2272acc5a7e5bef23d3808"
+    },
+    {
+      "path": "requirements-bayonetta3.txt",
+      "size": 183,
+      "sha256": "df9cf3b8160b0b60ab071823ccc112e9a8dfaab45f0fc58e22bfa0d03094cc9c"
+    },
+    {
+      "path": "runtime/include/nx/b3_debug.h",
+      "size": 2532,
+      "sha256": "801196b435a1a050b72878a93e03ac1afc210edcb6968277db51039d5c038c58"
+    },
+    {
+      "path": "runtime/include/nx/b3_film_grain.h",
+      "size": 817,
+      "sha256": "d44b3d060a924092551ff64ef3c9d869d03bb02faf22632b3de94403bce6f53b"
+    },
+    {
+      "path": "runtime/include/nx/b3_fps_counters.h",
+      "size": 1614,
+      "sha256": "309cefdb686d5062e96404d8cb09091610d100cd22da4a5cf63ea41f03439cc2"
+    },
+    {
+      "path": "runtime/include/nx/b3_guest_fastpaths.h",
+      "size": 387,
+      "sha256": "ac0fe7bd96cee0950923a0ea27e0ea0c5042d71e610cf6c4f939f5c2e18b0d82"
+    },
+    {
+      "path": "runtime/include/nx/b3_model_lod.h",
+      "size": 691,
+      "sha256": "5032e53e7d05961514b579464ae43a97dc849f32a893d0d2e74a4abf697f8f9c"
+    },
+    {
+      "path": "runtime/include/nx/b3_scene_clock.h",
+      "size": 1045,
+      "sha256": "45fdc6188ea6873a95d13105019699c024ed569446e4ab453727426e68943e03"
+    },
+    {
+      "path": "runtime/include/nx/cpu.h",
+      "size": 26195,
+      "sha256": "208f78a04fd0388395669df167c8c66432dca7cfc474773ddd109cc92f614b5d"
+    },
+    {
+      "path": "runtime/include/nx/game.h",
+      "size": 1288,
+      "sha256": "e06a22ef67a24da88b043a19f55bfd8472584511b22f1ac780d0547384c97f9d"
+    },
+    {
+      "path": "runtime/include/nx/module.h",
+      "size": 1207,
+      "sha256": "f305f8728145c4ffbf17bde23b00468d819b40e52374f4176213f73b0ce7314e"
+    },
+    {
+      "path": "runtime/include/nx/neon_tbl.h",
+      "size": 2339,
+      "sha256": "30576ea240a2b6eec15c17dcd92d26ebe78fd95e1f7cff45b21776ab44f20386"
+    },
+    {
+      "path": "runtime/include/nx/runtime.h",
+      "size": 8316,
+      "sha256": "37a68a089f4e51fb2153b26ce62465156f5301ebf433203366b89be16758cb2a"
+    },
+    {
+      "path": "runtime/shaders/present.frag",
+      "size": 336,
+      "sha256": "ddc5f4496b84770d46e7d879f6ba993a6c01493b421afe355136919a05c8bcfc"
+    },
+    {
+      "path": "runtime/shaders/present.vert",
+      "size": 558,
+      "sha256": "71c1f1a6c9ff5640058c49c08f39ce1776b3b586c4c3fc321285442841002332"
+    },
+    {
+      "path": "runtime/shaders/stencil_bits.spvasm",
+      "size": 2567,
+      "sha256": "f504341de7a7b5b3d418251f3adfce10c87b366619753dd05828f30635500a84"
+    },
+    {
+      "path": "runtime/src/LICENSE.Vulkan-Headers",
+      "size": 1221,
+      "sha256": "baa08cebab181c731991a9d32427924c0d59609cc9f6d432d33572c856943500"
+    },
+    {
+      "path": "runtime/src/audio_playback.h",
+      "size": 689,
+      "sha256": "7b2365424c74cb5855915adfaa41e22d487a999dd144b45d4cc919719568959e"
+    },
+    {
+      "path": "runtime/src/audio_playback_timeline.h",
+      "size": 3903,
+      "sha256": "0119be025cc394c116f343eae4b92c09b6f620166727d0a1bd6a7fb4caa0b1a7"
+    },
+    {
+      "path": "runtime/src/b3_debug.cpp",
+      "size": 5877,
+      "sha256": "73305216cbe8a179f73bf11294847f2dc22c7a72bf670db7b0af559e90ffc853"
+    },
+    {
+      "path": "runtime/src/b3_film_grain.cpp",
+      "size": 2567,
+      "sha256": "61e311b21088013cac7e18f574606d1c1ee00819f8fa19b586180935e43f6e49"
+    },
+    {
+      "path": "runtime/src/b3_fps_counters.cpp",
+      "size": 9013,
+      "sha256": "229f6f6bc4dfa419f3fb455a37fe8bf5d921ba6c7757b4cb76a231b309be7814"
+    },
+    {
+      "path": "runtime/src/b3_guest_fastpaths.cpp",
+      "size": 7810,
+      "sha256": "05e81443886a65e4b07a5a1171fba6142e67148eec5daa9fa34ee94cc10f6ac1"
+    },
+    {
+      "path": "runtime/src/b3_model_lod.cpp",
+      "size": 1572,
+      "sha256": "be6f2647da97ce391f8fa103b5d59e75ae241e9d2a70988d0cd305db7679b6f8"
+    },
+    {
+      "path": "runtime/src/b3_scene_clock.cpp",
+      "size": 8465,
+      "sha256": "d5f12c32eeb9ee3f26dcd007ced3fae5b0b299388a025f768d08ff3821d5e124"
+    },
+    {
+      "path": "runtime/src/code_preload.cpp",
+      "size": 4987,
+      "sha256": "4eb72ccddf5c1772aa0cbb698fa819685d818b26d602fe86c5d6b825590ddacb"
+    },
+    {
+      "path": "runtime/src/frame_stats.cpp",
+      "size": 10882,
+      "sha256": "35fcea70320f63b79268f73f19a390b6564dadf6aa8158de27e077b51e913df5"
+    },
+    {
+      "path": "runtime/src/hle_audio.cpp",
+      "size": 45568,
+      "sha256": "6520be945f25c93cd80ec87e02e5ed4299da8fe29bc72341ba5ef908a6c827b5"
+    },
+    {
+      "path": "runtime/src/hle_fiber.cpp",
+      "size": 19769,
+      "sha256": "7f4fd8ac6c4ff796b8effaae743d44cd7f61d09c353f4dce12738ed5e3f3fb99"
+    },
+    {
+      "path": "runtime/src/hle_fs.cpp",
+      "size": 30829,
+      "sha256": "d5e27bfb7b8229c9c67e8b48adb1c1f529613538223af6692c9c4a0fc4d94f58"
+    },
+    {
+      "path": "runtime/src/hle_hid.cpp",
+      "size": 18987,
+      "sha256": "3d4e828063e547d5b4ac0fa0de356fbe53bafb0f6bc421106e37363d1ea58de0"
+    },
+    {
+      "path": "runtime/src/hle_movie.cpp",
+      "size": 5152,
+      "sha256": "4312592abcdbe5013bff043365bb521a79b2deeb358dec68b6594ec799beef50"
+    },
+    {
+      "path": "runtime/src/hle_movie_api.cpp",
+      "size": 97953,
+      "sha256": "a7b3bd7aa6499eac457acc608a0ebab11b00aa4b5f6a84407654beb7cc8f3b8b"
+    },
+    {
+      "path": "runtime/src/hle_net.cpp",
+      "size": 2763,
+      "sha256": "556ce7851093960c8ee00a5d171b712d391e42d69d6b55585afffb65384fc23f"
+    },
+    {
+      "path": "runtime/src/hle_pl.cpp",
+      "size": 5576,
+      "sha256": "a700409fc93b1f0922bc656027d4b886946994b0a59dcc58efc6c138ffb1beea"
+    },
+    {
+      "path": "runtime/src/hle_ro.cpp",
+      "size": 1103,
+      "sha256": "464b936663d0c501eedda3dab91e9b3753b977fc829cb8f3ac2944e0c1fa2b8c"
+    },
+    {
+      "path": "runtime/src/hle_vi.cpp",
+      "size": 5281,
+      "sha256": "5570adb58a6258fda7263ac3d741c5ab428751b79d0adfbd8b0288aa15428d2d"
+    },
+    {
+      "path": "runtime/src/input_script.cpp",
+      "size": 6242,
+      "sha256": "f0d9bdba9febc198de9b59adbb500c7d965b10f79962c76257df7d86311e35e1"
+    },
+    {
+      "path": "runtime/src/ipc.cpp",
+      "size": 13242,
+      "sha256": "7bf452ab9889de8b808e4ab158e30656671ccc6af0af3e9684464e0332d0cb8b"
+    },
+    {
+      "path": "runtime/src/ipc.h",
+      "size": 2934,
+      "sha256": "72e5e5c1a109c2259708a6eb0daee7211e2a4edbedf9a9d44f6154223cdc35f1"
+    },
+    {
+      "path": "runtime/src/kernel.cpp",
+      "size": 28788,
+      "sha256": "62252a4d85a382fb173b17f81b85173e1265cd6eb959da260dcf25561ab00a67"
+    },
+    {
+      "path": "runtime/src/kernel.h",
+      "size": 2554,
+      "sha256": "fce1f5596a82fc78dfdc41597cf76b523b602470815a8d6ebbd3391a17094f88"
+    },
+    {
+      "path": "runtime/src/kernel_state.h",
+      "size": 1237,
+      "sha256": "5e1598dfe69d28d670ff4499c587a9c49a221f174a592680d3092b8e9250b9d1"
+    },
+    {
+      "path": "runtime/src/kernel_watch.cpp",
+      "size": 47670,
+      "sha256": "ed6b7f8f3826cd4de974d7a30903b754a79c9a6afffbf4372eecdbfe4115a47f"
+    },
+    {
+      "path": "runtime/src/language.cpp",
+      "size": 1236,
+      "sha256": "b5445b29bbb680ea8541ec8a9e26e6002cfe845863cc4a9cf575514f0f4bbe35"
+    },
+    {
+      "path": "runtime/src/language.h",
+      "size": 5495,
+      "sha256": "8325ed0fc258aa089eb85430e8af80e87e0f8163b4ffa84e0432c7c6fc0a160b"
+    },
+    {
+      "path": "runtime/src/language_locale.h",
+      "size": 1947,
+      "sha256": "3e95fc2b0f251c5938018a53af3b8a6495e7812c32a5625adf043413f7a05cb3"
+    },
+    {
+      "path": "runtime/src/loader.cpp",
+      "size": 18043,
+      "sha256": "e4f11e309247042397250fa2c0e92b6e80e92870a85c937fba3f96afd4e8a07e"
+    },
+    {
+      "path": "runtime/src/main.cpp",
+      "size": 11794,
+      "sha256": "7b54c5fb1d9f8cb7d022d2cccc5a6c71641c53bbf065657f0769a0806400158b"
+    },
+    {
+      "path": "runtime/src/memguard_android.cpp",
+      "size": 6052,
+      "sha256": "6809223d91eac3dcba5aaee2b5bebf62463cb1e48d851c02c49b22825576229c"
+    },
+    {
+      "path": "runtime/src/memguard_linux.cpp",
+      "size": 2161,
+      "sha256": "b9a2710f45b526bd7b405d03b739776f6f815e72f97790a29e87ab4b6cd3c0f3"
+    },
+    {
+      "path": "runtime/src/memguard_mac.cpp",
+      "size": 2069,
+      "sha256": "037a583379b27af89dd56412cfb86876e6d38c91ba657226d0326a2bb1f5c4a7"
+    },
+    {
+      "path": "runtime/src/memguard_win.cpp",
+      "size": 3308,
+      "sha256": "3692e87c260b456a6c6589be9fd02062b9745f1d264404a501521aff1a0e5915"
+    },
+    {
+      "path": "runtime/src/memory.cpp",
+      "size": 4433,
+      "sha256": "39f744a9aaae3c53725ab472b1ca522ce0f5d121a8b40928460e5ed1412bdf4b"
+    },
+    {
+      "path": "runtime/src/movie.cpp",
+      "size": 52204,
+      "sha256": "80226372f8474efc838b3b25e9ea108cdbb8c8f7db1566aee63d959465344a62"
+    },
+    {
+      "path": "runtime/src/movie.h",
+      "size": 9879,
+      "sha256": "2243cc121c1b401e61bf9a5294c638efe3ffe753d7762a0f8e55bd11ff079af0"
+    },
+    {
+      "path": "runtime/src/movie_android.cpp",
+      "size": 14499,
+      "sha256": "868cbadf20b7dacd67e2f8ce52d5ec718e22da652fc52e6a4b306bae64d22412"
+    },
+    {
+      "path": "runtime/src/movie_android.h",
+      "size": 2338,
+      "sha256": "82acfd09b02600bc8c05a8cbc9a51d4b8d3cf858b0a8e8e96dc164ba0fcea361"
+    },
+    {
+      "path": "runtime/src/movie_decoder_pipe.h",
+      "size": 10739,
+      "sha256": "78d69d97c398d687b0db2d80b6c41f9a34de61698a3bde7e71d7406d3cefb3af"
+    },
+    {
+      "path": "runtime/src/movie_frame_source.h",
+      "size": 5595,
+      "sha256": "27a622885fcaea46d0a6d1bc90b8de374749261d265f236eb4f01ec8a3ec0582"
+    },
+    {
+      "path": "runtime/src/movie_host_decoder.cpp",
+      "size": 16645,
+      "sha256": "c1befc818d597977fd8752dd23a7e8b1de8e9144ca844172d3e798344ea3b3cc"
+    },
+    {
+      "path": "runtime/src/movie_host_decoder.h",
+      "size": 1221,
+      "sha256": "364c7175930c8e08d33423bf76a8bcd6bd01cb48229c7cf65d11cfd15b7f5344"
+    },
+    {
+      "path": "runtime/src/movie_host_queue.h",
+      "size": 7938,
+      "sha256": "92ce309a9a054cef80f6023da9dd53100f17675fad1f075090098ddb0e30587d"
+    },
+    {
+      "path": "runtime/src/movie_timing.h",
+      "size": 2800,
+      "sha256": "921232e7851ed1829e7aef91ef0b93e80732b07c8d4dd25256495acf389b9937"
+    },
+    {
+      "path": "runtime/src/movie_win.cpp",
+      "size": 14327,
+      "sha256": "064377722ac034baa9b2635b250947f09feba87ff44061cfaa176c95154c72cd"
+    },
+    {
+      "path": "runtime/src/movie_win.h",
+      "size": 2704,
+      "sha256": "54abcb063946314cedaa7b6a7f5b2a09dc30acb4f4d947e4db5bf9f7d2b3eb47"
+    },
+    {
+      "path": "runtime/src/nv_os_sem.h",
+      "size": 5553,
+      "sha256": "fff473bfc8763cad87f79fc7ee72ff10b62a28e531fc0ba2fb0b66c6d86c530e"
+    },
+    {
+      "path": "runtime/src/nvn/LICENSE.Pillow",
+      "size": 1457,
+      "sha256": "15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b"
+    },
+    {
+      "path": "runtime/src/nvn/nvn.h",
+      "size": 30107,
+      "sha256": "10da79692c21e048e02bad8c57df177e77283375e7529af273bc3ac908067100"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_astc.cpp",
+      "size": 29702,
+      "sha256": "1d9d24f6fa47c9c24db94418a35b857e5e48c011f0713349262642f61b3a20f3"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_astc.h",
+      "size": 1292,
+      "sha256": "6a8084c8f174d44a08caa819814b81ce0c3f7d700dd1abf2483a999112499391"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_astc_bc7.cpp",
+      "size": 9186,
+      "sha256": "49748b3b6bb9e6bae11aecd4a00b9e13c371c973f496c32a75a37e51015dd2f2"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_astc_bc7.h",
+      "size": 2815,
+      "sha256": "6eebf370bcf7c7ba0ab9ee8b110cc086a67b2da757f215c9772c366671348cb4"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_astc_cache.h",
+      "size": 9038,
+      "sha256": "23d05b46d6933682a5e587cae7ced7f9a7ba80cd806760e516cfb112749ed2d9"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_bc.cpp",
+      "size": 13473,
+      "sha256": "1bd9a5c805eb56d678805d7f89d8619e371520750805a5a765534cf62ff82001"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_bc7_encode.cpp",
+      "size": 7222,
+      "sha256": "a4a8961cc8854cc5488380db182722f30b6a5d603c4d5712a72d792ebff57573"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_bc7_encode.h",
+      "size": 946,
+      "sha256": "512fff2e7f1dd4ffea280c4acae319e8f84bcaeaca5d22b1789d770f856ef66b"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_binds.cpp",
+      "size": 9368,
+      "sha256": "26db683f0c6adca8608d52f5c6b906f24dc85db542b2d6004fbdb17c5951e960"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_buffer_copy.cpp",
+      "size": 6723,
+      "sha256": "dbd7da0f74240246170cc1da5951ccc610256b13f52185563ba3411beb0af72f"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_buffer_copy.h",
+      "size": 218,
+      "sha256": "42d3d513c076486131aeb4de6613b9f1fa6e15a20f0bd5fffa8f1ed05b279269"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_caps.cpp",
+      "size": 6177,
+      "sha256": "0d7a7704c4544a514ffaf6edf78461bb0df7e0838eda6613023bb9651889fb46"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_clears.cpp",
+      "size": 15209,
+      "sha256": "b5353f2c97f31bfd03fa56f46f1aaa533c4c909033c5fdec76f287939725517f"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_cmd.cpp",
+      "size": 32542,
+      "sha256": "85a729946796dd38214eedc27193637edd48e2ac23420f2fbbca1bd6cd2af575"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_cmd_replay.cpp",
+      "size": 8922,
+      "sha256": "364ac47ece7bcc9404d1f27d930843608e503960ef19fa418d60380529b3fc55"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_cmd_replay.h",
+      "size": 1231,
+      "sha256": "321ecf6bea4544e5878c35522a8c1df1cf5f387c1d07540d081e461eaca1c2d2"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_compute_keep.h",
+      "size": 226,
+      "sha256": "697b261b6b7431aa3fcae863d5e88637a9af3c36736967b40a97a658ffcdb324"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_copy.cpp",
+      "size": 9883,
+      "sha256": "60be1d3086109722c91ca938eda2516cebfa1b2917b10436909ff46577aaddd1"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_copy_behind.h",
+      "size": 16149,
+      "sha256": "f81b0fd150e64bb495872c6dbe37933d9b7744ecb4f72c90383a52ca8c65f125"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_debug.cpp",
+      "size": 40453,
+      "sha256": "1cd22c495b2df33663d801067134afd4c4fb32b629bf7c4cb31beb58c00cd5e0"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_dedup.cpp",
+      "size": 16082,
+      "sha256": "3e79fef9112e697c143b97878fd9697cc55a01be55a226ddc87ba051c69a7ec5"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_descriptor_template.h",
+      "size": 12207,
+      "sha256": "b0b53ceca1f21bbaaf5581326b6fe60a345e72a3363571f45e94d4b6821d8acf"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_device.cpp",
+      "size": 13187,
+      "sha256": "2997c97f31a683ec2f26018078273c9a3c6caca87584b02ab04b83866e58f2b9"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_draw.cpp",
+      "size": 66362,
+      "sha256": "c2a348fadc1d83ce8289912ca1cc3fdee4f8097e713335c293b79cdd1e298365"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_draw_frame_stats.h",
+      "size": 4013,
+      "sha256": "23b7a277ae3cbc4ac8b3424b538cc726dc65dc462dd1fbd2cb5e95ee641aed40"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_draw_state.cpp",
+      "size": 11381,
+      "sha256": "8e531f9aa9048686d1099b6890551109b3662befb0f4b242c7b4246521ab7aed"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_draw_state.h",
+      "size": 17766,
+      "sha256": "e61a0b489178f5c14e5730dce6b706898c0842399de575e65b316e9830504853"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_draw_trace.cpp",
+      "size": 46524,
+      "sha256": "c8efb254897b428a5aaab68f17ba62168d2f5aca006ef2f850a109f2b694816b"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_dummy.cpp",
+      "size": 3027,
+      "sha256": "1cac8895a1e457c292f30e5e7d244a84e38d1e7c534911ee194e1fc485867e3a"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_enums.cpp",
+      "size": 5753,
+      "sha256": "c0ae62d53d67dc43fc335110a105e79646338001cb5ca0827754f6190e02f2ae"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_format.cpp",
+      "size": 10168,
+      "sha256": "3f0db62822cbf3d19d4471f1d47cb15db718e3d737c506ddd0f2a019281f56fa"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_frame_overlay.cpp",
+      "size": 2261,
+      "sha256": "4fb861c70f2e2e34228db291306d46cfa9c29c50dfdc5aa61816ecb2d28d3708"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_frame_parts.h",
+      "size": 1484,
+      "sha256": "99ef66a1759a399a474ead7da287e363c1de9e62b57076250128c4f4890753b0"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_frames.cpp",
+      "size": 75355,
+      "sha256": "ff9a66ac6a8fc9593ec55d42f61fa2509686db2789e5a68f0221aec8bd99957a"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_fsr_spirv.inc",
+      "size": 63040,
+      "sha256": "71888451b36dc80570eb95415f98d894762163a2ff4f98de6a2341ebfc063c40"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_gpu_busy.cpp",
+      "size": 5490,
+      "sha256": "84ad42097755d2e57648c565daad20085579943f2e5ab7c7e717e55b847f0c3c"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_gpu_pick.cpp",
+      "size": 2901,
+      "sha256": "208e437deab85e58df68858dfff551d84a4bc62dbdff463a66322f018054730a"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_gpu_pick.h",
+      "size": 1110,
+      "sha256": "65f89e00ace0ec48ef4c3b5b7a83dfa421a285a206c69876583e7172b4ba61cf"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_image.cpp",
+      "size": 15399,
+      "sha256": "91ce5a6e2f75e640501f3b37b24b445c89c13d66312e78681720db33e340bde3"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_image_retire.h",
+      "size": 461,
+      "sha256": "80e5035839bc06c983d483f5e5ddd85294aa51538dfb30a3a211d38ede8dbc13"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_incarnation.cpp",
+      "size": 7554,
+      "sha256": "2e42c9d9ae054af0e051e42c0fd96c95175f8530db693d041fd14fe60c02331a"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_indirect.cpp",
+      "size": 19138,
+      "sha256": "9720438039bd2a521888bd11082c07604e8250c8471f2308b7ec63f6f47c8675"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_indirect.h",
+      "size": 1244,
+      "sha256": "993c2dec50dd7cc11384170da4c0755745c9b2d287737d11779e2d719598935b"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_janitor.cpp",
+      "size": 2182,
+      "sha256": "109a5ed7ccfa7ff7fde447b78560ecbc46d8fdea895111b8b9ff41bb2de2761f"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_kept.cpp",
+      "size": 15861,
+      "sha256": "f5cddddd9484d69b634bd269cc372af9a9c23b5059c973535e737d6a075d0e5d"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_mask_clear.cpp",
+      "size": 12813,
+      "sha256": "683a021ba38d820791552d84c3952220da5305d5b4c4532e7fcc704059b13b62"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_merge.h",
+      "size": 5570,
+      "sha256": "9eb3d589fdd1d97395ec6d9b601e02dce3e8de828be629f2eea913228fadcb37"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_objects.cpp",
+      "size": 43893,
+      "sha256": "e0e897345ed092a1ed4916ad3ac91676cd50f49eb537a340adf74f06c817c062"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_pipeline.cpp",
+      "size": 84852,
+      "sha256": "dd2633694e3101f3e32abf918d6371880e5a391e803b8c3167fecdd1f190853a"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_pipeline.h",
+      "size": 11808,
+      "sha256": "942d505005fa486cea8b988217edad978596c640e8f628317d4b34501eb5adda"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_pipeline_cache.cpp",
+      "size": 13078,
+      "sha256": "93539f3203865c2c53704247607114ab332a7b9fa1240b085f29007b327c5bf2"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_present.cpp",
+      "size": 124061,
+      "sha256": "bba888f4ca3f72d9fbe4ca947f23d1c2f6ffad9cd60e508410a9e594875a7836"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_program.cpp",
+      "size": 5981,
+      "sha256": "6393b7024394612e40bd84d2a40f785966cab4d1c568561463252919b85c2dff"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_queue.cpp",
+      "size": 55225,
+      "sha256": "259d8ca63a1c590d821355901bf78e86cc17b6aa4b9b2ddfd687cf5f3bc70da4"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_raster.cpp",
+      "size": 10639,
+      "sha256": "f6f9abbd2519457b127d79695b442f0562c4813571662ecc35e70cebc325d0bf"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_renderpass.cpp",
+      "size": 8457,
+      "sha256": "69459c53496918e69509d65361ad4e0fd7b60635e0f05aa1dbb13a919e44ab59"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_replay.cpp",
+      "size": 12802,
+      "sha256": "0820bbdb27664b30527acf5a2fa3a46dcaa7a22c12b5904678a5bd4030338837"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_sampler.cpp",
+      "size": 6870,
+      "sha256": "07f8ee1c4b615943f9c9d0342ac0873d68b5656ce507a81b36ea621f5fc19943"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_sampler_objects.cpp",
+      "size": 5676,
+      "sha256": "3b49b233acba82b364e8dbf6f3fdc73e87055aa357ca5c878a1ff73565c93e3c"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_sets.cpp",
+      "size": 45834,
+      "sha256": "2887a1d77bb8973477c91b614993b61f529f7d77ab605d8076796a7c18b50db4"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_shaders.cpp",
+      "size": 13644,
+      "sha256": "185ae89fa96bd930b473841f8eb4c33e3e508f5e693a12696eac4bff763f2337"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_shaders.h",
+      "size": 15488,
+      "sha256": "6380248ab26e7f9706482e9bb826ef21a438875e43d9d7d215bcbf6b030ecadc"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_spirv_alpha.cpp",
+      "size": 5794,
+      "sha256": "c7608591a3536a2898448c226cab7bd589d8e922589f732dfdab2075fb601501"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_spirv_clip.cpp",
+      "size": 6928,
+      "sha256": "84fc971705abf0ad9402ff67afe1ccddf80221d3fb2a613932d86378d285f5ac"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_spirv_patch.cpp",
+      "size": 45598,
+      "sha256": "2e1688e0eb5623a23ce9b45e5a5ff1de37119aee0eb18e14d1d81b40c46af588"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_spirv_precision.h",
+      "size": 2725,
+      "sha256": "b8c9609030a6134698d98f29ccd95d92b651d65f0a87f73a62367ab31342ab24"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_spirv_reflect.cpp",
+      "size": 23767,
+      "sha256": "84201e99d9b97c08cda1b5c761d22ea649bfca0b127536c05d0f75c367e7dff8"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_spirv_shuffle.h",
+      "size": 4741,
+      "sha256": "0df640d8b7713d655fc49b390bb403ebf389bb8791025b4d81bcbaf62d4f7c15"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_state.cpp",
+      "size": 15266,
+      "sha256": "199b689aeff23dc81955c93b0199d674fde3e5feda241512e9a816977f3933cf"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_stencil.cpp",
+      "size": 12549,
+      "sha256": "d835ebbcf7264783960f53d226282ab5d2ee52433966ee3b1316ca9b46253525"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_submit_diag.h",
+      "size": 1262,
+      "sha256": "96366ab67d8ef91d572c82c6e27434265227f0e25c6c03953c451a2ee5c7c010"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_tex_prep.cpp",
+      "size": 11910,
+      "sha256": "f9116a28e57a6c01733bd9ddb85ff7e13309c63d9dad927e6981423449f1f696"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_tex_prep.h",
+      "size": 2240,
+      "sha256": "1baf29e08b8c87c41196369d5bae8bcf4933a3a27cfce0cf3b29c05970f8b0b2"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_texture_layout.cpp",
+      "size": 7332,
+      "sha256": "502abb62845f6893cefbe7c65800e0c71060428e05a81eb8acc474a60f2887fe"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_texture_span.h",
+      "size": 5494,
+      "sha256": "adb9703b5e2ad85b8c3171bf8bad9f706c653e803a990d878f80c627301a33fb"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_tiling.cpp",
+      "size": 13043,
+      "sha256": "e9aa4756f471988b8f6ee7b61a704db250044f28a531d0a7f5826d1d42948396"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_tiling.h",
+      "size": 6273,
+      "sha256": "4aac859b8cfa12c489d97580fe4d09a8e5bb041a2981013f363b366f218ab503"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_trace.cpp",
+      "size": 9229,
+      "sha256": "715e7ee718f8fc602daa61d524fa4154aa26bff79d6036143346c806c6588e8f"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_ultrawide.cpp",
+      "size": 20073,
+      "sha256": "12109f3f94b881e556724545a5a557ddd447cc34c1922a0026db91694b5124ac"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_ultrawide.h",
+      "size": 2439,
+      "sha256": "cf0e68a129242f79bb05b703ec2e31291e3b9e53eed1dffd0e558acfd3579594"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_upload.cpp",
+      "size": 38243,
+      "sha256": "76a1ae9a1a472069995769b71dd726332380eb88d1887dd1cb6189a6e7a9b8c0"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_vk.cpp",
+      "size": 79145,
+      "sha256": "09d843ee41bcb82783166f148f94caf313bf5c0727920600000cf4680877313f"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_vk.h",
+      "size": 26333,
+      "sha256": "add469dd61f309a08c6761abcb3d75ae677d291921c9f45439fae0c7e7de48da"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_worker.cpp",
+      "size": 5382,
+      "sha256": "0adec1d09025c9670bf2f0eeb6b0c95188b7bd0d9aa0130ebf125594f299fce2"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_written.cpp",
+      "size": 86244,
+      "sha256": "416a8146f378f83e9a90f67fc8a50b3c5fd9b3f2fef15ec7701a76272fe5fa55"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_zcull.cpp",
+      "size": 2528,
+      "sha256": "e8480c102b567c778f18029a42b106cfaa1c0d21f6179468287fdc3ab8b0758c"
+    },
+    {
+      "path": "runtime/src/nvn/nvn_zcull.h",
+      "size": 358,
+      "sha256": "af7c385fe23be41619aa05b157eedf9f2f78d519cd43e8459558ce78cabf17d3"
+    },
+    {
+      "path": "runtime/src/pad_config.h",
+      "size": 4842,
+      "sha256": "f0c51bb4ea4312914506d79afd2903f8b50ccc3af8ef33065062b1d35669895a"
+    },
+    {
+      "path": "runtime/src/pad_rumble.h",
+      "size": 1463,
+      "sha256": "0012f90ffa87f07a8c72e959420c9e89001429f8735c0791503a645aa2c39ae2"
+    },
+    {
+      "path": "runtime/src/page_watch.cpp",
+      "size": 9793,
+      "sha256": "e93d65b71672361e669107eede47ce86d2b60fa2b7251edfd42026867dc5f13f"
+    },
+    {
+      "path": "runtime/src/perf_hint.cpp",
+      "size": 4926,
+      "sha256": "d4ad9b2d973c545dcb9386010c8c9ce63bfee5ed667d7a936509e37bf0e2d1be"
+    },
+    {
+      "path": "runtime/src/platform.h",
+      "size": 12040,
+      "sha256": "e1deab5116fc36c1dcb1f27ff20b2d0f4f64f1253cc7d00e2317a0f08d077985"
+    },
+    {
+      "path": "runtime/src/platform_android.cpp",
+      "size": 34193,
+      "sha256": "5347e4bc6415b7daec37751d6c232cc9781fb4972fbf535e101093d63c39fab5"
+    },
+    {
+      "path": "runtime/src/platform_android.h",
+      "size": 1070,
+      "sha256": "cfce1f7554bd5b5702658af39a6cf34c14af5123f7ec65d733d850d3464504d8"
+    },
+    {
+      "path": "runtime/src/platform_android_audio.cpp",
+      "size": 3878,
+      "sha256": "bf9992f207910317d4a35361f2f2a202eba8b304de6c140b88d5b55692907c96"
+    },
+    {
+      "path": "runtime/src/platform_android_input.cpp",
+      "size": 18451,
+      "sha256": "e3b3831c1ebf41b0292aa103aba2f971baa74f795b09343a9e6c527bcf94fc8e"
+    },
+    {
+      "path": "runtime/src/platform_android_rumble.cpp",
+      "size": 11439,
+      "sha256": "be3a69fc28ef5fec3cf465704cca4040b97a9c25605455a42edaacbe2703a3a9"
+    },
+    {
+      "path": "runtime/src/platform_linux.cpp",
+      "size": 27174,
+      "sha256": "43558b9057cd0a9dad42a914412376e9267f1df9ecda0c0d6929bdac55336190"
+    },
+    {
+      "path": "runtime/src/platform_mac.cpp",
+      "size": 28900,
+      "sha256": "845046abc9c2a541469a389de9f886bbaf5447bdd12f80f18d04ff920b88e279"
+    },
+    {
+      "path": "runtime/src/platform_win.cpp",
+      "size": 51552,
+      "sha256": "40391849bd5798da9ac6869d5e3e1f0f50be3d5a6074c31142ab6a9cd1b5646f"
+    },
+    {
+      "path": "runtime/src/png_write.h",
+      "size": 3389,
+      "sha256": "89e45ff0a9a56662da6bfe89ebd38208893b16421bb1c95f39203a5b17e8f163"
+    },
+    {
+      "path": "runtime/src/render_scale.h",
+      "size": 3976,
+      "sha256": "f35e7f517e6439a8b1cb8cd27b93af6fc96736cc2208ddb6bdfebb177635e312"
+    },
+    {
+      "path": "runtime/src/sampler.cpp",
+      "size": 5643,
+      "sha256": "d4170fd7271b0b38f2d1f8d69bcf108c317fc34e2e7a1c8ce64cc7bb53459dbb"
+    },
+    {
+      "path": "runtime/src/screenshot.h",
+      "size": 403,
+      "sha256": "fe3c1cd56ddccadac0c0a4b348393cf9f8f143370e2b1f8d7775b54ab5d2c0a6"
+    },
+    {
+      "path": "runtime/src/settings_live.cpp",
+      "size": 1121,
+      "sha256": "0fd56896911612d3fe796750835b25215709edc81d1f6ba647501cf53c4848a3"
+    },
+    {
+      "path": "runtime/src/shaders_spv.h",
+      "size": 5810,
+      "sha256": "035ccc9142c19c53c273df40e51f37d1b471fc1434065e4d43a43244dd504be7"
+    },
+    {
+      "path": "runtime/src/svc_account.cpp",
+      "size": 8856,
+      "sha256": "b954cf82bc61b82dbce08e8dbb5608a6e974c47c82a9d6922f23ca212a59f209"
+    },
+    {
+      "path": "runtime/src/svc_am.cpp",
+      "size": 24188,
+      "sha256": "f1f3dac35e5546cef284180035bac95209f895936b572dbec96f7e0994ca7b51"
+    },
+    {
+      "path": "runtime/src/svc_misc.cpp",
+      "size": 8568,
+      "sha256": "cb1fe59e45a50e49e767e85cbff8b5cbb6c4a98231bd89cb7e9de015f3685420"
+    },
+    {
+      "path": "runtime/src/svc_nv.cpp",
+      "size": 22422,
+      "sha256": "29375835fa98d3f33c92aa911d4dfa9215e6d089288d3ef06abdbac05e842836"
+    },
+    {
+      "path": "runtime/src/svc_opus.cpp",
+      "size": 10841,
+      "sha256": "fb68290ab77c9be642a8bded91bf531b6f84638af976cf050fc811309b8e37e3"
+    },
+    {
+      "path": "runtime/src/svc_process.cpp",
+      "size": 4689,
+      "sha256": "ebed17a0ba4c4a424fb4ef110188d669f53a0460a9b3bb45b7cd9de96e7cfbb2"
+    },
+    {
+      "path": "runtime/src/svc_set.cpp",
+      "size": 2444,
+      "sha256": "3b7746a82fffd7aeb8951dae277661a23f6c1f2e60f0d3eb4ba730768cc51e7e"
+    },
+    {
+      "path": "runtime/src/svc_time.cpp",
+      "size": 6706,
+      "sha256": "6302530d13689e369703b0d251e234127a3dbf9cd94aa6b819cef2f1606adbe6"
+    },
+    {
+      "path": "runtime/src/touch_art.cpp",
+      "size": 17601,
+      "sha256": "7b939bd23c84e4191ca0e1793fb7a700ad174fc05ef85f0d72709cdae692f698"
+    },
+    {
+      "path": "runtime/src/touch_art.h",
+      "size": 1608,
+      "sha256": "b053d65ae1f5c45684ce70ebfa075e9960ad8e3a9235fcfee2e89a01e23c1682"
+    },
+    {
+      "path": "runtime/src/touch_layout.cpp",
+      "size": 13451,
+      "sha256": "35a52a212c378a194870e55c76ad5eb6ddb5cea0d0c2ba9ef9269005d0c726c3"
+    },
+    {
+      "path": "runtime/src/touch_layout.h",
+      "size": 3128,
+      "sha256": "dd622144b9236fa83251d4895d5b1e266b4b920aef820d88a132612824561e37"
+    },
+    {
+      "path": "runtime/src/touch_zones.h",
+      "size": 9859,
+      "sha256": "c7f3bc43dd9636240d8f155ef67d64d24e3082fec79489bbdec54e53c3603438"
+    },
+    {
+      "path": "runtime/src/users.cpp",
+      "size": 3738,
+      "sha256": "00e0c48d3a360f4d118e5e7d49601479e0a67107228aaadeb8e6ee5227a8b373"
+    },
+    {
+      "path": "runtime/src/users.h",
+      "size": 1133,
+      "sha256": "31cc6a8d5e9fe6ff481103e9c1e114a7421ac4dfdfe380de2127227b398e753b"
+    },
+    {
+      "path": "runtime/src/vk_bridge.cpp",
+      "size": 19383,
+      "sha256": "7fb36e3d37c15a6d2d019c0a79c718e9a354aa0e3d8c086a987d2ce1fbbe6fec"
+    },
+    {
+      "path": "runtime/src/vk_bridge.h",
+      "size": 1276,
+      "sha256": "3c081ea7def072dc78c125619ac422d926aefef917284fc871b6ed1b56589c18"
+    },
+    {
+      "path": "runtime/src/vk_bridge_shared.h",
+      "size": 1390,
+      "sha256": "1304c74f4113741bb66bcd61091caf80d1f8b8c3c99727ac66aa57f86aa456e9"
+    },
+    {
+      "path": "runtime/src/vk_gen.cpp",
+      "size": 352394,
+      "sha256": "7c80314a68234c40cc7ac8ddd339e1f7f84bf5d7a8f427edfa6bd5dcbe6211cf"
+    },
+    {
+      "path": "runtime/src/vk_gen.h",
+      "size": 58299,
+      "sha256": "da93f6239240e69cb1cc7be613a1acaa006b7bc0bbc00ac1436fcc1d3816cea8"
+    },
+    {
+      "path": "runtime/src/vk_present.cpp",
+      "size": 12027,
+      "sha256": "9b4fd2e9223bc1932e25356bbab220c67be0901f1575e6c56195fe28350c4f8a"
+    },
+    {
+      "path": "runtime/src/vk_present.h",
+      "size": 2018,
+      "sha256": "6161eff99c2aec05caa25716e90a9d7c72d9e289a7ff9a1a9c69fceecb2cd015"
+    },
+    {
+      "path": "runtime/src/vk_swapchain.cpp",
+      "size": 33148,
+      "sha256": "70c11fe81ed0e9ee4cf5714f106f8bb01a11de86681774d522051fc522b5d1d6"
+    },
+    {
+      "path": "runtime/src/write_watch.cpp",
+      "size": 9562,
+      "sha256": "7ed18b1b254ab1d9fe4ac8d340de5fb5437c070de05c4ed512c17964c4a1dd57"
+    },
+    {
+      "path": "scripts/b3_accept.sh",
+      "size": 22990,
+      "sha256": "d59c5dc30207ef70fede4e1813f940f9b3102981fe9ed6f253a9d471d60f6e2f"
+    },
+    {
+      "path": "scripts/b3_battle.sh",
+      "size": 32251,
+      "sha256": "5d9ae5d08131232f95ef7c73226fc66a1b10c0ed8ad59661dd7d81ccbc415406"
+    },
+    {
+      "path": "scripts/b3_bench.sh",
+      "size": 3635,
+      "sha256": "251da1656636a6f791033f213a9e654e079459e25b743adf0e9958e6ffcb6547"
+    },
+    {
+      "path": "scripts/b3_experiment.sh",
+      "size": 10768,
+      "sha256": "40cd8409e8e37c6db781f7a334c31adfde7221040dcaa8a0dc79b4884f57cbe1"
+    },
+    {
+      "path": "scripts/b3_install_shortcut.sh",
+      "size": 1323,
+      "sha256": "e1e7f37ec94760ebb91731a3f30fc781538265f5df0c63ca12decaea6ceaba7e"
+    },
+    {
+      "path": "scripts/b3_launcher.sh",
+      "size": 1318,
+      "sha256": "ba9111d21daf279860c0f44b100c55d03f070cc20a1033ed0d01603526747721"
+    },
+    {
+      "path": "scripts/b3_mac_build.sh",
+      "size": 1004,
+      "sha256": "7c11d3ba5c1b65c7fb9e6b2ed743a7bac56dc082898619ffcf2ff3b283b38b2c"
+    },
+    {
+      "path": "scripts/b3_mac_run.sh",
+      "size": 9306,
+      "sha256": "164d6274746e4a3c50ead5c2eb7541f7fb85f2c097696393c2d4cf0c204346c5"
+    },
+    {
+      "path": "scripts/b3_play.sh",
+      "size": 2847,
+      "sha256": "436dfb8b0687f868236d71a191c5ce5718fde424acac55e1f7540205d399df0a"
+    },
+    {
+      "path": "scripts/b3_preflight.sh",
+      "size": 6019,
+      "sha256": "fd91b70f08a312adcf5fffc3477b81c98c6acc7799d6462f044f40d485786756"
+    },
+    {
+      "path": "scripts/b3_replay.sh",
+      "size": 2950,
+      "sha256": "aa54c2067d6b6b5792fefef0dd2f3885c9f1780ca8a690ce417ab227c4fd9ef8"
+    },
+    {
+      "path": "scripts/b3_win_launcher.cmd",
+      "size": 742,
+      "sha256": "267c8531072d5ee437e7074114cfdad573bfee6b82747964e6482aab03f78385"
+    },
+    {
+      "path": "scripts/b3_win_play.sh",
+      "size": 5931,
+      "sha256": "c3c9c367c21366cfdd18b16bb57fd81f4dca2931e9971f4427bae6e430ef50c4"
+    },
+    {
+      "path": "scripts/b3_win_run.sh",
+      "size": 6212,
+      "sha256": "dfa1cec25902469d298b1f714cc0ec8a60024dfe45c46b435b0e7c1790e6d065"
+    },
+    {
+      "path": "scripts/build_linux.sh",
+      "size": 3003,
+      "sha256": "7930e3eb5f98202a986c47ba8e5c3d15589505534bbb3df0422e0f402c0350f0"
+    },
+    {
+      "path": "scripts/lib/b3_common.sh",
+      "size": 17254,
+      "sha256": "f36a963061a07b7a65817d21450958aa90be80fe06fe7e14b3725466d1269311"
+    },
+    {
+      "path": "scripts/lib/b3_gpu_clock.sh",
+      "size": 2715,
+      "sha256": "b5636b92b928aa14ff1b58b5372903fa5af80b617bf1bc0254c142c736edb747"
+    },
+    {
+      "path": "scripts/run_linux.sh",
+      "size": 5266,
+      "sha256": "b7f6c9de111203364d115eb8da53109596a91da09218a0c219c2d43e04c1b1ef"
+    },
+    {
+      "path": "scripts/ubsan_smoke.sh",
+      "size": 7248,
+      "sha256": "1a1b0a6a8682a0a669f86c8eec3308f178fac312c044a87016def878b761f211"
+    },
+    {
+      "path": "tests/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/account_service_test.cpp",
+      "size": 7460,
+      "sha256": "cb8f55777a29d208a2d96e262fbe1ba85bcf6eeb8a959c8a8448d8e38ff9ad09"
+    },
+    {
+      "path": "tests/am_lifecycle_test.cpp",
+      "size": 12403,
+      "sha256": "6ffd7c91ce743dd73c2d5f5cfe65f4310975625dc3a19db58708e1ac40ab91fd"
+    },
+    {
+      "path": "tests/aoc_nso_audit.py",
+      "size": 5579,
+      "sha256": "f63a87d3ea4a39ed8d5be4a4bfd8b7d205e4c81851c97e27ed794fabc39e9afa"
+    },
+    {
+      "path": "tests/astc_check.py",
+      "size": 3592,
+      "sha256": "38c9fc6fe52f44ecba58cbfa0f2398acb9d8b7fe8607b2bb7d18240c77f7e90d"
+    },
+    {
+      "path": "tests/astc_test.cpp",
+      "size": 5696,
+      "sha256": "f3f6a54c3d6b015d8a71ff5bb56e2b03b719febbded32d399d83d0abcd1fdb61"
+    },
+    {
+      "path": "tests/audio_nso_audit.py",
+      "size": 3964,
+      "sha256": "9b462157624decb8d519fc8b13404aebbd77bf6b3f472692dda625cd83193465"
+    },
+    {
+      "path": "tests/audio_out_test.cpp",
+      "size": 13790,
+      "sha256": "aeb27511ea61f4ea82270a27d3f791b55b296162d0ab7d076727e27248614b81"
+    },
+    {
+      "path": "tests/audio_playback_test.cpp",
+      "size": 5402,
+      "sha256": "8fe774677d58cca170857ff78096731ce25a2a86e66e6bba1208a95a2df163cf"
+    },
+    {
+      "path": "tests/audio_playback_test.py",
+      "size": 733,
+      "sha256": "b5413717ba9ffd7c50d87aad3234e589476e244da051d5ca19be544346a8640f"
+    },
+    {
+      "path": "tests/audio_sdl_playback_test.cpp",
+      "size": 10658,
+      "sha256": "4c4447821964f080fc90f43fc4928ed56413fa923499eeb0af1f6a08e77e8891"
+    },
+    {
+      "path": "tests/audio_sdl_playback_test.py",
+      "size": 1704,
+      "sha256": "995c33a6ed5b870071c3b33a53827688b2aecb19ab388254a290cbad69d2ab68"
+    },
+    {
+      "path": "tests/b3_debug_test.cpp",
+      "size": 1454,
+      "sha256": "0aff1ec309e697ab0a5aa613d8b8838c6017773c948d76cb4e7bc50d5f35e29c"
+    },
+    {
+      "path": "tests/b3_debug_test.py",
+      "size": 816,
+      "sha256": "644d11081ac7fd455ef8bf903a4fcfc0029eacd7427db0640bd2659dd3bf82da"
+    },
+    {
+      "path": "tests/b3_generation_hooks_test.py",
+      "size": 6281,
+      "sha256": "576ef86b732b9b228c8bba385c82b4e81f40861b4f3a1a6f05cbc75e216f2019"
+    },
+    {
+      "path": "tests/b3_guest_fastpaths_test.cpp",
+      "size": 11725,
+      "sha256": "8ac84be6aeb17f665137908568750f0483dfc502496da0cc676b61a468934e46"
+    },
+    {
+      "path": "tests/b3_guest_fastpaths_test.py",
+      "size": 2806,
+      "sha256": "5ffd1b7ffa8a15a77ec9c7399814d2d118671ef8ea9cfacb90f8038a7f618f84"
+    },
+    {
+      "path": "tests/b3_scene_clock_test.cpp",
+      "size": 11020,
+      "sha256": "38c071074c7a754ecaef4e393dee3ad9743868433c0a9470ce978bd32112fd4e"
+    },
+    {
+      "path": "tests/b3_scene_clock_test.py",
+      "size": 1402,
+      "sha256": "10062be793d66a29614addb4c6ba0ea7fb50ad8f02cdc7ea6debc01a96dfdbd4"
+    },
+    {
+      "path": "tests/bayonetta3_fiber_test.cpp",
+      "size": 10233,
+      "sha256": "5b389f07d620b453adae0bbb343365f1f48d1f28cb70560eb55ba909608e21b0"
+    },
+    {
+      "path": "tests/bayonetta3_fiber_test.py",
+      "size": 5386,
+      "sha256": "5689931cf6b015a29fe09635b50fba411b2dc76924958589d6d726ee4562bb35"
+    },
+    {
+      "path": "tests/bayonetta3_fs_abi.py",
+      "size": 3845,
+      "sha256": "1683d6fb23d967a49af21099821445815580fa73c63109dfd661a771871ff19e"
+    },
+    {
+      "path": "tests/bayonetta3_fs_test.cpp",
+      "size": 10661,
+      "sha256": "0b62e99534c5e3192085079cf70f1bde3b56c0b7458484f8d58233566b92549e"
+    },
+    {
+      "path": "tests/bayonetta3_hid_abi.py",
+      "size": 8537,
+      "sha256": "8bab7d60cd5028a2c7bc8ccef3daaba3bd703d0933984ccf2723d0482c61c608"
+    },
+    {
+      "path": "tests/bayonetta3_hid_test.cpp",
+      "size": 24852,
+      "sha256": "40b1732bd62395a5879d24ecf7d05f16d691a5b9999c73d69c7205ed104528a5"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_alpha_test.cpp",
+      "size": 649,
+      "sha256": "eeffaaad9257f189ba8c158ffe2dd157a602f61e20c33f4158ddb6dbe5d25148"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_alpha_test.py",
+      "size": 6687,
+      "sha256": "96c6ed6d26392e3184c9e9a15ca1d66f159cc6c9e317fb41523535c0b09ef7d9"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_astc_cache_test.cpp",
+      "size": 16445,
+      "sha256": "060e67c7c75fb8f09a5a735bbc55a33e327b3cafec07e732ea80e0ac22b951d5"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_astc_cache_test.py",
+      "size": 770,
+      "sha256": "8d70388d71385c98c3f4b070ae17066a00075c823cc7cc467dd7aa93b4c622bd"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_buffer_copy_sdk.py",
+      "size": 3232,
+      "sha256": "80ffe7f1c45507e67711073f5eb9914b96581e07bfd5dc7ae188b3959d853e18"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_buffer_copy_test.cpp",
+      "size": 22131,
+      "sha256": "95224989e1f15a10dcd9926298b3e863968af844656242339ad11d2260c19696"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_buffer_copy_test.py",
+      "size": 2747,
+      "sha256": "d876385eeafc02f8bd8e77e2e191fefce5dfb985fcccff83415e3a8c9b343ba5"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_command_test.cpp",
+      "size": 25711,
+      "sha256": "c7c6e004cc026dd4db146d551f8fb69f5046547dd42e845a061e958109867a5f"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_command_test.py",
+      "size": 1317,
+      "sha256": "6ab9b5112b4a5dfec30382aa2ba609a98649f37ad889e30f6ed8cb2a74b536ce"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_copy_behind_test.cpp",
+      "size": 5035,
+      "sha256": "606019cfffe8821cacc9ef1c17a277a547d4a518a0bf654528994764fd480107"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_dedup_test.cpp",
+      "size": 35215,
+      "sha256": "ffb808830c78cc643556f118df86bc1d7ad6a448a92d0d1d2afeb8883400039d"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_dedup_test.py",
+      "size": 4559,
+      "sha256": "83f1bafdca5ead3d3c638cd8d5145fa781a3e928b33999df34d61e09bf5f56a2"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_device_sdk.py",
+      "size": 6514,
+      "sha256": "aec76b4fdf4c09619bf7c20a4ab1720c5484594ce4fac9973fde67147fd8ff64"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_device_test.cpp",
+      "size": 11168,
+      "sha256": "28709dbcd593dcc89d41f8b31b038ed8ae289eb45e01c40a3c69d8c990537908"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_dispatch_test.cpp",
+      "size": 7893,
+      "sha256": "659cea9748ec3f3a54e41e4d79aa3fa4da83997974c1d762195fa82f9b9c7716"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_fence_test.cpp",
+      "size": 11334,
+      "sha256": "d2f0ffd2c62afd8f9ce902edef78bbd2a5ef2656817d778e1bf273af6b2a83d2"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_fence_test.py",
+      "size": 1082,
+      "sha256": "87bfd0080670f3f94eb98f679c662d9efe23abdb9984e6a23230194c7eb9fe64"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_format_test.cpp",
+      "size": 2472,
+      "sha256": "0f6b514e7208a10eebd3ff9b70b0986bd7a9f39249e1c0b3ff25943edc3cdece"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_format_test.py",
+      "size": 4068,
+      "sha256": "03750ca202a22067932fa161b8cd82be11d4aef7f5439bbb611b2bb270633950"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_frame_parts_test.cpp",
+      "size": 3238,
+      "sha256": "788906b9467ee5b4ac2ce8a620d66cb0706a55d995d78092e4a4ba03279ebc6b"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_frame_parts_test.py",
+      "size": 696,
+      "sha256": "b7394ba7ab0136350fbd8f3f336511be2c953fb5db1691d9a5e55fff319d0907"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_host_consumers_test.cpp",
+      "size": 10817,
+      "sha256": "8198825811a7eb4a12f90ffb0a84f129d0bce06bdb21944966825637202e5210"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_host_consumers_test.py",
+      "size": 1179,
+      "sha256": "54eafcbbc1aa5649e089c3decdfb2766166ec44303ea45dba9d8d70fb99e1b81"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_image_retire_test.cpp",
+      "size": 8573,
+      "sha256": "45849af51f026a881fb29ace36ee1a5d68baf9d7b7bd1fd42c31b5d4c3e213ba"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_image_retire_test.py",
+      "size": 2954,
+      "sha256": "673b4caa19e5bc0e81ae0f991d230e89d81f7a8a2528a9d80a3005e444735a91"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_indirect_sdk.py",
+      "size": 4766,
+      "sha256": "17cf27af344dd0f79d23ee8e9173c1901b30c9876dc701a65a265f162a1aa9cd"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_indirect_test.cpp",
+      "size": 13646,
+      "sha256": "e59bac14f4d0efc09e023bead05c0e592b0f9e8e47143f91123f60563505d2a7"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_indirect_test.py",
+      "size": 1230,
+      "sha256": "e333f6299f0b7f89b2b55d06fc9052cb288edb973cbaa2a4c6b0bc9079add1b1"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_merge_test.cpp",
+      "size": 15728,
+      "sha256": "057e039e9ece23614b908b3ac0661c9a2120c4e64d207c91ea4d894996aca982"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_merge_test.py",
+      "size": 1176,
+      "sha256": "7b3f6dc575f57e269ea5bc6a557e357b97e865f5b762664616f498e53764914a"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_pad_config_test.cpp",
+      "size": 5157,
+      "sha256": "6840479f245cc65f74d8a2ddb43594fa2f24723121f388b2c91d3436da3e6c15"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_pad_config_test.py",
+      "size": 707,
+      "sha256": "6eb1c30a816d5d46d3a65cef12af83a86d77bfc363ea2e38f7b40901e0385e91"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_pipeline_test.cpp",
+      "size": 26712,
+      "sha256": "f4942219f0ba3e8ddf868d19b877d95666452b4e909d908a378208f30521d5a7"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_pipeline_test.py",
+      "size": 5785,
+      "sha256": "521824d0ed6c1265db73d143db7b3231418a26494ca98a53b3a173bcb64da507"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_precision_test.cpp",
+      "size": 1506,
+      "sha256": "293d729327a443df2af2a539a9c3db62064bc35b40c59e81bc9ae82599d69a30"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_precision_test.py",
+      "size": 4060,
+      "sha256": "25b6b4ee7030ac79e9c4f4a46a540f0d6f68d0b9810634bb3f6b80704e28b068"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_program_test.cpp",
+      "size": 4323,
+      "sha256": "6576072ea9c9ad1f087c8bdb2fde855decdecd1ceef9b6b5488a3fc60a4045ba"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_program_test.py",
+      "size": 1139,
+      "sha256": "ee4aeffdfe1c6f771c97d883e3a4d780baba7428390c3effa35d2092c93a43ad"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_record_batch_test.cpp",
+      "size": 12038,
+      "sha256": "53277a29c44395fcc3099a356e9e1f6ad61005310a98a9f41ded919d34b52d81"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_record_batch_test.py",
+      "size": 1914,
+      "sha256": "d9d7348f1d90d13332dd8a42224a4abc3946c646e5acf271f4ec0e486c88a1ac"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_record_compact_bench.cpp",
+      "size": 2075,
+      "sha256": "8d912da4edb4617dfbbf64d20d5caaf3d82aa6a413ca92b669feaf2309453cc0"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_render_scale_test.cpp",
+      "size": 4680,
+      "sha256": "d401f4002afc399c7c7a11ab3db989d5c14980f061ad42b275080c71442a38b1"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_render_scale_test.py",
+      "size": 708,
+      "sha256": "671a61b134dcf9b94c482729e84a0e2f83b7e384cad983c7d9e1685b5bc0b393"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_sdk_abi.py",
+      "size": 6935,
+      "sha256": "a9cd21eddbb40e37bf413dffada00535f1457b1e53b95ab35ec90c5488e77cbe"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_stage_binding_test.cpp",
+      "size": 6719,
+      "sha256": "897567286dbd9c2e7d5c2775947c6e9c41185f56979334254d0b7136621da63d"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_stage_binding_test.py",
+      "size": 1074,
+      "sha256": "6b97d291fdf14856fd9708d2d349d3bb99b302957109c1a75f1adeafdf1459ad"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_tex_prep_test.cpp",
+      "size": 4205,
+      "sha256": "524e1bb80fb89581bb212774687b31b6b37367971db3c9b424494429e58fd359"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_tex_prep_test.py",
+      "size": 1665,
+      "sha256": "408970fe8eced630ca40f5d1d90ae3885e0dc66e0f85f247628d50f28158fd3c"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_touch_zones_test.cpp",
+      "size": 13151,
+      "sha256": "73fb347b003e0b13081c048ff9a2c0d03c8139ccb3b99451ab6f71cb9d1c7898"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_touch_zones_test.py",
+      "size": 711,
+      "sha256": "29abafe98a01f9464b7ec6e1789a8b460d418c1dd57c7f37a528d2c1bdf8cc36"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_volume_sdk.py",
+      "size": 8347,
+      "sha256": "44fe5419618dca0209fc24a6f25221062e846916590e2068a7d7dc8de444291c"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_zcull_sdk.py",
+      "size": 4986,
+      "sha256": "c20d1dab3fb91eb893dafc9a50ebb6076bcd7dc4d2ca5def22ab0c4e4969baa3"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_zcull_test.cpp",
+      "size": 4706,
+      "sha256": "44373210c53fbcee963ef6fe2382a5b7dbafd22efc8e438240ad1dd9644ddf74"
+    },
+    {
+      "path": "tests/bayonetta3_nvn_zcull_test.py",
+      "size": 1057,
+      "sha256": "890f31fba134a22580088d37bf1a424f8ddd7027b58ea87f2cfbee55b77b4970"
+    },
+    {
+      "path": "tests/bayonetta3_tessellation_sdk.py",
+      "size": 10321,
+      "sha256": "a4fbb9e3b36e2b8e6abc7d55078d999ed5693ceaa772775071841b3991d915d6"
+    },
+    {
+      "path": "tests/bc7_encode_test.cpp",
+      "size": 6070,
+      "sha256": "f3c0fec5aaaf1bec47ac1d43f4aa89cb1e1f1d25ca592264f1d722e8a8f11e11"
+    },
+    {
+      "path": "tests/difftest.py",
+      "size": 14946,
+      "sha256": "5c8ae3306df9b589e1b429c78c4256f8192ea5ea3752b169d7b881830457a712"
+    },
+    {
+      "path": "tests/difftest_bayonetta3.py",
+      "size": 7764,
+      "sha256": "dd0674ca79a8d0ca581d6011ba27d17c0b5af2986f5c088b0328f8f74adcd6db"
+    },
+    {
+      "path": "tests/generated_math_test.py",
+      "size": 3456,
+      "sha256": "36c1ddaca2536d1a2e19babb457ddecf6f3c9f6eaa79199e04f90d1fe2196712"
+    },
+    {
+      "path": "tests/gpu_pick_test.cpp",
+      "size": 2446,
+      "sha256": "06381a62fc057f9d5f977b0f3e13b57c9bf0e8f8c8524100e9f483a81aac697b"
+    },
+    {
+      "path": "tests/language_locale_test.cpp",
+      "size": 1353,
+      "sha256": "602404317576d1eaee5c231a6d2e75ea259bcd4f48d5df8682c8c1d0ab7c5e07"
+    },
+    {
+      "path": "tests/language_locale_test.py",
+      "size": 887,
+      "sha256": "17c47bdbedce90d9b1f8faa577b4739ab0caaa8bb0431f0aee4f46423946cc93"
+    },
+    {
+      "path": "tests/memguard_test.cpp",
+      "size": 1821,
+      "sha256": "bd8e7f8d22d5f7a94aa2ed8d0cb7dfdfa3743cfc6abf7b38dd5df4441a617a63"
+    },
+    {
+      "path": "tests/movie_decoder_pipe_test.cpp",
+      "size": 13263,
+      "sha256": "056287d21170c06e628ea4e9d72d42b9a3649fade4ce4a66c37449fddfec6e6f"
+    },
+    {
+      "path": "tests/movie_decoder_pipe_test.py",
+      "size": 944,
+      "sha256": "5079d10d8cf67678982dc74440a7db0e2ded143c89136677567c187ccd1a90e9"
+    },
+    {
+      "path": "tests/movie_frame_source_test.cpp",
+      "size": 8047,
+      "sha256": "16bd76d32d4b1f797102f56669d7a6d6da50156c6339b6627ade0c0e69d284d5"
+    },
+    {
+      "path": "tests/movie_frame_source_test.py",
+      "size": 1103,
+      "sha256": "aab9bf88c58f24b9281fc13a633ea50d5f95b7e55033923e5cd615c94734f63f"
+    },
+    {
+      "path": "tests/movie_host_queue_test.cpp",
+      "size": 3940,
+      "sha256": "5b50b4e302b2eed2b827a8824ee9290028253a2b3b1e5a329ebbce0823722491"
+    },
+    {
+      "path": "tests/movie_host_queue_test.py",
+      "size": 892,
+      "sha256": "898b5426cef9fcbb85eb47a44e4d2cc94b801abed005a6a7d92b15268980cfc9"
+    },
+    {
+      "path": "tests/movie_ledger_test.cpp",
+      "size": 10588,
+      "sha256": "f1411caa093f03ee6a74d628ec1caba8d52b6d782b0ebe6022f6e40a1bb2689b"
+    },
+    {
+      "path": "tests/movie_timing_test.cpp",
+      "size": 29382,
+      "sha256": "cde505088f959f11e11085bae155dea69f9ef239843d692ad55f22bab2287b6c"
+    },
+    {
+      "path": "tests/movie_timing_test.py",
+      "size": 1232,
+      "sha256": "d43a6545b6c6e5cd0185a530a1d9cd5ab0489b47a5e877798826e452a8dff92c"
+    },
+    {
+      "path": "tests/neon_tbl_test.py",
+      "size": 4399,
+      "sha256": "3b1b84bde520e3d3007cc698d92f0bd9210245048e5df0f5ddc4545da099d47b"
+    },
+    {
+      "path": "tests/nv_os_sem_test.cpp",
+      "size": 8214,
+      "sha256": "18976480141210647c1733a4a358eeee0d7a0bdc90e63608914f4e443c19ad6f"
+    },
+    {
+      "path": "tests/nvn_astc_partition_test.cpp",
+      "size": 29154,
+      "sha256": "850a0484bb733a90500548fa713a9fb3517145e610b8fa68b9feb4b6f03fa280"
+    },
+    {
+      "path": "tests/nvn_astc_partition_test.py",
+      "size": 5362,
+      "sha256": "424f5a24b68fa64b9205f03948fe2c2b025893324eab2efce6c73d075364c5a6"
+    },
+    {
+      "path": "tests/nvn_astc_upload_test.cpp",
+      "size": 17301,
+      "sha256": "72be9d4e07d5b5b5bcad58863483f702ef7d3a84ef9eb2a7cd9bca99e6251306"
+    },
+    {
+      "path": "tests/nvn_astc_upload_test.py",
+      "size": 2216,
+      "sha256": "c26f3d5f0527a82cd8b1894122fe2f5ff9b19561c1cfce3c0ef03d0aec4087b8"
+    },
+    {
+      "path": "tests/nvn_compute_keep_test.cpp",
+      "size": 47591,
+      "sha256": "547c01e630fb854826f250f03a274b62e682d009ea719de4be91af885ff84201"
+    },
+    {
+      "path": "tests/nvn_compute_keep_test.py",
+      "size": 2446,
+      "sha256": "b2f09207c4b230c35f4ab707b582632afc21306443b8f5c5afd601e5c9451290"
+    },
+    {
+      "path": "tests/nvn_descriptor_resolve_test.cpp",
+      "size": 46045,
+      "sha256": "f935ed70122d5104b6ca86917c9daa60350fecb85834f9d80bba500027f8c874"
+    },
+    {
+      "path": "tests/nvn_descriptor_resolve_test.py",
+      "size": 6160,
+      "sha256": "e46ed70e905d3a3781464f6504ad900d1c517cacd9ee7519b5f7b5ebb747df14"
+    },
+    {
+      "path": "tests/nvn_descriptor_templates_test.comp",
+      "size": 749,
+      "sha256": "d37733c3b82bb04c59eed086c8eea219122902d99af7be5955162f1a82d4da7b"
+    },
+    {
+      "path": "tests/nvn_descriptor_templates_test.cpp",
+      "size": 14611,
+      "sha256": "f4d9c1c9f66b069cc973500ba1a47319590a9a49776b810d6bb91e549d4f3c17"
+    },
+    {
+      "path": "tests/nvn_descriptor_templates_test.py",
+      "size": 874,
+      "sha256": "c555e9505b757aa3b3c646d1ff5fa934ac6664dd3e87697862076cc1d2582731"
+    },
+    {
+      "path": "tests/nvn_descriptor_templates_vulkan_test.cpp",
+      "size": 18153,
+      "sha256": "48c2e5ea5709245e8ae9edd8b9e434f6d54b9b8ecff9e6a61d474c0d86adc424"
+    },
+    {
+      "path": "tests/nvn_draw_frame_stats_test.cpp",
+      "size": 1980,
+      "sha256": "6bcfef5ad1b7591983aa14d3908faf2ae6beac12405e8de7edc8448ced83e804"
+    },
+    {
+      "path": "tests/nvn_draw_frame_stats_test.py",
+      "size": 683,
+      "sha256": "8c9c49184019fe92b33dac360ded9083e0be22066a1718e2f2f9e8b55bc4d658"
+    },
+    {
+      "path": "tests/nvn_host_import_test.cpp",
+      "size": 18726,
+      "sha256": "677b0177519eb2ad605e990542ff57f8fb6897205ee8b5829db900b4c8679cb3"
+    },
+    {
+      "path": "tests/nvn_host_import_test.py",
+      "size": 5562,
+      "sha256": "87743755160ed4ea6d1d1df5fbeae1461b630151054d50288414c693efdfd138"
+    },
+    {
+      "path": "tests/nvn_replay_fence_poll_test.cpp",
+      "size": 32643,
+      "sha256": "ce5f5bb47664033e8adfc9bdeab7e055b0d975f68c49444b60a28106720c124b"
+    },
+    {
+      "path": "tests/nvn_replay_fence_poll_test.py",
+      "size": 1217,
+      "sha256": "44186d070cf9db71e02700f55538f7ac4da2bf8102890a67c81361e3c0609f14"
+    },
+    {
+      "path": "tests/nvn_sdl_gamepad_test.cpp",
+      "size": 12557,
+      "sha256": "98d6cadd007b884334c63d67ff4cad97c2fb5c706827c3a754e6e0fa50590362"
+    },
+    {
+      "path": "tests/nvn_sdl_gamepad_test.py",
+      "size": 2845,
+      "sha256": "ba62ac10d603cae4f766c8bb5e4da53cb7a737283b88225b99e853d263d79e5c"
+    },
+    {
+      "path": "tests/nvn_sync_submit_test.cpp",
+      "size": 13253,
+      "sha256": "554ec9435b4a821e3bd3ce18df89f8fe3245c1004c0dfd41d3142770a17cabf8"
+    },
+    {
+      "path": "tests/nvn_sync_submit_test.py",
+      "size": 2329,
+      "sha256": "306680a76b9a34c9f1601587fcb9ffb494ffdedafe2f1b83f575bcfd127c051f"
+    },
+    {
+      "path": "tests/nvn_texture_span_integration_test.cpp",
+      "size": 13656,
+      "sha256": "63fdc5a2388291ad9260b703c6717797128629271073a67e4574ef0f90fc38cf"
+    },
+    {
+      "path": "tests/nvn_texture_span_test.cpp",
+      "size": 11368,
+      "sha256": "a661f6335a70c7711e3cb437fc51e7c0b2d50fc8a242fb07667dba782365d857"
+    },
+    {
+      "path": "tests/nvn_texture_span_test.py",
+      "size": 5739,
+      "sha256": "3d21136677692b800076efe57f7697382ee554cb6fcfa899f6ce062e31307a12"
+    },
+    {
+      "path": "tests/nvn_writeback_pool_test.cpp",
+      "size": 6494,
+      "sha256": "aee8e06dda7cd0100dfa47978af8fc60ef7cce0e703467b3ac29c118dd4ac5e4"
+    },
+    {
+      "path": "tests/nvn_writeback_pool_test.py",
+      "size": 1471,
+      "sha256": "2d360fb8c5537ac89ac49edbbe4075ec3ce27c65d6b07266948b982a2010bcb6"
+    },
+    {
+      "path": "tests/opus_nso_audit.py",
+      "size": 2778,
+      "sha256": "b688ac0b524654bf3aff8be1376cc1cc56fee57bcf07a57a438f32363f3a59e1"
+    },
+    {
+      "path": "tests/opus_service_test.cpp",
+      "size": 8425,
+      "sha256": "a724bfe2621fb1d5e8a249196483073bcc9c128d85a14bfcc5de6feb933c6052"
+    },
+    {
+      "path": "tests/png_write_test.cpp",
+      "size": 926,
+      "sha256": "101c8ff40c499b2b98ec608f4f299258f4778083f92b4d1d97644791b9cfed07"
+    },
+    {
+      "path": "tests/png_write_test.py",
+      "size": 1976,
+      "sha256": "0da14ad520656085fcaeeec62aa655da05df8db3fcd8e9cb0ee11273654db6ce"
+    },
+    {
+      "path": "tests/recomp_analysis_test.py",
+      "size": 5695,
+      "sha256": "23d99c846e2af1b254e13bf7ef7d23b21f6ef74387098ae156b57649617139b0"
+    },
+    {
+      "path": "tests/recomp_local_regs_test.py",
+      "size": 6042,
+      "sha256": "52b1f177404bbffccfae227d8d23b151bb937e63c8bb0748852d940a1f30abfb"
+    },
+    {
+      "path": "tests/recomp_patches_test.py",
+      "size": 4595,
+      "sha256": "0e92c2210a775de64cdd20e8c076a0843efc1a814ebc9dda970dc5b101ddfb6d"
+    },
+    {
+      "path": "tests/shader_cache_test.cpp",
+      "size": 14785,
+      "sha256": "eac714bce1ff19eab5308afd2ff13d97c6908fe5c33eba9729c2db86505a7a21"
+    },
+    {
+      "path": "tests/spirv_shuffle_xor_test.cpp",
+      "size": 3862,
+      "sha256": "3199f54174846c7fbe9bbbff8aa47f4c05cbcf8351fe8bca98a60aa85bdc466d"
+    },
+    {
+      "path": "tests/spirv_shuffle_xor_test.py",
+      "size": 897,
+      "sha256": "b247ec87854d4feff2f81b41c470338cc983f29c4b1620f0a372ad278e8502c6"
+    },
+    {
+      "path": "tests/test_b3_autodrive.py",
+      "size": 12743,
+      "sha256": "25124e2eea8a2ed99a47574865f11d14616f4819a416889e15cf2bb88a0bd239"
+    },
+    {
+      "path": "tests/test_b3_battle.py",
+      "size": 12882,
+      "sha256": "c004966bf50dce422ba939410b657b6a4cb8e451f7e96e59ad7b80f2f30a2524"
+    },
+    {
+      "path": "tests/test_b3_dump.py",
+      "size": 2965,
+      "sha256": "4d72a7c9302a982fd32ba6740a331ed4b250d9d40f7ba6772ac65c87d9ffc9c5"
+    },
+    {
+      "path": "tests/test_b3_launcher_config.py",
+      "size": 25453,
+      "sha256": "d940d0f11f2266f6d7049029ee537fa839d5342e4dce93c34ce34e44be436f17"
+    },
+    {
+      "path": "tests/test_b3_launcher_sdl.py",
+      "size": 11577,
+      "sha256": "95374d0fa8d183ab9f86214155a3f623d5baca4d5a01a992765becc99286f3c1"
+    },
+    {
+      "path": "tests/test_b3_launcher_task.py",
+      "size": 1750,
+      "sha256": "2dc7049acde5c5cd7dcddaee5d58d9dac7b68be0336980d4d8d34d192de4d6e8"
+    },
+    {
+      "path": "tests/test_b3_phone.py",
+      "size": 5564,
+      "sha256": "028a47318f5c554eb47ee7e9cb91728ce534a18d3cdc02494500fc3b6285c58b"
+    },
+    {
+      "path": "tests/test_b3_report.py",
+      "size": 3143,
+      "sha256": "18f4308f7e805867042788541fb3bbbdfbbe0337c4352c12b8e08146738b30c5"
+    },
+    {
+      "path": "tests/test_b3_spec.py",
+      "size": 5416,
+      "sha256": "c6e32532235a5ea9e66ce0e56f790302dbd998418697e566289d3b5f38637754"
+    },
+    {
+      "path": "tests/test_b3_update.py",
+      "size": 2339,
+      "sha256": "c0e91c491544db445d6e502b6e892a8e68cb588e5e44a8f39f4a9f3ab76c11f3"
+    },
+    {
+      "path": "tests/test_b3_win.py",
+      "size": 9942,
+      "sha256": "1b51bc856efa24de9ddd7767066e9b1888423363643c43987d53d9a8b53a1bcd"
+    },
+    {
+      "path": "tests/test_bayonetta3_prepare.py",
+      "size": 16191,
+      "sha256": "59b0fb3eaf1ec3eb66db4f22308e60f572de12aeb5647ae0bec880baf61564c4"
+    },
+    {
+      "path": "tests/test_cross_platform_harness.py",
+      "size": 30201,
+      "sha256": "b9cffcd29dd5779c81061a52f759364efff413ea97ff9e573d528201ef3ac21b"
+    },
+    {
+      "path": "tests/test_launcher_i18n.py",
+      "size": 5294,
+      "sha256": "98e7c93ee1d845c1a45920826e2ec7dad37a43edd36d31e946a3f0ae6209a6df"
+    },
+    {
+      "path": "tests/tiling_test.cpp",
+      "size": 13155,
+      "sha256": "a44e5ac8aeafa3bd643f5ff425b3d0a976e92ade680ae886e0ed10d1ed0bf774"
+    },
+    {
+      "path": "tests/ubsan/ubsan_ub_smoke.cpp",
+      "size": 1088,
+      "sha256": "4f9456ea22acaf0907ec858f14ce02268a6a4e12da706f6cd650734259f4f626"
+    },
+    {
+      "path": "tests/visual_regress_test.py",
+      "size": 4407,
+      "sha256": "ac027fbc1ca3dc057c682feea5bb2d02c88ad388a0979560bca6ca7bd827408b"
+    },
+    {
+      "path": "tools/acceptance_status.py",
+      "size": 25870,
+      "sha256": "98340ca53aae66124cdb9cdc8ec45682c2b770fa44c185e6797f7711b3f8c92a"
+    },
+    {
+      "path": "tools/android/movie_probe.cpp",
+      "size": 4712,
+      "sha256": "8817c50b4cf4f96b2510fe0b50ba0fb98e2deeda2d52a47302ea5cf9c143f1fc"
+    },
+    {
+      "path": "tools/android_profile_report.py",
+      "size": 2642,
+      "sha256": "ac03c118ec19f7198d0c921b6e49a9da2fa076c44940afcffd027747904faafd"
+    },
+    {
+      "path": "tools/apply_code_patches.py",
+      "size": 4868,
+      "sha256": "a43f79e4bd7338038b54081018f2343616ec29bcd516814df62eba44e23990f2"
+    },
+    {
+      "path": "tools/b3_autodrive.py",
+      "size": 46614,
+      "sha256": "ec37cfd06a2f374d3fb82728c3f80fc1efc25ad78c92a8e1a9715ebc6a6531f5"
+    },
+    {
+      "path": "tools/b3_bug_sweep.py",
+      "size": 10619,
+      "sha256": "5646a88d0df36fedc855e549c6838d2b5a9658e678d08cd568ae849da4f66b19"
+    },
+    {
+      "path": "tools/b3_data.py",
+      "size": 4862,
+      "sha256": "0faed802d63f83bf788e9b96d3597a4580c6a1f3cac01c60c38b0b11772d9a8c"
+    },
+    {
+      "path": "tools/b3_drm_sample.py",
+      "size": 3248,
+      "sha256": "aeea3460e364e498b16a3594676cb5ec57175cd02763bb681a8329fbb89e73af"
+    },
+    {
+      "path": "tools/b3_dump.py",
+      "size": 10182,
+      "sha256": "0aac91fd04555dbd3bf931db68cf33c294a8854ae93559fa90eb494336a93037"
+    },
+    {
+      "path": "tools/b3_headless_drive.py",
+      "size": 6427,
+      "sha256": "f0dbfc8043f78875e06d31d11c6387cb36702e7744bfd8251e154d43bcf1729e"
+    },
+    {
+      "path": "tools/b3_host_import_probe.cpp",
+      "size": 18962,
+      "sha256": "1bf95177ebf34c7a9f368b875ebb0504a5dcd680d7ce5cd354a203d4e019282b"
+    },
+    {
+      "path": "tools/b3_hw_sample.py",
+      "size": 8411,
+      "sha256": "f56100c2121947126a7e546c3a52c4c66e8a555a1608d7e0465b364cfcc2c7c4"
+    },
+    {
+      "path": "tools/b3_i18n.py",
+      "size": 1842,
+      "sha256": "100d4d3091989f2fb6cf0aad0efd8a24d12f7e4d1c9499219a53e86d7eb61137"
+    },
+    {
+      "path": "tools/b3_i18n_text.py",
+      "size": 36867,
+      "sha256": "1dd939f6a609efff66edd282ca169dd17d2efdb71a2da3f5e811f4f5a87a18c1"
+    },
+    {
+      "path": "tools/b3_launcher.py",
+      "size": 97626,
+      "sha256": "84d3129a7f9207fb1f9e933b356ebf24a195e411a37d3096490b15d38c6e8e3e"
+    },
+    {
+      "path": "tools/b3_launcher_config.py",
+      "size": 32825,
+      "sha256": "eafb864cd0a582c4e1f39e794a82421c1ef33064dea1f310b390f1df3e4b42c0"
+    },
+    {
+      "path": "tools/b3_phone.py",
+      "size": 23454,
+      "sha256": "12ace3a5bfcd0d1720cc4c10e9bce7757285e7c7ea26139fd5bc3e3d83582295"
+    },
+    {
+      "path": "tools/b3_probe.py",
+      "size": 5088,
+      "sha256": "fc33df7a7c21f0371055cbc0821a41bf63a35543c97fb20a424c9c7af7f1bd26"
+    },
+    {
+      "path": "tools/b3_probe_wmb.py",
+      "size": 19768,
+      "sha256": "74e7fd4bfe5e3123cb88ea414f6c66085f4c436eff45c167e173747111ec3111"
+    },
+    {
+      "path": "tools/b3_report.py",
+      "size": 6191,
+      "sha256": "fb314cdecdadd35bde0988f083fdcaf3e128f69412220635201508686ceb7a0e"
+    },
+    {
+      "path": "tools/b3_romfs_localize.py",
+      "size": 13836,
+      "sha256": "d0b7b709e3dba2fcadd631865e6ee1f6a9126015d95cb45f857de2236cbcc143"
+    },
+    {
+      "path": "tools/b3_save_pin.sh",
+      "size": 1685,
+      "sha256": "556a66e9629e067fc6bbab759dfaa72b9c9be4824dc63d5c5dc813479d37f864"
+    },
+    {
+      "path": "tools/b3_spec.py",
+      "size": 9390,
+      "sha256": "d8ccae626f335d255d17b7dfdffdc89eb3a4b973a544ef0e0f9e7e99d7b42e77"
+    },
+    {
+      "path": "tools/b3_submit_report.py",
+      "size": 7964,
+      "sha256": "08c12e7f164f64d74ad9a676827327ce877872c24610f3ebe42a04376a98bf97"
+    },
+    {
+      "path": "tools/b3_update.py",
+      "size": 10035,
+      "sha256": "8f810ea6ae220c46077033adc2483fe3de3b0d547a2e19ede471a2b257537ac8"
+    },
+    {
+      "path": "tools/b3_win.py",
+      "size": 75928,
+      "sha256": "c8e0f92bd3eec8031d439a89ca1f6dd3294aa54e7b3d17bf3324cf1b1751cb6f"
+    },
+    {
+      "path": "tools/bayonetta3_release_blocked.py",
+      "size": 4721,
+      "sha256": "d691bfa34cd5d93cfb3478ff186036e08ab1ae8ec7a3da01021ad2b5cc52b3ec"
+    },
+    {
+      "path": "tools/bayonetta3_shaders.py",
+      "size": 30608,
+      "sha256": "495d38a2027cc863ebc1888068b7491fd1490a73901d22250a3f6fde801d7ab0"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/Directory.Build.props",
+      "size": 339,
+      "sha256": "90606be642fc4daa234e6224a79c829b6797bb63d540c27ec700f3f391f073c4"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/Disassemble.cs",
+      "size": 2076,
+      "sha256": "36dad6b5c766cd9e35b1385b8ecb52e67f289f0dc37838043687040de3ec195d"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/LICENSE.Ryujinx",
+      "size": 1081,
+      "sha256": "781bbdf040b7d0286c47cca6bffdb9148dfe751c0c9cabdf1a1752412a2e56b4"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/LICENSE.SMW",
+      "size": 1067,
+      "sha256": "6466066caf0162b4af89a3108a778843fa21f98dc8a0bc254fe08ededd04faa3"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/LICENSE.bayonetta3-mobile",
+      "size": 1288,
+      "sha256": "b00811a6992c007a3e2aff1f1fd82098a119ef2edd06c8e4fb7aac6761e1a57a"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/LICENSE.d2r-mobile",
+      "size": 1065,
+      "sha256": "5811600bb8fc4522d3310e8e0e637a1bb14b7c64412f8cfc6234872eb53129b9"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/Program.cs",
+      "size": 18611,
+      "sha256": "cea3dabd179d583ec74213bacca65ed9e6c80d44ceb167cfc325ea38981d2a53"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/ShaderHarness.csproj",
+      "size": 1131,
+      "sha256": "63c248af9295b219cf66e9715f2ae1e1610301cc08acdd8556f8cf20c59f960f"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/StaticGpuAccessor.cs",
+      "size": 10593,
+      "sha256": "cecf14568eb912a4ccda6bcf5b395c1527e06b5e1c08cb19a3b7bbb625980669"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/kraken_worker_ooz.cpp",
+      "size": 1828,
+      "sha256": "13cb61c4c8da110b1e0b4cb6d4443771752f074dec20448ddce436b414ee2f94"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/ooz_posix/SDKDDKVer.h",
+      "size": 125,
+      "sha256": "9a5ac137c94b875ee7944b98dcccedc93c61122d9573e60ae4ccc7b6d7b043ea"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/ooz_posix/Windows.h",
+      "size": 1932,
+      "sha256": "37e300251a4df1b1bbdf91859cf1dad5e77b96c2b77aa67b1dc72692e45268be"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/ooz_posix/intrin.h",
+      "size": 343,
+      "sha256": "1c9afeb4db54958ea86077b297403c0baa48445b6aaed6bfb6ffd2cdd1ce9bd7"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/ooz_posix/tchar.h",
+      "size": 125,
+      "sha256": "9a5ac137c94b875ee7944b98dcccedc93c61122d9573e60ae4ccc7b6d7b043ea"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/test_legacy.py",
+      "size": 1867,
+      "sha256": "68fc9e39283a960c42aa3c7517e60912e1cd6bdc7262e467694f5bd9511cb372"
+    },
+    {
+      "path": "tools/bayonetta3_shaders/verify.cpp",
+      "size": 4328,
+      "sha256": "40637aa837467b1195075d79b686118ed1af1c629abe4519dea9bec64852fb10"
+    },
+    {
+      "path": "tools/bayonetta3_shaders_analyze.py",
+      "size": 5654,
+      "sha256": "c410eb3815dbbbf81fd16f612db1ad90214fc5238f7a18dd89a7b5f5cd279bc7"
+    },
+    {
+      "path": "tools/bc/compare.py",
+      "size": 1542,
+      "sha256": "032cf10667c8fdd2840561e42405609cc01c5aecb897d037118e1f7fed0ee25d"
+    },
+    {
+      "path": "tools/bc/derive.py",
+      "size": 2862,
+      "sha256": "15dd3058d69faa3f3012e879421228b54284195384decf8c496d747ea3ce3887"
+    },
+    {
+      "path": "tools/bc/harness.cpp",
+      "size": 532,
+      "sha256": "3b4caff1f454466c8152ad8d090eb32ec473f70654fc501c40abb2849dd56c13"
+    },
+    {
+      "path": "tools/bc/pil_bc.py",
+      "size": 1177,
+      "sha256": "547067a844fe5824a1e44fb9d317028f54937d602c060833b0f4f51872eee4f4"
+    },
+    {
+      "path": "tools/build_android_toolset.py",
+      "size": 16826,
+      "sha256": "c2ec786540eefaa15ee8381ace27b6d78fc152f7ba4e46be3e0333e4ff581818"
+    },
+    {
+      "path": "tools/build_opus_android.sh",
+      "size": 3655,
+      "sha256": "26429db9c4d85131d9649bdb50c116ac379066f7e0571c8723697888c2b635d1"
+    },
+    {
+      "path": "tools/build_opus_win.sh",
+      "size": 3399,
+      "sha256": "8c373c387aa1fc624eed159b63b48f9cb3029b18d7083bda4a450dfbfc779dce"
+    },
+    {
+      "path": "tools/build_toolset.py",
+      "size": 18758,
+      "sha256": "c876bcb017bff2f13b418c753717e2b3da54db8668e13c6a173d85d1fef11d06"
+    },
+    {
+      "path": "tools/capture.ps1",
+      "size": 1468,
+      "sha256": "bea64f427dd219bc1bf7eba33cd7b5ba5eb56b65e1e3fde6f1452a9de45bbdb8"
+    },
+    {
+      "path": "tools/capture_burst.ps1",
+      "size": 1798,
+      "sha256": "00b7435c90b4fee3d50a6d9b7dea5c70a301fa21da69a7b2db010ba9f764516a"
+    },
+    {
+      "path": "tools/detect_explode.py",
+      "size": 1386,
+      "sha256": "8cd305133f39cc70d6b01a0ff766de49078f86df93e0090940a3ed8831d02924"
+    },
+    {
+      "path": "tools/find_glitches.py",
+      "size": 1557,
+      "sha256": "74bcf69dae6dfc977a14f05b63247a92cfbc78bfe83c7040c02b8e449a457e48"
+    },
+    {
+      "path": "tools/find_haze_flicker.py",
+      "size": 4506,
+      "sha256": "906e932c800ad825310d70a39e433300304cade5e6be43e1a25923669a82ffaa"
+    },
+    {
+      "path": "tools/fonts/make_button_font.py",
+      "size": 14316,
+      "sha256": "3f95a538738649ffeebadd9b6698b4bde70992b27218bdc92a5b63a638c14507"
+    },
+    {
+      "path": "tools/frames.py",
+      "size": 3867,
+      "sha256": "7fef6cab6302b1c3ca1bda1f9a6d434678fe76eb9120a91abc385976340aece6"
+    },
+    {
+      "path": "tools/gen_shaders.py",
+      "size": 3251,
+      "sha256": "85ecf1c69740e564eb4d319c9be57cc8515623eee8c248ef2c510605f43dea0e"
+    },
+    {
+      "path": "tools/gen_spirv_inc.py",
+      "size": 930,
+      "sha256": "e6adb2fa6b8083dfae67f14d9fb37d9667f1a823a4d48cc44fae4971cb53f175"
+    },
+    {
+      "path": "tools/gen_vk.py",
+      "size": 7581,
+      "sha256": "e063c27c27802b9545a708b17b2096734b3473277cbeaee6377ba6e8cfd7c6a4"
+    },
+    {
+      "path": "tools/intel/bigmem.c",
+      "size": 1651,
+      "sha256": "26cbb9aa4ff051d49a641aa0e20e3da426b71ede21d3233d952775d9b904f593"
+    },
+    {
+      "path": "tools/intel/callers.py",
+      "size": 859,
+      "sha256": "a543b88610e9e4eff26497fabfa0cdf6b5dd9f8fe0cab5c55fa7ffa8cd20e76a"
+    },
+    {
+      "path": "tools/intel/fp16clamp.py",
+      "size": 1840,
+      "sha256": "c423bf2e6b28728bef1b07a580cb1ac072b1f3ba8dd615cb7966ab31febb0d8a"
+    },
+    {
+      "path": "tools/intel/incl.py",
+      "size": 1056,
+      "sha256": "64591da4539b48b57b00d0cd4ddc16171ed23036db590709cdbb3ded03fcffff"
+    },
+    {
+      "path": "tools/intel/infclamp.py",
+      "size": 1954,
+      "sha256": "fd2164d5ac876d736578fd547d844dd604c9892c34301d1b384b4a5e9e6d9752"
+    },
+    {
+      "path": "tools/intel/nancoord.py",
+      "size": 2068,
+      "sha256": "eec1461725323c84585ba16fab12c0f9862cad18a938e1351e0dbf459f399952"
+    },
+    {
+      "path": "tools/intel/nansan.py",
+      "size": 4903,
+      "sha256": "f658f3e034621e14b01ae983aeefe4e609bc21106b4effbe789fb712741ac4b3"
+    },
+    {
+      "path": "tools/intel/nanvis.py",
+      "size": 2361,
+      "sha256": "09782e93638f1b197a8a521d8bc9379fc14a17ca35e862492f9655614a76132b"
+    },
+    {
+      "path": "tools/intel/nminmax.py",
+      "size": 544,
+      "sha256": "989657437c0ef06032f3fdbd6cd15d14b0b38f3f19dca49fa42129796ba4fb95"
+    },
+    {
+      "path": "tools/intel/resolve.py",
+      "size": 972,
+      "sha256": "2b1fabe907397610abaf08bb3bdcb13f62d5368cf600b69abc207b3b8a0e0484"
+    },
+    {
+      "path": "tools/intel/sum.py",
+      "size": 712,
+      "sha256": "5746c53d5ba2a0087d65a60afca4e9810e42ae42eb14e135f72ad7e58d05b657"
+    },
+    {
+      "path": "tools/intel/zinit.py",
+      "size": 1123,
+      "sha256": "3ee10811f2c4efb23368470c89f9bd67e5c0aa79b17899b9b889a00aaa198ade"
+    },
+    {
+      "path": "tools/launcher_assets/background.jpg",
+      "size": 250987,
+      "sha256": "780952b501882ea0a267ca00927a8de018e6599535d3e03e25c0d66967bbbde2"
+    },
+    {
+      "path": "tools/launcher_assets/icon.png",
+      "size": 149511,
+      "sha256": "45e2e34645d489153958042e399163555255b2b5036cd917bdce4719548e55a8"
+    },
+    {
+      "path": "tools/maxwell/apply_patch.py",
+      "size": 4630,
+      "sha256": "007a9d951f98ba32ae0c505e746f610c0fdb5943de41a52ebb28fdfcc2bd69db"
+    },
+    {
+      "path": "tools/maxwell/bntx.py",
+      "size": 11930,
+      "sha256": "77f53508a6529379fb05bbf7ce23d2df8364ff239414ebf261b980d5a24a88d4"
+    },
+    {
+      "path": "tools/maxwell/containers.py",
+      "size": 30170,
+      "sha256": "98a805a91e53dbfa9dcf8d1cbcde89a48167dacc98fe45114f92b6e372650c80"
+    },
+    {
+      "path": "tools/maxwell/exefs_shaders.py",
+      "size": 5643,
+      "sha256": "d89d8dfa09017f84ba79d2ed9eaf5fe7522bcab58d654845c9d4ebc9806bdf00"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/Directory.Build.props",
+      "size": 623,
+      "sha256": "cffc1ae7b2e38fa7fe94c87487dcc86e79ffc0de7731e02fad967a50c3902444"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/Program.cs",
+      "size": 17746,
+      "sha256": "f5ca38467a3f71d55ae19ad8cea3f53a97a16561a15aaf71e6f667af5c862663"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/SpirvHarness.csproj",
+      "size": 909,
+      "sha256": "14980881fd9c0f0f962ab14dbc186c2505beb5ed65a69585272894e16cb3f0f6"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/StaticGpuAccessor.cs",
+      "size": 9566,
+      "sha256": "58a52984d6699d4098ac55f36412707e9af7ae2816e8a3184b6100057aa74187"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/msl_check.swift",
+      "size": 1411,
+      "sha256": "9b78586e3d50caebc3d06ceaa4033098e73235c19e65ff47a044f6d51fdb875b"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj",
+      "size": 3588,
+      "sha256": "6b7248ee5eaa9838d96eb7f304ec6ca08db460508668f80f1305d062ab7c26de"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/translator/mov-quad-mask.patch",
+      "size": 4283,
+      "sha256": "ff698c730f253aa19f91da00b7bd85f0b467b20e171af747fea58b9ab6eb6e37"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/translator/spirv-else-if.patch",
+      "size": 5456,
+      "sha256": "1c6876f87cdeee2030c16d19fb4db251e2173550a47dff94ab1d7ff613d48a75"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/translator/spirv-fmz.patch",
+      "size": 7219,
+      "sha256": "a51f760a7c22d79cee19046635f23b92b2980d715a5703cc2b4ce616434869ba"
+    },
+    {
+      "path": "tools/maxwell/spirv_harness/translator/spirv-nan.patch",
+      "size": 2664,
+      "sha256": "c0b963fc70c2dc3de480d106d4784e87c7bf53735391634c429ff69b91b23ec1"
+    },
+    {
+      "path": "tools/movie_frame_match.py",
+      "size": 10506,
+      "sha256": "add69d3963028a6abb8bf34ea6ce5c4f82ecf01c4d5358279496d3015f1e01b5"
+    },
+    {
+      "path": "tools/movie_vtables.py",
+      "size": 7453,
+      "sha256": "763c3011b0ebe53d49b92937d78a04a65b5f0fe3fc07b53d8f8750d5f3704830"
+    },
+    {
+      "path": "tools/nso2bin.py",
+      "size": 1313,
+      "sha256": "6535316a56ee3924336c7a0e099b462020ad1a2435f41978a3ca476b43bbb348"
+    },
+    {
+      "path": "tools/phone_thermal_wait.py",
+      "size": 2457,
+      "sha256": "9b4d7260564b1d09248caf35ebe97282152d3cd8895df034de1cd48640521e49"
+    },
+    {
+      "path": "tools/prepare_bayonetta3.py",
+      "size": 29639,
+      "sha256": "458560ed668418e5069da7abddb77382f85d95f87e04808cfc017a6a8f032d4a"
+    },
+    {
+      "path": "tools/probe.py",
+      "size": 4573,
+      "sha256": "43c8bef0c7c35cac7afad118bd1252d553dff598fa3b65f164122fd2e968b4d6"
+    },
+    {
+      "path": "tools/refresh_b3_hooks.py",
+      "size": 5176,
+      "sha256": "aa58c6ded1fd5ec705453960764e38a800fca90d1d28e87b6097868ab3b837b3"
+    },
+    {
+      "path": "tools/refresh_neon_tbl.py",
+      "size": 5284,
+      "sha256": "a632a03ef92ed4ffc822480000787006ea46a424a87081791ac8507a3707e2ba"
+    },
+    {
+      "path": "tools/regress_visual.sh",
+      "size": 2866,
+      "sha256": "55d95c74beb9764e00af489aa084d8c3197303d462aa9368b490aead184bed54"
+    },
+    {
+      "path": "tools/shaders/fsr/LICENSE.AMD",
+      "size": 1094,
+      "sha256": "db089274ce766da70f5b7d791029c3486f9f9e27c8c79c652689603d3192e802"
+    },
+    {
+      "path": "tools/shaders/fsr/easu.frag",
+      "size": 4255,
+      "sha256": "c1d0ae23ae4835cf177d8177644fadc357fcc31c3db943ba20c698c650760c18"
+    },
+    {
+      "path": "tools/shaders/fsr/rcas.frag",
+      "size": 1704,
+      "sha256": "d34a9a868c2c473a2bb33e3f6f6f7a76d2363be468a0608f6c8683ba69f48c2d"
+    },
+    {
+      "path": "tools/symbolize.py",
+      "size": 33387,
+      "sha256": "56b5f16c39061564d104d4147b3f073791a4e8220ce9519e9dd13da0f65e3b4f"
+    },
+    {
+      "path": "tools/test_kraken_worker.py",
+      "size": 2714,
+      "sha256": "d574522d9c6415e8f55b179aad14eecf0f2477e319270400b33f692d36c38627"
+    },
+    {
+      "path": "tools/test_shader_harness.py",
+      "size": 2623,
+      "sha256": "63b2672663c7fb3df5892dd2b665301a6e2c0bf5e68bd62f26fda6f64b0821fe"
+    },
+    {
+      "path": "tools/visual_baseline.json",
+      "size": 3375,
+      "sha256": "0b90c237d22aefa9f27c8cbcf740adcab70a3da94eaa54836fe45ef12b828b8e"
+    },
+    {
+      "path": "tools/visual_regress.py",
+      "size": 90022,
+      "sha256": "542fab433ab4dcae71b28c31b6fd12070baf52441567abe50f37ae3b7096f173"
+    }
+  ]
+}

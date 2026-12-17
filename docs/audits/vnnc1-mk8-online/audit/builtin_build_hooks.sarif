@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-BuildHooks",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "cmake-execute-process",
+              "shortDescription": {
+                "text": "cmake-execute-process"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/fsr4-linux/third_party/fsr4-vk/CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 106,
+                  "snippet": {
+                    "text": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_SOURCE_DIR}/tools/assets/${asset_generator}\" \"${FSR4_ASSET_ROOT}\" \"${FSR4_GENERATED}\" ${asset_generator_args} RESULT_VARIABLE asset_result)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        }
+      ]
+    }
+  ]
+}

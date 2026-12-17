@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/MultiplayerMods/ModRelay.git",
+  "commit_sha": "edaf2afd00f49971ad2944c0b6e63a993de702d7",
+  "tree_sha256": "cf3be5e7859e39ddab775d39fe2c16845fab073e061748506d15e2a7171e1113",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 1,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "passed",
+      "version": "1.172.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/multiplayermods-modrelay/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "host/third_party/imgui/imgui.cpp",
+      "line": 4531,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/multiplayermods-modrelay/staging/host/third_party/imgui/imgui.cpp.",
+      "snippet": "REDACTED"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

@@ -1,0 +1,185 @@
+# The release packages (README "Downloads"): the launcher, which prepares the game folder from the player's extracted
+# ExeFS and RomFS, the player, which plays it, the libraries they need, and the preparation's tools (tools/zig, from
+# ziglang.org checked against its SHA-256, and tools/shaders, the shader tool built here with .NET NativeAOT) with
+# acnh_prepare; nothing of the game. One per system, each built on the oldest one it should run on (about 100 MB
+# each, far under GitHub's 2 GB per release file). The player links the Rust library (rust/): each job installs Rust.
+# Run from the Actions tab (Build > Run workflow); each package is an artifact of the run.
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version in the package names (empty: the commit's short hash)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  SDL3: "3.4.16"          # as tools/setup_acnh.py
+  VK_HEADERS: "1.4.357"   # as tools/setup_acnh.py
+  DOTNET: "10.0.x"        # the shader tool (tools/build_shader_tool.py: tools/maxwell/spirv_harness, NativeAOT)
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  RUST: "stable"          # the player's Rust library (rust/, README "Rust"), built by rust/rust.cmake
+  NX_REQUIRE_RUST: "1"    # a package built without it fails (rust/rust.cmake) instead of silently using the C++ only
+  CARGO_TERM_COLOR: never
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - id: v
+        env:
+          INPUT: ${{ inputs.version }}
+        run: |
+          v=${INPUT:-${GITHUB_SHA::7}}
+          [[ $v =~ ^[A-Za-z0-9._-]+$ ]] || { echo "version: letters, digits and . _ - only"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+  windows:
+    name: Windows x64
+    needs: version
+    runs-on: windows-2022
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      NX_RELEASE_VERSION: ${{ needs.version.outputs.version }}  # the version the programs show (#76)
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the launcher's version (git describe)
+      - uses: ilammy/msvc-dev-cmd@v1  # vcvars64: clang-cl links against the Windows SDK and the C runtime
+        with:
+          arch: x64
+      - name: Rust
+        run: |  # rustup is on the runner; the MSVC target, as clang-cl builds against the MSVC C runtime
+          rustup toolchain install "$RUST" --profile minimal --target x86_64-pc-windows-msvc --no-self-update
+          rustup default "$RUST"
+          rustc --version && cargo --version
+          # Git Bash's /usr/bin/link.exe (coreutils' link) comes first on PATH and isn't a linker: cargo is pointed at
+          # Visual Studio's, for the target and for the build scripts it runs on the host (same triple).
+          L="$(cygpath -u "$VCToolsInstallDir")bin/Hostx64/x64/link.exe"
+          test -x "$L" || { echo "MSVC link.exe not found at $L"; exit 1; }
+          echo "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=$(cygpath -w "$L")" >> "$GITHUB_ENV"
+      - name: SDL3, Vulkan headers
+        run: |
+          T=$(cygpath -u "$RUNNER_TEMP")
+          curl -fsSL -o "$T/sdl.zip" "https://github.com/libsdl-org/SDL/releases/download/release-$SDL3/SDL3-devel-$SDL3-VC.zip"
+          7z x -bso0 -o"$RUNNER_TEMP" "$RUNNER_TEMP/sdl.zip"
+          curl -fsSL "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v$VK_HEADERS.tar.gz" | tar -xz -C "$T"
+      - name: libvpx, libvorbis (vcpkg)
+        run: |
+          "$(cygpath -u "$VCPKG_INSTALLATION_ROOT")/vcpkg.exe" install libvpx:x64-windows-static-md-release \
+              libvorbis:x64-windows-static-md-release zlib:x64-windows-static-md-release --disable-metrics
+      - uses: actions/setup-dotnet@v5  # the shader tool; NativeAOT links with the Visual Studio C++ tools above
+        with:
+          dotnet-version: ${{ env.DOTNET }}
+      - name: Package
+        run: |
+          export PATH="/c/Program Files/LLVM/bin:$PATH"
+          T=$(cygpath -m "$RUNNER_TEMP")
+          tools/package_release_win.sh "$VERSION" "$T/SDL3-$SDL3" \
+              "$(cygpath -m "$VCPKG_INSTALLATION_ROOT")/installed/x64-windows-static-md-release" \
+              "$T/Vulkan-Headers-$VK_HEADERS/include"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: private/release/ACNHRecomp-${{ env.VERSION }}-windows-x64.zip
+          archive: false
+          if-no-files-found: error
+
+  macos:
+    name: macOS arm64
+    needs: version
+    runs-on: macos-15  # GitHub dropped macos-14; Homebrew's libraries here need macOS 15 (checked by the package script)
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      NX_RELEASE_VERSION: ${{ needs.version.outputs.version }}  # the version the programs show (#76)
+      MACOSX_DEPLOYMENT_TARGET: "15.0"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Tools
+        run: brew install ninja sdl3 molten-vk vulkan-loader vulkan-headers libvpx libvorbis
+      - name: Rust
+        run: |  # rustup is on the runner (installed from rustup.rs if not); aarch64-apple-darwin is its own target
+          command -v rustup >/dev/null || curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup toolchain install "$RUST" --profile minimal --target aarch64-apple-darwin --no-self-update
+          rustup default "$RUST"
+          rustc --version && cargo --version
+      - uses: actions/setup-dotnet@v5  # the shader tool (NativeAOT, with Xcode's command line tools)
+        with:
+          dotnet-version: ${{ env.DOTNET }}
+      - name: Package
+        run: tools/package_release_mac.sh "$VERSION"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: private/release/ACNHRecomp-${{ env.VERSION }}-macOS-arm64.zip
+          archive: false
+          if-no-files-found: error
+
+  linux:
+    name: Linux x64
+    needs: version
+    runs-on: ubuntu-22.04  # glibc 2.35: what the package runs on, and newer
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      NX_RELEASE_VERSION: ${{ needs.version.outputs.version }}  # the version the programs show (#76)
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Tools
+        run: |
+          sudo apt-get update
+          # clang 18 (apt.llvm.org); SDL3's build dependencies (SDL's docs/README-linux.md): it loads these libraries
+          # at run time when present; the game's: Vulkan, libvpx, libvorbis; NativeAOT's (the shader tool): clang and
+          # zlib1g-dev.
+          curl -fsSL https://apt.llvm.org/llvm.sh | sudo bash -s 18
+          sudo apt-get install -y --no-install-recommends ninja-build patchelf pkg-config clang zlib1g-dev \
+               libvulkan-dev libvpx-dev libvorbis-dev \
+               libasound2-dev libpulse-dev libpipewire-0.3-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+               libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libdrm-dev libgbm-dev \
+               libgl1-mesa-dev libegl1-mesa-dev libdbus-1-dev libibus-1.0-dev libudev-dev libwayland-dev \
+               wayland-protocols libdecor-0-dev
+      - name: Rust
+        run: |  # rustup is on the runner (installed from rustup.rs if not); x86_64-unknown-linux-gnu is its own target
+          command -v rustup >/dev/null || curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup toolchain install "$RUST" --profile minimal --target x86_64-unknown-linux-gnu --no-self-update
+          rustup default "$RUST"
+          rustc --version && cargo --version
+      - uses: actions/setup-dotnet@v5  # the shader tool
+        with:
+          dotnet-version: ${{ env.DOTNET }}
+      - name: SDL3, Vulkan headers
+        run: |
+          # Ubuntu 22.04's Vulkan headers (1.3.204) are older than the runtime's
+          curl -fsSL "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v$VK_HEADERS.tar.gz" |
+            tar -xz -C "$RUNNER_TEMP"
+          curl -fsSL "https://github.com/libsdl-org/SDL/releases/download/release-$SDL3/SDL3-$SDL3.tar.gz" |
+            tar -xz -C "$RUNNER_TEMP"
+          cmake -S "$RUNNER_TEMP/SDL3-$SDL3" -B "$RUNNER_TEMP/sdl3-build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+                -DSDL_STATIC=OFF -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/sdl3"
+          cmake --build "$RUNNER_TEMP/sdl3-build"
+          cmake --install "$RUNNER_TEMP/sdl3-build"
+      - name: Package
+        env:
+          CC: clang-18
+          CXX: clang++-18
+        run: tools/package_release_linux.sh "$VERSION" "$RUNNER_TEMP/sdl3" "$RUNNER_TEMP/Vulkan-Headers-$VK_HEADERS/include"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: private/release/ACNHRecomp-${{ env.VERSION }}-linux-x64.tar.gz
+          archive: false
+          if-no-files-found: error

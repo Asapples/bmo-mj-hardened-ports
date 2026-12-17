@@ -1,0 +1,233 @@
+# Builds the Windows engine and exporter from the pinned upstream fork plus our patches, and runs the Windows tests that need no game.
+# Runs by hand only (Actions minutes can cost money; the maintainer builds locally). Start it from the Actions tab when a CI build is wanted. CI never sees game files.
+name: Windows engine
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Vulkan SDK (glslangValidator)
+        shell: pwsh
+        run: |
+          for ($i = 1; $i -le 4; $i++) { choco install vulkan-sdk -y --no-progress; if (Test-Path C:\VulkanSDK) { break }; Start-Sleep -Seconds (20 * $i) }   # chocolatey's feed times out now and then
+          $sdk = Get-ChildItem C:\VulkanSDK -Directory | Sort-Object Name -Descending | Select-Object -First 1
+          "VULKAN_SDK=$($sdk.FullName)" >> $env:GITHUB_ENV
+          "$($sdk.FullName)\Bin" >> $env:GITHUB_PATH
+      - name: Fetch the fork and apply our patches
+        shell: bash
+        run: packaging/windows/fetch-fork.sh fork
+      - name: Configure
+        shell: bash
+        env:
+          MSYS_NO_PATHCONV: '1'
+        run: |
+          VERSION="$(cat patches/suyu/*.patch | sha256sum | cut -c1-10)-abi6"
+          # TEST BUILDS ONLY: a pin keeps the stamp of the first tester build when the module ABI did not change (renderer-only fix), so the
+          # tester's finished game is not rebuilt. Delete the pin file as soon as a change touches the generated code or the ABI.
+          if [ -f packaging/windows/engine-version.pin ]; then VERSION="$(tr -d '[:space:]' < packaging/windows/engine-version.pin)"; fi
+          echo "ENGINE_VERSION=$VERSION" >> "$GITHUB_ENV"
+          cmake -S fork -B build -GNinja -DCMAKE_BUILD_TYPE=Release \
+            -DENABLE_QT=OFF -DYUZU_TESTS=OFF -DENABLE_WEB_SERVICE=OFF \
+            -DSUYU_NO_JIT=ON -DKARTRECOMP_ENGINE=ON -DKARTRECOMP_ENGINE_VERSION="$VERSION"
+      - name: Build
+        shell: bash
+        run: cmake --build build --target mk8d-engine kartrecomp-export -- -k 0
+      - name: Stage
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force stage\engine | Out-Null
+          Copy-Item build\bin\mk8d-engine.exe, build\bin\kartrecomp-export.exe stage\engine\
+          Get-ChildItem build\bin -Filter *.dll | Copy-Item -Destination stage\engine\
+          $env:ENGINE_VERSION | Set-Content stage\engine\ENGINE_VERSION
+          # mimalloc (MIT) is linked into mk8d-engine.exe: its licence text ships beside it.
+          $mi = Get-ChildItem build\_deps -Recurse -Filter LICENSE -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'mimalloc' } | Select-Object -First 1
+          if (-not $mi) { throw 'mimalloc LICENSE not found in the build tree' }
+          Copy-Item $mi.FullName stage\engine\mimalloc-LICENSE.txt
+      - name: Module guard test
+        shell: pwsh
+        run: tests\test_module_guard.ps1 -EngineDir stage\engine
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-engine
+          path: stage
+          if-no-files-found: error
+
+  toolchain:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the toolchain
+        shell: pwsh
+        run: packaging\windows\make-toolchain.ps1 -Out stage\toolchain
+      - name: Toolchain test
+        shell: pwsh
+        run: tests\windows\test_toolchain.ps1 -Toolchain stage\toolchain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-toolchain
+          path: stage\toolchain
+          if-no-files-found: error
+
+  launcher:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: 6.7.3
+          arch: win64_msvc2019_64
+          cache: true
+      - name: zlib
+        run: vcpkg install zlib:x64-windows-static-md
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
+          cmake --build build
+      - name: Bundle Qt
+        run: |
+          New-Item -ItemType Directory -Force stage\launcher | Out-Null
+          Copy-Item build\app\kartrecomp.exe, build\app\kartrecomp-setup.exe, build\app\kartrecomp-build.exe stage\launcher\
+          windeployqt --release --no-translations stage\launcher\kartrecomp.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-launcher
+          path: stage\launcher
+          if-no-files-found: error
+
+  ffx-prepared:
+    # AMD's FidelityFX SDK v1.1.4 with our edits and its FSR 3 shader blobs (plain SPIR-V, the same on every platform), generated with the Linux port of AMD's
+    # shader compiler. The Windows plugin job builds the DLLs from this. Nothing from the SDK is committed or released as source.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ffx-prepared
+          key: ffx-prepared-${{ hashFiles('plugins/fsr3/prepare-sdk.sh', 'plugins/fsr3/gen-ffx-shaders.sh', 'plugins/fsr3/port-ffx-sc.py') }}
+      - name: Prepare the SDK and generate the shader blobs
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q glslang-tools
+          plugins/fsr3/prepare-sdk.sh "$PWD/work"
+          mkdir -p ffx-prepared/sdk/sdk
+          cp -r work/sdk/sdk/include work/sdk/sdk/src ffx-prepared/sdk/sdk/
+          cp -r work/shaders ffx-prepared/shaders
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffx-prepared
+          path: ffx-prepared
+          if-no-files-found: error
+
+  plugins:
+    needs: [ffx-prepared]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Vulkan SDK (headers and vulkan-1.lib)
+        shell: pwsh
+        run: |
+          for ($i = 1; $i -le 4; $i++) { choco install vulkan-sdk -y --no-progress; if (Test-Path C:\VulkanSDK) { break }; Start-Sleep -Seconds (20 * $i) }   # chocolatey's feed times out now and then
+          $sdk = Get-ChildItem C:\VulkanSDK -Directory | Sort-Object Name -Descending | Select-Object -First 1
+          "VULKAN_SDK=$($sdk.FullName)" >> $env:GITHUB_ENV
+      - uses: actions/download-artifact@v4
+        with:
+          name: ffx-prepared
+          path: ffx-prepared
+      - name: FSR 3.1 upscaler and FSR 3 frame generation
+        shell: pwsh
+        run: plugins\fsr3\build-windows.ps1 -Prepared ffx-prepared -Out stage\plugins
+      - name: FSR 4 (AMD FSR SDK 2.4.0, Vulkan)
+        shell: pwsh
+        run: plugins\fsr4\build-windows.ps1 -Out stage\plugins
+      - name: Plugin test
+        shell: pwsh
+        run: tests\windows\test_plugins.ps1 stage\plugins -Expect fsr3,fsr4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-plugins
+          path: stage\plugins
+          if-no-files-found: error
+
+  dlss-local:
+    # The DLSS plugin for the maintainer's OWN testing; runs only when the pushed commit message contains "[dlss]". NVIDIA's libraries must not be
+    # redistributed: the result is a 1-day artifact that is downloaded and then deleted, and it is never part of the zip (test_release_contents.ps1
+    # fails the bundle if anything DLSS/NGX is in it).
+    if: contains(github.event.head_commit.message, '[dlss]')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Vulkan SDK headers
+        shell: pwsh
+        run: |
+          for ($i = 1; $i -le 4; $i++) { choco install vulkan-sdk -y --no-progress; if (Test-Path C:\VulkanSDK) { break }; Start-Sleep -Seconds (20 * $i) }   # chocolatey's feed times out now and then
+          $sdk = Get-ChildItem C:\VulkanSDK -Directory | Sort-Object Name -Descending | Select-Object -First 1
+          "VULKAN_SDK=$($sdk.FullName)" >> $env:GITHUB_ENV
+      - name: Build
+        shell: pwsh
+        run: plugins\dlss\build-windows.ps1 -Out stage\dlss
+      - name: Plugin test
+        shell: pwsh
+        run: tests\windows\test_plugins.ps1 stage\dlss -Expect dlss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dlss-plugin-LOCAL-USE-ONLY
+          path: stage\dlss
+          retention-days: 1
+          if-no-files-found: error
+
+  bundle:
+    needs: [engine, toolchain, launcher, plugins]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-engine
+          path: parts\engine-all
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-toolchain
+          path: parts\toolchain
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-launcher
+          path: parts\launcher
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-plugins
+          path: parts\plugins
+      - name: Assemble
+        shell: pwsh
+        run: packaging\windows\assemble.ps1 -Engine parts\engine-all\engine -Launcher parts\launcher -Toolchain parts\toolchain -Plugins parts\plugins -Out KartRecomp
+      - name: Release contents test
+        shell: pwsh
+        run: tests\windows\test_release_contents.ps1 KartRecomp -RequirePlugins
+      - name: System-info script runs
+        shell: pwsh
+        run: |
+          KartRecomp\Diagnose-System.ps1 -Out sysinfo.txt
+          Get-Content sysinfo.txt
+          if (-not (Select-String -Path sysinfo.txt -Pattern '^CPU:')) { throw 'no CPU line in the system info' }
+      - name: Zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path KartRecomp -DestinationPath KartRecomp-windows-x64.zip -CompressionLevel Optimal
+          (Get-FileHash KartRecomp-windows-x64.zip -Algorithm SHA256).Hash.ToLower() + "  KartRecomp-windows-x64.zip" | Out-File -Encoding ascii KartRecomp-windows-x64.zip.sha256
+          "{0:N0} MB" -f ((Get-Item KartRecomp-windows-x64.zip).Length / 1MB) | Write-Host
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KartRecomp-windows-x64
+          path: |
+            KartRecomp-windows-x64.zip
+            KartRecomp-windows-x64.zip.sha256
+          if-no-files-found: error
+          compression-level: 0

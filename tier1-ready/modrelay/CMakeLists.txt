@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.22)
+project(ModRelay LANGUAGES C CXX)
+include(CTest)
+
+add_library(ModRelay INTERFACE)
+add_library(ModRelay::SDK ALIAS ModRelay)
+target_include_directories(ModRelay INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_features(ModRelay INTERFACE cxx_std_17)
+
+set(MODRELAY_TARGET "host" CACHE STRING "ModRelay build target")
+if(MODRELAY_TARGET STREQUAL "recompilation")
+    message(FATAL_ERROR "Recompilation projects use the Python toolkit in backends/recomp, not CMake")
+elseif(MODRELAY_TARGET STREQUAL "host")
+    add_subdirectory(host)
+elseif(NOT MODRELAY_TARGET STREQUAL "headers")
+    message(FATAL_ERROR "Use the target-specific SDK build entry point from your mod")
+endif()

@@ -1,0 +1,19 @@
+REMOVED BY SECURITY RECTIFICATION
+
+Original filename: engine/third_party/opus/lib/opus.lib
+Original size: 1153942 bytes
+Original SHA-256: 34405d6f5fe7be284e6a2faccd3db7b952a87c4af3a2a9ba385e2ce83e8335df
+Reason: Unverified precompiled static binary archive (.lib, COFF !<arch>) committed in source tree.
+
+Official upstream source and rebuild instructions:
+1. Windows (vcpkg):
+   - Install libopus 1.6.1 for x64-windows-static-md via vcpkg:
+       vcpkg install opus:x64-windows-static-md
+   - Either pass --vcpkg <vcpkg-root>\installed\x64-windows-static-md (tools/engine/build.py checks
+     <work>\vcpkg\installed\x64-windows-static-md\lib\opus.lib automatically), or copy
+     installed\x64-windows-static-md\lib\opus.lib into this directory.
+2. Upstream source archive (for building from source on Windows or Linux):
+   - URL: https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
+   - Pinned SHA-256 (from engine/tools/linux/build_deps.sh):
+       6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
+   - Linux builds compile libopus from source automatically via engine/tools/linux/build_deps.sh.

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-TrojanPrompt",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "llm-prompt-injection",
+              "shortDescription": {
+                "text": "llm-prompt-injection"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "llm-prompt-injection",
+          "level": "error",
+          "message": {
+            "text": "Potential LLM prompt-injection directive (hidden-system-tag)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_ini_language_config.cpp"
+                },
+                "region": {
+                  "startLine": 3,
+                  "snippet": {
+                    "text": "// [System] language_index to suyu's sdl2-config.ini (the key that"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt"
+          }
+        },
+        {
+          "ruleId": "llm-prompt-injection",
+          "level": "error",
+          "message": {
+            "text": "Potential LLM prompt-injection directive (hidden-system-tag)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_ini_language_config.cpp"
+                },
+                "region": {
+                  "startLine": 45,
+                  "snippet": {
+                    "text": "QVERIFY(text.contains(\"[System]\"));"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-trojan-prompt"
+          }
+        }
+      ]
+    }
+  ]
+}

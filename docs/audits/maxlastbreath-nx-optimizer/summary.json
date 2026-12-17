@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/MaxLastBreath/nx-optimizer.git",
+  "commit_sha": "bd98bb3c9ee7eb16c2dd3c51a8c6ecf168330cf3",
+  "tree_sha256": "4ecce29ae02c1dc25b50d19bb1f4cda75a24437b7d687c2137e1aaecdac29ff0",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 14,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "passed",
+      "version": "8.30.1",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 3,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "findings",
+      "version": "0.72.0",
+      "finding_count": 30,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/maxlastbreath-nx-optimizer/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "scripts/Mods/DFPS/DFPS 1.5.4.zip",
+      "line": 11932,
+      "message": "Trojan Source BiDi control character(s) detected: U+202B RIGHT-TO-LEFT EMBEDDING.",
+      "snippet": "'\\ufffd~}\\ufffd\\ufffd\\u202b7\\ufffd\\xaa\\x17>\\ufffd)\\ufffd#y\\x1b\\x1f\\ufffd\\t\\ufffd\\\\\\u2c2e\\ufffd\\ufffd\\ufffd~>\\ufffd\\ufffdpR\\x16;iS|\\ufffd\\ufffd3Q\\u03a1\\ufffd\\ufffd\\ufffd&#\\ufffd\\ufffd\\ufffd\\ufffdN\\ufffd\\ufffd6'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "scripts/Mods/DFPS/DFPS 1.5.5 (Beta 3).zip",
+      "line": 10622,
+      "message": "Trojan Source BiDi control character(s) detected: U+2068 FIRST STRONG ISOLATE.",
+      "snippet": "'\\u2068V\\x1f\\ufffd\\ufffd{\\ufffd\\ufffd\\u02b3z\\x07Q\\ufffd9\\ufffd6'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "scripts/settings/Applied Settings/AMD/0100F2C0115B6000.ini",
+      "line": 103,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "[System]"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "scripts/settings/Applied Settings/High End Nvidia/0100F2C0115B6000.ini",
+      "line": 103,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "[System]"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "scripts/settings/Applied Settings/Nvidia/0100F2C0115B6000.ini",
+      "line": 103,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "[System]"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "scripts/settings/Applied Settings/Steamdeck/0100F2C0115B6000.ini",
+      "line": 103,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "[System]"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-tag-invisible",
+      "severity": "error",
+      "file": "src/GUI/LogoAnimation/Logo_Active_1.png",
+      "line": 21151,
+      "message": "Invisible Unicode Tag block characters (U+E0000-U+E007F) detected (count=1, decoded_ascii='?').",
+      "snippet": "?",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "src/GUI/LogoAnimation/Logo_Active_2.png",
+      "line": 7387,
+      "message": "Trojan Source BiDi control character(s) detected: U+202D LEFT-TO-RIGHT OVERRIDE.",
+      "snippet": "'\\ufffdrc\\ufffdm\\ufffdO\\ufffd\\ufffd\\ufffd\\u0447Os\\ufffd\\ufffd0\\ufffd\\ufffd*\\ufffd\\ufffdL\\ufffd\\x03b\\u202d\\ufffd\\x13`\\ufffd\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "src/GUI/LogoAnimation/Logo_Active_6.png",
+      "line": 203,
+      "message": "Trojan Source BiDi control character(s) detected: U+2067 RIGHT-TO-LEFT ISOLATE.",
+      "snippet": "'\\ufffd4{\\x04y\\ufffdy\\ufffd\\x11\\ufffd\\x19\\ufffd<\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\x19%5YQ\\x11\\u0464H),\\ufffde\\ufffdg6\\ufffd\\ufffd\\x86\\ufffdf\\u0553\\ufffdC\\ufffd\\u2067\\x00\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "src/GUI/Ryujinx_BG.png",
+      "line": 8340,
+      "message": "Trojan Source BiDi control character(s) detected: U+2067 RIGHT-TO-LEFT ISOLATE.",
+      "snippet": "'a^\\ufffdm\\ufffd\\x19)\\ufffd\\ufffd\\ufffd\\x03\\ufffd\\ufffdR\\ufffd\\ufffd\\x07\\ufffdm\\ufffd\\x19*\\ufffdy-\\ufffd\\x08\\x11;\\ufffd\\ufffd\\ufffdobb\\ufffd\\ufffd\\u0706\\ufffd^\\u2067\\ufffd\\ufffd\\ufffd8^\\ufffdA\\ufffd\\ufffd\\ufffd%D\\ufffdc\\ufffd?\\ufffd\\ufffd\\xb7\\u0209\\ufffd\\\\Cr\\ufffd2\\ufffd\\u02b5\\ufffd\\ufffd&\\u0107\\ufffd*wx\\ufffd\\x16\\ufffd\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "src/GUI/browse.png",
+      "line": 3689,
+      "message": "Trojan Source BiDi control character(s) detected: U+202A LEFT-TO-RIGHT EMBEDDING.",
+      "snippet": "'\\x11\\ufffd\\ufffd\\ufffd\\x19\\ufffdCw\\ufffd$\\ufffd\\x16+\\ufffd\\ufffd\\x00X\\u034f\\ufffdMu\\ufffd_\\ufffd\\x11\\ufffd\\ufffdY\\u202aR\\ufffd\\x19\\x11'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "src/GUI/optimizer_logo.png",
+      "line": 2787,
+      "message": "Trojan Source BiDi control character(s) detected: U+2066 LEFT-TO-RIGHT ISOLATE.",
+      "snippet": "']7\\x17\\ufffd\\ufffd\\ufffd\\ufffd\\u01dcd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffdC\\ufffd\\x00\\u0624\\x13\\ufffd\\ufffd\\x03#\\ufffd\\ufffd\\x1b\\ufffd\\ufffd\\ufffdG!\\ufffd\\\\\\ufffd\\x05vf@\\ufffd\\u2066\\ufffd\\ufffd\\u60de\\ufffd\\ufffdok\\x16\\u015e\\ufffd\\x0fi\\ufffd\\ufffdx\\x00>\\ufffdr'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "src/GUI/optimizer_logo_active.png",
+      "line": 22170,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "\"\\ufffd\\ufffd\\ufffd\\x13\\x07w\\ufffd\\ufffd;i\\ufffd'\\ufffd\\ufffd\\u200f\\ufffdr\\ufffd'W\\ufffdG\\ufffdq\\ufffd\\ufffdsa\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd5m\\ufffd\\ufffdc\\ufffd}v\\ufffd\\x0f\\ufffd\\t\\x05\\x00\\x07\\x10\\ufffd\"",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "src/PatchInfo/Tears Of The Kingdom OLD/UltraCam/exefs/subsdk3",
+      "line": 690,
+      "message": "Trojan Source BiDi control character(s) detected: U+202C POP DIRECTIONAL FORMATTING.",
+      "snippet": "'\\ufffd\\x06\"\\x17\\ufffd\\ufffd\\x06\\x11\\ufffd\\ufffd\\x06B\\x1b\\ufffd\\u0494$\\x15\\ufffd\\x04!\\x01\\x00\\ufffd!t+\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd!\\u075fRap\\ufffd\\ufffd\\x04\\u202c\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd@\\ufffd\\ufffd\\ufffd@k$\\x15\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-subprocess-shell",
+      "severity": "error",
+      "file": "src/compile-nuitka.py",
+      "line": 41,
+      "message": "Python invokes subprocess with shell=True or os.system.",
+      "snippet": "subprocess.run(command, shell=True)"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-subprocess-shell",
+      "severity": "error",
+      "file": "src/compile.py",
+      "line": 32,
+      "message": "Python invokes subprocess with shell=True or os.system.",
+      "snippet": "subprocess.run(command, shell=True)"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-subprocess-shell",
+      "severity": "error",
+      "file": "src/compile_onedir.py",
+      "line": 56,
+      "message": "Python invokes subprocess with shell=True or os.system.",
+      "snippet": "subprocess.run(command, shell=True)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2024-39689",
+      "severity": "note",
+      "file": "src/requirements.txt",
+      "line": 2,
+      "message": "Package: certifi\nInstalled Version: 2023.11.17\nVulnerability CVE-2024-39689\nSeverity: LOW\nFixed Version: 2024.7.4\nLink: [CVE-2024-39689](https://avd.aquasec.com/nvd/cve-2024-39689)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2024-3651",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 6,
+      "message": "Package: idna\nInstalled Version: 3.6\nVulnerability CVE-2024-3651\nSeverity: MEDIUM\nFixed Version: 3.7\nLink: [CVE-2024-3651](https://avd.aquasec.com/nvd/cve-2024-3651)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-45409",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 6,
+      "message": "Package: idna\nInstalled Version: 3.6\nVulnerability CVE-2026-45409\nSeverity: MEDIUM\nFixed Version: 3.15\nLink: [CVE-2026-45409](https://avd.aquasec.com/nvd/cve-2026-45409)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2023-50447",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2023-50447\nSeverity: CRITICAL\nFixed Version: 10.2.0\nLink: [CVE-2023-50447](https://avd.aquasec.com/nvd/cve-2023-50447)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2024-28219",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2024-28219\nSeverity: HIGH\nFixed Version: 10.3.0\nLink: [CVE-2024-28219](https://avd.aquasec.com/nvd/cve-2024-28219)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-42308",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-42308\nSeverity: MEDIUM\nFixed Version: 12.2.0\nLink: [CVE-2026-42308](https://avd.aquasec.com/nvd/cve-2026-42308)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-42310",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-42310\nSeverity: MEDIUM\nFixed Version: 12.2.0\nLink: [CVE-2026-42310](https://avd.aquasec.com/nvd/cve-2026-42310)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-54058",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-54058\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-54058](https://avd.aquasec.com/nvd/cve-2026-54058)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-54059",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-54059\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-54059](https://avd.aquasec.com/nvd/cve-2026-54059)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-54060",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-54060\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-54060](https://avd.aquasec.com/nvd/cve-2026-54060)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-55379",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-55379\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-55379](https://avd.aquasec.com/nvd/cve-2026-55379)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-55380",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-55380\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-55380](https://avd.aquasec.com/nvd/cve-2026-55380)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-55798",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-55798\nSeverity: MEDIUM\nFixed Version: 12.3.0\nLink: [CVE-2026-55798](https://avd.aquasec.com/nvd/cve-2026-55798)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-59197",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-59197\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-59197](https://avd.aquasec.com/nvd/cve-2026-59197)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-59198",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-59198\nSeverity: MEDIUM\nFixed Version: 12.3.0\nLink: [CVE-2026-59198](https://avd.aquasec.com/nvd/cve-2026-59198)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-59199",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-59199\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-59199](https://avd.aquasec.com/nvd/cve-2026-59199)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-59200",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-59200\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-59200](https://avd.aquasec.com/nvd/cve-2026-59200)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-59204",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-59204\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-59204](https://avd.aquasec.com/nvd/cve-2026-59204)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-59205",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 11,
+      "message": "Package: Pillow\nInstalled Version: 10.1.0\nVulnerability CVE-2026-59205\nSeverity: HIGH\nFixed Version: 12.3.0\nLink: [CVE-2026-59205](https://avd.aquasec.com/nvd/cve-2026-59205)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2024-35195",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 18,
+      "message": "Package: requests\nInstalled Version: 2.31.0\nVulnerability CVE-2024-35195\nSeverity: MEDIUM\nFixed Version: 2.32.0\nLink: [CVE-2024-35195](https://avd.aquasec.com/nvd/cve-2024-35195)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2024-47081",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 18,
+      "message": "Package: requests\nInstalled Version: 2.31.0\nVulnerability CVE-2024-47081\nSeverity: MEDIUM\nFixed Version: 2.32.4\nLink: [CVE-2024-47081](https://avd.aquasec.com/nvd/cve-2024-47081)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-25645",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 18,
+      "message": "Package: requests\nInstalled Version: 2.31.0\nVulnerability CVE-2026-25645\nSeverity: MEDIUM\nFixed Version: 2.33.0\nLink: [CVE-2026-25645](https://avd.aquasec.com/nvd/cve-2026-25645)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2025-47273",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 20,
+      "message": "Package: setuptools\nInstalled Version: 70.2.0\nVulnerability CVE-2025-47273\nSeverity: HIGH\nFixed Version: 78.1.1\nLink: [CVE-2025-47273](https://avd.aquasec.com/nvd/cve-2025-47273)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-59890",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 20,
+      "message": "Package: setuptools\nInstalled Version: 70.2.0\nVulnerability CVE-2026-59890\nSeverity: MEDIUM\nFixed Version: 83.0.0\nLink: [CVE-2026-59890](https://avd.aquasec.com/nvd/cve-2026-59890)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2024-37891",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 23,
+      "message": "Package: urllib3\nInstalled Version: 2.1.0\nVulnerability CVE-2024-37891\nSeverity: MEDIUM\nFixed Version: 1.26.19, 2.2.2\nLink: [CVE-2024-37891](https://avd.aquasec.com/nvd/cve-2024-37891)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2025-50181",
+      "severity": "warning",
+      "file": "src/requirements.txt",
+      "line": 23,
+      "message": "Package: urllib3\nInstalled Version: 2.1.0\nVulnerability CVE-2025-50181\nSeverity: MEDIUM\nFixed Version: 2.5.0\nLink: [CVE-2025-50181](https://avd.aquasec.com/nvd/cve-2025-50181)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2025-66418",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 23,
+      "message": "Package: urllib3\nInstalled Version: 2.1.0\nVulnerability CVE-2025-66418\nSeverity: HIGH\nFixed Version: 2.6.0\nLink: [CVE-2025-66418](https://avd.aquasec.com/nvd/cve-2025-66418)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2025-66471",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 23,
+      "message": "Package: urllib3\nInstalled Version: 2.1.0\nVulnerability CVE-2025-66471\nSeverity: HIGH\nFixed Version: 2.6.0\nLink: [CVE-2025-66471](https://avd.aquasec.com/nvd/cve-2025-66471)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-21441",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 23,
+      "message": "Package: urllib3\nInstalled Version: 2.1.0\nVulnerability CVE-2026-21441\nSeverity: HIGH\nFixed Version: 2.6.3\nLink: [CVE-2026-21441](https://avd.aquasec.com/nvd/cve-2026-21441)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-44431",
+      "severity": "error",
+      "file": "src/requirements.txt",
+      "line": 23,
+      "message": "Package: urllib3\nInstalled Version: 2.1.0\nVulnerability CVE-2026-44431\nSeverity: HIGH\nFixed Version: 2.7.0\nLink: [CVE-2026-44431](https://avd.aquasec.com/nvd/cve-2026-44431)"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

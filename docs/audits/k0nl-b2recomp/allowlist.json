@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/K0NL/B2recomp.git",
+  "commit_sha": "0987da0bc0d69eb6bb8a855255d415386625d545",
+  "entries": [
+    {
+      "id": "allow-launcher-open-report-explorer",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/launcher.c",
+      "pattern": "ShellExecuteW(owner, L\"open\", L\"explorer.exe\", args, NULL, SW_SHOWNORMAL);",
+      "reason": "Verified Win32 UI button opens Windows Explorer with /select on locally generated diagnostic report zip after explicit MessageBox confirmation.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-launcher-open-mods-dir",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/launcher.c",
+      "pattern": "ShellExecuteW(w, L\"open\", g_modsdir, NULL, NULL, SW_SHOWNORMAL);",
+      "reason": "Verified Win32 UI button (ID_MFOLDER) opens local mods directory in Explorer.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-launcher-open-logs-dir",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/launcher.c",
+      "pattern": "else if (id == ID_BLOGS)",
+      "reason": "Verified Win32 UI button (ID_BLOGS) opens local build logs directory in Explorer.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-launcher-open-config-dir",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/launcher.c",
+      "pattern": "else if (id == ID_CONFIG)",
+      "reason": "Verified Win32 UI button (ID_CONFIG) opens local config directory in Explorer.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-local-lifter-exec-wrapper",
+      "rule_id": "sg-python-dynamic-eval",
+      "file": "scripts/lift.py",
+      "pattern": "exec(compile(src, RECOMP, 'exec'), {'__name__': '__main__', '__file__': RECOMP})",
+      "reason": "Verified 40-line local wrapper loads lifter/recomp.py from disk, substitutes five static ELF segment constants (ELF, TEXT_SIZE, RELA, JMPREL, SYMTAB), and executes the local static lifter.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    }
+  ]
+}

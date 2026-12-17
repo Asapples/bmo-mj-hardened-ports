@@ -1,0 +1,18 @@
+REMOVED BY SECURITY RECTIFICATION
+
+Original filename: engine/third_party/libvpx/lib/vpx.lib
+Original size: 2861542 bytes
+Original SHA-256: f0590694c544349ba1a1a191e575eb2eb9b69ec0eab51ddb4eabab6772674dbe
+Reason: Unverified precompiled static binary archive (.lib, COFF !<arch>) committed in source tree.
+
+Official upstream source and rebuild instructions:
+1. Windows (vcpkg, matching upstream README.md):
+   - Install libvpx 1.16.0#3 for x64-windows-static-md via vcpkg:
+       vcpkg install libvpx:x64-windows-static-md
+   - Generate the VP9-decoder-only static library directly into this directory using the included script:
+       python engine/third_party/libvpx/subset.py <vcpkg-root>\installed\x64-windows-static-md
+2. Upstream source archive (for building from source on Windows or Linux):
+   - URL: https://github.com/webmproject/libvpx/archive/refs/tags/v1.16.0.tar.gz
+   - Pinned SHA-256 (from engine/tools/linux/build_deps.sh):
+       7a479a3c66b9f5d5542a4c6a1b7d3768a983b1e5c14c60a9396edc9b649e015c
+   - Linux builds compile libvpx from source automatically via engine/tools/linux/build_deps.sh.

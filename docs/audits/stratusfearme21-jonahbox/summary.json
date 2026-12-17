@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/StratusFearMe21/jonahbox.git",
+  "commit_sha": "765605084fc3e85f3c4e0e523b827c46fe053dc9",
+  "tree_sha256": "4e3807f3906ad6abf2d1596d5dd08bbd6db0c1beee2fa17b2dfe06751094b0aa",
+  "stage1_manifest_path": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "passed",
+      "version": "8.30.1",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "passed",
+      "version": "1.172.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "findings",
+      "version": "0.72.0",
+      "finding_count": 2,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-rerun/stratusfearme21-jonahbox/audit/yara.sarif"
+  },
+  "findings": [],
+  "allowlisted": [
+    {
+      "scanner": "trivy",
+      "rule_id": "GHSA-rhfx-m35p-ff5j",
+      "severity": "note",
+      "file": "Cargo.lock",
+      "line": 1357,
+      "message": "Package: lru\nInstalled Version: 0.12.5\nVulnerability GHSA-rhfx-m35p-ff5j\nSeverity: LOW\nFixed Version: 0.16.3\nLink: [GHSA-rhfx-m35p-ff5j](https://github.com/advisories/GHSA-rhfx-m35p-ff5j)",
+      "allowlist_entry_id": "allow-cargo-lock-lru-stacked-borrows",
+      "allowlist_reason": "Transitive LOW (CVSS 2.7) Stacked Borrows lint soundness advisory in lru 0.12.5 pulled only by ratatui 0.26.3 terminal UI; Tailnet-only deployment and recommended for cargo update in build fork."
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "CVE-2026-45784",
+      "severity": "warning",
+      "file": "Cargo.lock",
+      "line": 1486,
+      "message": "Package: openssl\nInstalled Version: 0.10.79\nVulnerability CVE-2026-45784\nSeverity: MEDIUM\nFixed Version: 0.10.80\nLink: [CVE-2026-45784](https://avd.aquasec.com/nvd/cve-2026-45784)",
+      "allowlist_entry_id": "allow-cargo-lock-openssl-unused-windows",
+      "allowlist_reason": "Transitive MEDIUM advisory in openssl 0.10.79 pulled only by native-tls 0.2.18 (Linux/Unix-only; Windows target compiles against SChannel, and native-tls never invokes CipherCtxRef::cipher_update_inplace with EVP_aes_*_wrap_pad). Recommended for cargo update in build fork."
+    }
+  ],
+  "verdict": "PASS"
+}

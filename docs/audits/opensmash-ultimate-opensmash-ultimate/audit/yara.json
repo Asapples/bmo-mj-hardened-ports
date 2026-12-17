@@ -1,0 +1,9 @@
+{
+  "version": "1.25.0",
+  "matches": [
+    {
+      "rule": "security_gate_obfuscated_powershell_or_download_exec",
+      "file": "/private/tmp/sg-audit-runs/opensmash-ultimate-opensmash-ultimate/staging/ssbu-recomp/tools/net/oci_lobby_cloudshell.sh"
+    }
+  ]
+}

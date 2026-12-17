@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/galarianpikachu2021-hue/Racing-8-DX-Recomp.git",
+  "commit_sha": "2e4d8952fcf845f94b9ed3bc943cb76078b2e33f",
+  "tree_sha256": "a1917e75e06c1ff3cf118c4706410a4dc1a486279c575e264390f4421e738967",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 2,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 1,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "passed",
+      "version": "1.172.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "patches/suyu/0001-static-explicit-content-and-dlc.patch",
+      "line": 26952,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/galarianpikachu2021-hue-racing-8-dx-recomp/staging/patches/suyu/0001-static-explicit-content-and-dlc.patch.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "tests/test_ini_language_config.cpp",
+      "line": 3,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "// [System] language_index to suyu's sdl2-config.ini (the key that"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "tests/test_ini_language_config.cpp",
+      "line": 45,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "QVERIFY(text.contains(\"[System]\"));"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

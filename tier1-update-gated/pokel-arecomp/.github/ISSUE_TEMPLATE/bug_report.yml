@@ -1,0 +1,67 @@
+name: Bug report / Relatar um bug
+description: Something doesn't work as it should. / Algo não funciona como deveria.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the [FAQ](https://github.com/fabioschmidt01/PokeL-ARecomp#faq) and the known issues in the [latest release](https://github.com/fabioschmidt01/PokeL-ARecomp/releases/latest) first.
+        If the game **crashed**, the crash window's **Report on GitHub** button fills most of this in for you.
+        🇧🇷 Obrigado por reportar! Veja antes as [perguntas frequentes](https://github.com/fabioschmidt01/PokeL-ARecomp/blob/main/README.pt-BR.md#perguntas-frequentes) e os problemas conhecidos da última versão.
+  - type: input
+    id: version
+    attributes:
+      label: PokeL-ARecomp version / Versão
+      description: Shown at the top of the start screen (e.g. v0.27.1).
+      placeholder: v0.27.1
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: System / Sistema
+      options:
+        - Windows 10 / 11
+        - Linux (AppImage)
+        - Steam Deck / SteamOS
+        - Linux (other / outro)
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card and driver / Placa de vídeo e driver
+      placeholder: e.g. NVIDIA RTX 3060, driver 581.57
+    validations:
+      required: true
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU and RAM / Processador e memória
+      placeholder: e.g. Ryzen 5 5600, 16 GB
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what were you doing? / O que aconteceu e o que você estava fazendo?
+      description: Area, battle, menu, cutscene... Does it happen every time?
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Mods and cheats / Mods e cheats
+      description: Which mods are on (start screen > Mods) and which cheats (F1 > Cheats)? Write "none" if none.
+      placeholder: none / nenhum
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Logs
+      description: |
+        Drag in `larecomp.ini` and the newest **`PokeL-ARecomp.log`** from the **`logs`** folder next to `PokeL-ARecomp.exe` (Linux AppImage: `~/.local/share/plarecomp/logs`). Also attach **`play.log`** from the same folder if there is one (up to v0.27.2 the full log of a game started by double-click went there, and `PokeL-ARecomp.log` kept only a few lines). A screenshot (F12) helps a lot.
+        🇧🇷 Arraste o `larecomp.ini` e o **`PokeL-ARecomp.log`** mais recente da pasta **`logs`**. Anexe também o **`play.log`** da mesma pasta, se existir (até a v0.27.2 o log completo ia para ele, e o `PokeL-ARecomp.log` ficava com poucas linhas). Um print (F12) ajuda muito.
+    validations:
+      required: true

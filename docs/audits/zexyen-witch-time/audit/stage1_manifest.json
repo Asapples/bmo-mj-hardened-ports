@@ -1,0 +1,2940 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/Zexyen/Witch-Time.git",
+  "commit_sha": "61390d29a07931c96e5119e503530ebd71a1a3bb",
+  "tree_sha256": "076407f16d22f6a035f6224512377874d2c98ea99224951fc4ef9f8900d76d67",
+  "commit_metadata": {
+    "sha": "61390d29a07931c96e5119e503530ebd71a1a3bb",
+    "author_name": "Kevin Alvarez",
+    "author_email": "kevin@zexyen.com",
+    "author_date": "2026-12-16T16:23:56-05:00",
+    "subject": "vulkan: add AMD FidelityFX FSR 1 (EASU + RCAS) spatial upscaling (#427)"
+  },
+  "submodules": [],
+  "git_ls_files": [
+    "100644 9d9485425a3899948bc88469f1b6d5988093ff62 0\t.claude/settings.json",
+    "100644 05eab7ab824f71cc2622e705b3734e705cd7720b 0\t.claude/skills/README.md",
+    "100644 22ce4e3ebaa81fed2e92113e1202ec285eabf237 0\t.claude/skills/better-design/LICENSE",
+    "100644 4c47505edde43ee0b15b753bf1c2e09b84cd7287 0\t.claude/skills/better-design/SKILL.md",
+    "100644 6a9b0834ebd20fc3f6b905f6067a83bc49c41745 0\t.gitattributes",
+    "100644 a5dc58dc67157ff779ab152937a56c4ff789f149 0\t.github/ISSUE_TEMPLATE/bug_report.yml",
+    "100644 730bea21d3b5d443183821821c32db72b66dfeda 0\t.github/ISSUE_TEMPLATE/config.yml",
+    "100644 44c513b6cb6d460c3761cfa42ee0843fa58bfe2c 0\t.github/ISSUE_TEMPLATE/feature_request.yml",
+    "100644 b93b24f140fddeaf59b0f40105243c5f28274d67 0\t.github/workflows/auto-assign.yml",
+    "100644 67142432d6cb043d358ac3a0c834d9b4b80c663a 0\t.github/workflows/lifter-check.yml",
+    "100644 9fea6c71d0ed069e52b27477c591f62d8961ad7a 0\t.github/workflows/release.yml",
+    "100644 4e76430dffd8b8c40d2e51e0a7328d34996bb27b 0\t.github/workflows/wtbuild.yml",
+    "100644 d0b558c941edd2c842b8840e28192ec6bd8c0227 0\t.gitignore",
+    "100644 65e14dc9264bd14f8ec18a2a34c1161daff158be 0\t.mcp.json",
+    "100644 f288702d2fa16d3cdf0035b15a9fcbc552cd88e7 0\tLICENSE",
+    "100644 6f4092ac7283f2e4dbf8cff6812805bcb9c8195a 0\tNOTICE.md",
+    "100644 9217c0842f694e3b3c3f6d37302c7160077ab92d 0\tREADME.md",
+    "100644 6a3dd6ad5790f702cbab5cb7a025126c5b3abebb 0\tandroid/Mesa-LICENSE.txt",
+    "100644 0a37cfd571efca018b404bd3cec4ec1a07369f27 0\tandroid/README.md",
+    "100644 0e5853c2fbe21ec6fe702d7fc9898eb1c2b834c7 0\tandroid/app/build.gradle",
+    "100644 1ea93570615f98fb365ac9b61d14bbf7b0598cfc 0\tandroid/app/src/main/AndroidManifest.xml",
+    "100644 f41df573eb5952b7204f344ca1e63c2481bf7d0b 0\tandroid/app/src/main/java/com/zexyen/witchtime/SetupActivity.java",
+    "100644 b7473969f3954a9cbb1c1adbe233ac64994ad67b 0\tandroid/app/src/main/java/com/zexyen/witchtime/TouchControls.java",
+    "100644 06441485a26cfabc4beef87ef77e7fb82fe1d8ba 0\tandroid/app/src/main/java/com/zexyen/witchtime/WitchTimeActivity.java",
+    "100644 e419aff5beba934e6f5cfa369928a65151fd5817 0\tandroid/app/src/main/java/org/libsdl/app/TouchPadBridge.java",
+    "100644 df79a3794102cc2a9744205f4e4bf675918f6e86 0\tandroid/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "100644 90b68466b4a711a5ffd6f5c89972d2d7832f2bb7 0\tandroid/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+    "100644 12ea070a052e8254f061906150b3894b0b9f9043 0\tandroid/app/src/main/res/values/strings.xml",
+    "100644 9e42cfd41e246eb77b1241d342b59ded72b4b764 0\tandroid/build.gradle",
+    "100755 73f6d4ad7c19761cc29cbb827c72493e46a49da3 0\tandroid/build_deps.sh",
+    "100644 20866aa1b6b31dd1d3cb9908b06c6d4cf30b038d 0\tandroid/settings.gradle",
+    "100644 0fc5f83e0890cdbda9e509280232810b78301325 0\tconfig/controllers.ini",
+    "100644 4b6c31953e8f35b5bdf4c8bdae0f3772a3f660c2 0\tconfig/graphics.ini",
+    "100644 3d5c784e45259d17f54783bf309c5caca7b0a6cd 0\tdocs/ACHIEVEMENTS.md",
+    "100644 e3ca4d2357133493464c4cb271c59c6e5ce427a7 0\tdocs/RE_NOTES.md",
+    "100644 e7de6494e1aed1c1d9df923aef71da2045a61f69 0\tdocs/STATUS.md",
+    "100644 01005a7ecc72d656be70c815f528689aab08a2c0 0\tdocs/achievements.json",
+    "100644 075c6184d95b57db5c2eb604e77d8981c6d28650 0\tdocs/images/witch-time-logo.png",
+    "100644 2cb81d0a75b6d4f5cdfa277dbd5a0e4361bf8356 0\tdocs/images/witch-time-logo.svg",
+    "100644 527dd417b16c63808337bcd8d09ee3773d2a6ee8 0\tlauncher/CMakeLists.txt",
+    "100644 e0f6cefd0d615bf34331c48164aa1bdf102f73aa 0\tlauncher/README.md",
+    "100755 418439fedff010182681abbd56b5ab5925b68cd7 0\tlauncher/linux/AppRun",
+    "100644 ce3a53ba51099a0684759fe3a51475a3081553f4 0\tlauncher/linux/witch-time.desktop",
+    "100644 546f7c24da7caa40b2245f60bd27bbe793a36670 0\tlauncher/macos/Info.plist.in",
+    "100755 96cd14d4d43b415a8cbefb1dcecdb79004db1a73 0\tlauncher/macos/make_app.sh",
+    "100644 734e14eee9bc2337ca476956e517b58c38af1bcc 0\tlauncher/src/app.cpp",
+    "100644 6c77538e65c9233d348cf75a3c9a7b1e324d09dd 0\tlauncher/src/app.h",
+    "100644 01d06c083b2e892080fe6757dce0f9af1b30e42c 0\tlauncher/src/build_runner.cpp",
+    "100644 3a99924034a4b0f75fb640690496fc530e670885 0\tlauncher/src/build_runner.h",
+    "100644 1b518810638828b0db4d7d32669c80bb565543b2 0\tlauncher/src/config.cpp",
+    "100644 e8aae098146a3ebea15a66670a8be7a6b36ac179 0\tlauncher/src/config.h",
+    "100644 cbf47d4b19cfeef3d5bf72414790da63a2dae323 0\tlauncher/src/game_host.cpp",
+    "100644 dc39edbbe6da82d99937049f2a14e429021ae2cc 0\tlauncher/src/game_host.h",
+    "100644 30318a7521d8870608b5e1e36b1bde61a7502c4b 0\tlauncher/src/main.cpp",
+    "100644 385b90beb2c3430f9140f6428823eeae61952c8b 0\tlauncher/src/platform.cpp",
+    "100644 062c1ceb8a88d75b3dc033c9d033d92af3045aa7 0\tlauncher/src/platform.h",
+    "100644 1ad69e3cc29a6b9fc65a1af24359b65295a40421 0\tlauncher/src/shim/SDL3_image/SDL_image.h",
+    "100644 07098b41094f9c02984786c6af83c3023057253e 0\tlauncher/src/ui_render.cpp",
+    "100644 de67dc7cb2afc224f360e7c8c3b7421304cf151f 0\tlauncher/src/ui_render.h",
+    "100644 89268fbf3492460e61e77da60a765e8335d3778d 0\tlauncher/src/update.cpp",
+    "100644 495cf3a500166561fc1d26a10249474ebb6ec4ac 0\tlauncher/src/update.h",
+    "100644 1a331ec1971affbe93f78a7625ea8dc9cf6edd35 0\tlauncher/ui/fonts/Marcellus-Regular.ttf",
+    "100644 a9b89226d10d344d49e63a85c191a7eace99f104 0\tlauncher/ui/fonts/OFL-Marcellus.txt",
+    "100644 ddbc55e35bb8cf1a4d03b239612045e9965060ed 0\tlauncher/ui/fonts/OFL-SourceSans3.txt",
+    "100644 1895a54b20c19ba795a34c1b3c5b177eede74c67 0\tlauncher/ui/fonts/SourceSans3-Regular.ttf",
+    "100644 56e7a887183380340d886d4193aa4316a1def9ed 0\tlauncher/ui/fonts/SourceSans3-SemiBold.ttf",
+    "100644 8e6b2b0fb686a98bab6bf7f4365a297a6c33f723 0\tlauncher/ui/img/hand-hour.svg",
+    "100644 cc1d23712e26fa925e4afb7314effaca2182921e 0\tlauncher/ui/img/hand-minute.svg",
+    "100644 018d5b2646439f43fa254b526f2ebe3f24b56034 0\tlauncher/ui/img/icon.png",
+    "100644 3934e59517b1d16b6adbdffad42f54d86ed27a1e 0\tlauncher/ui/img/logo.bmp",
+    "100644 e2d2450b24e877c7508963f74ddabf229b23ac48 0\tlauncher/ui/img/stripe.bmp",
+    "100644 c968d5a8fecd7e0f86cf988352ab4db8ab3f6b17 0\tlauncher/ui/img/wheel-base.bmp",
+    "100644 d5949e74db67c8d807bff029ec27ad41ce31ec4e 0\tlauncher/ui/img/wheel-dark-base.bmp",
+    "100644 d849b5a7bb8a3d50342694d21046ed3e702240ad 0\tlauncher/ui/img/wheel-dark-gear1.bmp",
+    "100644 c3c37b5989e246aab50569113871a9741bb65ab7 0\tlauncher/ui/img/wheel-dark-gear2.bmp",
+    "100644 1d91980d30b1ec1d40f06763549641fcaad609f7 0\tlauncher/ui/img/wheel-dark-gear3.bmp",
+    "100644 3f93cfc547e61fff3f414a72f50e717fdebf1f63 0\tlauncher/ui/img/wheel-dark-ring1.bmp",
+    "100644 e2a339eae980f88e59dd0585173ae2be6338c940 0\tlauncher/ui/img/wheel-dark-ring2.bmp",
+    "100644 bc18b4a343b55c0537deda41b364601fab9173ca 0\tlauncher/ui/img/wheel-dark-top.bmp",
+    "100644 bc524de4726e749ecbf739e2794f92693a355f2c 0\tlauncher/ui/img/wheel-gear1.bmp",
+    "100644 9b4edeaf07b4103e7a3e1b6c1fcbe2ba91366d79 0\tlauncher/ui/img/wheel-gear2.bmp",
+    "100644 5a7376f6ae919002076bbddf5af97b9d455d7eb5 0\tlauncher/ui/img/wheel-gear3.bmp",
+    "100644 6dce8d95576f684a92bca98adb5f9b267e846461 0\tlauncher/ui/img/wheel-ring1.bmp",
+    "100644 b772e3d1e2079f5c42b1fd9753b62dfa40613a13 0\tlauncher/ui/img/wheel-ring2.bmp",
+    "100644 7e6387af5b61af61a6e6531e41dcf57df8565a18 0\tlauncher/ui/img/wheel-top.bmp",
+    "100644 f1d5c5335f8c48eb89f90dea69036423bb87e8f0 0\tlauncher/ui/launcher.rml",
+    "100644 37ffa0de82d0a5c0697151f8fb35106fbf0532e3 0\tlauncher/ui/witch.rcss",
+    "100644 bb78f6320e339390009a34dac6f4d99a8aeff8bc 0\tlauncher/win32/start.c",
+    "100644 9820556224bb7aec797b3ebc7131b515c62d1d81 0\tlauncher/win32/witch-time.ico",
+    "100644 ec0df50fb7ac6c61a38453087891fdaefab555e6 0\tlauncher/win32/witch-time.rc",
+    "100644 f288702d2fa16d3cdf0035b15a9fcbc552cd88e7 0\tlifter/LICENSE",
+    "100644 6d2eafb80936d63baa0abee44e4d8d0803a878d4 0\tlifter/README.md",
+    "100644 1306dfb263dd1065c8dd9e4447bfc0d9bad5495c 0\tlifter/sdklift_install.txt",
+    "100644 fe13d0f042d6ed6951237fac8f496d0901ee0f4f 0\tlifter/sdklift_roots.txt",
+    "100644 06d9b957ab2f88c13920bfafae712441809d5743 0\trecomplauncher.json",
+    "100644 f288702d2fa16d3cdf0035b15a9fcbc552cd88e7 0\truntime/LICENSE",
+    "100644 4650119dd7a5dc44e62d87276787b2e69e6ccb35 0\truntime/UPSTREAM.md",
+    "100644 3289cf785c9bb1e633b86c852b758646d967360c 0\truntime/achievements.c",
+    "100644 7b28f145d4975d6b6af4962a28ff23124e6b62c9 0\truntime/achievements.h",
+    "100644 8e6b2b0fb686a98bab6bf7f4365a297a6c33f723 0\truntime/art/hand-hour.svg",
+    "100644 cc1d23712e26fa925e4afb7314effaca2182921e 0\truntime/art/hand-minute.svg",
+    "100644 e2d2450b24e877c7508963f74ddabf229b23ac48 0\truntime/art/stripe.bmp",
+    "100644 c968d5a8fecd7e0f86cf988352ab4db8ab3f6b17 0\truntime/art/wheel-base.bmp",
+    "100644 d5949e74db67c8d807bff029ec27ad41ce31ec4e 0\truntime/art/wheel-dark-base.bmp",
+    "100644 d849b5a7bb8a3d50342694d21046ed3e702240ad 0\truntime/art/wheel-dark-gear1.bmp",
+    "100644 c3c37b5989e246aab50569113871a9741bb65ab7 0\truntime/art/wheel-dark-gear2.bmp",
+    "100644 1d91980d30b1ec1d40f06763549641fcaad609f7 0\truntime/art/wheel-dark-gear3.bmp",
+    "100644 3f93cfc547e61fff3f414a72f50e717fdebf1f63 0\truntime/art/wheel-dark-ring1.bmp",
+    "100644 e2a339eae980f88e59dd0585173ae2be6338c940 0\truntime/art/wheel-dark-ring2.bmp",
+    "100644 bc18b4a343b55c0537deda41b364601fab9173ca 0\truntime/art/wheel-dark-top.bmp",
+    "100644 bc524de4726e749ecbf739e2794f92693a355f2c 0\truntime/art/wheel-gear1.bmp",
+    "100644 9b4edeaf07b4103e7a3e1b6c1fcbe2ba91366d79 0\truntime/art/wheel-gear2.bmp",
+    "100644 5a7376f6ae919002076bbddf5af97b9d455d7eb5 0\truntime/art/wheel-gear3.bmp",
+    "100644 6dce8d95576f684a92bca98adb5f9b267e846461 0\truntime/art/wheel-ring1.bmp",
+    "100644 b772e3d1e2079f5c42b1fd9753b62dfa40613a13 0\truntime/art/wheel-ring2.bmp",
+    "100644 7e6387af5b61af61a6e6531e41dcf57df8565a18 0\truntime/art/wheel-top.bmp",
+    "100644 9124831a2fe4a30c4bfca8438559f2b318ea3ac5 0\truntime/b3_imports.c",
+    "100644 30cc7992e79b4c3f958fa9e766c7eedaf3d1aa1d 0\truntime/boot.c",
+    "100644 896fa121727a8eb0f3f1e1f09c4e6d0c85cfa1ba 0\truntime/clib.c",
+    "100644 0868ff9e6c53f6e48b502eb41a18fdd11a3ce45f 0\truntime/cxxrt_selftest.h",
+    "100644 abb5c717ccb73fe8c57479a43cc1c7d4be3e8547 0\truntime/debug_cmd.h",
+    "100644 8a79a340b7c50a8de8b74a321288970bbd578ca5 0\truntime/display.c",
+    "100644 e2e3f1a77d020472b8c0d6bace1a8f59316d3483 0\truntime/eh_runtime.h",
+    "100644 e8df42c174fb293d8431e0db6d943a6441f51785 0\truntime/fpexact.h",
+    "100644 ef48f72647ae3b5e9b7b49499fa98ddd9323e4fb 0\truntime/freestanding/README.md",
+    "100644 25e428042847ff747876f3655f11feabc338f77a 0\truntime/freestanding/math.h",
+    "100644 d0585f824df8288c9ad78b5d25a2211ef2b29e5b 0\truntime/freestanding/setjmp.h",
+    "100644 c0d5268476b9e3819e158d9cf8b170f8bd627bd5 0\truntime/freestanding/stdio.h",
+    "100644 63fb77cec8abe302b08e8fa17883d0138342c62a 0\truntime/freestanding/stdlib.h",
+    "100644 b556c6a590760e12e8a0f3d96bf19613175cbf02 0\truntime/freestanding/string.h",
+    "100644 c9f4338aa5fc92910e36bc212fc27fd6e19618fc 0\truntime/fsr_dither.h",
+    "100644 a4c554aadc1a67b26a99e906d326b94ecf871519 0\truntime/game_shim.c",
+    "100644 194399d5e5bbfca10ee0873c9448cba40e96d77d 0\truntime/game_shim_eh.c",
+    "100644 dbb717a652c6dc905df793261a784191cead5a3d 0\truntime/game_tables.c",
+    "100644 46c888278052983f805cc28e35373f149e4a3e53 0\truntime/game_tbl.c",
+    "100644 794823c272c8d6604f4f72eeda9c42221a9ad41b 0\truntime/gamedll.c",
+    "100644 2122f10200e1cbbd43e1a320f82489bdbbd71545 0\truntime/gen_static/README.md",
+    "100644 e35098a92eae80112b2a8e052b4e912ffad2207d 0\truntime/gen_static/fake_openlist.h",
+    "100644 4877a8ae0feae1cfb8b1a16fe8033bd445cd744e 0\truntime/gen_static/fake_whitelist.h",
+    "100644 7fc773a8789fd6e9357f50f57b13649beab6f0ec 0\truntime/gfx_options.c",
+    "100644 5ff28d6cc8fc3890ddf027080cc2f6b5fb9f539a 0\truntime/gfx_options.h",
+    "100644 d5b468bf72a987d849e43c39d7d70fbbabce865c 0\truntime/hitch.c",
+    "100644 132daa2c2a2ecc56c5c8187d47f689bf22db7be6 0\truntime/hostrt.c",
+    "100644 3fc46e18ebc8922b49e79a8f3db320b84bb27a05 0\truntime/hostrt.h",
+    "100644 6cefd36bf296f1d8c711830a2fef941a89901506 0\truntime/language_pick.h",
+    "100644 ef74fe4fbc36ffbad9ed0a52ea6454a397cd4848 0\truntime/libcxx.c",
+    "100644 9350c4ee0903eb928e912b7882a4672d342d75e1 0\truntime/lprof.c",
+    "100644 1c6cf728df0690d93d0b3f62f5b6350db1ff98d4 0\truntime/macos/GL/gl.h",
+    "100644 63e0a1c21a2ea2835aca71bb5d4a316eb5514bb0 0\truntime/macos/malloc.h",
+    "100644 e400b76ba20ba2f37972ed279aff8357a8b3c317 0\truntime/mods_ini.h",
+    "100644 ebfec131488a0f873a17d574e9136044658ac9b0 0\truntime/mouse_spin.h",
+    "100644 0f59b5bf2572ffcd11ed2198fd1fb03f69fc8f5c 0\truntime/mv_match.h",
+    "100644 7ca87131822d319e7a53a28e63ac59ecb80c62e2 0\truntime/mx_ops.h",
+    "100644 ac06847a18ff65ebaa23df22954d52300343bc09 0\truntime/mx_translate.c",
+    "100644 8d8f7507b51aa29be349e60928d7f1a80c8756a7 0\truntime/mx_translate.h",
+    "100644 dc8d2c34cf0ff0944c5c56175dcc7802eed1e8cd 0\truntime/native.c",
+    "100644 1d1beb5a395a49d5180b2d9eb6cb29900d0ec0ff 0\truntime/native.h",
+    "100644 94ad043c6cf3cb2780de7205c1e9d37f90e2af23 0\truntime/neon.h",
+    "100644 189ae91c2637f96f5527c1ad13f39c4121638186 0\truntime/nnaudio.c",
+    "100644 9fc3ceefcfc9da8029fc6b246a2ee5499ba5f7ce 0\truntime/nncxxlib.c",
+    "100644 2576abcac3eecbfed61c9dfbf85a87013f850ad1 0\truntime/nncxxrt.c",
+    "100644 498937f0aac7574a5c274ca2a65dbc357cbc2214 0\truntime/nnfontll.c",
+    "100644 c21bd1edddfaf3d3b83de15d0bc5addb8f44e174 0\truntime/nnfs.c",
+    "100644 486baf2dff908a6c4dd5b69739051d68b938520b 0\truntime/nnfsdir.c",
+    "100644 16643ef5e032655f6c320ebdc93bc6129eb21d3b 0\truntime/nnhid.c",
+    "100644 2f76c6bd1fc3d3d690a9653ba3056f0dedc486ef 0\truntime/nniostream.c",
+    "100644 29e057fbcbd34428ec389238460fd2d3a08443f6 0\truntime/nnlibc2.c",
+    "100644 4e93363db9086883fa212b1e2d427a8526f77091 0\truntime/nnmisc.c",
+    "100644 7dd85b55d37dae77fff5c54ca361db810cde4c55 0\truntime/nnmovie.c",
+    "100644 ce2812a2e7d578a283fdadd93ccd8040ff095f81 0\truntime/nnmovie_mf.c",
+    "100644 a89d974e3a5b9c4fc481e62e124f89bd84a171bb 0\truntime/nnnet.c",
+    "100644 63b06cd0e80a886bb7887c65f4fda804f5e4226c 0\truntime/nnnet_c4a.inc",
+    "100644 9bfe15c4446c83b533428d1c334a0013e83592cb 0\truntime/nnpad.h",
+    "100644 b0cbd7430acfed6e1249220929fccf27169706a1 0\truntime/nnpad_sdl.c",
+    "100644 504817d4dafbd162a4c5dd2e183f00f2a7fadc5f 0\truntime/nnpl.c",
+    "100644 12a1af9222d1b8712a4d6ea86e67d6eb88fed545 0\truntime/nnsdk.c",
+    "100644 91ed307ce4e4868c39d0c607d3c4a0c2aef8c189 0\truntime/nnsdk2.c",
+    "100644 8e67140cd5e259f317fbd844a1d8427ea57f9609 0\truntime/nnsvc_c5a.inc",
+    "100644 2f20a7bd0bd5a5d0735cebf3afc612ce6a71409a 0\truntime/nntime.c",
+    "100644 ce233e06f1ffc5c5cf3e096d955d0a1ccaaa4dc3 0\truntime/nnunwind.c",
+    "100644 39242df123a40fe6e9487ecaaa7154253044d26e 0\truntime/nvn_c4.c",
+    "100644 80d96259c3403a53bbacc8f7a03718259b7d4a67 0\truntime/nvn_c4.h",
+    "100644 18fa6c47848ec52a798454568e396bebda878e48 0\truntime/nvn_c5.c",
+    "100644 092165eee750ec05e61d3a3dddafa639acb2760b 0\truntime/nvn_c5.h",
+    "100644 648870318007c096220f96bd0933c0e0929a3ff0 0\truntime/nvn_dt.h",
+    "100644 b273657f0afcbebd6aa45633b47bae864e260147 0\truntime/nvn_front.h",
+    "100644 8a817959f4e47ea331e12a50f7884738b33a39e5 0\truntime/nvn_gl.c",
+    "100644 ab1feceba357a18ef4306001643f9cea899f6df2 0\truntime/nvn_sdk.c",
+    "100644 7b35033b28efb4703b738fc6b8edfaf416f95a9b 0\truntime/nvn_sdk.h",
+    "100644 c1e21da23b3438e0310e54a22df005e963d6b12c 0\truntime/nvn_stub.c",
+    "100644 50583bbe7e2812e0940dc044be5a93f4bc26f116 0\truntime/nvn_vk.c",
+    "100644 ef66ec85503f7f6cb5636db75e3936e32c3331df 0\truntime/nvn_vk_dlss.c",
+    "100644 c09ffab01ab2156408d19c7305c8dbb663c826a9 0\truntime/nvn_vk_draw.c",
+    "100644 f34d2ee68c4d17c288d422a3018a5653de4f40c3 0\truntime/nvn_vk_fg.c",
+    "100644 e8896280061d660ec9ea0297546cdf9325653565 0\truntime/nvn_vk_flash.c",
+    "100644 d0987e4f893c6bae2846e75b6c910d49aae98871 0\truntime/nvn_vk_fsr.c",
+    "100644 b79d817c371c0d1ef774291b53ade51c5d574112 0\truntime/nvn_vk_fsr4.c",
+    "100644 836099b96f60b5a8c835c326955d58a0ac4c1ae8 0\truntime/nvn_vk_hudup.c",
+    "100644 a404e61e061f7ef0046edd3631846e643e0ba427 0\truntime/nvn_vk_m4.c",
+    "100644 6d3d5a135a0f10a4c797a06cbc574eeb25a1bedc 0\truntime/nvn_vk_pcmenu.c",
+    "100644 074cc5f48f32d68d1de817b2596afed946873351 0\truntime/nvn_vk_rec.c",
+    "100644 890a27d1b8f7a6633ebe5e72c01400ce2193e996 0\truntime/nvn_vk_store.c",
+    "100644 cf55e12303ef48e5e1aa53cd0ccc74d3ae678cac 0\truntime/nvn_vk_wd.c",
+    "100644 3285a928ccbb25d6d3c0064c6ff8acf6c9214244 0\truntime/nvn_vk_xess.c",
+    "100644 05e95d53598f60a15a7a839dd85451922edfa30b 0\truntime/options_row.c",
+    "100644 9daf6ea64fdad5cc249e47d2281fe77901326272 0\truntime/os_threads.c",
+    "100644 c41b7138c779cf32b4fdcf65909a4fdbc6e7c55c 0\truntime/pcmenu.c",
+    "100644 1a56c3e9aee3116b226d32c2d4811d99b592864b 0\truntime/pkz_dump.c",
+    "100644 99e2ab9ed5d047222ab6b545299cc5ddd16c765a 0\truntime/plat.h",
+    "100644 75bbd1a2224661862d3dc646da33f202b700a190 0\truntime/plat_audio_sdl.c",
+    "100644 15096de020d37f740777672040e274df065e977f 0\truntime/plat_hash.h",
+    "100644 25980491bce59ed7c84a9684816cb558c28b922d 0\truntime/plat_posix.c",
+    "100644 00e5dba321daa1c9eff5caa8e9a307f4d3423963 0\truntime/posix/GL/gl.h",
+    "100644 6a05e7621cd794667b8ed1ffddf8acfad17b2914 0\truntime/posix/GL/gl_android.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/audioclient.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/commctrl.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/dwmapi.h",
+    "100644 3cfa7da4221d6bd4cea71395d2c4bd5521abaee7 0\truntime/posix/gl_android.c",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/initguid.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/io.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/ksmedia.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/mfapi.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/mferror.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/mfidl.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/mfreadwrite.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/mmdeviceapi.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/mmsystem.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/objbase.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/psapi.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/shellapi.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/shlobj.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/shlwapi.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/tlhelp32.h",
+    "100644 7af3fa9efe6072acb714c4e23cf478626194a70b 0\truntime/posix/win32_absent.h",
+    "100644 89483c83b76702f13d1e20ce25233e29216434bf 0\truntime/posix/wincrypt.h",
+    "100644 2bd6e6216d5e827510b2ab37b416461e6d572c00 0\truntime/posix/windows.h",
+    "100644 22a45ab80605fd9da05a66dd3d0ca593797dd424 0\truntime/posix/winsock2.h",
+    "100644 5329c19d0f844c21f612d6946b9494c7928edac2 0\truntime/posix/ws2tcpip.h",
+    "100644 8d8d78575c58490ee5d7ffddad6d6e93a890dcbf 0\truntime/presence.c",
+    "100644 3dbfeec15955f9ca015abe75f2fe9463a1623795 0\truntime/presence_names.h",
+    "100644 37e25fc7610c7d413ee97ad6be918fb0eb6b5326 0\truntime/prof15.c",
+    "100644 fb9c3bcc0e9e4528915ac7e2872ce351ed307664 0\truntime/prompt_art.h",
+    "100644 1f46ee680f9d5ab376d6664c2cf7631038d3e906 0\truntime/prompts.c",
+    "100644 e97db1eff294e8cc7e86afc8c8f5c16b78afdae0 0\truntime/quad_walk.h",
+    "100644 4a2b6358675784fa7be9014dfd9dcfa17e362597 0\truntime/r2_imports.c",
+    "100644 759afede1a40f409b3972b9d7541d34af4c1f6e0 0\truntime/rebind.h",
+    "100644 ea1ca63f741cc5a97f0318849d1aef1cb445ba99 0\truntime/rs_pyramid.h",
+    "100644 4fd0e29a463a4e9a1449dff85ab048d09837d287 0\truntime/rt_ext.h",
+    "100644 87bfd318319d6d66f7f03be7a4346d2e4abe5701 0\truntime/runtime.h",
+    "100644 00e3de5ed7ef93dc71d76a0a571e4b3708383872 0\truntime/scene_step.h",
+    "100644 8366c6139dce631166be219931fd1b7b9f5b926c 0\truntime/sdklift.h",
+    "100644 b99eda779135980d85493efede6cf5cc2582df46 0\truntime/sdklift_rt.c",
+    "100644 c92126d2e7b10c5dc5b8815069234052d0a3fe3d 0\truntime/soft_fmaf.h",
+    "100644 eded774a137760aea132bcb088b4a55d0ddb4489 0\truntime/split/README.md",
+    "100644 71f12367f897d22f817d2d42e1afea2fb98455c5 0\truntime/split/image_layout.h",
+    "100644 bcaf1fedff6bf1007fcc7d412985800b8b62c25b 0\truntime/split/nvn_devinfo.h",
+    "100644 3fd8fd1d0c5f34a27abf107bca62ee48d1c6c989 0\truntime/split/nvn_sdk_addrs.h",
+    "100644 7a093d2918aca69bbcfae162d7673061e9080a13 0\truntime/svg_rast.h",
+    "100644 eb3f25e4d7ebc7dffe844735eb293b753c61f0b6 0\truntime/tex_decode.c",
+    "100644 2daf71e43161d3d952e99c666b553a94c4376acf 0\truntime/tex_decode.h",
+    "100644 977e181ba0f7ce199faa3cb59e50441fcac5b919 0\truntime/tex_pack.c",
+    "100644 51f07b011939cdc7db656b44b24a2398b6b9391c 0\truntime/tex_pack.h",
+    "100644 7096fca14013867448b58e8916967e6ac27a438e 0\truntime/third_party/Marcellus-pcmenu.ttf",
+    "100644 a9b89226d10d344d49e63a85c191a7eace99f104 0\truntime/third_party/OFL-Marcellus.txt",
+    "100644 ddbc55e35bb8cf1a4d03b239612045e9965060ed 0\truntime/third_party/OFL-SourceSans3.txt",
+    "100644 3ea37cb07223191065bf2799e32d8820e48d397f 0\truntime/third_party/SourceSans3-SemiBold-pcmenu.ttf",
+    "100644 a711ebe90d948ac6fbf74e29dd69fdaeaa6ad1c4 0\truntime/third_party/SourceSans3-pcmenu.ttf",
+    "100644 62068887b203d779bcbe7387a02b6f47b4df18e7 0\truntime/third_party/ffx_api/LICENSE.txt",
+    "100644 d351c168edad86d0f7851bfd8ff5eb77be3667f0 0\truntime/third_party/ffx_api/api/include/ffx_api.h",
+    "100644 380c4c0a1bcc7eb9bb4097f1046de886f9f4c587 0\truntime/third_party/ffx_api/api/include/ffx_api_types.h",
+    "100644 1bbe1d9e4c6ce1d5253399ced757a9104ea4ac9b 0\truntime/third_party/ffx_api/api/include/vk/ffx_api_vk.h",
+    "100644 823a3b4720f10e03c1fcf6db2a85d7c60d846eac 0\truntime/third_party/ffx_api/framegeneration/include/ffx_framegeneration.h",
+    "100644 e7e514ddb6666753de3b14f720d8e6774339b0b9 0\truntime/third_party/ffx_api/framegeneration/include/ffx_framegeneration_api_types.h",
+    "100644 9d4a3e5f6c60cf601c42bfb9953c6e1a1a481891 0\truntime/third_party/ffx_api/upscalers/include/ffx_upscale.h",
+    "100644 3712e34adea415aa00dab08625ce7224b27f1706 0\truntime/third_party/fsr3/LICENSE.txt",
+    "100644 2c4f0ba02dfd399abcc2a1f18cdb059629a3e683 0\truntime/third_party/fsr3/ffx_common_types.h",
+    "100644 d1ed14419b783587e2e3c2e380d1776cab824f2b 0\truntime/third_party/fsr3/ffx_core.h",
+    "100644 c8dccacdbc44460160d3b9fe3ce569ea2b2615e8 0\truntime/third_party/fsr3/ffx_core_glsl.h",
+    "100644 da03b07aaf998ed6575d0826578960eb86f783a5 0\truntime/third_party/fsr3/ffx_core_gpu_common.h",
+    "100644 6b071d590f5a3ce5ffb5062f0bc62366bfe28775 0\truntime/third_party/fsr3/ffx_core_gpu_common_half.h",
+    "100644 12147b9a7bfedf006ef8abb5a67aca8a8dcf58cb 0\truntime/third_party/fsr3/ffx_core_portability.h",
+    "100644 a8c6daa0e6cb602bbccff1ee1b512196659f1952 0\truntime/third_party/fsr3/ffx_fsr3upscaler_accumulate.h",
+    "100644 3b93575536768def5311f7909db4ba1632b4a7de 0\truntime/third_party/fsr3/ffx_fsr3upscaler_accumulate_pass.glsl",
+    "100644 d9c6d9c58e78be6de24021ccd3d5c7ad65fcba2a 0\truntime/third_party/fsr3/ffx_fsr3upscaler_callbacks_glsl.h",
+    "100644 87aa596db4fabbfeb605fba1f0d48ea4de95fd8e 0\truntime/third_party/fsr3/ffx_fsr3upscaler_common.h",
+    "100644 624b7ca941be590f7e821f670a342e8d563227b1 0\truntime/third_party/fsr3/ffx_fsr3upscaler_luma_instability.h",
+    "100644 6d5db88e1c9942e5542bdd534d85e3e774acf1a7 0\truntime/third_party/fsr3/ffx_fsr3upscaler_luma_instability_pass.glsl",
+    "100644 41c5dc7f454bbf4a7687afc455effc5a2898ac58 0\truntime/third_party/fsr3/ffx_fsr3upscaler_luma_pyramid.h",
+    "100644 29f4c8f8dd4da7402563cc2966ef148ca8388b88 0\truntime/third_party/fsr3/ffx_fsr3upscaler_luma_pyramid_pass.glsl",
+    "100644 59c765b52722bdb19081c856f9f71bb4e1c4d346 0\truntime/third_party/fsr3/ffx_fsr3upscaler_prepare_inputs.h",
+    "100644 6e3c5722339e9785493030bcf7fd998a85db1610 0\truntime/third_party/fsr3/ffx_fsr3upscaler_prepare_inputs_pass.glsl",
+    "100644 ae24545c800587c947a8e79c489122f70cb551eb 0\truntime/third_party/fsr3/ffx_fsr3upscaler_prepare_reactivity.h",
+    "100644 e09d5d36df12e85a1493a6e3ef2988b0298e96cd 0\truntime/third_party/fsr3/ffx_fsr3upscaler_prepare_reactivity_pass.glsl",
+    "100644 c72f40fb6fd41e16068b986e11d14a633353647c 0\truntime/third_party/fsr3/ffx_fsr3upscaler_reproject.h",
+    "100644 b3d8ddb17aeac146045bfa1acd09ce6d07d78c53 0\truntime/third_party/fsr3/ffx_fsr3upscaler_resources.h",
+    "100644 7a723d55628bdb37762a23984adda9361eba9754 0\truntime/third_party/fsr3/ffx_fsr3upscaler_sample.h",
+    "100644 2eb23aacdfa73875da5c91ddcd1d6796fdd2050f 0\truntime/third_party/fsr3/ffx_fsr3upscaler_shading_change.h",
+    "100644 539728f0a15acbb1b4ab8e25dc40eb070fb75ad7 0\truntime/third_party/fsr3/ffx_fsr3upscaler_shading_change_pass.glsl",
+    "100644 215cfcad10bd547c8f0eb175f52ab7f57d29c5f3 0\truntime/third_party/fsr3/ffx_fsr3upscaler_shading_change_pyramid.h",
+    "100644 5e02d3da9197caaad44a2133325e419cebf65a40 0\truntime/third_party/fsr3/ffx_fsr3upscaler_shading_change_pyramid_pass.glsl",
+    "100644 801a0a907e00f13349cb14d970330fb32ea6a3c7 0\truntime/third_party/fsr3/ffx_fsr3upscaler_upsample.h",
+    "100644 c3ee50f02734801e71bbb16efbefef396e53c06e 0\truntime/third_party/fsr3/ffx_spd.h",
+    "100644 75711467a3eb220f35f72afdb55a4734ee5cdb47 0\truntime/third_party/renhdrum/COPYING-Opus",
+    "100644 462b0d64e57152339a3c24a080805185605a9e70 0\truntime/third_party/renhdrum/LICENSE-APACHE",
+    "100644 0def9729269b71a290d7b8935ea1efcb6088e7cd 0\truntime/third_party/renhdrum/LICENSE-MIT",
+    "100644 f2ec1600a793bcc5a3d3e6fedbbfd478fd575a2d 0\truntime/third_party/renhdrum/NOTICE",
+    "100644 7b5dc2500120f2b9dd869018a521660c72494fcf 0\truntime/third_party/renhdrum/renhdrum.h",
+    "100644 08c091aceeed2201d5ca24cfeb1d493d01f68d10 0\truntime/third_party/renhdrum/renhdrum_recomp_bridge.c",
+    "100644 4974399df1f794b40d37a37820b2c3906824ab2a 0\truntime/third_party/renhdrum/renhdrum_recomp_bridge.h",
+    "100644 9d1ab82915110bbd8bf99ac6e60d1e712b1c5dde 0\truntime/third_party/rl_achievements/LICENSE",
+    "100644 361c821556b314814bd25e96df0c4c2898ea1b56 0\truntime/third_party/rl_achievements/include/rl_achievements.h",
+    "100644 62347e38a96589c6bef2470cd6b7f62901231032 0\truntime/third_party/rl_achievements/src/rl_achievements.c",
+    "100644 78deb0406d713ab9730e3c2447be1abdbd70b9a2 0\truntime/third_party/rl_achievements/third_party/cjson/LICENSE",
+    "100644 88c2d95b313132abde96d0f6e200789c771fc1e1 0\truntime/third_party/rl_achievements/third_party/cjson/cJSON.c",
+    "100644 cab5feb427725f8e5c82287f7fe59481b609b9b5 0\truntime/third_party/rl_achievements/third_party/cjson/cJSON.h",
+    "100644 5f1faf3dc4e00f66418bd1f67fb5b55f8d932faa 0\truntime/third_party/rl_achievements/third_party/rcheevos/LICENSE",
+    "100644 a9cac033e20dc389ed5fe1ad040a366cf3006cea 0\truntime/third_party/rl_achievements/third_party/rcheevos/VERSION",
+    "100644 2a53853df34964d76c5f6583e335b08c9a23cf30 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/module.modulemap",
+    "100644 2c47c92ab69183eee6891484f7382da3589eeff9 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_editor.h",
+    "100644 1894cce1231b723185130fbb6cad311d0492014c 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_info.h",
+    "100644 ddccc7bc28194600405008979eb8ad6ea49ced86 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_request.h",
+    "100644 870c64436193264381a006e3940da6ac807fd85c 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_runtime.h",
+    "100644 a381da3d0d1ec2ee808cb22e7184116f077582d6 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_user.h",
+    "100644 92c5c2a5faa73cde18ed4607159999c9a2fc71d1 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_client.h",
+    "100644 c8334b887b1841c40d9a1c3576574d80820cc298 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_client_callbacks.h",
+    "100644 f1c8a23a4fe920b1d2129207477eda75f97dd8dd 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_client_raintegration.h",
+    "100644 1625cf2174b4eed75bf46403a958aac4d45dd780 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_consoles.h",
+    "100644 197bcea7023dfada97ae83eaa984830b7b43b797 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_error.h",
+    "100644 9471acd480b2fa61a5f97ee1d93741e5fce45603 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_export.h",
+    "100644 be1d37812394d8ae9449cf135d531e5807a04139 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_hash.h",
+    "100644 d1d2e076f9a3c5b914b44462683d0e9ccdc2ce42 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_runtime.h",
+    "100644 18d27e0fc789f19a19920061502e397151e87449 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rc_util.h",
+    "100644 7343c2398fcd7b9df53df35d7dfb7dd9729a00ba 0\truntime/third_party/rl_achievements/third_party/rcheevos/include/rcheevos.h",
+    "100644 ee9084b639aaadadc7c93b59230a752c32331771 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_alloc.c",
+    "100644 9ab1dc5527ab7f1537be9f88aa95dbba18f114b1 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_alloc.h",
+    "100644 1519fbd6da6be5e2bece4a41831979e01a7735df 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_condition.c",
+    "100644 c0059b71e42f44ae1a2aa74fdde8aa77c7d9293e 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_condition.h",
+    "100644 da9032d4b78b1aba01b7cb5a4e377f1848aaa349 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_condset.c",
+    "100644 c8d640e108f5c08b1560904e5623ac42cb7a51fd 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_condset.h",
+    "100644 3d60f52596201285d5b085171878c17325dc0709 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_consoleinfo.c",
+    "100644 abe1dcdd8f0b86a1dc9feb4ec9229b916165fa18 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_eval_state.h",
+    "100644 c8e652f264f0424c2c2cd0ae22d7e6506a2963f9 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_format.c",
+    "100644 5a1d430f07eb0ea1c527c4206358d3d800f906e6 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_format.h",
+    "100644 2bc1e07748a6d39c2890070c06dba867ae8f4790 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_lboard.c",
+    "100644 be7d45137dd38b8a543f332466be858f7c445547 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_lboard.h",
+    "100644 a746dfc251561aba094b09ad2929a60a79a9c5dd 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_memref.c",
+    "100644 dbf4297de7bed1268feace133fa1e754923b84be 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_memref.h",
+    "100644 44ae2b8a7988076b0b1d0c8c9001e777dab068e1 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_modified_memref.h",
+    "100644 f2f820a5eaa2543994f94ef96f7a4ae8d57c72d9 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_operand.c",
+    "100644 596b34474471bd0d915e62e105ac25dfa8eb6f39 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_operand.h",
+    "100644 407e3d9d034f578d5d0017aa602ac2c9c4b3c178 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_operator.h",
+    "100644 fadfe3808d193ff62688468eafc2c7efd874ade5 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_parse_state.h",
+    "100644 4545a28ad2740e082ea31137855abbb29600a2d2 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_richpresence.c",
+    "100644 7006a928277a5b06e2288f2bd7a129955e235bf6 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_richpresence.h",
+    "100644 0e70ed4fe7cf5c469662c4fa0cdc397afca917c6 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_runtime.c",
+    "100644 ba31163787a61acc7604744afe1f5dd3769d7b87 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_runtime_progress.c",
+    "100644 a7bd5d8167bf311b47c763849d7e6ad323f230e3 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_trigger.c",
+    "100644 60058d97eca87bb37d775c8a89d1bbc13e1a82fc 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_trigger.h",
+    "100644 b62782e78409b9aa798b04f0eb3fe63173589f20 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_typed_value.c",
+    "100644 59d075aa0578999efd670b83867d663a87a4cc5a 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_typed_value.h",
+    "100644 0bdffc103de03870042cbda2a5aacb5a3bf0bf0b 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_validate.c",
+    "100644 b48bcef9d45365dfd317e40fe881349853162b57 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_validate.h",
+    "100644 94c4a50408e1c18339f3194cbdbb10c1a4e9ba6a 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_value.c",
+    "100644 688718da84051cc71a17db42520af7b462b06c30 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_value.h",
+    "100644 f3a52056695d3b582c3738f5e839a38db0547cbd 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/util/md5.c",
+    "100644 698c995d8f4e9d98766d568fe88863381f94d16f 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/util/md5.h",
+    "100644 4f42791b2c3353f42bf72fa0d9e7df07ac85aa3a 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_compat.c",
+    "100644 0f5a1b896ca9cea6dda390eee53c6171dc27d5bd 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_compat.h",
+    "100644 3efdf04da480707da81c0a5c34f6045bbbd5a350 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_util.c",
+    "100644 a29d0a5f522f6b474063056cfd926a04dd49aef8 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_version.c",
+    "100644 a2c0544d929e060daf2410a36efab82c653ffb0e 0\truntime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_version.h",
+    "100644 90a5c2e2b3fe563c98585294ca7a949876aec94c 0\truntime/third_party/stb_truetype.h",
+    "100644 b93994ceaf4e7e2b13d38545bf2847d9d496a076 0\truntime/training_mod.h",
+    "100644 16304f21bc62a5ee16891991457b7f90fe3612ba 0\truntime/vk_glslang_shim.c",
+    "100644 0574a767b00e6950aff8af3d1736da7ce85f8283 0\truntime/watch.c",
+    "100644 a54109c079878b00c16f27ae1900d566902c51a9 0\truntime/win32/utf8.manifest",
+    "100644 a7f4ac22a71f8380fcddcd467445b7388229730a 0\truntime/win32/witch-time-game.rc",
+    "100644 c2db813e4e970fa4492946f7708e402d7c8824fc 0\truntime/wt_main.c",
+    "100644 f99fc41ee2e9bdd4cf704557cb194bee0d42d858 0\truntime/wt_tables.c",
+    "100644 1fe13df3eef601dfb89790ab03efd1a6e0ffded8 0\tscripts/ghidra/ExportOverview.java",
+    "100644 e8b602419746fb1556620f36c11a9e81cef4c131 0\tscripts/ghidra/Query.java",
+    "100644 4a1a12cb5f1c02560719f90c48a0bad8933e88c9 0\ttests/achievements_test.c",
+    "100644 8a04b874ab6b99f0cd6d44ead66b209414e97dc4 0\ttests/bc3_encode_test.c",
+    "100644 b486bcd4a22b9a9963eee293bb66c7398ac7bba0 0\ttests/bc7_encode_test.c",
+    "100644 bc262f58865a3a19bba8825c6c2514c6ecf00510 0\ttests/debug_cmd_test.c",
+    "100644 f03846a73ee881c0e06284ab6baee1b6394463b5 0\ttests/fsr_dither_test.c",
+    "100644 f6a12c343a8cd5d0af86de64b7226a00805b3ae7 0\ttests/kb_rebind_test.c",
+    "100644 93d855d67e0fe22608fb098b5ad0202c1d59bb44 0\ttests/language_test.c",
+    "100644 a7ebf63d254613380497b3fc4ec28b97b685201b 0\ttests/mods_ini_test.c",
+    "100644 393473d2f9fae28ad8a2f6ee3806d8a84046779a 0\ttests/mouse_spin_test.c",
+    "100644 6ba1b036351bc4376ddf55deec3f8fa95b8fcb7a 0\ttests/mv_match_test.c",
+    "100644 1be17e64a3296f671433016c73ff58079c7bb3a8 0\ttests/mx_loop_guard_test.c",
+    "100644 5470445ab6d250b0bc98f7ae228a776b6e86f0fe 0\ttests/mx_prev_test.c",
+    "100644 4c3bfb52c367f43f1f97c863d15f41c4c075f007 0\ttests/mx_quad_test.c",
+    "100644 44aa9348ac0f7ce1aac6aa5b8a599826bdb7a129 0\ttests/pcmenu_selftest.c",
+    "100644 02ad7007281981466f3947cf3e9cfcf522faf79b 0\ttests/pcmenu_vk/t_pcm.c",
+    "100644 393ba838df380d6f46e794f3c5322ea936f0d1d5 0\ttests/pcmenu_vk/vktest.c",
+    "100644 9abeebfd98600f85384b5ac1a235c540d87718a0 0\ttests/plat_hash_test.c",
+    "100644 2a93b305c9fc46381a8be941d90f61dd13a6aaad 0\ttests/plat_selftest.c",
+    "100644 0e2972cf4fa7fd32f87f94a1ff9486d1a5665e6f 0\ttests/plat_ww_test.c",
+    "100644 ec2e0ae53e0b6a4db93697ad32aa0561720eb54d 0\ttests/presence_test.c",
+    "100644 e2d99638f04a085d989c0ae3da5bb5ae78aaeb15 0\ttests/prompts_test.c",
+    "100644 9f139ffbb8f240e3d12dca98b373871cb305867b 0\ttests/quad_walk_test.c",
+    "100644 1783bf4134bfb768a53d3b2f0420899c2a71a64f 0\ttests/rebind_test.c",
+    "100644 31af12030081793feb6d7c8b910865e490a3352a 0\ttests/rs_pyramid_test.c",
+    "100755 9e5c6a82038edf2f01a635e3c8f7d8d11f66e0c0 0\ttests/run.sh",
+    "100644 49b5a4e171ba2231ed8adc2f9cec4834bc5c1cd2 0\ttests/scene_step_test.c",
+    "100644 3e749218535d01478b091adae337a4feed6a6c19 0\ttests/tex_pack_test.c",
+    "100644 56f4677fa4378d0e9be3194679bfb4232662da66 0\ttests/training_mod_test.c",
+    "100644 f47f229a0eb3fac7ee90f024f872ed644ef37deb 0\ttools/astccmp.cpp",
+    "100644 ea8c4bf7f35f6f77f75d92ad8ce8349f6e81ddba 0\ttools/lifter-check/.gitignore",
+    "100644 dbaf064be976336a42d4b8fb8325b7a94275cd0c 0\ttools/lifter-check/Cargo.lock",
+    "100644 a6c13238fcf03c6b1f877d147dff976663816165 0\ttools/lifter-check/Cargo.toml",
+    "100644 b6509a7bc1b93ec7d9ff827cf9a5116fb64af033 0\ttools/lifter-check/build.rs",
+    "100644 b28d8cf772bba8f334032f2ba85902be31be9454 0\ttools/lifter-check/rustfmt.toml",
+    "100644 01709279530408a3ed85f07d6b74b8a6e09451ce 0\ttools/lifter-check/src/main.rs",
+    "100644 deda101e230a01b285deb1372355ab2cbd43eec7 0\ttools/mxcheck.c",
+    "100644 ea8c4bf7f35f6f77f75d92ad8ce8349f6e81ddba 0\ttools/wtbuild/.gitignore",
+    "100644 d48e7db71f7d23c6519dcd56fc980daeb73276e4 0\ttools/wtbuild/Cargo.lock",
+    "100644 82a88f7ca05a1adccb34228ff5f5a23064a98f6f 0\ttools/wtbuild/Cargo.toml",
+    "100644 d84b1079da4bd21324ba2489593a6c9e8013e4fb 0\ttools/wtbuild/README.md",
+    "100644 b58ebb232f097e5e1602b7edbafcc0068d21ffab 0\ttools/wtbuild/build.rs",
+    "100644 f880b781f396327c3c55189f620721cb2ce40cff 0\ttools/wtbuild/fps_counters.txt",
+    "100644 b28d8cf772bba8f334032f2ba85902be31be9454 0\ttools/wtbuild/rustfmt.toml",
+    "100644 392b8a9667fe1a07fce7073f0fcaacbbf6056efa 0\ttools/wtbuild/src/android.rs",
+    "100644 81172caafea0a59d059771e99608069452e4a6dc 0\ttools/wtbuild/src/compile.rs",
+    "100644 2f5993d35175ccefd579939e6e5bfda075c9c0f1 0\ttools/wtbuild/src/fake.rs",
+    "100644 afe58cc595968d6fed2339eb98aebe4f36fd49a1 0\ttools/wtbuild/src/fixes.rs",
+    "100644 56beeeabe76fc38ae1c8199a8a784de4a08a60fb 0\ttools/wtbuild/src/fps_census.rs",
+    "100644 6119e6eb5ef48f193f9f209a7c94b9e1dab04584 0\ttools/wtbuild/src/freestanding_check.rs",
+    "100644 cb64f14671a90ff5d560083e58bee3dd8ebd9857 0\ttools/wtbuild/src/golden.rs",
+    "100644 a0cf8fead8872c0aa4e62b0003c61404c64f3103 0\ttools/wtbuild/src/layout.rs",
+    "100644 2994754f76257aadd3561f897f5b7c1fa241ce12 0\ttools/wtbuild/src/lifter/eh.rs",
+    "100644 5dc1c895c7971625c0d55d0c7450e39ca08c10b6 0\ttools/wtbuild/src/lifter/fps.rs",
+    "100644 2c5553427b95cbda4d0ae091cf3e93e965fdaf16 0\ttools/wtbuild/src/lifter/jumptable.rs",
+    "100644 4b7188e0792a2f687493e1fd9102edc6223175a3 0\ttools/wtbuild/src/lifter/mod.rs",
+    "100644 9547d7bb5afe8276c5b83dc44756ca3c1b690221 0\ttools/wtbuild/src/link.rs",
+    "100644 a5d9edeaaad7d8b01ff3a940e0204e04115be89c 0\ttools/wtbuild/src/lprof.rs",
+    "100644 189866f0a1cb1876dc8b3ab089db25e22539711d 0\ttools/wtbuild/src/main.rs",
+    "100644 2b2ca82d91649144299b1161e5491ffa26b1dfa4 0\ttools/wtbuild/src/nso.rs",
+    "100644 3c626fb2e630bf25152f942e223dfb705a654c57 0\ttools/wtbuild/src/nvn_procs.rs",
+    "100644 738f2ba98ac1dfb99b02318017833fc82eb5e320 0\ttools/wtbuild/src/pchtxt.rs",
+    "100644 90e2380c18917ffb8880ca7b24d6135ea9f2579c 0\ttools/wtbuild/src/perf_bench.rs",
+    "100644 9013d72665564ef33b98d76c4f99842bc4c6f074 0\ttools/wtbuild/src/py.rs",
+    "100644 54267eeea036114221a334b67219d8ae43845b54 0\ttools/wtbuild/src/runtimes.rs",
+    "100644 daad3d9b6e4a692b642fb12a3b78e857584bf666 0\ttools/wtbuild/src/sdklift.rs",
+    "100644 d4e10d0ea26946af415f7231ec93c2cdd4d01598 0\ttools/wtbuild/src/setup.rs",
+    "100644 366098e9ac48aa7cade6f924f5a60f71e62937cd 0\ttools/wtbuild/src/smoke.rs",
+    "100644 400af53e8e2091ba0d5ac4155186309de3fc006d 0\ttools/wtbuild/src/switch/container.rs",
+    "100644 45e98573c0efaebb7390374d401c0611f9936849 0\ttools/wtbuild/src/switch/crypto.rs",
+    "100644 0855ea44396eb88ab7c8ac5bbd2b8445ce3b2ece 0\ttools/wtbuild/src/switch/keys.rs",
+    "100644 f9e632e6accd092c8c27a4af45acfe50130acd81 0\ttools/wtbuild/src/switch/mod.rs",
+    "100644 cd6cf5fb4caeedbcc12ea9fd08e1890d8fd701f8 0\ttools/wtbuild/src/switch/nca.rs",
+    "100644 7b9589b5734ce72583fe54579761b9870afe7c9a 0\ttools/wtbuild/src/switch/nup.rs",
+    "100644 3b400040e2d4ffe141a730e5176cf076ad785f84 0\ttools/wtbuild/src/switch/storage.rs",
+    "100644 6c8d3cfc17689fe59580e3390fd3e17eb729dc14 0\ttools/wtbuild/src/tables.rs",
+    "100644 216572da652bc537066aa54e3e1cac2163f787b5 0\ttools/wtbuild/src/target.rs",
+    "100644 f78d5adb3abe053e4e96306f7dd840992adf4ce5 0\ttools/wtbuild/src/tex_shim.c",
+    "100644 715e30a32b7ab523415c95cbdc6625ab39119901 0\ttools/wtbuild/src/texpack.rs",
+    "100644 62148721c90873bb569f568c9ad6cb61a3e8b2d2 0\ttools/wtbuild/src/text.rs",
+    "100644 06e9f28620408eab9108e1ac40feae88bf62de2c 0\ttools/wtbuild/src/text_strings.rs",
+    "100644 e6247f574f363a56a29dc4f01915c8d6c6a3d007 0\ttools/wtbuild/src/util.rs",
+    "100644 8feffede527c60d598a803438ac49ad7c7453a61 0\ttools/wtbuild/testdata/fake_main/fake.cpp",
+    "100644 3aff76f40b6aa1c6d717af0fc9ea7c6dc3d38583 0\ttools/wtbuild/testdata/fake_main/fake_nvn.s",
+    "100644 366064d2d41046ff02a18e06c5332ff3fe781b70 0\ttools/wtbuild/testdata/fake_main/fake_nvn_procs.s",
+    "100644 18ef43a9941ef876cf33747e0b0f1ca72ad1886b 0\ttools/wtbuild/testdata/fake_main/link.ld",
+    "100644 0975f5e4785391aa4b68baebb104553522d77b27 0\ttools/wtbuild/testdata/fake_main/main.nso",
+    "100644 7c47b96ea6f7e51f588bae37b66707b8200718ed 0\ttools/wtbuild/testdata/fake_main/mod0.s",
+    "100644 deb9c15a025ecf3c178c6c00565a33493493dd3b 0\ttools/wtbuild/testdata/fake_main/roots.txt",
+    "100644 e5dfba7778357c48ab2f2688663ca1ab45b795a5 0\ttools/wtbuild/testdata/fake_main/sdk.nso",
+    "100644 25ff2f90ffa0b2affc6e83f2e17d6c172271c9e3 0\ttools/wtbuild/testdata/fake_main/tables_main.c",
+    "100644 738bac5f00396ea472a0b37adeae775dd8dbea69 0\ttools/wtbuild/testdata/fake_main/tables_sdk.c",
+    "100644 86aa6d94f0885b100b64eee15faf723908f5d2cc 0\ttools/wtbuild/testdata/golden/lift_main.txt",
+    "100644 bb0d9371b4a64eecf586147de78ee81c577b4cf2 0\ttools/wtbuild/testdata/golden/lift_words.sha256",
+    "100644 46bccd31da41451e4beda5722224e15597db22b7 0\ttools/wtbuild/testdata/golden/pchtxt_mods.txt",
+    "100644 5af4fd3a1cdcd4a5463ff6899941a96237dcfa32 0\ttools/wtbuild/testdata/golden/perf_bench_report.md",
+    "100644 1be71be2a4cdea82f3cdca603909aeb9df4b61d9 0\ttools/wtbuild/testdata/golden/tables/image_layout.h",
+    "100644 bfd08374701afc0feb0adad35c676b75fb2a7a65 0\ttools/wtbuild/testdata/golden/tables/imports_all.txt",
+    "100644 893932caf58ef9913d0b3d0595c01c5cf8d53a47 0\ttools/wtbuild/testdata/golden/tables/log.txt",
+    "100644 3ec5c41dd57dba90724817096145769612f49117 0\ttools/wtbuild/testdata/golden/tables/nvn_devinfo.h",
+    "100644 074065e8c7e103a5185b6d2476f2061fa02e836f 0\ttools/wtbuild/testdata/golden/tables/nvn_sdk_addrs.h",
+    "100644 266ad0bca290e8c0197fe153523b51f36e2ab554 0\ttools/wtbuild/testdata/golden/tables/sdk.elf.sha256",
+    "100644 1235c55ed74a0531098191a78e75c61aab726f63 0\ttools/wtbuild/testdata/golden/tables/sdkdata.c",
+    "100644 b111c2722d766b47ad35c36430feb2cfe4819ebf 0\ttools/wtbuild/testdata/golden/tables/sdklift_gen.c",
+    "100644 724fd360dce7eeefb8768b10377fff4441daa0b8 0\ttools/wtbuild/testdata/golden/tables/sdklift_install.h",
+    "100644 7ec2ee09bd606246cac267a1a6688aaee27ade7e 0\ttools/wtbuild/testdata/golden/tables/sdklift_report.txt",
+    "100644 59cd9be93d31818fdee2b56a05e82e2efd9dc987 0\ttools/wtbuild/testdata/golden/text_banks.txt"
+  ],
+  "files": [
+    {
+      "path": ".claude/settings.json",
+      "size": 274,
+      "sha256": "c5509d93dff9315f6b806acc59de6c5f0808f60a0cf677cb112c048131cbc6fb"
+    },
+    {
+      "path": ".claude/skills/README.md",
+      "size": 1292,
+      "sha256": "085b8a53680c37ea7478200eb9703d8bdf6fe6dc4765de1639d00615a7e77199"
+    },
+    {
+      "path": ".claude/skills/better-design/LICENSE",
+      "size": 1070,
+      "sha256": "5546dea80062ab23224f8f2dcc84792f9a584998763b66f487cf3904ee249777"
+    },
+    {
+      "path": ".claude/skills/better-design/SKILL.md",
+      "size": 4898,
+      "sha256": "aa8f5fd1146f87c4e6f89ae0218232fae98c409805829023798cefb3a1fc2735"
+    },
+    {
+      "path": ".gitattributes",
+      "size": 415,
+      "sha256": "4faeec879f2d0c507a59a25e7b29e852db43ce63cff71f34bab6fa6d4e5c24f4"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "size": 2230,
+      "sha256": "47c39a50c3e7928df6b25b9b43bb2638dc2c793509ebb8b7fb8a33c61d2dfa0f"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "size": 216,
+      "sha256": "4d309334cb801f91ab3717120282bf4208f9bc70905ff65434c5f29c952f985a"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "size": 820,
+      "sha256": "68cbb584885d199f40a36ca769336af5d1001c0ab0c89173ebdb6fd332976f63"
+    },
+    {
+      "path": ".github/workflows/auto-assign.yml",
+      "size": 635,
+      "sha256": "84a0ba5fc0390d661ce10c011636130f0e14024450e607d24090c4afb8dcfec4"
+    },
+    {
+      "path": ".github/workflows/lifter-check.yml",
+      "size": 1864,
+      "sha256": "ca11c94ac94abf38d7e66a5b84e24fdc35bed15424cafa015c8daa43cc9a4292"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "size": 42117,
+      "sha256": "8581d28ee6207d8d51e405bdfdccc2eb47f463e73d489ca6bc3305c1f8990201"
+    },
+    {
+      "path": ".github/workflows/wtbuild.yml",
+      "size": 2021,
+      "sha256": "709d2149d8e381c82abe55d808206e5cd35fa44cdcd02e4557376396c6fbbab2"
+    },
+    {
+      "path": ".gitignore",
+      "size": 984,
+      "sha256": "db51bd8663ecbed6796d91cab963235adc9d828720e9fc18de16209e4b40891a"
+    },
+    {
+      "path": ".mcp.json",
+      "size": 262,
+      "sha256": "a53e935a670c26689eef1d6cf56ff18e6c21c0c87832a13ad1e2e07baeb45196"
+    },
+    {
+      "path": "LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "NOTICE.md",
+      "size": 11124,
+      "sha256": "2b3856387897fa414c3abbc04d9838edb51e00331ea84a3d14ca160f309762d2"
+    },
+    {
+      "path": "README.md",
+      "size": 13802,
+      "sha256": "ea52a56dc45f57379f8b63820eb3377483c1b645a6bf70121ed3301831dd0bca"
+    },
+    {
+      "path": "android/Mesa-LICENSE.txt",
+      "size": 1349,
+      "sha256": "fa1c3ff9bba8d5d84cbc0de4225b20c7e86c92c73cf2da2666d870643a7bc45a"
+    },
+    {
+      "path": "android/README.md",
+      "size": 8133,
+      "sha256": "9a43efeef10bf92d9ec0eaa92c3492456900423a00d8120acfd603a17d52f184"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "size": 2249,
+      "sha256": "a57f34053a002b103f2895a7503a4cb8ea230f65797f03983c1b1d544e8f4978"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "size": 3497,
+      "sha256": "67745a33522a47fcc973f48979e342789b21a30ccdd701f9657bcfbad9d92be1"
+    },
+    {
+      "path": "android/app/src/main/java/com/zexyen/witchtime/SetupActivity.java",
+      "size": 6449,
+      "sha256": "de6ea6e006ea90faaa41deddb55d89f58929583fd4097d77d93dd2c12c1593d3"
+    },
+    {
+      "path": "android/app/src/main/java/com/zexyen/witchtime/TouchControls.java",
+      "size": 11821,
+      "sha256": "f3f1d19bb4cc0a0633a0882e03ca18d9f67af7bb83df397c450699c714584b05"
+    },
+    {
+      "path": "android/app/src/main/java/com/zexyen/witchtime/WitchTimeActivity.java",
+      "size": 3539,
+      "sha256": "96f7bc99d7e208ffc412fb5965c6dec3833c582805ca56842a47950f55c6d0a2"
+    },
+    {
+      "path": "android/app/src/main/java/org/libsdl/app/TouchPadBridge.java",
+      "size": 1191,
+      "sha256": "a7b73c61d93f4dadf039fa7ba16ca40ac0f8ac37bc8ac3e7ecf630b8c86918e9"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "size": 387,
+      "sha256": "e0ced029976244440a1f4b47793fb215a72f09659573c3bdb2d7888cce946a48"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "size": 128336,
+      "sha256": "840c5eeb1c1f112c956f1db9d401385601eeaba28cbf00e336ae9408dea9b74f"
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "size": 169,
+      "sha256": "73bd810e880255496f63c8f32d60bdcd0c96b0f34dd2dc5fbf4614e30fc34315"
+    },
+    {
+      "path": "android/build.gradle",
+      "size": 74,
+      "sha256": "b9feca3af1665bc353ecf70ae3262664d2fcfe83c38638e20b36cc00d2881c37"
+    },
+    {
+      "path": "android/build_deps.sh",
+      "size": 4954,
+      "sha256": "5ec8fb5dd89ff238b24cd67bff863b83d1c22453657a6181ea74b62ddc4f4bb4"
+    },
+    {
+      "path": "android/settings.gradle",
+      "size": 217,
+      "sha256": "8b0110806fba208b47ba1b11f9bbc8fbd3bf6b0ad83fb9af1b250f7995818e8f"
+    },
+    {
+      "path": "config/controllers.ini",
+      "size": 7392,
+      "sha256": "0efcf35551b281917d5148acfac698845fbdf0ba0bfb2897129a247d38d1e5d7"
+    },
+    {
+      "path": "config/graphics.ini",
+      "size": 17800,
+      "sha256": "46d6d944f4941a70e764a67596f24d8bab54b644501329201df510ee1a88a8ee"
+    },
+    {
+      "path": "docs/ACHIEVEMENTS.md",
+      "size": 9081,
+      "sha256": "21214f12f5670171da985f4d8fbf164c8ac3d4e3360fc66a6563be6418e5ae03"
+    },
+    {
+      "path": "docs/RE_NOTES.md",
+      "size": 49227,
+      "sha256": "30cfb72d1e302697346fe37c5623fd82c57dd5bb08d851dbb3d457c5c644a8be"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "size": 293302,
+      "sha256": "d6c8ad3ec6fee972003f298c14e6d56e4f8edd67bce10451ea33eccf08fa5de9"
+    },
+    {
+      "path": "docs/achievements.json",
+      "size": 9159,
+      "sha256": "2bea41a37f86cf0728f80c40f5b2f5fbc0dc68e4178ba97dc6dd83b1837fa0b3"
+    },
+    {
+      "path": "docs/images/witch-time-logo.png",
+      "size": 380536,
+      "sha256": "969ba05e0c5b945834718059a2fa251b79bd9f29cb1da6f7c9ace96a25e4a3e3"
+    },
+    {
+      "path": "docs/images/witch-time-logo.svg",
+      "size": 33937,
+      "sha256": "2096780f36b08e0bbe7e188ab41027d91eba2087d3fb2a04ebc8d3796b96ddba"
+    },
+    {
+      "path": "launcher/CMakeLists.txt",
+      "size": 4332,
+      "sha256": "f98044c271c98687a62d16d6278dcc5f19ad5de9bc71f7a858e4b809d8102a4c"
+    },
+    {
+      "path": "launcher/README.md",
+      "size": 7377,
+      "sha256": "389e2157bc69f21de510d55e5a97b456acce0b71891a1323e72650c1224ae511"
+    },
+    {
+      "path": "launcher/linux/AppRun",
+      "size": 1626,
+      "sha256": "8046110445124ce53612af53dda08441fdd66f74ebb762dad43fb264a34486d2"
+    },
+    {
+      "path": "launcher/linux/witch-time.desktop",
+      "size": 171,
+      "sha256": "e281843c72c505730e1b8b57f6cd95fa52d3a325a1434db7ed89de81650364d5"
+    },
+    {
+      "path": "launcher/macos/Info.plist.in",
+      "size": 893,
+      "sha256": "4ae5e2eb0e3e85de206f74e01133bf6a18ce202e128ce60b1d9b922612c37318"
+    },
+    {
+      "path": "launcher/macos/make_app.sh",
+      "size": 1090,
+      "sha256": "071bbea8d58b9f701e17451ba948e8bfa4e004d7ded65f434d2e1f66a4796a8c"
+    },
+    {
+      "path": "launcher/src/app.cpp",
+      "size": 86057,
+      "sha256": "2cf0f738dd8bb5cd85d45cff3f69d475d914742f1b2f4f9777eb8294b7f6aac0"
+    },
+    {
+      "path": "launcher/src/app.h",
+      "size": 9031,
+      "sha256": "811829f315b81747786ae19bc682dcc41435fd5f9f59c9a08879ea67c45a556d"
+    },
+    {
+      "path": "launcher/src/build_runner.cpp",
+      "size": 5868,
+      "sha256": "79fc60215893d2d99648c3af08b77d4895088ae900c80e216caa4b2951f06f31"
+    },
+    {
+      "path": "launcher/src/build_runner.h",
+      "size": 2001,
+      "sha256": "ea51d0f53923377d6d8ad6ce80295366a93107bd5e4397e4a6030d2ed9408394"
+    },
+    {
+      "path": "launcher/src/config.cpp",
+      "size": 11286,
+      "sha256": "703520bef147ec9010d3832fe43de2f8d0957fbd7a35801da29758befa969714"
+    },
+    {
+      "path": "launcher/src/config.h",
+      "size": 3248,
+      "sha256": "0a62d947865157670fafb7ee3ad543bf49b2ade1c042fd3b1582dde350c1cf02"
+    },
+    {
+      "path": "launcher/src/game_host.cpp",
+      "size": 10597,
+      "sha256": "001d6ac068b8ecbab0148f7bae5ec8a03d929b9fa57be00c267ebee1cc9a2bab"
+    },
+    {
+      "path": "launcher/src/game_host.h",
+      "size": 2474,
+      "sha256": "6eacf5c25b13ec6caaef509ef1742b5dd2220ac28d036622bcf7ae6ff0d4ba52"
+    },
+    {
+      "path": "launcher/src/main.cpp",
+      "size": 694,
+      "sha256": "bdaa4c83651740d02c4d9068541d1d39373dcd2dc1c096d4b810ae85a80710e5"
+    },
+    {
+      "path": "launcher/src/platform.cpp",
+      "size": 9337,
+      "sha256": "efdf1163e43b90f060e3e0202beed58a2a9c694803d067102ad5a8b66b0c80e8"
+    },
+    {
+      "path": "launcher/src/platform.h",
+      "size": 2954,
+      "sha256": "9c99fdb935ab21d0f981a60b0f4d1932d09b71e22fb7770321b098ac08f9f487"
+    },
+    {
+      "path": "launcher/src/shim/SDL3_image/SDL_image.h",
+      "size": 393,
+      "sha256": "430f9d5225bdee84e80c04d9914d9c3051569a31d6ca1f1f494729a9d899793f"
+    },
+    {
+      "path": "launcher/src/ui_render.cpp",
+      "size": 13653,
+      "sha256": "a7c7ec9a1bee648b8205e5a84f37eec585a715965a772badb843afbe866516b5"
+    },
+    {
+      "path": "launcher/src/ui_render.h",
+      "size": 562,
+      "sha256": "32d0f9be5e868ef103dcdff9c562b4df768532235e7c94fff835821253d58b42"
+    },
+    {
+      "path": "launcher/src/update.cpp",
+      "size": 9314,
+      "sha256": "ae9eff3e3258d820649db7d98301731f06e1d17488ad736bfa1c25e7cb5aef64"
+    },
+    {
+      "path": "launcher/src/update.h",
+      "size": 1280,
+      "sha256": "40af81009e8c9461fb002ab3bc9f737928c935b113708e9f35cfc2e11aefc981"
+    },
+    {
+      "path": "launcher/ui/fonts/Marcellus-Regular.ttf",
+      "size": 43288,
+      "sha256": "2f6fa616f76102d81c4a935c3a8cd547a8db9de679ad9fda9cfd42f16e7f0743"
+    },
+    {
+      "path": "launcher/ui/fonts/OFL-Marcellus.txt",
+      "size": 4431,
+      "sha256": "db0149e034e2f2b36edb3c026d8903dc9f5f32e267919c05ee18daa71b65acd5"
+    },
+    {
+      "path": "launcher/ui/fonts/OFL-SourceSans3.txt",
+      "size": 4485,
+      "sha256": "c8be3bbebda76cd7f0c41accb2541223d01e980800c32488bc3f1c2f787bb98b"
+    },
+    {
+      "path": "launcher/ui/fonts/SourceSans3-Regular.ttf",
+      "size": 234708,
+      "sha256": "20ab9752bd19a373dba627393b6c142e6cf8fc2f219119a8e0cb1442ef679ec5"
+    },
+    {
+      "path": "launcher/ui/fonts/SourceSans3-SemiBold.ttf",
+      "size": 234680,
+      "sha256": "950e66c48e5e60c9407421d0fa601047176f17e0d22a598bbd084dde45a98be2"
+    },
+    {
+      "path": "launcher/ui/img/hand-hour.svg",
+      "size": 1714,
+      "sha256": "bbdd8c434813d043a6a0a241b84374e4505e267522afabab721f1ad53c3c6b61"
+    },
+    {
+      "path": "launcher/ui/img/hand-minute.svg",
+      "size": 1373,
+      "sha256": "da61313c8d59d88bf81f1037b3660ce32e650b3f29857d8febbbf67decc6f370"
+    },
+    {
+      "path": "launcher/ui/img/icon.png",
+      "size": 95629,
+      "sha256": "0c3da4ce43504ed86d6eb05d3056a62845138bf4770adb03dc13745954db8339"
+    },
+    {
+      "path": "launcher/ui/img/logo.bmp",
+      "size": 239718,
+      "sha256": "65876ec39fe81838b1b6f4f62e23712970fefb81155e15397eccc720e0298e5e"
+    },
+    {
+      "path": "launcher/ui/img/stripe.bmp",
+      "size": 50230,
+      "sha256": "7a3e569c5e4a1bf416c51ac68730eddb322aa4d3d5ad442840705bb6a9bfbcec"
+    },
+    {
+      "path": "launcher/ui/img/wheel-base.bmp",
+      "size": 641078,
+      "sha256": "2bb110445de8f95f11a970128505e2134005a724f98bb17d97e8cb0762abaafc"
+    },
+    {
+      "path": "launcher/ui/img/wheel-dark-base.bmp",
+      "size": 641078,
+      "sha256": "40496092b067f5b1421c7c48428f0b0e4da611f56ff96c96e0b3cd2d4cdd274e"
+    },
+    {
+      "path": "launcher/ui/img/wheel-dark-gear1.bmp",
+      "size": 26678,
+      "sha256": "626a85ae78fb81b5d1adc3014612ccd706ce3f70c669c02742623cebe0f6deb3"
+    },
+    {
+      "path": "launcher/ui/img/wheel-dark-gear2.bmp",
+      "size": 26678,
+      "sha256": "f7f8f46b6f8ba65324a737d4ec00b84c473c51cefb9c8b9ec8c83ef788baaaa8"
+    },
+    {
+      "path": "launcher/ui/img/wheel-dark-gear3.bmp",
+      "size": 26678,
+      "sha256": "de729ba60271dd19dc37814963b94065e38b2c6c992dec3fafe26da3e67fa22d"
+    },
+    {
+      "path": "launcher/ui/img/wheel-dark-ring1.bmp",
+      "size": 641078,
+      "sha256": "6903195708e5a80be131952d0d2530da9944d530804d5422121e30c64cb88cff"
+    },
+    {
+      "path": "launcher/ui/img/wheel-dark-ring2.bmp",
+      "size": 641078,
+      "sha256": "4d7b437085341e77c6861798bd496996e7976edc11f3a22c87b666d9af5c1295"
+    },
+    {
+      "path": "launcher/ui/img/wheel-dark-top.bmp",
+      "size": 641078,
+      "sha256": "5a25f2e410305106309cef4b795579b553104335ceee862564937ed971982ff6"
+    },
+    {
+      "path": "launcher/ui/img/wheel-gear1.bmp",
+      "size": 26678,
+      "sha256": "c3360e5b6bd1b0cb68322e954ca3a2b6cd2203d1deadc7eed1b209cc9f39df00"
+    },
+    {
+      "path": "launcher/ui/img/wheel-gear2.bmp",
+      "size": 26678,
+      "sha256": "bca29edb7adcb1dfd3789866a4ec5636a8f93ffb2b7159de7a0d7c3162ab0b26"
+    },
+    {
+      "path": "launcher/ui/img/wheel-gear3.bmp",
+      "size": 26678,
+      "sha256": "2d9f324b195d8776a71537c00bc680363e6df84c1537ef2addd830499283a8fb"
+    },
+    {
+      "path": "launcher/ui/img/wheel-ring1.bmp",
+      "size": 641078,
+      "sha256": "9bc744ec6ad5808aa4ad65a78336561b4b45abbf5e9a355374db84d7321e4f6d"
+    },
+    {
+      "path": "launcher/ui/img/wheel-ring2.bmp",
+      "size": 641078,
+      "sha256": "397fd39c5bff113ff94b80500f923b7b535ca0982c2e21fa5548e024c573cf28"
+    },
+    {
+      "path": "launcher/ui/img/wheel-top.bmp",
+      "size": 641078,
+      "sha256": "cd562c3449e417dc4bd03db7b86f9c9dc452596c20cb7c13d6b91f29ca5b0277"
+    },
+    {
+      "path": "launcher/ui/launcher.rml",
+      "size": 20294,
+      "sha256": "c96f858565d0467344354160fbb841011380d383eb3677838718cbc15b8f0eab"
+    },
+    {
+      "path": "launcher/ui/witch.rcss",
+      "size": 22789,
+      "sha256": "39c82b6e3057c20b78c9ad8a33322d11c8bc4a9c129e0747cd177a9a50f55073"
+    },
+    {
+      "path": "launcher/win32/start.c",
+      "size": 1334,
+      "sha256": "fe89b454fe688b60923cf93f9f89ee29ebc20127f3057fcff255b55258d14405"
+    },
+    {
+      "path": "launcher/win32/witch-time.ico",
+      "size": 304886,
+      "sha256": "c21d0cb63f5d2dc019d0951f8f761ad9b2bd6ee22e5a46c14e1c1b85e9bd6b77"
+    },
+    {
+      "path": "launcher/win32/witch-time.rc",
+      "size": 272,
+      "sha256": "06ed1247223a59ffa1878d5b7bf7c46830dfd1873c8721a889fb493ab4eeede8"
+    },
+    {
+      "path": "lifter/LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "lifter/README.md",
+      "size": 4128,
+      "sha256": "05648f3eda61c90afc1be768adf20db5511d71c1decb05ddd8e74fe7321a8236"
+    },
+    {
+      "path": "lifter/sdklift_install.txt",
+      "size": 961,
+      "sha256": "08dcc09f54d4688f3726f0615e465b6bf187e03d377c4aebe13561973762b61c"
+    },
+    {
+      "path": "lifter/sdklift_roots.txt",
+      "size": 5078,
+      "sha256": "9e9fd56168b1c30d7795504cb472cd67582387bb700a98b9c20af35255467304"
+    },
+    {
+      "path": "recomplauncher.json",
+      "size": 20111,
+      "sha256": "f817d3eedb8d2523fcc3908ec328d1e18883f5747157069d051c2f5ac175678c"
+    },
+    {
+      "path": "runtime/LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "runtime/UPSTREAM.md",
+      "size": 23452,
+      "sha256": "47a9e2a478b56f71ed02b95ac6df7a0934e0b431abd71ef00f38afaf6aee203f"
+    },
+    {
+      "path": "runtime/achievements.c",
+      "size": 7154,
+      "sha256": "861bdbbe9cb58bb08175ae381a061f4bcb921b17bcd611ee659e83be46fea21f"
+    },
+    {
+      "path": "runtime/achievements.h",
+      "size": 15298,
+      "sha256": "c4124f106baf42abad1cdb544bee63064bedc3847b60a7c283050f6979654d22"
+    },
+    {
+      "path": "runtime/art/hand-hour.svg",
+      "size": 1714,
+      "sha256": "bbdd8c434813d043a6a0a241b84374e4505e267522afabab721f1ad53c3c6b61"
+    },
+    {
+      "path": "runtime/art/hand-minute.svg",
+      "size": 1373,
+      "sha256": "da61313c8d59d88bf81f1037b3660ce32e650b3f29857d8febbbf67decc6f370"
+    },
+    {
+      "path": "runtime/art/stripe.bmp",
+      "size": 50230,
+      "sha256": "7a3e569c5e4a1bf416c51ac68730eddb322aa4d3d5ad442840705bb6a9bfbcec"
+    },
+    {
+      "path": "runtime/art/wheel-base.bmp",
+      "size": 641078,
+      "sha256": "2bb110445de8f95f11a970128505e2134005a724f98bb17d97e8cb0762abaafc"
+    },
+    {
+      "path": "runtime/art/wheel-dark-base.bmp",
+      "size": 641078,
+      "sha256": "40496092b067f5b1421c7c48428f0b0e4da611f56ff96c96e0b3cd2d4cdd274e"
+    },
+    {
+      "path": "runtime/art/wheel-dark-gear1.bmp",
+      "size": 26678,
+      "sha256": "626a85ae78fb81b5d1adc3014612ccd706ce3f70c669c02742623cebe0f6deb3"
+    },
+    {
+      "path": "runtime/art/wheel-dark-gear2.bmp",
+      "size": 26678,
+      "sha256": "f7f8f46b6f8ba65324a737d4ec00b84c473c51cefb9c8b9ec8c83ef788baaaa8"
+    },
+    {
+      "path": "runtime/art/wheel-dark-gear3.bmp",
+      "size": 26678,
+      "sha256": "de729ba60271dd19dc37814963b94065e38b2c6c992dec3fafe26da3e67fa22d"
+    },
+    {
+      "path": "runtime/art/wheel-dark-ring1.bmp",
+      "size": 641078,
+      "sha256": "6903195708e5a80be131952d0d2530da9944d530804d5422121e30c64cb88cff"
+    },
+    {
+      "path": "runtime/art/wheel-dark-ring2.bmp",
+      "size": 641078,
+      "sha256": "4d7b437085341e77c6861798bd496996e7976edc11f3a22c87b666d9af5c1295"
+    },
+    {
+      "path": "runtime/art/wheel-dark-top.bmp",
+      "size": 641078,
+      "sha256": "5a25f2e410305106309cef4b795579b553104335ceee862564937ed971982ff6"
+    },
+    {
+      "path": "runtime/art/wheel-gear1.bmp",
+      "size": 26678,
+      "sha256": "c3360e5b6bd1b0cb68322e954ca3a2b6cd2203d1deadc7eed1b209cc9f39df00"
+    },
+    {
+      "path": "runtime/art/wheel-gear2.bmp",
+      "size": 26678,
+      "sha256": "bca29edb7adcb1dfd3789866a4ec5636a8f93ffb2b7159de7a0d7c3162ab0b26"
+    },
+    {
+      "path": "runtime/art/wheel-gear3.bmp",
+      "size": 26678,
+      "sha256": "2d9f324b195d8776a71537c00bc680363e6df84c1537ef2addd830499283a8fb"
+    },
+    {
+      "path": "runtime/art/wheel-ring1.bmp",
+      "size": 641078,
+      "sha256": "9bc744ec6ad5808aa4ad65a78336561b4b45abbf5e9a355374db84d7321e4f6d"
+    },
+    {
+      "path": "runtime/art/wheel-ring2.bmp",
+      "size": 641078,
+      "sha256": "397fd39c5bff113ff94b80500f923b7b535ca0982c2e21fa5548e024c573cf28"
+    },
+    {
+      "path": "runtime/art/wheel-top.bmp",
+      "size": 641078,
+      "sha256": "cd562c3449e417dc4bd03db7b86f9c9dc452596c20cb7c13d6b91f29ca5b0277"
+    },
+    {
+      "path": "runtime/b3_imports.c",
+      "size": 18094,
+      "sha256": "fe23e921dc770c24609530b319130198dfb188725469a34a2889f196044f4017"
+    },
+    {
+      "path": "runtime/boot.c",
+      "size": 27402,
+      "sha256": "aba27a1310d9071440170c8ec96dff6346910f8bcc3488291e0ab118b59443b2"
+    },
+    {
+      "path": "runtime/clib.c",
+      "size": 24746,
+      "sha256": "27715f318b8df69a2b1cea1d6c2d51b122fb34196abcaf03ce04d0be01bc7683"
+    },
+    {
+      "path": "runtime/cxxrt_selftest.h",
+      "size": 21771,
+      "sha256": "fe195e2b3557b9f16b3afeba746c4b587f995cbbc6dc6cbb9d62de6cb5f16f5d"
+    },
+    {
+      "path": "runtime/debug_cmd.h",
+      "size": 1533,
+      "sha256": "37ed95c4e36952fff07ab9c9e5ee5fde913a66fb2bf14387c44266b95d9639ab"
+    },
+    {
+      "path": "runtime/display.c",
+      "size": 117500,
+      "sha256": "b46c4bd715ac98f4e537c268ada0e64881834427453a8252a39e22df710b8b55"
+    },
+    {
+      "path": "runtime/eh_runtime.h",
+      "size": 7606,
+      "sha256": "7054338a1fdce9f9f338b2186ac3b8fe61e855e5b1f69c875708643b028696e7"
+    },
+    {
+      "path": "runtime/fpexact.h",
+      "size": 14191,
+      "sha256": "7e490e8b6728eb36979b6fcf9bde9fa3e3532bdc616b338450f4999e6bf7ac7e"
+    },
+    {
+      "path": "runtime/freestanding/README.md",
+      "size": 2119,
+      "sha256": "973e9d3ac840846a4efe2be964cd272db3acbe5bacc5506e294c5f8d0466f8c7"
+    },
+    {
+      "path": "runtime/freestanding/math.h",
+      "size": 5052,
+      "sha256": "5a5a294dc52331c4ee1bb6ed7bf060a6e24729dff52eb5458a9b3371926bc001"
+    },
+    {
+      "path": "runtime/freestanding/setjmp.h",
+      "size": 1885,
+      "sha256": "28e4ec660e0722e15beae809c6af26107e6fc63fa604749085243077b1b53db8"
+    },
+    {
+      "path": "runtime/freestanding/stdio.h",
+      "size": 379,
+      "sha256": "dff3bd69825e8be1327a487ddd7387a81cf9b70e6b3012b2469011d05227d375"
+    },
+    {
+      "path": "runtime/freestanding/stdlib.h",
+      "size": 263,
+      "sha256": "a2bef8faeebdcf8cacea73da9161ab7072d36111de992dc6cf5e9764ecc8fa00"
+    },
+    {
+      "path": "runtime/freestanding/string.h",
+      "size": 1055,
+      "sha256": "77f900678bb6dc9d79ad11fad9942ae9b05fdf1a515c04c6ca50d1ce9dcbc463"
+    },
+    {
+      "path": "runtime/fsr_dither.h",
+      "size": 2218,
+      "sha256": "36d9f800a1855b41253270ac2f195ffe211003697098688918f58fbc727208c0"
+    },
+    {
+      "path": "runtime/game_shim.c",
+      "size": 3677,
+      "sha256": "4f74a1a3960cd3c9ef5fee6ff4f56fe7beaabf3c00177ba45a6bf995460ca437"
+    },
+    {
+      "path": "runtime/game_shim_eh.c",
+      "size": 114025,
+      "sha256": "b2096b548e03e50f748b6cc1d62f256e86c2a85495095156290d0d0c3673a97d"
+    },
+    {
+      "path": "runtime/game_tables.c",
+      "size": 2956,
+      "sha256": "c3d8c96d40ac1a2acb7369181e3033d8da761cd1c395d42e07568598e3a8e568"
+    },
+    {
+      "path": "runtime/game_tbl.c",
+      "size": 8374,
+      "sha256": "edd6e0fb92bad85039b86324236d3fe29967fd14ae2d748d876b154955177bb1"
+    },
+    {
+      "path": "runtime/gamedll.c",
+      "size": 2160,
+      "sha256": "cc07ae4890bb6dce58e7c1dc850cf7d918baa4c56fc7252a8ef52dfd0d953ccb"
+    },
+    {
+      "path": "runtime/gen_static/README.md",
+      "size": 488,
+      "sha256": "bcc23d407e5677f869c837c50f559568ae3bafd19589ce1912fb738c3df62a58"
+    },
+    {
+      "path": "runtime/gen_static/fake_openlist.h",
+      "size": 110,
+      "sha256": "8be3e85c4d9e6c4d184b879bde63745d9f1643e38ec9a98eb19cebfa62ecf165"
+    },
+    {
+      "path": "runtime/gen_static/fake_whitelist.h",
+      "size": 111,
+      "sha256": "280e538150a6570e58ee7c87fb58e156544fa9b06b4e6ab575eb52cfad352ad6"
+    },
+    {
+      "path": "runtime/gfx_options.c",
+      "size": 51247,
+      "sha256": "2dd15a33bd7aa42920c6b8408276db9aa8d6a5a38ec4034aa3bdcf9d7b08a1ed"
+    },
+    {
+      "path": "runtime/gfx_options.h",
+      "size": 7627,
+      "sha256": "51265b67939f0ba12ab50d5499dc9a8fc397115a8fb39fa328d5267b33d0ed16"
+    },
+    {
+      "path": "runtime/hitch.c",
+      "size": 15311,
+      "sha256": "ccbb4e70235f43e236cf41c0880ef1697225f3fd6d6800a79077ed695d3083b7"
+    },
+    {
+      "path": "runtime/hostrt.c",
+      "size": 54766,
+      "sha256": "53a4487c96c1cb490df8a2ecb45b5ffb132001213b13c682d5d0a3135f12b23b"
+    },
+    {
+      "path": "runtime/hostrt.h",
+      "size": 2617,
+      "sha256": "c9a7355aadfb4a2ef0c96c713de11d51dda34e0badbe61f8c84797bf52a57932"
+    },
+    {
+      "path": "runtime/language_pick.h",
+      "size": 2118,
+      "sha256": "fd6a85e30f75a51265c3a7c819d6ed477941b62462a8dc8721d0aa54c703fe73"
+    },
+    {
+      "path": "runtime/libcxx.c",
+      "size": 8499,
+      "sha256": "d9959a798962b950595b31c9eff26d921131f86e60f76c023bee7c603ddd52a8"
+    },
+    {
+      "path": "runtime/lprof.c",
+      "size": 5713,
+      "sha256": "bce583a3767a9c2f854c16abdf674a6517e6477681de46fa808736a66f9411cc"
+    },
+    {
+      "path": "runtime/macos/GL/gl.h",
+      "size": 4057,
+      "sha256": "9e38d8586a356306eceae151452702d78976e1185c0411bdbc84b7bea488a424"
+    },
+    {
+      "path": "runtime/macos/malloc.h",
+      "size": 364,
+      "sha256": "b0f1a407143523d5a23dce9e53158a182b37ba0139034eb4fd3c4512167b86d6"
+    },
+    {
+      "path": "runtime/mods_ini.h",
+      "size": 7295,
+      "sha256": "b145b822d30351b4cbfc05d4084fc0a46c31cb41e4d9731ef80f1d237cc6d9bc"
+    },
+    {
+      "path": "runtime/mouse_spin.h",
+      "size": 4974,
+      "sha256": "d7a6a64f17569190ce355aa95fbdfc30cfcd21bb8701daf0a131809cc8d54c81"
+    },
+    {
+      "path": "runtime/mv_match.h",
+      "size": 2272,
+      "sha256": "3323348fe33e26bc23e18564e8d71f40b02b5961394a666bdba3e6595a9e7fe1"
+    },
+    {
+      "path": "runtime/mx_ops.h",
+      "size": 28345,
+      "sha256": "9d710305887ecb8e9dc57f93fb4aeecfb1144e551b54c1f7cad2264bd4229dc1"
+    },
+    {
+      "path": "runtime/mx_translate.c",
+      "size": 171914,
+      "sha256": "e59ac2904ca01447e265dab3af3823b6cb0dc0e304e0b35303ee1b242665ec4c"
+    },
+    {
+      "path": "runtime/mx_translate.h",
+      "size": 11633,
+      "sha256": "e1874afe2957444b69274ec6c404ffe01517c74caa1607539adf6e64ce3679a4"
+    },
+    {
+      "path": "runtime/native.c",
+      "size": 30467,
+      "sha256": "87c5d396af4622c17d8a4bbd74583a88319a080be59db0c8ae63c1a1612c7108"
+    },
+    {
+      "path": "runtime/native.h",
+      "size": 1994,
+      "sha256": "10afc2affa05e1da773010e7ac885feb3794c464a8c2820fead0afcc315f0aa5"
+    },
+    {
+      "path": "runtime/neon.h",
+      "size": 25873,
+      "sha256": "9e228202292692b7b61df1f76781f4064c38aac5d5a6414b8841201dd42e40f5"
+    },
+    {
+      "path": "runtime/nnaudio.c",
+      "size": 47217,
+      "sha256": "4ed1b8d563928f6c5600b972ba6fceddd2752048f2dfab761a35a030614d2bc8"
+    },
+    {
+      "path": "runtime/nncxxlib.c",
+      "size": 23739,
+      "sha256": "391e7cb10e8ccc91ddacef08f0547b7c3140b56e8c4a2d91b22b0438eeeb6578"
+    },
+    {
+      "path": "runtime/nncxxrt.c",
+      "size": 55868,
+      "sha256": "16aace0e7fcc2b7a6366f2f9e3f8f492c6493b929166f1ae3bde3e809b495dc9"
+    },
+    {
+      "path": "runtime/nnfontll.c",
+      "size": 40484,
+      "sha256": "d4ac7f1012ecb3421ef07ab3f359249e543261601586d43dbf606cae0574bc67"
+    },
+    {
+      "path": "runtime/nnfs.c",
+      "size": 108681,
+      "sha256": "9654a36651ef9a579482d54dde0f17382015de52dc236eeb2137d7aedd9a8c1c"
+    },
+    {
+      "path": "runtime/nnfsdir.c",
+      "size": 12303,
+      "sha256": "3737bdafe6b6498e7467100bd42a92d6c2f2b7b93cdb896b7870b4875cf7b568"
+    },
+    {
+      "path": "runtime/nnhid.c",
+      "size": 82081,
+      "sha256": "705e2ea86042f815995d08bdb250ddeaae9bc2a59b88c9430d63ada18af05338"
+    },
+    {
+      "path": "runtime/nniostream.c",
+      "size": 10753,
+      "sha256": "3db7be881cd5d9a9777160a23934edc4814ad8303e74bf738501be0af90177b4"
+    },
+    {
+      "path": "runtime/nnlibc2.c",
+      "size": 11291,
+      "sha256": "5414832c33b95350f1de5fcb228ad0270a5b553fc320bf456550c32017f27564"
+    },
+    {
+      "path": "runtime/nnmisc.c",
+      "size": 28885,
+      "sha256": "c17276b2ba5cb9bafd96f4725160200c7bba31b50d0040864e68f387e526c7fa"
+    },
+    {
+      "path": "runtime/nnmovie.c",
+      "size": 3456,
+      "sha256": "256e57a48122dd4979603b1589da3db738ae4d8368ce8200c1c3cbf95bc1cff5"
+    },
+    {
+      "path": "runtime/nnmovie_mf.c",
+      "size": 68488,
+      "sha256": "16825b11041ae49d5ee6a631510c8659afe8da7989453b25b8dd7fb0a380d05b"
+    },
+    {
+      "path": "runtime/nnnet.c",
+      "size": 5908,
+      "sha256": "761a8a8731272e575bc673b62a6cd7a2bf22d5a25f3655df168ca761644894ec"
+    },
+    {
+      "path": "runtime/nnnet_c4a.inc",
+      "size": 33518,
+      "sha256": "0b92acded5b735dc5005e10d278c535a2cfe30b73b297accc5b7387af5182dd1"
+    },
+    {
+      "path": "runtime/nnpad.h",
+      "size": 5585,
+      "sha256": "51d7b06c2d22c79224f642c896a87d6fead843e269f6c5d3ef20d13983f4530e"
+    },
+    {
+      "path": "runtime/nnpad_sdl.c",
+      "size": 123239,
+      "sha256": "ddd5ab67303ee85039d35ae3a121e2d27aba2f48efd063d664f857806c1a467e"
+    },
+    {
+      "path": "runtime/nnpl.c",
+      "size": 8484,
+      "sha256": "0f1582629e6d88377296348744c5eec4e020334d88e38c795f86cd6ae0713c9d"
+    },
+    {
+      "path": "runtime/nnsdk.c",
+      "size": 15452,
+      "sha256": "ab0eb7ad48f4b4b66b7b6231928fed64f54747c51aaea48ae2dcf424a0a1b1bc"
+    },
+    {
+      "path": "runtime/nnsdk2.c",
+      "size": 18958,
+      "sha256": "774669c3621a74ad6b44966dd94318cfbe8648fd8bb8e4c3a9164b99c897eb86"
+    },
+    {
+      "path": "runtime/nnsvc_c5a.inc",
+      "size": 14710,
+      "sha256": "0a0a4314f39057269095fd4b4964eef6332c3a25e53ed3c9382af10377a17261"
+    },
+    {
+      "path": "runtime/nntime.c",
+      "size": 36368,
+      "sha256": "3cbc2afc4dd8a5e7255d1b9560b149d152f063f327449d8cdc5ef09c484b60a0"
+    },
+    {
+      "path": "runtime/nnunwind.c",
+      "size": 18980,
+      "sha256": "b2671712c03eef1953f4f92ec5c379461206f768f9a8c82c9eeba9f3f4fd235e"
+    },
+    {
+      "path": "runtime/nvn_c4.c",
+      "size": 19704,
+      "sha256": "6fb9b7381c08c03dc60665cad8f37297317824ab22a613349052a69e54935d5b"
+    },
+    {
+      "path": "runtime/nvn_c4.h",
+      "size": 1705,
+      "sha256": "b3ab3fe3f77c52bd80874b4a933ddf956a3197f6b281c13be2b09a996edf7e9e"
+    },
+    {
+      "path": "runtime/nvn_c5.c",
+      "size": 4233,
+      "sha256": "3826d049a35e13c9a85ab1c0f5478d882bf34fb36f40f91babe04867ee546d38"
+    },
+    {
+      "path": "runtime/nvn_c5.h",
+      "size": 337,
+      "sha256": "335a076188d275ecb335111e62841f3932a6e53e3b5891b0fbb685ec882fae14"
+    },
+    {
+      "path": "runtime/nvn_dt.h",
+      "size": 5179,
+      "sha256": "9e090bb8ad370db4666f82e010dcf9cf49ee5c4bb25f0ee5aaaf05d05e7fd48f"
+    },
+    {
+      "path": "runtime/nvn_front.h",
+      "size": 14755,
+      "sha256": "63541dec22715a9f553ea48223c83a545898f91544afc243540ad2afb5149b4a"
+    },
+    {
+      "path": "runtime/nvn_gl.c",
+      "size": 458890,
+      "sha256": "76277c5609500f0a83fb7270c5217d26c829333cc60dda0e0914764e7abfe8c6"
+    },
+    {
+      "path": "runtime/nvn_sdk.c",
+      "size": 13764,
+      "sha256": "62a96c9b68e4f37c86d99d70d714cfdf7ff4ae3e6e5c5b63a6863839f51b952d"
+    },
+    {
+      "path": "runtime/nvn_sdk.h",
+      "size": 1484,
+      "sha256": "d977feb233984c573fb1dbd89cf957ec3a7cbac8183ade9738b4bc43cca6f318"
+    },
+    {
+      "path": "runtime/nvn_stub.c",
+      "size": 19948,
+      "sha256": "c82b4ba8ad08e0b4ccbc9a8c4ac323d0b1f304cf27caca0f9f0f0d5fc702c13d"
+    },
+    {
+      "path": "runtime/nvn_vk.c",
+      "size": 55065,
+      "sha256": "38492204a4df7c370e592a24c11a8e45211bfff639d9ffd2a1faf4e56f6ff7b1"
+    },
+    {
+      "path": "runtime/nvn_vk_dlss.c",
+      "size": 20810,
+      "sha256": "38fb97f0fa4f8b296c53043ae51c4aba1fc8ea6e1677ea257cacec83097ca2da"
+    },
+    {
+      "path": "runtime/nvn_vk_draw.c",
+      "size": 680220,
+      "sha256": "1850e4769c6b35799e9514abc4d40c229a962bc0a377d397b72ba3d1cc801eb6"
+    },
+    {
+      "path": "runtime/nvn_vk_fg.c",
+      "size": 42565,
+      "sha256": "9b64c8502159bed9c736b6f40f1a4bd1fd7f73e1d80eea7c5674055a51008bd8"
+    },
+    {
+      "path": "runtime/nvn_vk_flash.c",
+      "size": 12332,
+      "sha256": "b8fb4ebbe99d2af4aae4a9f0a198737ac50fe2a9b17760da70dae544f8a8b005"
+    },
+    {
+      "path": "runtime/nvn_vk_fsr.c",
+      "size": 116182,
+      "sha256": "2852ac1546e5c4e239b8832dfc36ee3658ec76ae58bea816c25dfab5009c6fe1"
+    },
+    {
+      "path": "runtime/nvn_vk_fsr4.c",
+      "size": 18836,
+      "sha256": "e82a89136e0c8f29cd31b3f25aa0d0ed2f282cedac9a619a44d5bf2b42c3fa8b"
+    },
+    {
+      "path": "runtime/nvn_vk_hudup.c",
+      "size": 31279,
+      "sha256": "2d52c7390388421c9f20a8d400e5a127a24cd2d934100950bb5f060f36910b43"
+    },
+    {
+      "path": "runtime/nvn_vk_m4.c",
+      "size": 281268,
+      "sha256": "0869ee23e097276a8b1016f0866132b2820bce47148d7f78ff3129fa71482532"
+    },
+    {
+      "path": "runtime/nvn_vk_pcmenu.c",
+      "size": 35152,
+      "sha256": "0ec2d2a2ff4735203be943de4a83d70251e612669326b8f491ebede670eb8e4b"
+    },
+    {
+      "path": "runtime/nvn_vk_rec.c",
+      "size": 20740,
+      "sha256": "aedecf9a28a096cc2c97387d6c9cf1a9598895b92502862ac3259ff1751a283b"
+    },
+    {
+      "path": "runtime/nvn_vk_store.c",
+      "size": 1327,
+      "sha256": "4c9d43eb89d5488592fc18920992580eca9d0149906cc691e951ac8dbaa5552f"
+    },
+    {
+      "path": "runtime/nvn_vk_wd.c",
+      "size": 28567,
+      "sha256": "5ac83cb812bb807f0623a59ce090f7439ca7be784a6802555ebe33eac4334800"
+    },
+    {
+      "path": "runtime/nvn_vk_xess.c",
+      "size": 17822,
+      "sha256": "0f9af68ce646f95a0a7406a3c8bade8cbafc1d8668e0fde99a58e62a9e84b088"
+    },
+    {
+      "path": "runtime/options_row.c",
+      "size": 23636,
+      "sha256": "23e66320be34d0e0cd9471e6a396379668ad7b26aff9448a01e7ae46564e7d59"
+    },
+    {
+      "path": "runtime/os_threads.c",
+      "size": 42618,
+      "sha256": "534fccaae0ef84ee8f348e92482fa61b15d6aab9d61ea12e0322544fb788f071"
+    },
+    {
+      "path": "runtime/pcmenu.c",
+      "size": 119695,
+      "sha256": "9a06d4b4d78eacb51999b6deea3ac5db663ee5eebafe51a19adce22524866ed5"
+    },
+    {
+      "path": "runtime/pkz_dump.c",
+      "size": 11219,
+      "sha256": "34d7f001607a6bab02411616277cf4fd302456bd40d78ca13331f474bae34cae"
+    },
+    {
+      "path": "runtime/plat.h",
+      "size": 25528,
+      "sha256": "054e5d214dbb65b4c671062bf50b857872ba8d31a60da900245fa3e98c2a06ab"
+    },
+    {
+      "path": "runtime/plat_audio_sdl.c",
+      "size": 7053,
+      "sha256": "34fbebfdc2f26fd1413c8923964abbadac560b009232773440b4fd464e6139ec"
+    },
+    {
+      "path": "runtime/plat_hash.h",
+      "size": 4588,
+      "sha256": "93459c6834447aadf90d7aa484be59ed56a3a74762e559318239ee30dd123ea6"
+    },
+    {
+      "path": "runtime/plat_posix.c",
+      "size": 78211,
+      "sha256": "d0fba3b828a0478909dbae81c6c5cdf489ffee21b9c4448825cbd6d6377dd1b7"
+    },
+    {
+      "path": "runtime/posix/GL/gl.h",
+      "size": 688,
+      "sha256": "3e4764fae29e957cf1f3034ab803154adf86653df9d3ff5196328ae9b7976370"
+    },
+    {
+      "path": "runtime/posix/GL/gl_android.h",
+      "size": 5661,
+      "sha256": "e81b33403570c2798b94f474203d8e09ad49d237e62ceea277c587a04af923a6"
+    },
+    {
+      "path": "runtime/posix/audioclient.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/commctrl.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/dwmapi.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/gl_android.c",
+      "size": 3513,
+      "sha256": "2382cd8419ce63dbaa997f43c3785f59467f1435ce6c8d879bd4c2a977348f2e"
+    },
+    {
+      "path": "runtime/posix/initguid.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/io.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/ksmedia.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/mfapi.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/mferror.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/mfidl.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/mfreadwrite.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/mmdeviceapi.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/mmsystem.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/objbase.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/psapi.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/shellapi.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/shlobj.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/shlwapi.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/tlhelp32.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/win32_absent.h",
+      "size": 21454,
+      "sha256": "14b3e43134f94c5c2bec760e9476b43c42a97578fb853e9e8c5ef9795c8137ee"
+    },
+    {
+      "path": "runtime/posix/wincrypt.h",
+      "size": 18,
+      "sha256": "534a975141c087f5cb2b78a0b79e260a1d23d928c34136070a0b476c78d6e91d"
+    },
+    {
+      "path": "runtime/posix/windows.h",
+      "size": 240,
+      "sha256": "a140b4e333da7938bc8dd3419252b4f62f7671fec086c869a2dbbd24a030e5ab"
+    },
+    {
+      "path": "runtime/posix/winsock2.h",
+      "size": 2299,
+      "sha256": "f050cf270d8b266f02b7f15bceb5d2be716d92b13ef4c95825c2b5d0eb929dbb"
+    },
+    {
+      "path": "runtime/posix/ws2tcpip.h",
+      "size": 22,
+      "sha256": "24365c9471bc856934783953cf844f2dfd8d0318b528db54b18e9bbb20059a63"
+    },
+    {
+      "path": "runtime/presence.c",
+      "size": 6542,
+      "sha256": "288a5f3e481f07f2c9e4651164ee5af1aa17dadc8f8aa1d00d49aa6e6adc24aa"
+    },
+    {
+      "path": "runtime/presence_names.h",
+      "size": 3756,
+      "sha256": "136f6097d9554021c0fb17310f2e1a84eb822ec059cc505596dc647cbb9c24f4"
+    },
+    {
+      "path": "runtime/prof15.c",
+      "size": 11329,
+      "sha256": "f2f8d9bd1935ec8e92d8a7af8b20a573844345e549d39497c0dcb1d2194d9f67"
+    },
+    {
+      "path": "runtime/prompt_art.h",
+      "size": 6319,
+      "sha256": "f980c1851e2c7e2fe020e828730e9b9ea439d022789147eacb6e61b807717a10"
+    },
+    {
+      "path": "runtime/prompts.c",
+      "size": 14806,
+      "sha256": "bf5ead2620450db7d6623ccad0e9910c38696a7bf14530d3c3a2f98bc45d0f2e"
+    },
+    {
+      "path": "runtime/quad_walk.h",
+      "size": 1312,
+      "sha256": "7eb6a4db50a9183f44f3e6f640cc8afc2c73dcccab52ab4e1ad9b041bf83a489"
+    },
+    {
+      "path": "runtime/r2_imports.c",
+      "size": 24996,
+      "sha256": "9380381a10d38ff53381564c5d119e5192129ac8ab7fa828a3883380780d27cd"
+    },
+    {
+      "path": "runtime/rebind.h",
+      "size": 2504,
+      "sha256": "86fdcef519b2b014b41148a8d24d287a707b019eee27086a2ad547cafa17aa75"
+    },
+    {
+      "path": "runtime/rs_pyramid.h",
+      "size": 1449,
+      "sha256": "549a262a88a7b832c98202ff041d4ef72bed59fed2f92e5d7260cb40f671c1c5"
+    },
+    {
+      "path": "runtime/rt_ext.h",
+      "size": 13811,
+      "sha256": "cee7f2398ca636bb6ef42eb8ddccf69d8409a286b205612e57fc4721b7f0f355"
+    },
+    {
+      "path": "runtime/runtime.h",
+      "size": 9854,
+      "sha256": "d2c0e62c5f5a3978b79acd937c4fad490aecc4683f07ac0985d6127242435703"
+    },
+    {
+      "path": "runtime/scene_step.h",
+      "size": 4761,
+      "sha256": "c47f161f8921e82f242a0d6b28cb19b94606836163a91a57f956ec7f2c97257a"
+    },
+    {
+      "path": "runtime/sdklift.h",
+      "size": 3441,
+      "sha256": "d73bbfa437ad97295e0a899e8cd400207d8dacf0194c1bb6bbce49069efb1945"
+    },
+    {
+      "path": "runtime/sdklift_rt.c",
+      "size": 15622,
+      "sha256": "1f2fcdfeb05c9717a4579384cfc7c13de5eb6811a3d90ce04ea385f8438aea9c"
+    },
+    {
+      "path": "runtime/soft_fmaf.h",
+      "size": 4412,
+      "sha256": "96ef649bd9bab463918ba64cc8ae1cc7df398241a3ad51b7812fd2a76b07db84"
+    },
+    {
+      "path": "runtime/split/README.md",
+      "size": 1077,
+      "sha256": "b31cbfc96782cf3c94312282529bea12a6e484fed39697d433664e065ddce665"
+    },
+    {
+      "path": "runtime/split/image_layout.h",
+      "size": 2234,
+      "sha256": "28419e3d97e52dd561956eff4729248f384c646fe7f2cb9258d7552f7aa7489f"
+    },
+    {
+      "path": "runtime/split/nvn_devinfo.h",
+      "size": 383,
+      "sha256": "623b2d92414d67e2bef996eef9e9b43c22bced6176ac6159c7e3950fe94bf0b4"
+    },
+    {
+      "path": "runtime/split/nvn_sdk_addrs.h",
+      "size": 2496,
+      "sha256": "5751b2cc3b6ff85c5e310c0335f01346b4bd9cdf496a743e38ee7c01a8552cf7"
+    },
+    {
+      "path": "runtime/svg_rast.h",
+      "size": 24032,
+      "sha256": "7bfd9d3915817d25a7ac2de34d4bd984e617b82e4113d0c06a5d7df127a46a4e"
+    },
+    {
+      "path": "runtime/tex_decode.c",
+      "size": 96926,
+      "sha256": "be43d28c0c646a2d13ea1d88f64cb1767073440ed97f272b6dfa0e756e07627b"
+    },
+    {
+      "path": "runtime/tex_decode.h",
+      "size": 15997,
+      "sha256": "8fb7fe053450030e4575c3dc742d5f824b6bda837ea90d7ee6f5766c49604b86"
+    },
+    {
+      "path": "runtime/tex_pack.c",
+      "size": 4256,
+      "sha256": "f82fe1be1c211f350cc1699e68fa843a6eab839b166f19353b73557a6d203cca"
+    },
+    {
+      "path": "runtime/tex_pack.h",
+      "size": 983,
+      "sha256": "1d19b9f79961ba4b7593f6897cd9ec5761aa149dc31e0bad2173cdd6e3cf439c"
+    },
+    {
+      "path": "runtime/third_party/Marcellus-pcmenu.ttf",
+      "size": 26940,
+      "sha256": "c0868c716c2a299e97448c4c58053323f6f461dbbbe3b658fe8311b197667874"
+    },
+    {
+      "path": "runtime/third_party/OFL-Marcellus.txt",
+      "size": 4431,
+      "sha256": "db0149e034e2f2b36edb3c026d8903dc9f5f32e267919c05ee18daa71b65acd5"
+    },
+    {
+      "path": "runtime/third_party/OFL-SourceSans3.txt",
+      "size": 4485,
+      "sha256": "c8be3bbebda76cd7f0c41accb2541223d01e980800c32488bc3f1c2f787bb98b"
+    },
+    {
+      "path": "runtime/third_party/SourceSans3-SemiBold-pcmenu.ttf",
+      "size": 25080,
+      "sha256": "45006d3d022b47e0e5c04f0bd19a4728a87d650d6a1f973335a709e51ce2466e"
+    },
+    {
+      "path": "runtime/third_party/SourceSans3-pcmenu.ttf",
+      "size": 25084,
+      "sha256": "9bbb24d4a4275b052684aa3545154fbb8cbd2fcfa33557bbb9428225eba29e01"
+    },
+    {
+      "path": "runtime/third_party/ffx_api/LICENSE.txt",
+      "size": 1115,
+      "sha256": "0a9a3415a1606b4bf4bb66b2c6ebf0babccc097b82d7334d8e8d0e5597ce6828"
+    },
+    {
+      "path": "runtime/third_party/ffx_api/api/include/ffx_api.h",
+      "size": 10848,
+      "sha256": "4d9dcf243ef5efbf03340a02f16b51a22053243a22e8a9a0b3ce91c26982b4bf"
+    },
+    {
+      "path": "runtime/third_party/ffx_api/api/include/ffx_api_types.h",
+      "size": 13637,
+      "sha256": "53f07c113a9ba493f297656e4481b6539aed0afc9f3cc8da682aa477d270c46c"
+    },
+    {
+      "path": "runtime/third_party/ffx_api/api/include/vk/ffx_api_vk.h",
+      "size": 12253,
+      "sha256": "09ac1855bc4c2f711243d6982909385072ca3f8d30db44d1a82ee5bd637832ad"
+    },
+    {
+      "path": "runtime/third_party/ffx_api/framegeneration/include/ffx_framegeneration.h",
+      "size": 26606,
+      "sha256": "bc78a18aa95f5157b4699b0602700592b624788c5bc55d1762cb46a1b6557ca1"
+    },
+    {
+      "path": "runtime/third_party/ffx_api/framegeneration/include/ffx_framegeneration_api_types.h",
+      "size": 4976,
+      "sha256": "396596af3df63310674e8036abd2ad0fcd061e61334e7a2c76653a2be3c686b4"
+    },
+    {
+      "path": "runtime/third_party/ffx_api/upscalers/include/ffx_upscale.h",
+      "size": 19576,
+      "sha256": "13091e7fe5fd9c82b1fb7c044b9f08f664d9653f599d2ea500738709236fca4d"
+    },
+    {
+      "path": "runtime/third_party/fsr3/LICENSE.txt",
+      "size": 1115,
+      "sha256": "82cf74fc23885107c7f69249ac3f1dac55898ff68320eb2c753984cae6b2d78a"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_common_types.h",
+      "size": 16164,
+      "sha256": "a19560f837c09f0c990e98b5925b731135d908e372af41c5895cbfa70cc9e5c8"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_core.h",
+      "size": 2522,
+      "sha256": "e439aa5f516b2d2ebf070ff1d24561f04fa5f00262a2e4f760764a7d07de7997"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_core_glsl.h",
+      "size": 60377,
+      "sha256": "01afe5b65549b2c0951b494ca4bf570ee2aa89a64344e4c7d98ef86e6613ab42"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_core_gpu_common.h",
+      "size": 87724,
+      "sha256": "0e3c50cb0b4592c051d87e028a1dfa54fbd097942ebb3146964db801dec095d0"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_core_gpu_common_half.h",
+      "size": 98319,
+      "sha256": "d10466cbf027c8c23858a25f8e8cbbbf521d29f373db663c9354221651e9a498"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_core_portability.h",
+      "size": 1682,
+      "sha256": "a7c3a1c213ec083bec401181036cffe7a222af2c430c0bab6bd8c14e83e8a567"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_accumulate.h",
+      "size": 8766,
+      "sha256": "7212a028c6ff3ca4a76f9d62b7f64f5f5adce0f108067d8995c7bc795234afbc"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_accumulate_pass.glsl",
+      "size": 3592,
+      "sha256": "73b5be6db479475559d2374957b2854aa6d7f7ddadba76ef5e4ed7f248ea9564"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_callbacks_glsl.h",
+      "size": 27078,
+      "sha256": "07284a93512d2660153b108374cb238c1634236fb22eb65bf0d8f24ce6efc202"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_common.h",
+      "size": 13353,
+      "sha256": "4898aa014fef875d3644b9b3bed03f31a963349e17ad553198f87ae8af82cb3f"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_luma_instability.h",
+      "size": 5322,
+      "sha256": "82d13d21e161732e48b267d28906f067a8df306ead5aeeed65a1ef66b3e06003"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_luma_instability_pass.glsl",
+      "size": 2992,
+      "sha256": "423345d36c811237af7a41ef5e6220638f5159952e90fa084aa952ddd267581b"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_luma_pyramid.h",
+      "size": 6188,
+      "sha256": "fa6eeaf8197b214ee1853d73da3c66cd0c8fc24444a65237b0023bd68f10d887"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_luma_pyramid_pass.glsl",
+      "size": 3140,
+      "sha256": "3e637a702c2cc6b6a222df4327a4ed565f731c6190e958e0ffec5b43741f7ea4"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_prepare_inputs.h",
+      "size": 5840,
+      "sha256": "acae0499b8805c363c105895afc28fc90e549b38c8bffdcbec1cf9e2f842abb0"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_prepare_inputs_pass.glsl",
+      "size": 2962,
+      "sha256": "bdf3b1ca0fdce968afb79f55d667960382139926eccdfdec46e08dbae3982657"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_prepare_reactivity.h",
+      "size": 12463,
+      "sha256": "ddf7a6d9cd6e357328e972e0b654da977edcb2e337c992b06d6256eeae339e03"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_prepare_reactivity_pass.glsl",
+      "size": 3321,
+      "sha256": "176f6aa5f2f437487222c7fc057ce858795a6677d6ac3e937a1ce36521c6ddfc"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_reproject.h",
+      "size": 3253,
+      "sha256": "d2d01ea2f59658e5494414448f11435879bdac871c3ad7c84b951248bc223702"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_resources.h",
+      "size": 7638,
+      "sha256": "10c6f7619a6c1ff9983fdff9bac565789b1cda52f97ef60b491498223e7b7097"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_sample.h",
+      "size": 28000,
+      "sha256": "e8de656c71b15537ddd891b7485492b7829e6aec1dea96256fbc246c9a7c7366"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_shading_change.h",
+      "size": 2708,
+      "sha256": "13e772ff9bd32244fb990704055040f8dbb945c014cc6f0fdbf553188b300e7e"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_shading_change_pass.glsl",
+      "size": 2506,
+      "sha256": "246d24b76e292b7c8c5ba39dfc3a4dff1486701f5fccc6482284afac5a7daaf9"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_shading_change_pyramid.h",
+      "size": 9662,
+      "sha256": "d4bc6b93e665052ea45e805ef02c5ac142f2e80d2865bdc96cde4864f679fbb5"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_shading_change_pyramid_pass.glsl",
+      "size": 3238,
+      "sha256": "ce34582f454925499523d30d2619e19aefd8f1c091545c37d4ebd8feea91cf55"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_fsr3upscaler_upsample.h",
+      "size": 28487,
+      "sha256": "c51f3af61b43fd779a6685202886dbb5dab3bfea989f8b5060c8c9ab4a93207b"
+    },
+    {
+      "path": "runtime/third_party/fsr3/ffx_spd.h",
+      "size": 42614,
+      "sha256": "d276f32ee18948cb053c991f3c8821f9664c93f12cb2483dd2978f333bca67b2"
+    },
+    {
+      "path": "runtime/third_party/renhdrum/COPYING-Opus",
+      "size": 1945,
+      "sha256": "01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551"
+    },
+    {
+      "path": "runtime/third_party/renhdrum/LICENSE-APACHE",
+      "size": 11340,
+      "sha256": "484dc440af8a5875f0da8a64b127a155a9eca0c9006437e7d2bf811a84ab36af"
+    },
+    {
+      "path": "runtime/third_party/renhdrum/LICENSE-MIT",
+      "size": 1067,
+      "sha256": "c5da914f2cab69c1719b4729f9a8af6db1dda3a721589846d3f06ec0703e9baf"
+    },
+    {
+      "path": "runtime/third_party/renhdrum/NOTICE",
+      "size": 6179,
+      "sha256": "60aaaf441287912ef8633f63ebaa5a582ac41085ef14daea0057eba0c7bacc6e"
+    },
+    {
+      "path": "runtime/third_party/renhdrum/renhdrum.h",
+      "size": 36801,
+      "sha256": "21d737f7de0c866d34e2698e2a47d49985728a0d068ec5c10f9ed60f03f38925"
+    },
+    {
+      "path": "runtime/third_party/renhdrum/renhdrum_recomp_bridge.c",
+      "size": 168588,
+      "sha256": "559c4d27a6499e018bb14e9dea1c11d7dc67c57e1bf9d910fa6899e36205d6a7"
+    },
+    {
+      "path": "runtime/third_party/renhdrum/renhdrum_recomp_bridge.h",
+      "size": 7275,
+      "sha256": "7e2743c1ffb5be4c7fec73d72e0de4d2f05bb292b847bcac36c57a4b8480a95f"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/LICENSE",
+      "size": 2799,
+      "sha256": "476c321f3eb9b76f0fcdffbe7132b1afc0949a72f98b43422e7fecd0a09a5c1f"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/include/rl_achievements.h",
+      "size": 4339,
+      "sha256": "1dea96c04cea8f80cf2f8dd1249c4bb50ca6b07e943fbf7a8fef0fc3d91a898d"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/src/rl_achievements.c",
+      "size": 17847,
+      "sha256": "918fe5ffe4adcbff27211a892b661654a559732f4e7df2b414191ee87439a2d4"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/cjson/LICENSE",
+      "size": 1084,
+      "sha256": "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/cjson/cJSON.c",
+      "size": 80692,
+      "sha256": "607e756460fa0de37d20a7a9181f2de29c97bfb7ce5a0e6c2f548243836cd852"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/cjson/cJSON.h",
+      "size": 16394,
+      "sha256": "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/LICENSE",
+      "size": 1078,
+      "sha256": "bf820c034966a3b6be050bb85f94ec841a0b972bd5d477e362337d0574b5c219"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/VERSION",
+      "size": 52,
+      "sha256": "e119015d52392d617fddc0c9550cf72709eefd561a21dbd4cd7975ec9f47f988"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/module.modulemap",
+      "size": 1282,
+      "sha256": "34c639d6d41252c49a6fdbf298669b7826baeac3412770ccdf967d12cd235f70"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_editor.h",
+      "size": 14236,
+      "sha256": "fee5ef463ec2595a71a5bfb325a798153877f885c9cad1de6ee1891a521139a1"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_info.h",
+      "size": 11489,
+      "sha256": "5c553b7dd109e854b3d3bfbecb9fb69b56cf922c25f88d04d9fe9bb162410f2a"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_request.h",
+      "size": 2133,
+      "sha256": "2d27109deb502ed447cb821815a04c30bec37b90b1016f805960efc056a2d9bc"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_runtime.h",
+      "size": 16451,
+      "sha256": "34d22b460b8ac02c9d66d5f6e14020d815d00954a811ba9ae41c0d3a0c05a8ab"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_api_user.h",
+      "size": 10306,
+      "sha256": "bdb866fe0a865eea2697fda384c724e42bb496a417104d8654aab45f9b3a5c67"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_client.h",
+      "size": 36930,
+      "sha256": "debe8bdaaabe767929f4bdae25f6e93e816ca3030363b22097f79e6bb69c07fa"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_client_callbacks.h",
+      "size": 1702,
+      "sha256": "9c87c09a9b0ef8dd3575d9d13b6b10ce4d9073f49addad4cad04000f8db8ef6a"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_client_raintegration.h",
+      "size": 4403,
+      "sha256": "8b4f9eaa7b16f024e5616cc32aecad7bb6be69bdf011a95ea63871c872509d91"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_consoles.h",
+      "size": 4517,
+      "sha256": "73c1178e501692a11fb702eb1d90d25a7c47ed1d02678c619bc087c9755b132b"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_error.h",
+      "size": 1610,
+      "sha256": "b8d8214fe7ed4c0bb86420f1bfc4c4cb63548907b2c1001fea2083a55554763a"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_export.h",
+      "size": 3081,
+      "sha256": "9683f979bb152781677ffd952a68fdddcb5d951eb227e96a2d1f7fd0feb3be62"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_hash.h",
+      "size": 8794,
+      "sha256": "b2eeb7eb928ed07094463eefd8111ecc69a2f8aeb04e63b23172dcf3663a271b"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_runtime.h",
+      "size": 5968,
+      "sha256": "d10863351b73cbfac8de324571075297654062dad126d677c81cc1d717d0a994"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rc_util.h",
+      "size": 1445,
+      "sha256": "12840744dcca64ffd2e5f0a1c92fca2e235236edd5a66d8787d1d26189254344"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/include/rcheevos.h",
+      "size": 113,
+      "sha256": "793d0d3a84d0f91507cfd606e0d69b4bcf431db0c3f8c3416a8473c76e54b3a7"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_alloc.c",
+      "size": 13621,
+      "sha256": "af007681af7e05593a4daffb403d77f59022ebcac2fb8f5fb38649c5a562b559"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_alloc.h",
+      "size": 4011,
+      "sha256": "3ed6e731c5d911d83d51cda00a5de8a79b78830cbef4728eef40b713c7a1e0e1"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_condition.c",
+      "size": 29329,
+      "sha256": "0a63b7ab9a6e179f44ccced31284e9c2f890cc30a06b3f27019296d992a9a309"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_condition.h",
+      "size": 4727,
+      "sha256": "f7ee5424423fa1251b0dbe3a9cf9e62cacb9f8e19b089dd5dce312e0e3f0bad8"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_condset.c",
+      "size": 28346,
+      "sha256": "2623a61792d2c44fcc7f8b464bdee8a64dd93e672edb6334b9366a1a01b745ce"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_condset.h",
+      "size": 3144,
+      "sha256": "97daa9c79bb3b1a3f5999982335f1a9c9eb6a59f5a3eac3e9afaa1ef2920cf3c"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_consoleinfo.c",
+      "size": 62370,
+      "sha256": "ea191584518488a3b9ecb6f663c3924a57cf8e816387b0deac493c9c005ea5a9"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_eval_state.h",
+      "size": 3391,
+      "sha256": "153db30809da34f587fbb02018dcaa87453cfabb0d170ee13aaf0538fb5fda75"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_format.c",
+      "size": 9889,
+      "sha256": "8458dc2a0e555420646bf2f80f10277f949a17917628af4c921f920f0c87f769"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_format.h",
+      "size": 2226,
+      "sha256": "9ab273596d7c1e93559274c68d7d694346a31f16e916f934b62687b2511ea61f"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_lboard.c",
+      "size": 9832,
+      "sha256": "f93480541b8292e6a965d23bcf148a75dbf386da45562f8848c2dbf23e93cb40"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_lboard.h",
+      "size": 3675,
+      "sha256": "9be96b45ad291ca4ba18e843fdd4b7dc3620ad5cdf04db975bcddc82b3a8b840"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_memref.c",
+      "size": 30111,
+      "sha256": "818555a31d16f956007bb1c6e9ba784a16381541451943ee4395adc7fd377baa"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_memref.h",
+      "size": 4063,
+      "sha256": "dc1635a8025507eac68cbb63791471c070781cb173c0896b037d3745c8c2a82c"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_modified_memref.h",
+      "size": 3952,
+      "sha256": "4f1de1226041060fd7ae32d89dd701c36e7151f25781233edbf11a40214e45b3"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_operand.c",
+      "size": 15136,
+      "sha256": "574aa0e44c6ce363e9d2724d89cf8f9429839b056f51321253a0eeebf0bba8d6"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_operand.h",
+      "size": 4098,
+      "sha256": "1707259c0c9e9d09a3b8466ad3fd55373591dd57e5a95ff3cc151a38995dc2ca"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_operator.h",
+      "size": 1385,
+      "sha256": "9601518d53b7649daef827c256f247f3867b06015d67c2398a88f16c7e8b1333"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_parse_state.h",
+      "size": 4788,
+      "sha256": "0345416698347d1e450a9060c2124375d9e533cbd1e9093b849bb7f3c85f7956"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_richpresence.c",
+      "size": 30768,
+      "sha256": "7a5bd76e1f93a2428f3edc34802e639f2a60917422d1400f6b3d427e41479f9f"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_richpresence.h",
+      "size": 5592,
+      "sha256": "8e7e094c0fa6a96b877a51e295300e31efae8253aa2a28232689eb05e29b863a"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_runtime.c",
+      "size": 31952,
+      "sha256": "93b1ae3b3a7af3faef66d1c919896d5ed3c8db90a4637f832c4590a657f925a6"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_runtime_progress.c",
+      "size": 37472,
+      "sha256": "4f1b82b7ff5f42a1d5f50dfa41e5f9ecee42817368535601c8e4b812a6721229"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_trigger.c",
+      "size": 10487,
+      "sha256": "9836cc5701b1eb536a7d2c1ef9b50f63c249dfabbf1f6849ed60272c4c2aa832"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_trigger.h",
+      "size": 3757,
+      "sha256": "d23a48d73879c23cfc8807768909c9c453e27a65a4fa07ed75ddc9b980500b84"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_typed_value.c",
+      "size": 12859,
+      "sha256": "21829bff83b799781bddbc06ac8bc78914b5600151f34c95b4909005ede43083"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_typed_value.h",
+      "size": 3111,
+      "sha256": "7b7b86406af72bc2cd834a3fa2e91e971d728430327aa41dabcfb777fffb14ef"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_validate.c",
+      "size": 55602,
+      "sha256": "9280284a494e8b37515124eb819a64185287818f08a933dee3b6db516388a6c0"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_validate.h",
+      "size": 1695,
+      "sha256": "f1b84f301bc326da292461276768857af497d91df5ba9fb243ff55b8d063b4b1"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_value.c",
+      "size": 15538,
+      "sha256": "344157dfededc75131afba5a5781996d03ab8eae03bc1ade82aab280f3b95033"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/runtime/rc_value.h",
+      "size": 3929,
+      "sha256": "a34ed5d955b6b284773c45b95be8b264712853f3a82b6104a3713e8cfca2d1c4"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/util/md5.c",
+      "size": 12439,
+      "sha256": "fd38ee6a43316007d4aa816f23c24a8355c58df106b4c54e43ec44afc55df521"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/util/md5.h",
+      "size": 3392,
+      "sha256": "8341e2a307d7cfaeb816b261d92ce87a07be62e3eb58c98d2c769e75a6e2b959"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_compat.c",
+      "size": 7438,
+      "sha256": "0ff1eb764859e63ac1e3376265b5cb9a31d5bc33db35beb7d9f9667473ef04c8"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_compat.h",
+      "size": 3444,
+      "sha256": "fd0f4e98a30ad80d5c44514302036fd8072f13479b3e2e00d4f31f875f1c04b6"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_util.c",
+      "size": 6648,
+      "sha256": "8e7a44443c9062054ee97bb9c60148ea7f14116a42d525d8abe3835a0a5c9666"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_version.c",
+      "size": 157,
+      "sha256": "210091300446cf20bcbfc8f80c747c543a5a99e143887cf6aff16ab5f5a245a3"
+    },
+    {
+      "path": "runtime/third_party/rl_achievements/third_party/rcheevos/src/util/rc_version.h",
+      "size": 1148,
+      "sha256": "99db64703fd642b32812efe3b6fefb4843a2f1da6352aed3cb0d89cefcaafe0d"
+    },
+    {
+      "path": "runtime/third_party/stb_truetype.h",
+      "size": 199192,
+      "sha256": "ecd30b05e0dd4fea3a13c26810dd9e1992dc379049482c393d5a19e6b5090aab"
+    },
+    {
+      "path": "runtime/training_mod.h",
+      "size": 4427,
+      "sha256": "c2fc612d3f8626ca22e5a0368d8fb63459fa87d6e43b737a99345a080c3a4b73"
+    },
+    {
+      "path": "runtime/vk_glslang_shim.c",
+      "size": 5735,
+      "sha256": "372dbfe575a8576c2b510a6952476003a13b8410938ca8529c914fbb332d5d52"
+    },
+    {
+      "path": "runtime/watch.c",
+      "size": 10427,
+      "sha256": "7511677c2a5ffb4abd741ff96bf1b08027918c121a2ab447a9ecb349e692521d"
+    },
+    {
+      "path": "runtime/win32/utf8.manifest",
+      "size": 604,
+      "sha256": "4d78da4da668fd33c9f64947662219c6751783eb0c011b46f909fee3a0d4b5be"
+    },
+    {
+      "path": "runtime/win32/witch-time-game.rc",
+      "size": 89,
+      "sha256": "2553310838384d79d5d08136c1337cc9b946af99cb5ba1251aff52d731916688"
+    },
+    {
+      "path": "runtime/wt_main.c",
+      "size": 3628,
+      "sha256": "701cd6315f0e3ff8593c1c0ade0e0570cbbbc0aba5d2efb5b94fe0bc0fca37d9"
+    },
+    {
+      "path": "runtime/wt_tables.c",
+      "size": 3407,
+      "sha256": "e172925af8a352758560770caa21db367a3a6dcd9eb83864239f7648e7b19e73"
+    },
+    {
+      "path": "scripts/ghidra/ExportOverview.java",
+      "size": 4797,
+      "sha256": "6552448b422d55f995376254e21cb80dc452419263cbb2f2077de1364bd4af6e"
+    },
+    {
+      "path": "scripts/ghidra/Query.java",
+      "size": 6715,
+      "sha256": "522d5b790bb8e6b0ec1ec90ff439a555f1384c385f2644e403096b1b6bb9d2ec"
+    },
+    {
+      "path": "tests/achievements_test.c",
+      "size": 14034,
+      "sha256": "202ae981c5ffa7eaaf2decc79076ee7cfbfc5d0a2873c5034153298d84b0afae"
+    },
+    {
+      "path": "tests/bc3_encode_test.c",
+      "size": 2738,
+      "sha256": "00acb7904ddd895b0301da3a01f5336f61609000550834d7a3cfd22a3cfa8135"
+    },
+    {
+      "path": "tests/bc7_encode_test.c",
+      "size": 4197,
+      "sha256": "a334cae456e6b9139faf2ddf3e61572bd07078f23c203a1eb82ec2b2424abc10"
+    },
+    {
+      "path": "tests/debug_cmd_test.c",
+      "size": 852,
+      "sha256": "4ed5a2438317b274675094de2e1664a0e3375a126b3901320825459b9a03337e"
+    },
+    {
+      "path": "tests/fsr_dither_test.c",
+      "size": 3040,
+      "sha256": "a3627fb4a6d95d899c6e7eb600e5e05a62d8ef6a783c28239bd2816faa2a4826"
+    },
+    {
+      "path": "tests/kb_rebind_test.c",
+      "size": 5273,
+      "sha256": "e652c6dc668b62c8f09d215768df56187a93fbdea3f174adfb95f7652721701e"
+    },
+    {
+      "path": "tests/language_test.c",
+      "size": 2411,
+      "sha256": "913e8754741f570ec40f77733c782858db69af1f350fb916120263358e33a376"
+    },
+    {
+      "path": "tests/mods_ini_test.c",
+      "size": 5001,
+      "sha256": "42314acb9c663a4c7c9405fedad8e8f276296c1f70849fc345c75df48d64def5"
+    },
+    {
+      "path": "tests/mouse_spin_test.c",
+      "size": 4796,
+      "sha256": "6e595fd7358a38aa549152eeeee6f1e03e2598f3f1c9329cb3c38666715582e4"
+    },
+    {
+      "path": "tests/mv_match_test.c",
+      "size": 1361,
+      "sha256": "244aa5d127a6830f073a16d031d6142198b6a88f1eb43de55f3dcfb7ec171165"
+    },
+    {
+      "path": "tests/mx_loop_guard_test.c",
+      "size": 17269,
+      "sha256": "c273c7b8653b2d37734a5c9b393c911741faf6e847339a94d572f80b35392611"
+    },
+    {
+      "path": "tests/mx_prev_test.c",
+      "size": 3102,
+      "sha256": "402aeb2c243c791dce517044e11fc449f8ac6498b463be64cac51020dfa6d5d4"
+    },
+    {
+      "path": "tests/mx_quad_test.c",
+      "size": 4375,
+      "sha256": "6b63f5250d2156ffae43f24d4051500c9a89e8833979e353fdc12385349c51a9"
+    },
+    {
+      "path": "tests/pcmenu_selftest.c",
+      "size": 34712,
+      "sha256": "b3fe343b2d48dbe1667713a0ab641d5d3935919a4c1d9e88da29f9586420bfac"
+    },
+    {
+      "path": "tests/pcmenu_vk/t_pcm.c",
+      "size": 4471,
+      "sha256": "2e6ddafe46f87f9db5fd7883cbd6db3137afecd1446b30b081ca43632eea4b6b"
+    },
+    {
+      "path": "tests/pcmenu_vk/vktest.c",
+      "size": 16004,
+      "sha256": "90c77521165430ae66adc10134804ee455f206ab8e1036e444c8775503cdeee9"
+    },
+    {
+      "path": "tests/plat_hash_test.c",
+      "size": 1291,
+      "sha256": "5782c05f50d242c663172cfbcaf3f83568e2fd14d99da6a76411fa971adda4ce"
+    },
+    {
+      "path": "tests/plat_selftest.c",
+      "size": 10610,
+      "sha256": "e5dbdc3a5f6cbe86791d4f87540d818e839c136a5deee3072a692c8fa9354ce0"
+    },
+    {
+      "path": "tests/plat_ww_test.c",
+      "size": 3835,
+      "sha256": "ea51aa91671b50ff05ac8ac7108961b56515aab5f4bacee07d71c5126ec36bd3"
+    },
+    {
+      "path": "tests/presence_test.c",
+      "size": 3513,
+      "sha256": "4a10be7df4117934f6f829defa5a65b87f600e58924565318d374c31b72ef591"
+    },
+    {
+      "path": "tests/prompts_test.c",
+      "size": 6537,
+      "sha256": "d1538743c9f685b995a701eca8db67f1732a5b7f0a6f932f02ee7ac8cb7cd063"
+    },
+    {
+      "path": "tests/quad_walk_test.c",
+      "size": 1683,
+      "sha256": "d624f3f0dc05863ee3583f54149aaa397b488901df7a6f786156bdc4989143e6"
+    },
+    {
+      "path": "tests/rebind_test.c",
+      "size": 2648,
+      "sha256": "d83d2aa209e401d4656f2c47c2cadc730e08c25c5c334ea3e6bf2bef53cfe1a8"
+    },
+    {
+      "path": "tests/rs_pyramid_test.c",
+      "size": 1625,
+      "sha256": "f7375d584a27a64d705dd3fdf7c0a7a462910e1766a4fa79060521ef8e6d3910"
+    },
+    {
+      "path": "tests/run.sh",
+      "size": 8006,
+      "sha256": "0e6af9097ebfd5229d05fb8dff32b95c119442c889e5a463f0c7156c17ad66b4"
+    },
+    {
+      "path": "tests/scene_step_test.c",
+      "size": 14116,
+      "sha256": "0ceb29d4f7edc0e9b08404f0ffe4c24b4e9db9f4527c56f1c89c3cbced8b1909"
+    },
+    {
+      "path": "tests/tex_pack_test.c",
+      "size": 4501,
+      "sha256": "7d51bb1f1e2a6d5a16365690354d035c5f2608ce2bbee440a566e3f9f9a16741"
+    },
+    {
+      "path": "tests/training_mod_test.c",
+      "size": 3208,
+      "sha256": "44915a3a1b08c7ec65cd4b9a9d1d44ab89bd42092b96eec5b4ac02b92fa3af92"
+    },
+    {
+      "path": "tools/astccmp.cpp",
+      "size": 10035,
+      "sha256": "c05e6b59e15388f7ef5143222bee9a7be83a5510cfd22407dbce172aabe330b4"
+    },
+    {
+      "path": "tools/lifter-check/.gitignore",
+      "size": 8,
+      "sha256": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb"
+    },
+    {
+      "path": "tools/lifter-check/Cargo.lock",
+      "size": 7723,
+      "sha256": "7df7ff824bfd87944b1187c3db698e5d738e0c2ccf24b8022866cf23115216b1"
+    },
+    {
+      "path": "tools/lifter-check/Cargo.toml",
+      "size": 348,
+      "sha256": "2f4ba221391ff41bffe20bb732f7eacacbf6459ea89b1e427b4a5b3ea492a186"
+    },
+    {
+      "path": "tools/lifter-check/build.rs",
+      "size": 271,
+      "sha256": "36350624b417497802c2b8ced1807519628992e4097a599963f0b41d29f3d79d"
+    },
+    {
+      "path": "tools/lifter-check/rustfmt.toml",
+      "size": 16,
+      "sha256": "478e818c64a27dc341fffc827ee4b00c5aeef237ab8745efc9690f87ad245de9"
+    },
+    {
+      "path": "tools/lifter-check/src/main.rs",
+      "size": 28012,
+      "sha256": "e2ff368eadaabfdf611daca456998ea5ed5e79aa8205a96542ecfaa65bae84fb"
+    },
+    {
+      "path": "tools/mxcheck.c",
+      "size": 7069,
+      "sha256": "72731eac69f7f6e536a84b61cf453f370ff0f485bcbc17fc64fba251c2897c22"
+    },
+    {
+      "path": "tools/wtbuild/.gitignore",
+      "size": 8,
+      "sha256": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb"
+    },
+    {
+      "path": "tools/wtbuild/Cargo.lock",
+      "size": 10380,
+      "sha256": "a439ba64428d5013538558927d3d81f465e61c151207b88479f2984e7f3a4d75"
+    },
+    {
+      "path": "tools/wtbuild/Cargo.toml",
+      "size": 607,
+      "sha256": "fec1d7004a9b9e40feb78f0f81808daf04aa9b098679e4834cd43637353e6021"
+    },
+    {
+      "path": "tools/wtbuild/README.md",
+      "size": 27470,
+      "sha256": "fc3db1ad1e46b935d26a8ab3e3c795673e45618fe23e673bd86aaeb71cf0e834"
+    },
+    {
+      "path": "tools/wtbuild/build.rs",
+      "size": 692,
+      "sha256": "f8fc17f689e82d444f34b9a53c734b66be1ea6f4dfda5826336cd0f3d80ba4a3"
+    },
+    {
+      "path": "tools/wtbuild/fps_counters.txt",
+      "size": 10953,
+      "sha256": "a30a9f1441f71bd740737c19121c880a8de796498f54227842acc0f3bcd160a4"
+    },
+    {
+      "path": "tools/wtbuild/rustfmt.toml",
+      "size": 16,
+      "sha256": "478e818c64a27dc341fffc827ee4b00c5aeef237ab8745efc9690f87ad245de9"
+    },
+    {
+      "path": "tools/wtbuild/src/android.rs",
+      "size": 14603,
+      "sha256": "93dc940eab9c9dcb7ebd208db0d21d19e0f8e7398fac0037c22a132a5118b3e0"
+    },
+    {
+      "path": "tools/wtbuild/src/compile.rs",
+      "size": 25846,
+      "sha256": "bf4fe0dcd3e0694810bcab58f8def302c5c9b8497f367f5485dfa40067e53722"
+    },
+    {
+      "path": "tools/wtbuild/src/fake.rs",
+      "size": 14425,
+      "sha256": "0d0b2859ebeda0d1941dddc381144f7915550f43de9f42b176132fce229d327c"
+    },
+    {
+      "path": "tools/wtbuild/src/fixes.rs",
+      "size": 17474,
+      "sha256": "512c54ac1ff47715c782a76bfc71dbd97676e9577803f72c59dab923fe1851dd"
+    },
+    {
+      "path": "tools/wtbuild/src/fps_census.rs",
+      "size": 7547,
+      "sha256": "1ee064e5f4a46ae96a55d05de45b37547fc2aa89d0def1262e567762f39984f0"
+    },
+    {
+      "path": "tools/wtbuild/src/freestanding_check.rs",
+      "size": 10311,
+      "sha256": "6e04d75ced996a1f893edb19674510abed067f68253aee9d12a70f2b11a4597a"
+    },
+    {
+      "path": "tools/wtbuild/src/golden.rs",
+      "size": 1589,
+      "sha256": "e9c1f90c7ccb3da52d6c30e6c0c5765c6fcc88e5e97d5e2e7e923443e0511384"
+    },
+    {
+      "path": "tools/wtbuild/src/layout.rs",
+      "size": 2070,
+      "sha256": "12b4b479d1c72b5bef05f643f009b232dbef595a74e0452b593346e9bedbf490"
+    },
+    {
+      "path": "tools/wtbuild/src/lifter/eh.rs",
+      "size": 76781,
+      "sha256": "a138a25a790e756dc0fbbdcfde884fe5020970c52ea07026552c2b1a99bb723e"
+    },
+    {
+      "path": "tools/wtbuild/src/lifter/fps.rs",
+      "size": 18712,
+      "sha256": "683f0466da5a52e60ce511d51d39bb1dadaa4aaece7c4c996235aa9483341983"
+    },
+    {
+      "path": "tools/wtbuild/src/lifter/jumptable.rs",
+      "size": 34148,
+      "sha256": "b95fe3aadd54549c9502e87ec078d89ceba1d1545ac0f264c407a88c37d4af23"
+    },
+    {
+      "path": "tools/wtbuild/src/lifter/mod.rs",
+      "size": 84517,
+      "sha256": "ab13bb967b1f7f218468c481892eeb81ae3a8dc006ab0e26488cbcde6c4cb98a"
+    },
+    {
+      "path": "tools/wtbuild/src/link.rs",
+      "size": 50832,
+      "sha256": "c2173f6ee431ec621fe9562299c2c5814092b8365fb7fa216aae69d34f0aeab9"
+    },
+    {
+      "path": "tools/wtbuild/src/lprof.rs",
+      "size": 18516,
+      "sha256": "445fd3544e5f99a3c0241c07ef90bb12ab57c6aac4c08380da52c9e4c3debdb7"
+    },
+    {
+      "path": "tools/wtbuild/src/main.rs",
+      "size": 15081,
+      "sha256": "a59f34a6446be03566fbfa39ade4a3176c646afacfac28653a05e58af1707421"
+    },
+    {
+      "path": "tools/wtbuild/src/nso.rs",
+      "size": 7735,
+      "sha256": "55fdbb9bdc1f0abe72c47bd3e83d057216ea4e7c1745a1c8d499409987c08051"
+    },
+    {
+      "path": "tools/wtbuild/src/nvn_procs.rs",
+      "size": 9920,
+      "sha256": "33221f6f7526b37bb96aca1c69da7afbc177d7fef2b704a1fb5028ed65824016"
+    },
+    {
+      "path": "tools/wtbuild/src/pchtxt.rs",
+      "size": 68725,
+      "sha256": "70832c2dab72c3869739ff12d8822229e935a29cdd8567f50e2d0bf7de0c64bd"
+    },
+    {
+      "path": "tools/wtbuild/src/perf_bench.rs",
+      "size": 35646,
+      "sha256": "9f5090924268eb950943bbe6c4fad5a195be4727eb34565e48fb9b41db2e89f5"
+    },
+    {
+      "path": "tools/wtbuild/src/py.rs",
+      "size": 6709,
+      "sha256": "e3ad0ae6eef696fd355e18507f88fda9bfe0615532917bbf5aa687462d1d4307"
+    },
+    {
+      "path": "tools/wtbuild/src/runtimes.rs",
+      "size": 12685,
+      "sha256": "2d48094d9f034e7e2fcb3464698a3a95afe3c7465e737503f57e098c55d9651e"
+    },
+    {
+      "path": "tools/wtbuild/src/sdklift.rs",
+      "size": 26351,
+      "sha256": "f286791209bb63b7dfba8b9d6ae64a8f13c6025e3b7ba7f2ba831350e04597be"
+    },
+    {
+      "path": "tools/wtbuild/src/setup.rs",
+      "size": 99417,
+      "sha256": "7dcd10df8844f112eed495e02fc8b6749b3264f4fb8a55993e840024cb4912b6"
+    },
+    {
+      "path": "tools/wtbuild/src/smoke.rs",
+      "size": 12370,
+      "sha256": "5d5e24204e244cfd3f69888d2711dc4b8e4afe27d2d43494542ff9ab7aa43920"
+    },
+    {
+      "path": "tools/wtbuild/src/switch/container.rs",
+      "size": 13807,
+      "sha256": "e638761b99c2fd0cc00ea6d44a64e5d85e7200c7fed6d0248838d4889c026a0c"
+    },
+    {
+      "path": "tools/wtbuild/src/switch/crypto.rs",
+      "size": 8613,
+      "sha256": "1f6cb11c33e9c6ae3250d3b0d3a578bb4109e293295f31d7ad9301b313ad7558"
+    },
+    {
+      "path": "tools/wtbuild/src/switch/keys.rs",
+      "size": 15872,
+      "sha256": "15266623d34391db38bd83472fd5a061c614739d62ea6082ea42cbfa409ebc88"
+    },
+    {
+      "path": "tools/wtbuild/src/switch/mod.rs",
+      "size": 42129,
+      "sha256": "284bd62e1c10cb1a2266abc56f627f55efaee6024030dac02cc2bf8c036cfadb"
+    },
+    {
+      "path": "tools/wtbuild/src/switch/nca.rs",
+      "size": 33397,
+      "sha256": "9bc33a9aa9430574d1208fbe9553e9e9bfd5c0eed4e342222835d9654992f0b2"
+    },
+    {
+      "path": "tools/wtbuild/src/switch/nup.rs",
+      "size": 28111,
+      "sha256": "77b3c1221ddc5bc9417b9e25782d761ebf632fee5d71c622779d172b616b725b"
+    },
+    {
+      "path": "tools/wtbuild/src/switch/storage.rs",
+      "size": 22641,
+      "sha256": "ab882b3c297195b01605fab299cc9d2aaf0be4210bf6ace9fae3cba40db59fdc"
+    },
+    {
+      "path": "tools/wtbuild/src/tables.rs",
+      "size": 24440,
+      "sha256": "3bf07799a16ea1863f887589a4b96aac99d84885764fd96c51dc88f7c750ea69"
+    },
+    {
+      "path": "tools/wtbuild/src/target.rs",
+      "size": 10970,
+      "sha256": "5b543a3ff21d714494a0aea1697405ff29c68839f55903d2bbff2a65a25945fa"
+    },
+    {
+      "path": "tools/wtbuild/src/tex_shim.c",
+      "size": 1438,
+      "sha256": "502096b7df0a4756ac50f7eda489676ceb2485a3251abcbdc08b198fd5e387a3"
+    },
+    {
+      "path": "tools/wtbuild/src/texpack.rs",
+      "size": 28748,
+      "sha256": "6c29b8529a5a3825abbfcd44b6bb4896209e85471209bcaa636f450616ceae04"
+    },
+    {
+      "path": "tools/wtbuild/src/text.rs",
+      "size": 41551,
+      "sha256": "4d69e76011741498c283c72d911d9c6998fecbaac23c0d949fce5c399cdd7a64"
+    },
+    {
+      "path": "tools/wtbuild/src/text_strings.rs",
+      "size": 51115,
+      "sha256": "483b39862a195db8e6e78297a76c1de217d391585cf5b75138f5414c0aa8da06"
+    },
+    {
+      "path": "tools/wtbuild/src/util.rs",
+      "size": 5901,
+      "sha256": "9836cbf66c3270f7e49c0435312a49485ec1533ec3307469cc3f88cde50d607b"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/fake.cpp",
+      "size": 2773,
+      "sha256": "16178cea08ff642da229bfd7e3d4374786713a6aea705d34db4303ae1f839f0a"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/fake_nvn.s",
+      "size": 6833,
+      "sha256": "00afd951e25861593b7ea9bf5a5d81e63f2c1ff3d99f961183dbf06298991128"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/fake_nvn_procs.s",
+      "size": 2535,
+      "sha256": "45969112d34a698478a9ce46dfd5475be7ec6b9387c80c8c2609d32ee49a1d84"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/link.ld",
+      "size": 1015,
+      "sha256": "f5f9c5ced6fa92c648f344cd24f6709738c58c2e6e167303eba833abe665cd4f"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/main.nso",
+      "size": 66451,
+      "sha256": "c65c95892d049863d45659157f87a2a53485439f3f0a4097b166c6185baea611"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/mod0.s",
+      "size": 448,
+      "sha256": "75830e5f7a6eabe0ab8b6ebc9833402c782b6fd8c3f54c912bc39f242fd9386b"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/roots.txt",
+      "size": 431,
+      "sha256": "05c8cc85cfb89970220b3ec73b3f82b13539c0fd068b121926bfc662320103e5"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/sdk.nso",
+      "size": 63672,
+      "sha256": "597a99153a0c380aab6d8de193332aa5870a8ccfe2165dbb95c6e90c2235c503"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/tables_main.c",
+      "size": 1003,
+      "sha256": "9eb1a3eff741f5d4d192909292428de4ea7846c31c7fff74bba5543cc35560b4"
+    },
+    {
+      "path": "tools/wtbuild/testdata/fake_main/tables_sdk.c",
+      "size": 758,
+      "sha256": "d2ccae16ae462137a4b54e9886540c1802f832a959b1ea69ec52734deb7b879c"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/lift_main.txt",
+      "size": 1434,
+      "sha256": "3109453f80350486dd85c908f2e5f72ae1ab7bd5b1881b63e8bd32346d5060a6"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/lift_words.sha256",
+      "size": 65,
+      "sha256": "42125850317af6659e60be7ba3a6760818b9742f67b83d229013da8ade2ef7bb"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/pchtxt_mods.txt",
+      "size": 124692,
+      "sha256": "985f61452e28bb985d14c1761f8847816ab5d2a658ff5a38af41281f61acdc74"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/perf_bench_report.md",
+      "size": 978,
+      "sha256": "339e8407ff29c65cb1cec80396edf74ded2c258d7932d242b2cff905b0829fb6"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/image_layout.h",
+      "size": 886,
+      "sha256": "68049e12ccbdeda17057b8ac3238e600d23a79af4b800ccf0af2e9ce434bd51f"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/imports_all.txt",
+      "size": 316,
+      "sha256": "b962416c7def949f03d56f653648ab42a4295b85bf4facd8561deef2a8e00a89"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/log.txt",
+      "size": 1171,
+      "sha256": "8bb15e44c90701635d38728eb06ba74f4afef2ddd87a023a6e74c625edbcd242"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/nvn_devinfo.h",
+      "size": 799,
+      "sha256": "11e9e36bde2581108c726b7cad4665290b0149c04d535db8e9fbf7148ae3ad38"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/nvn_sdk_addrs.h",
+      "size": 511,
+      "sha256": "8d04ccdbd81dc24b6aa1c6b26d6869776f06d71db8f55d59687c686fe9a421cd"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/sdk.elf.sha256",
+      "size": 65,
+      "sha256": "37db83ff1319ae5e2f24f6873580f955695f338b5e43eb6f4962357d99665a9f"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/sdkdata.c",
+      "size": 368,
+      "sha256": "8e2a269c0d71ecd7b7afedce42dd82ed3963fffe20a3acc8afb34aac8c4b51b9"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/sdklift_gen.c",
+      "size": 53400,
+      "sha256": "6e7df0a3d560f7c12a2f27a0ec7507818366954990bfecdb17a0aa53d4a57e70"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/sdklift_install.h",
+      "size": 862,
+      "sha256": "c34ca846450753f1463be1eca8192446eb1cf424f9576886da1675f7918cd1a8"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/tables/sdklift_report.txt",
+      "size": 570,
+      "sha256": "365b26568b5326418f33157a288d860a15ec44e8fd949858c67cce7624ab1d0d"
+    },
+    {
+      "path": "tools/wtbuild/testdata/golden/text_banks.txt",
+      "size": 39955,
+      "sha256": "7a29b7fdaba0a575dea7c6a482126cbccc6e4001818f20bb891390196aec1c5e"
+    }
+  ]
+}

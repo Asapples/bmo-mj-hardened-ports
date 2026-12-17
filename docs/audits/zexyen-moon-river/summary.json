@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/Zexyen/Moon-River.git",
+  "commit_sha": "dd05ee04bf95083926b94a176e8e5b80aef6d955",
+  "tree_sha256": "eae6592e70554eb06af83c3db56ce66e97c3633b7a17d00bd49334c549567b72",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [
+    {
+      "url": "https://github.com/mikke89/RmlUi.git",
+      "domain": "github.com",
+      "file": "launcher/CMakeLists.txt",
+      "line": 33
+    }
+  ],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 35,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 4,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 2,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 1,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "findings",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 10,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/zexyen-moon-river/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "launcher/CMakeLists.txt",
+      "line": 31,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(rmlui SOURCE_DIR \"${RMLUI_SOURCE_DIR}\")"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "build-external-url",
+      "severity": "error",
+      "file": "launcher/CMakeLists.txt",
+      "line": 33,
+      "message": "External URL in CMake build file (github.com): https://github.com/mikke89/RmlUi.git",
+      "snippet": "https://github.com/mikke89/RmlUi.git",
+      "urls": [
+        "https://github.com/mikke89/RmlUi.git"
+      ],
+      "domains": [
+        "github.com"
+      ]
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "launcher/CMakeLists.txt",
+      "line": 33,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_Declare(rmlui GIT_REPOSITORY https://github.com/mikke89/RmlUi.git GIT_TAG ${RMLUI_TAG} GIT_SHALLOW TRUE)",
+      "urls": [
+        "https://github.com/mikke89/RmlUi.git"
+      ],
+      "domains": [
+        "github.com"
+      ]
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-fetchcontent",
+      "severity": "error",
+      "file": "launcher/CMakeLists.txt",
+      "line": 35,
+      "message": "CMake FetchContent hook fetches or populates external dependencies.",
+      "snippet": "FetchContent_MakeAvailable(rmlui)"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "launcher/ui/img/logo.png",
+      "line": 645,
+      "message": "Trojan Source BiDi control character(s) detected: U+2067 RIGHT-TO-LEFT ISOLATE.",
+      "snippet": "'/\\ufffdz\\ufffd|i\\ufffd~\\x12\\ufffd\\ufffd\\ufffd\\u2067O\\ufffdsi\\ufffd\\ufffd\\x07.w\\ufffds\\x0f\\ufffdNi\\ufffdr=VYMb'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "launcher/ui/img/logo.png",
+      "line": 11498,
+      "message": "Trojan Source BiDi control character(s) detected: U+202A LEFT-TO-RIGHT EMBEDDING.",
+      "snippet": "'\\u202a\\ufffds\\ufffdl\\ufffd*\\ufffdA'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "runtime/nnpl.c",
+      "line": 116,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "FILE *fc = popen(cmd, \"r\");"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/nvn_vk_draw.c",
+      "line": 5585,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/zexyen-moon-river/staging/runtime/nvn_vk_draw.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/block-buffer/c3187e1b666a4bc4/out/libblock_buffer-c3187e1b666a4bc4.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/cfg-if/afd2352edd22e21e/out/libcfg_if-afd2352edd22e21e.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/const-oid/950d7de3076e4861/out/libconst_oid-950d7de3076e4861.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/cpufeatures/7e17c1cacc7d5aa0/out/libcpufeatures-7e17c1cacc7d5aa0.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crossbeam-deque/291b575044a15cef/out/libcrossbeam_deque-291b575044a15cef.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crossbeam-deque/dee634e85a72dcd3/out/build_script_build",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crossbeam-deque/dee634e85a72dcd3/out/build_script_build",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/build/crossbeam-deque/dee634e85a72dcd3/out/build_script_build.",
+      "snippet": "security_gate_elf_binary_magic"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crossbeam-epoch/6b40ce63b2c6ed52/out/build_script_build",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crossbeam-epoch/6b40ce63b2c6ed52/out/build_script_build",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/build/crossbeam-epoch/6b40ce63b2c6ed52/out/build_script_build.",
+      "snippet": "security_gate_elf_binary_magic"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crossbeam-epoch/dd694eb7dd83af7d/out/libcrossbeam_epoch-dd694eb7dd83af7d.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crossbeam-utils/7dfb130c1d37ade4/out/build_script_build",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crossbeam-utils/7dfb130c1d37ade4/out/build_script_build",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/build/crossbeam-utils/7dfb130c1d37ade4/out/build_script_build.",
+      "snippet": "security_gate_elf_binary_magic"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crossbeam-utils/80186e3a052da0f7/out/libcrossbeam_utils-80186e3a052da0f7.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/crypto-common/c0be75a07e9e85c0/out/libcrypto_common-c0be75a07e9e85c0.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/digest/de8660933d741ecc/out/libdigest-de8660933d741ecc.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/either/5c30cab558ba2e97/out/libeither-5c30cab558ba2e97.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/equivalent/75fbfd84d32b4f92/out/libequivalent-75fbfd84d32b4f92.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/foldhash/2de8ec0da8dcdba8/out/libfoldhash-2de8ec0da8dcdba8.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/hashbrown/049225664ac41919/out/libhashbrown-049225664ac41919.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/hybrid-array/b002acbc50d878e5/out/libhybrid_array-b002acbc50d878e5.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/indexmap/411cc6012ba8c28a/out/libindexmap-411cc6012ba8c28a.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/itoa/c63dca2e0ca7524b/out/libitoa-c63dca2e0ca7524b.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/lz4_flex/b722565ae5fc82a1/out/liblz4_flex-b722565ae5fc82a1.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/memchr/98a32f5ea24d0a98/out/libmemchr-98a32f5ea24d0a98.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/rayon-core/7ae0ab60df235b73/out/build_script_build",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/rayon-core/7ae0ab60df235b73/out/build_script_build",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/build/rayon-core/7ae0ab60df235b73/out/build_script_build.",
+      "snippet": "security_gate_elf_binary_magic"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/rayon-core/e8315ab293ea008b/out/librayon_core-e8315ab293ea008b.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/rayon/04164976e344b628/out/librayon-04164976e344b628.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/serde_core/213c3adecedcf436/out/build_script_build",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/serde_core/213c3adecedcf436/out/build_script_build",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/build/serde_core/213c3adecedcf436/out/build_script_build.",
+      "snippet": "security_gate_elf_binary_magic"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/serde_core/253d803ef2673997/out/libserde_core-253d803ef2673997.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/serde_json/7bb00419f4f8e9b1/out/build_script_build",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/serde_json/7bb00419f4f8e9b1/out/build_script_build",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/build/serde_json/7bb00419f4f8e9b1/out/build_script_build.",
+      "snippet": "security_gate_elf_binary_magic"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/serde_json/7eab4a12985e7a99/out/libserde_json-7eab4a12985e7a99.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/sha2/715bc35f598955d3/out/libsha2-715bc35f598955d3.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/typenum/8f40553624654c60/out/libtypenum-8f40553624654c60.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/wtbuild/5f0ad465ac0c8311/out/wtbuild",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/wtbuild/5f0ad465ac0c8311/out/wtbuild",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/build/wtbuild/5f0ad465ac0c8311/out/wtbuild.",
+      "snippet": "security_gate_elf_binary_magic"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/wtbuild/97ecf255ab1329da/out/wtbuild-97ecf255ab1329da",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/wtbuild/97ecf255ab1329da/out/wtbuild-97ecf255ab1329da",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/build/wtbuild/97ecf255ab1329da/out/wtbuild-97ecf255ab1329da.",
+      "snippet": "security_gate_elf_binary_magic"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/zmij/076f33ffdb99488e/out/libzmij-076f33ffdb99488e.rlib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/zmij/5ce20b3a9171ebfa/out/build_script_build",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/build/zmij/5ce20b3a9171ebfa/out/build_script_build",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/build/zmij/5ce20b3a9171ebfa/out/build_script_build.",
+      "snippet": "security_gate_elf_binary_magic"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-elf",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/wtbuild",
+      "line": 1,
+      "message": "Detected ELF binary magic bytes (0x7F E L F).",
+      "snippet": "7f454c46020101000000000000000000"
+    },
+    {
+      "scanner": "yara-x",
+      "rule_id": "yara:security_gate_elf_binary_magic",
+      "severity": "error",
+      "file": "tools/wtbuild/target/release/wtbuild",
+      "line": 1,
+      "message": "YARA-X rule 'security_gate_elf_binary_magic' matched tools/wtbuild/target/release/wtbuild.",
+      "snippet": "security_gate_elf_binary_magic"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

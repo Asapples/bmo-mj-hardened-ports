@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>LauncherSettingsTests</AssemblyName>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../OpenSmash.Launcher/OpenSmash.Launcher.csproj" />
+    <Compile Include="Program.cs" />
+    <Compile Include="SetupReportTests.cs" />
+    <Compile Include="NoticeTests.cs" />
+    <Compile Include="ArenaUiTests.cs" />
+    <Compile Include="GameFolderTests.cs" />
+    <Compile Include="DlcTests.cs" />
+    <Compile Include="UpdateBuildLabelTests.cs" />
+    <Compile Include="ForcedUpdateTests.cs" />
+    <Compile Include="PresetTests.cs" />
+    <Compile Include="SaveTabTests.cs" />
+  </ItemGroup>
+</Project>

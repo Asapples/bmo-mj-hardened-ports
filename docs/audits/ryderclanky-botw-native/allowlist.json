@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/ryderclanky/BotW-Native.git",
+  "commit_sha": "c24309b0d904d369feab6909776cb230ad3949f8",
+  "entries": [
+    {
+      "id": "allow-fetchcontent-sdl-declare",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_Declare(SDL GIT_REPOSITORY https://github.com/libsdl-org/SDL.git GIT_TAG release-3.4.10 GIT_SHALLOW TRUE)",
+      "reason": "Official libsdl-org/SDL repository pinned to release tag release-3.4.10.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-url-sdl",
+      "rule_id": "build-external-url",
+      "file": "CMakeLists.txt",
+      "pattern": "https://github.com/libsdl-org/SDL.git",
+      "reason": "Official libsdl-org/SDL GitHub repository URL.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-sdl-available",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_MakeAvailable(SDL)",
+      "reason": "Populates verified libsdl-org/SDL dependency declared above.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-glslang-declare",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_Declare(glslang GIT_REPOSITORY https://github.com/KhronosGroup/glslang.git GIT_TAG 15.1.0 GIT_SHALLOW TRUE)",
+      "reason": "Official KhronosGroup/glslang shader compiler repository pinned to tag 15.1.0.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-url-glslang",
+      "rule_id": "build-external-url",
+      "file": "CMakeLists.txt",
+      "pattern": "https://github.com/KhronosGroup/glslang.git",
+      "reason": "Official KhronosGroup/glslang GitHub repository URL.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-fetchcontent-glslang-available",
+      "rule_id": "cmake-fetchcontent",
+      "file": "CMakeLists.txt",
+      "pattern": "FetchContent_MakeAvailable(glslang)",
+      "reason": "Populates verified KhronosGroup/glslang dependency declared above.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-classic-launcher-open-save",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/classic_main.cpp",
+      "pattern": "ShellExecuteW(alert_owner(), L\"open\", (root / \"save\").c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "reason": "Verified Win32 launcher button opens local user save directory.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-classic-launcher-open-folder",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/classic_main.cpp",
+      "pattern": "ShellExecuteW(alert_owner(), L\"open\", p.c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "reason": "Verified Win32 launcher open_folder() helper opens a local directory.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-classic-launcher-open-log",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/classic_main.cpp",
+      "pattern": "else ShellExecuteW(hwnd, L\"open\", p.c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "reason": "Verified Win32 launcher button (ID_LOG_FILE) opens local runtime.log.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-classic-launcher-msys2-helper",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/classic_main.cpp",
+      "pattern": "ShellExecuteW(hwnd, L\"open\", L\"cmd.exe\", cmd, nullptr, SW_SHOWNORMAL);",
+      "reason": "Verified interactive Setup Assistant button installs official MSYS2.MSYS2 via winget and standard UCRT64 pacman packages; never invoked during automated CMake/Ninja builds.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-installer-launch-setup",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/installer.cpp",
+      "pattern": "ShellExecuteW(g_ins.hwnd, L\"open\", launcher_exe.c_str(), L\"--setup\", launcher_exe.parent_path().c_str(), SW_SHOWNORMAL);",
+      "reason": "Verified installer launches local sibling launcher executable with --setup flag when user checks launch checkbox.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-launcher-open-folder",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/main.cpp",
+      "pattern": "ShellExecuteW(A.wnd, L\"open\", p.wstring().c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "reason": "Verified Win32 launcher open_folder() opens local game or user directory.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-launcher-msys2-helper",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/main.cpp",
+      "pattern": "ShellExecuteW(A.wnd, L\"open\", L\"cmd.exe\", cmd.c_str(), nullptr, SW_SHOWNORMAL);",
+      "reason": "Verified interactive UI button installs official MSYS2.MSYS2 via winget and standard UCRT64 pacman packages; never invoked during automated CMake/Ninja builds.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-launcher-msys2-url",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/main.cpp",
+      "pattern": "case ID_TC_LINK: ShellExecuteW(w, L\"open\", L\"https://www.msys2.org/\", nullptr, nullptr, SW_SHOWNORMAL); break;",
+      "reason": "Verified Win32 UI button opens official https://www.msys2.org/ documentation page.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-launcher-open-log",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/main.cpp",
+      "pattern": "if (is_file(log)) ShellExecuteW(w, L\"open\", log.wstring().c_str(), nullptr, nullptr, SW_SHOWNORMAL);",
+      "reason": "Verified Win32 UI button opens local runtime.log file.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-launcher-open-classic",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "file": "launcher/main.cpp",
+      "pattern": "case ID_CLASSIC: ShellExecuteW(w, L\"open\", (exe_dir() / L\"BotWLauncherClassic.exe\").wstring().c_str(), nullptr, exe_dir().wstring().c_str(), SW_SHOWNORMAL); break;",
+      "reason": "Verified Win32 UI button opens local sibling BotWLauncherClassic.exe.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    },
+    {
+      "id": "allow-cemu-metal-xcrun-system",
+      "rule_id": "sg-c-system-call",
+      "file": "runtime/cemu/Cafe/HW/Latte/Renderer/Metal/MetalCommon.h",
+      "pattern": "int res = system(command.c_str());",
+      "reason": "Upstream Cemu macOS Metal renderer helper for xcrun AIR shader cache; not compiled on Windows Vulkan builds.",
+      "approved_by": "security-gate-audit-dvd-550",
+      "approved_at": "2026-12-17"
+    }
+  ]
+}

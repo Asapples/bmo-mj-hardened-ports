@@ -1,0 +1,130 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-BinaryScripts",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "binary-extension-disallowed",
+              "shortDescription": {
+                "text": "binary-extension-disallowed"
+              }
+            },
+            {
+              "id": "binary-magic-archive",
+              "shortDescription": {
+                "text": "binary-magic-archive"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "binary-extension-disallowed",
+          "level": "error",
+          "message": {
+            "text": "Disallowed compiled binary extension '.lib' found in source tree."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-extension-disallowed",
+          "level": "error",
+          "message": {
+            "text": "Disallowed compiled binary extension '.lib' found in source tree."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        },
+        {
+          "ruleId": "binary-magic-archive",
+          "level": "error",
+          "message": {
+            "text": "Detected static archive (.a/.lib) magic header (!<arch>)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "213c617263683e0a2f20202020202020"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-binary-scripts"
+          }
+        }
+      ]
+    }
+  ]
+}

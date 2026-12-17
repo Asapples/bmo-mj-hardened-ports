@@ -1,0 +1,6 @@
+steam_api64.dll, Steamworks SDK 1.65
+Copyright (c) 1996-2025, Valve Corporation, All rights reserved.
+
+This file is redistributed unmodified, as permitted to Steamworks developers
+by the Steamworks SDK Access Agreement (https://partner.steamgames.com).
+It is not open source software and is not covered by any other license here.

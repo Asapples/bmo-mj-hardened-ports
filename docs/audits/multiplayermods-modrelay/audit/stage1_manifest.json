@@ -1,0 +1,2826 @@
+{
+  "schema_version": 1,
+  "repo_url": "https://github.com/MultiplayerMods/ModRelay.git",
+  "commit_sha": "edaf2afd00f49971ad2944c0b6e63a993de702d7",
+  "tree_sha256": "cf3be5e7859e39ddab775d39fe2c16845fab073e061748506d15e2a7171e1113",
+  "commit_metadata": {
+    "sha": "edaf2afd00f49971ad2944c0b6e63a993de702d7",
+    "author_name": "Farhi",
+    "author_email": "leofarhi92@gmail.com",
+    "author_date": "2026-11-30T23:33:15+01:00",
+    "subject": "The game keeps its options and name; the Launcher picks the remote Hub"
+  },
+  "submodules": [],
+  "git_ls_files": [
+    "100644 dfdb8b771ce07609491fa2e83698969fd917a135 0\t.gitattributes",
+    "100644 709f164f56bcbabdd5368c063cc6d94bcb480e8a 0\t.gitignore",
+    "100644 bd399df51409a8b76c838dcda6f98cc586d74ba0 0\tCMakeLists.txt",
+    "100644 9bc415431bb3d236e4d8a0a576cedb2b2af5ff0c 0\tLICENSE",
+    "100644 11e5797332fcfa99ed23de13e93ad808c3ef8a78 0\tREADME.md",
+    "100644 59291ea82d65bf42b84d1fc29c4662aa9bae7e6a 0\tassets/nameplate_font.S",
+    "100644 c096008a93463be264808bf0086cd82b4bbfb14b 0\tassets/nameplate_glyphs.bin",
+    "100644 683fe99fbea7df6732a074e2b6dd299f616ce7e3 0\tbackends/3ds/exheader.py",
+    "100644 37718ab12c6618add0a63188dd9da2ac792cddef 0\tbackends/3ds/extra_pad.c",
+    "100644 b90a65a676102c88babf6c89290d6325abde8cff 0\tbackends/3ds/imgui/Manrope-subset.ttf",
+    "100644 2ed97fd4a2618234f8163f3987595ea4ba67d309 0\tbackends/3ds/imgui/fonts.S",
+    "100644 a75012a4590524d0308c99326f49ebb5f1b6b091 0\tbackends/3ds/imgui/imgui.v.pica",
+    "100644 7dd7b302df06515e4e27875a9f69222407c15071 0\tbackends/3ds/imgui/imgui_3ds.cpp",
+    "100644 a365a24c129166e280dde08f092a5d7b7af961eb 0\tbackends/3ds/imgui/newlib.c",
+    "100644 a43c6916d7a73a555087fa4b61d43739ab40ad70 0\tbackends/3ds/imgui_build.py",
+    "100644 954a4f69ca2e1f28cfb81f089094cac067b81a69 0\tbackends/3ds/link_thread.c",
+    "100644 7701376208a185ee43e2450b14801463daba0c14 0\tbackends/3ds/luma.S",
+    "100644 7a0b668603f924bd08c79c3351a92be3b7fb346d 0\tbackends/3ds/memory.c",
+    "100644 4ae4688654b4c13122998c91902b45e97a233d41 0\tbackends/3ds/native.c",
+    "100644 c861359a804af08727530a7d664a02803717b600 0\tbackends/3ds/nickname.c",
+    "100644 d3a090e8011fa3ee5481d423ee72813007c72914 0\tbackends/3ds/patch.py",
+    "100644 fca6f1bafe22d9eeed5e6f7d3b462a5ceb919ab3 0\tbackends/3ds/profile.c",
+    "100644 21f20549022a825562dd86714a1f07d87d73d207 0\tbackends/3ds/service.h",
+    "100644 0b6c997486347e91008494925eccdfc99bb31d5c 0\tbackends/3ds/startup.c",
+    "100644 e291be7e01ef2e8fd762040fe8c782db31da3ec3 0\tbackends/3ds/storage.c",
+    "100644 f7ab805354ad6d03d1c33a806bae0196a0cd9900 0\tbackends/recomp/README.md",
+    "100644 1b8046fd26247aa25aa19c7a0ab6d8b442f21207 0\tbackends/recomp/modrelay-recomp.py",
+    "100644 da4f567e097dc293d6d0472c21ddfe450a4b05e9 0\tbackends/recomp/modrelay_recomp/__init__.py",
+    "100644 fd3af1f2b8649d8fbf6fc56f9765dfeaa9afb6b5 0\tbackends/recomp/modrelay_recomp/__main__.py",
+    "100644 67581fd276fa19be6a3ca5708042a7ab5a46cf18 0\tbackends/recomp/modrelay_recomp/arm64.py",
+    "100644 dfa736595bb39116169501d706dea55896694077 0\tbackends/recomp/modrelay_recomp/ctr.py",
+    "100644 9dbd4ed92e82c651c62e3942a0ace9f059deda41 0\tbackends/recomp/modrelay_recomp/formats.py",
+    "100644 116b6e0c13457dc0b3223011729490db1169658b 0\tbackends/recomp/modrelay_recomp/integration.py",
+    "100644 7e8098f7448013ef39f48d84244fd3660de5a87c 0\tbackends/recomp/modrelay_recomp/patchfile.py",
+    "100644 4a970d8790d198750924ef7c7b778a52904de337 0\tbackends/recomp/modrelay_recomp/switch.py",
+    "100644 791a8c38d0ded82292902d47d6978a8cfb6b202b 0\tbackends/recomp/modrelay_recomp/verify.py",
+    "100644 656622af834af645f4cce9d56c2183f4878e5829 0\tbackends/recomp/tests/test_arm64.py",
+    "100644 7d455e335a6fc7003a829321259390d946848d03 0\tbackends/recomp/tests/test_ctr.py",
+    "100644 dae998e7fe75ba0ff933e43657c2be388e2ae16c 0\tbackends/recomp/tests/test_extenddftf2.py",
+    "100644 b567b696f3ac4a8d9bf8abeaf1b8e2de70bcfd30 0\tbackends/recomp/tests/test_switch.py",
+    "100644 d159169d1050894d3ea3b98e1c965c4058208fe1 0\tbackends/switch/LICENSE",
+    "100644 4bbd55c805a25dc9eeae7661f2bb40191c5d7ddf 0\tbackends/switch/check-main.ps1",
+    "100644 b297acfee17bd4e2cb5ddd9b4017b6ac7b61f904 0\tbackends/switch/imgui/fonts.s",
+    "100644 98a7f7410d3c7ab978ab25fbef345aa6f7b49a63 0\tbackends/switch/imgui/imgui_input.cpp",
+    "100644 4c0c06d1f6e926e05a73d177773643c1824b7ab5 0\tbackends/switch/imgui/imgui_input.hpp",
+    "100644 45a226be2268d4880fd310bf7b9548372f8d927c 0\tbackends/switch/imgui/imgui_nvn.cpp",
+    "100644 c027fd1f052877beeae786ea7badfeb6a31bef1c 0\tbackends/switch/imgui/imgui_shader.inc",
+    "100644 edcb5c32005e3b51ab47ed4ac980ed9a5d0e01cf 0\tbackends/switch/imgui/symbols.hpp",
+    "100644 9893b5be7b3da0c1d65431350410f0f6ac14dea3 0\tbackends/switch/make.ps1",
+    "100644 ccf9db4ca44d03f8f7a2e4ea54b36cf6e685ee77 0\tbackends/switch/misc/link.ld",
+    "100644 3e5ab22b6ad2546695525f5cb33233b0b862671d 0\tbackends/switch/misc/module.ver",
+    "100644 77613362b78095b83861a3644052de8082478580 0\tbackends/switch/misc/specs/module.specs",
+    "100644 18e3d6b2ce0f3cb052d510262a5dc61552109a8e 0\tbackends/switch/module.mk",
+    "100644 5bb890dbd8304ef1d4e8acdc2381734a9789106f 0\tbackends/switch/native/modrelay_switch_link.cpp",
+    "100644 df4c5845be1fc78cc8fe484a6735b29f37fe7a4f 0\tbackends/switch/native/modrelay_switch_native.cpp",
+    "100644 d1de74ae80f5cedafd0f6c4f22bc13a72090e75b 0\tbackends/switch/profile.s",
+    "100644 5516c97a2047f9b21350f4d322ec91ce1e2fe7f9 0\tbackends/switch/recomp.ps1",
+    "100644 faf5ed286e5652bfad55c71a984708c885d29fd5 0\tbackends/switch/recomp/extenddftf2.s",
+    "100644 0d36fa3fc06d57a37b262f30ca743d4d79ab32ff 0\tbackends/switch/recomp/hooks.hpp",
+    "100644 30d71101b1443d350be2aee8c0ad2e9e3045799d 0\tbackends/switch/recomp/inline_entry.s",
+    "100644 372a9df6e6e6fea6ebdc398d80c91f8a65772647 0\tbackends/switch/recomp/layout.cpp",
+    "100644 b75bc2b6c0c50035e8ec2dffb511716c7992d001 0\tbackends/switch/rules.mk",
+    "100644 6a5ac52a38a24996e6fb6cd0a47f3a805688a367 0\tbackends/switch/source/common.hpp",
+    "100644 c5abab9a9940ecbd03ac9e7b9daf52ec49e93659 0\tbackends/switch/source/lib.hpp",
+    "100644 db78249329466d0aeea02989400eba9c26a12dc7 0\tbackends/switch/source/lib/alloc.hpp",
+    "100644 2bd4836af5c9ecc6cdaf39f2baa33b5a3c922e67 0\tbackends/switch/source/lib/armv8.hpp",
+    "100644 c909233346872e0b0716e542f460d19055f4e947 0\tbackends/switch/source/lib/armv8/instructions.hpp",
+    "100644 72bc7993910980cdf6a1977416dbf3f61ca6e64d 0\tbackends/switch/source/lib/armv8/instructions/base.hpp",
+    "100644 8d7736d04ec8151c719294f924737be4e40b70e6 0\tbackends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/add_immediate.hpp",
+    "100644 6b98363517884c52348bcc090ec44fee66706495 0\tbackends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/adds_immediate.hpp",
+    "100644 c9fb539ef2771308e21d604db74a1fa89e670302 0\tbackends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/base.hpp",
+    "100644 9c965812eb19b67e479e62d675658eec5bb7be78 0\tbackends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/cmn_immediate.hpp",
+    "100644 a4864cc591ff5265f8db3ca8a82d94c8cc305d46 0\tbackends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/cmp_immediate.hpp",
+    "100644 a26cde97a2dbf83ed4cdd2b48f9f34e48b835600 0\tbackends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/sub_immediate.hpp",
+    "100644 987897206fe00e88e559c0dac10af4054b5d41a0 0\tbackends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/subs_immediate.hpp",
+    "100644 0c775c38b916e7d223fe790f78ccba4790d03b2b 0\tbackends/switch/source/lib/armv8/instructions/op100x/base.hpp",
+    "100644 ee9367ba3cedc2995e3b22c83f09ae7d8af881fa 0\tbackends/switch/source/lib/armv8/instructions/op100x/logical_immediate/base.hpp",
+    "100644 0baee02e4a59f5a275991f2de6bd1d1a83be21eb 0\tbackends/switch/source/lib/armv8/instructions/op100x/logical_immediate/orr_immediate.hpp",
+    "100644 4ba55f50e90a59d4d8f03342500841106e10a754 0\tbackends/switch/source/lib/armv8/instructions/op100x/move_wide_immediate/base.hpp",
+    "100644 5ac66b577732a3ddcca18c2283f30b374ec54620 0\tbackends/switch/source/lib/armv8/instructions/op100x/move_wide_immediate/movk.hpp",
+    "100644 ffc6341d491264a47c5840cc88b0c2afe6fc0996 0\tbackends/switch/source/lib/armv8/instructions/op100x/move_wide_immediate/movn.hpp",
+    "100644 5964de5b106cf565d6c8c4fb2bb8ddd580b3d284 0\tbackends/switch/source/lib/armv8/instructions/op100x/move_wide_immediate/movz.hpp",
+    "100644 a6d73bd8d87b51ef785a43bbe0dbea29849a6d9d 0\tbackends/switch/source/lib/armv8/instructions/op100x/pc_rel_addressing/adr.hpp",
+    "100644 4a1062d31a32ce09a0ccdb7c1382662cb8ac2bcb 0\tbackends/switch/source/lib/armv8/instructions/op100x/pc_rel_addressing/adrp.hpp",
+    "100644 99dd03aa323f8925cfcc385ea9979952a997f617 0\tbackends/switch/source/lib/armv8/instructions/op100x/pc_rel_addressing/base.hpp",
+    "100644 fab5a1488b42d0d7a231b6dccad79dfabc64c5a1 0\tbackends/switch/source/lib/armv8/instructions/op101x/base.hpp",
+    "100644 005edab44f8e14a59d779dd11ae1d4e30c0ddbdf 0\tbackends/switch/source/lib/armv8/instructions/op101x/hints/base.hpp",
+    "100644 6cb886ed96edbb878453a8be74e67f456f0460d3 0\tbackends/switch/source/lib/armv8/instructions/op101x/hints/nop.hpp",
+    "100644 2d5ebf3f77e73d9eb1c0234af7112369b7f91f8e 0\tbackends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_immediate/b.hpp",
+    "100644 90623c186ade22b7d9c55cd35567de53c75f5320 0\tbackends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_immediate/base.hpp",
+    "100644 1e28dde42b297abbab04d80522e872c8db9a7d68 0\tbackends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_immediate/bl.hpp",
+    "100644 5a774b17f5d1a05b96f10d16788a9f9117c69cc5 0\tbackends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_register/base.hpp",
+    "100644 c038f9f5a496a58d866e989abe23bdb1dcc991fa 0\tbackends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_register/br.hpp",
+    "100644 62594b9746422c5d3daec28f22e161b7125f4d5b 0\tbackends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_register/ret.hpp",
+    "100644 533ce8be70bec0d35eb1e831e2a0004acee497de 0\tbackends/switch/source/lib/armv8/instructions/opx101/base.hpp",
+    "100644 127d6cbd7f19accbde12cbae71b9494b7e7ca221 0\tbackends/switch/source/lib/armv8/instructions/opx101/logical_shifted_register/base.hpp",
+    "100644 4bcdf2a82c7fe960687bc7bd34ef11bdf3b4014a 0\tbackends/switch/source/lib/armv8/instructions/opx101/logical_shifted_register/mov_register.hpp",
+    "100644 474574648a5f695caab93f49afadd0a7b32850de 0\tbackends/switch/source/lib/armv8/instructions/opx101/logical_shifted_register/orr_shifted_register.hpp",
+    "100644 0d739f2b472abe144fb6f52bb1292c7d3169d5c7 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/base.hpp",
+    "100644 beef7d44d620c27054153da683e0ab27b0e3409d 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_register_literal/base.hpp",
+    "100644 07f8bd147f486c31392f8a14d80858e3600fa2c1 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_register_literal/ldr_literal.hpp",
+    "100644 a276cceedd747655157064351f00fbce8de49956 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_offset/base.hpp",
+    "100644 245bd99ff0dacdad12c0520a385fe9b0c566e16f 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_offset/ldr_register_offset.hpp",
+    "100644 476a776c16ff391284e9602bd991dfa57dd01917 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_offset/str_register_offset.hpp",
+    "100644 1487862550379fd850b04d7b4112e7e23304743e 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unscaled_immediate/base.hpp",
+    "100644 387863f34498fb5bf17b6c02cedd4d509464d807 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unscaled_immediate/ldur_unscaled_immediate.hpp",
+    "100644 64913c4a6dd8c2bec5ebf2b8d29c9382429f88cb 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unscaled_immediate/stur_unscaled_immediate.hpp",
+    "100644 7d7956f843efd5fabd3a0317aa69f43b5a9a6253 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unsigned_immediate/base.hpp",
+    "100644 a004222c18c5f6b34a69cac5a1be0432872049b5 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unsigned_immediate/ldr_register_immediate.hpp",
+    "100644 69dfefc994f6ab7d570a7489ac1acf2c1e050333 0\tbackends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unsigned_immediate/str_register_immediate.hpp",
+    "100644 6edc51e96c4f78a4d4d487e539af602df202fc16 0\tbackends/switch/source/lib/armv8/register.hpp",
+    "100644 9847d24ea4098233f939c2f4e342296d3ddbd57a 0\tbackends/switch/source/lib/diag/abort.hpp",
+    "100644 f64e49c248b3b9a2ce6d1252c86244c275225d45 0\tbackends/switch/source/lib/diag/assert.cpp",
+    "100644 a292a068ebaf45b467f645de00e54e647fd3e094 0\tbackends/switch/source/lib/diag/assert.hpp",
+    "100644 2c1fb95c5ba7e3ee80ac2df4c63ae90691ebd07b 0\tbackends/switch/source/lib/diag/log_types.hpp",
+    "100644 2e3e6673aafb6b02bf2e98067323acd70149b5e2 0\tbackends/switch/source/lib/diag/reboot_to_payload.cpp",
+    "100644 f65fba048cc5ef44bb128552e36561b416596bdc 0\tbackends/switch/source/lib/diag/reboot_to_payload.hpp",
+    "100644 5948e045ff78b180a648500fe00ccebbadd5b4a8 0\tbackends/switch/source/lib/hook/base.hpp",
+    "100644 66796177d346f59f11c731ab3bc5c91d04aac483 0\tbackends/switch/source/lib/hook/class.hpp",
+    "100644 feea387ae98fa4012aead16c874e7399fbe18b31 0\tbackends/switch/source/lib/hook/deprecated.hpp",
+    "100644 4dbad9c2015847fd09b5ef36b4cd5af235d3a65b 0\tbackends/switch/source/lib/hook/inline.hpp",
+    "100644 a44d01ef683c2b6b8ccc761384abdf4217376b14 0\tbackends/switch/source/lib/hook/nx64/hook_impl.cpp",
+    "100644 990a9e8f0fd7dadfc1917a19b627e7b09ab7c634 0\tbackends/switch/source/lib/hook/nx64/impl.hpp",
+    "100644 d2d5f38e9b6a7e145128579907ab1b94ca1301f3 0\tbackends/switch/source/lib/hook/nx64/inline_asm.s",
+    "100644 65ae38401bbe86e885dcee3e3fcb358d72ea7cde 0\tbackends/switch/source/lib/hook/nx64/inline_impl.cpp",
+    "100644 7080efab87631e47e4d1184d3083fc45308c3ae6 0\tbackends/switch/source/lib/hook/nx64/inline_impl.hpp",
+    "100644 89f717777f44eb93540ae55b6e00aabe28f7c97b 0\tbackends/switch/source/lib/hook/replace.hpp",
+    "100644 d09fd878f9ab92a182876e77843ddd042bb63a00 0\tbackends/switch/source/lib/hook/trampoline.hpp",
+    "100644 223cd860cf46b7922d039acf02b14a80653f20cb 0\tbackends/switch/source/lib/init/crt0.s",
+    "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\tbackends/switch/source/lib/init/header.s",
+    "100644 f53846c6d6ca36215957906505721978b69b8187 0\tbackends/switch/source/lib/init/init.cpp",
+    "100644 56ed6b006f372b73c9ce9c6046e03ff5c050db6a 0\tbackends/switch/source/lib/libsetting.hpp",
+    "100644 3d1635902415743853fe69e7995f88d9537f18fa 0\tbackends/switch/source/lib/log/ilogger.hpp",
+    "100644 17a942443c50f3f16ca04cc0148df355b0800a37 0\tbackends/switch/source/lib/log/logger_mgr.hpp",
+    "100644 b1fcad9d6b7779bb444f1cc43b17976198bfc391 0\tbackends/switch/source/lib/log/svc_logger.cpp",
+    "100644 0d330e9135bf5dbccf06ce388169064cada22f2b 0\tbackends/switch/source/lib/log/svc_logger.hpp",
+    "100644 d2c1b7872a396d297735344ae0939407755a862e 0\tbackends/switch/source/lib/modrelay_nickname.cpp",
+    "100644 a71e3d2ec7b1bf5efd48ebaffe644aeda02c07bc 0\tbackends/switch/source/lib/module.cpp",
+    "100644 a9ffab26cda67030b724d2184663e6b2d64d8a8c 0\tbackends/switch/source/lib/nx/abort.h",
+    "100644 a97fbbedef3641cb704b2e81d5a1225df33f8a9d 0\tbackends/switch/source/lib/nx/arm/cache.h",
+    "100644 4b2123227d202088477a39dbb2722f3db36b5cc6 0\tbackends/switch/source/lib/nx/arm/cache.s",
+    "100644 05655a77f53849a90e90501fc773e2c22d105d63 0\tbackends/switch/source/lib/nx/arm/thread_context.h",
+    "100644 70eabe8fe7230ab78ab0d62a8a1b516b4b0a6094 0\tbackends/switch/source/lib/nx/arm/tls.h",
+    "100644 5c597ef0e456745662737bc0ad223c102a9f23ae 0\tbackends/switch/source/lib/nx/kernel/svc.h",
+    "100644 67682e354c69c8f5be72335a0835eadcc644d2d0 0\tbackends/switch/source/lib/nx/kernel/svc.s",
+    "100644 d70cc45acf18aee3dbfc37684387db7af245c3df 0\tbackends/switch/source/lib/nx/kernel/virtmem.c",
+    "100644 22ffb6e0d8b1453884bac016da04ba9a5ead8027 0\tbackends/switch/source/lib/nx/kernel/virtmem.h",
+    "100644 3d10b7d375024e16ea053a25d34146f215823c2b 0\tbackends/switch/source/lib/nx/nx.h",
+    "100644 f20db08bef532c901ec9319a1076621e710c011f 0\tbackends/switch/source/lib/nx/result.h",
+    "100644 c08a43467915847a804e07da7210867ed1e177c9 0\tbackends/switch/source/lib/nx/smc.c",
+    "100644 2e858bc5e9b8529583d3022dbab7681f611ffe00 0\tbackends/switch/source/lib/nx/smc.h",
+    "100644 1820cd26ece80b5e1584090f08d91d51509e5941 0\tbackends/switch/source/lib/nx/types.h",
+    "100644 e6bbf9deeb2299692462cd032a86c51d0030346c 0\tbackends/switch/source/lib/patch/code_patcher.hpp",
+    "100644 7c9910b531755d654579f84bf7099afa1f85ccdb 0\tbackends/switch/source/lib/patch/patcher_impl.hpp",
+    "100644 53f4eb234270f33ed8a106777683fc6b6717cbb5 0\tbackends/switch/source/lib/patch/random_access_patcher.hpp",
+    "100644 41d127562b9e3db1857fad484364bc1f398fc594 0\tbackends/switch/source/lib/patch/stream_patcher.hpp",
+    "100644 02072eeaca875994c3353949c2608659d5652f5d 0\tbackends/switch/source/lib/reloc/reloc.cpp",
+    "100644 4b46d2a01c965e68aae34d71d8f5a19ae796f6d7 0\tbackends/switch/source/lib/reloc/reloc.hpp",
+    "100644 f39ed2c0fdd7a584bbe7d3670fe110ddc8f22ae8 0\tbackends/switch/source/lib/reloc/table/lookup.cpp",
+    "100644 ffe6c6004647f144df84503f2946cf4ddf62c49a 0\tbackends/switch/source/lib/reloc/table/lookup.hpp",
+    "100644 f5564195fe218bb6fd4c53ab3c32078091dea66f 0\tbackends/switch/source/lib/reloc/table/lookup_entry.hpp",
+    "100644 d792cb8d9edab2921d588ec38464097bfe7e1e2a 0\tbackends/switch/source/lib/reloc/table/table.hpp",
+    "100644 3f7b872b01c999c04f8c362169629ac3da01f607 0\tbackends/switch/source/lib/reloc/table/table_set.hpp",
+    "100644 5c7a477aee976e6f4f1da44eb614bcde1aedeba6 0\tbackends/switch/source/lib/result.hpp",
+    "100644 271f138bc4dde2578c9556c33a0dcde9535d5a68 0\tbackends/switch/source/lib/util/aligned_storage.hpp",
+    "100644 4467464af3bdb9143902592fef25661462c7b169 0\tbackends/switch/source/lib/util/crc32.hpp",
+    "100644 ebcb47a90bb0c6903edc4c42e504a992bc4a2c60 0\tbackends/switch/source/lib/util/func_ptrs.hpp",
+    "100644 515b8852408d76368d7c3a14ea40e1dba6993926 0\tbackends/switch/source/lib/util/math/bitset.hpp",
+    "100644 5c5a4d2f94d17b1eb3c64c4d710269537df9676f 0\tbackends/switch/source/lib/util/math/sign_extend.hpp",
+    "100644 17a2af4b15a0b94fa3c9609435cf75c7ee42b3ef 0\tbackends/switch/source/lib/util/module_index.hpp",
+    "100644 4ee8edda3886d4763a6adab82cdd32223fd475a1 0\tbackends/switch/source/lib/util/modules.hpp",
+    "100644 5756c99d463488a639c03c46b6728b12432aa3ba 0\tbackends/switch/source/lib/util/murmur3.hpp",
+    "100644 a74d94afcb46bfbea58447cfe4519a64a747025f 0\tbackends/switch/source/lib/util/neon.hpp",
+    "100644 6fb427693c77fd8a180d27b9a427b39a19623b38 0\tbackends/switch/source/lib/util/ptr_path.hpp",
+    "100644 5ed9564a32c8b89155027c923db713b435f9209e 0\tbackends/switch/source/lib/util/random.cpp",
+    "100644 e3c40e115185cbf93a5988b2e68a0d3de49a2cdb 0\tbackends/switch/source/lib/util/random.hpp",
+    "100644 f5d660dab936baa5aae45efe20a54e2f4c054563 0\tbackends/switch/source/lib/util/stack_trace.hpp",
+    "100644 b9f852ef2bdcefad94d9f03c398c3dfa4f5a894b 0\tbackends/switch/source/lib/util/strings.hpp",
+    "100644 ed9c8c265963a6711f90d7be3df784e146035b74 0\tbackends/switch/source/lib/util/sys/cur_proc_handle.cpp",
+    "100644 50bb8cb903c661438635e05b96566f30a8f5ca7f 0\tbackends/switch/source/lib/util/sys/cur_proc_handle.hpp",
+    "100644 99cd6555733684362f1af84c0adeb11261dcfdd1 0\tbackends/switch/source/lib/util/sys/jit.hpp",
+    "100644 9ed474ea248395537278ff1971c94c882e856b2c 0\tbackends/switch/source/lib/util/sys/mem_layout.cpp",
+    "100644 e8c00538267ea7348feb2e2e73596090cc287f54 0\tbackends/switch/source/lib/util/sys/mem_layout.hpp",
+    "100644 e46e1dccd1d74e562bf123bbd910769f4fb585a9 0\tbackends/switch/source/lib/util/sys/mod0.hpp",
+    "100644 750a59677f62a4e7cb9c89c9c8f52cb961742c9d 0\tbackends/switch/source/lib/util/sys/module_info.hpp",
+    "100644 674dc2edb45310db4b76059b94eb84b25e935207 0\tbackends/switch/source/lib/util/sys/modules.hpp",
+    "100644 aee59ce2875b67786e67f752bc0db558ee509072 0\tbackends/switch/source/lib/util/sys/range.hpp",
+    "100644 081f6b9b8448d9d70c9b6025e702858d3826526c 0\tbackends/switch/source/lib/util/sys/rw_pages.cpp",
+    "100644 b59a4fe36b8f7da6fe0d53ed20074b9aa85245cb 0\tbackends/switch/source/lib/util/sys/rw_pages.hpp",
+    "100644 fcae34aa95de4dfc1f8eb74b34b0bf2a447b2f2f 0\tbackends/switch/source/lib/util/sys/soc.hpp",
+    "100644 f87d515bb7d4f65b12ca1ff9764797bf33741b29 0\tbackends/switch/source/lib/util/type_traits.hpp",
+    "100644 caf8cfe63fa86b13b481ca85ae954e2e36c50284 0\tbackends/switch/source/lib/util/typed_storage.hpp",
+    "100644 3085082d12f04eaedc7f5bb2188e3b0d645049df 0\tbackends/switch/source/lib/util/version.cpp",
+    "100644 9666a5cc314e1638c279b1c034358a68cb7bb874 0\tbackends/switch/source/lib/util/version.hpp",
+    "100644 ea628ac7bad0161519b03bc43996249df45ccbd9 0\tbackends/switch/source/nn.hpp",
+    "100644 217c6c7698edda3d398c345a94b40f3671ec5880 0\tbackends/switch/source/nn/fs.hpp",
+    "100644 a0edbe3749922b5ff681b82139da2d73511c20f3 0\tbackends/switch/source/nn/fs/fs_directories.hpp",
+    "100644 005edd4ce9f9e15e2e5283466fcf79bf1c6013bd 0\tbackends/switch/source/nn/fs/fs_files.hpp",
+    "100644 a929148b1b02cb5597cbd572693363b5c122b025 0\tbackends/switch/source/nn/fs/fs_mount.hpp",
+    "100644 7186132990c954e2a469212cb19bc447aeaa8607 0\tbackends/switch/source/nn/fs/fs_types.hpp",
+    "100644 f3d62a83a5a35b2b20be9a4723a9f8eca8356967 0\tbackends/switch/source/nn/nn_common.hpp",
+    "100644 c1250c95daec7abd12d0837430231cd2dca4cdf5 0\tbackends/switch/source/nn/nnmusl.hpp",
+    "100644 3d9ac8334face71f3e1bc0262ccea1535b1abfe7 0\tbackends/switch/source/nn/os.hpp",
+    "100644 126a34023f582219e867e3c52d28e33b1fbb06ec 0\tbackends/switch/source/nn/os/impl/os_internal_condition_variable.hpp",
+    "100644 451f2d1583e4298c1f6fb55c94e835e140988884 0\tbackends/switch/source/nn/os/impl/os_internal_condition_variable_impl.os.horizon.hpp",
+    "100644 18e9a498d45d275eb9fa36dccf52c743e3b168fd 0\tbackends/switch/source/nn/os/impl/os_internal_critical_section.hpp",
+    "100644 a8ce4f741492aa22993069037c1ebc3848de8599 0\tbackends/switch/source/nn/os/impl/os_internal_critical_section_impl.os.horizon.hpp",
+    "100644 78c8dbb7035e3352a1ed173692e8840c6b33a429 0\tbackends/switch/source/nn/os/impl/os_internal_light_event.hpp",
+    "100644 077940e4d72ff211ff5330287795ec9725669465 0\tbackends/switch/source/nn/os/impl/os_internal_light_event_impl.os.horizon.hpp",
+    "100644 0244436075968cd3216e10fe1b8fe6ad407a37d7 0\tbackends/switch/source/nn/os/impl/os_resource_manager.hpp",
+    "100644 3e4eb7bcd75f049bb15d041e7682d704b8482242 0\tbackends/switch/source/nn/os/impl/os_tick_manager_impl.hpp",
+    "100644 6fd04bc1dc497959f927f8f5eae120fa4d2297ca 0\tbackends/switch/source/nn/os/impl/os_tick_manager_impl.os.horizon.hpp",
+    "100644 74567b092488ba3680356a41af5e31e31e826ec8 0\tbackends/switch/source/nn/os/impl/os_timeout_helper.hpp",
+    "100644 adcc9c5c7e1bad8dda5f278659ec5c85437981ff 0\tbackends/switch/source/nn/os/impl/os_timeout_helper_impl.os.horizon.hpp",
+    "100644 02e31bf001c7278572519e91b6d97a9b6faba0ed 0\tbackends/switch/source/nn/os/os_condition_variable_common.hpp",
+    "100644 1a3e05a99a0288eda3daec118ef967f9dd9248ee 0\tbackends/switch/source/nn/os/os_event_api.hpp",
+    "100644 7740492394cf6ff5d0a372cb29806cdbe8478d1b 0\tbackends/switch/source/nn/os/os_event_common.hpp",
+    "100644 5878eecef4e1170b0d9266782b934e7692fb45f4 0\tbackends/switch/source/nn/os/os_event_types.hpp",
+    "100644 56785c3e112961618e8e7d1657000811a4a1a9ce 0\tbackends/switch/source/nn/os/os_light_event.hpp",
+    "100644 a7c45f65cef8c73682a7b41082e37638d5d8391c 0\tbackends/switch/source/nn/os/os_light_event_api.hpp",
+    "100644 50acfb1fc2acb6b6ccc1cfc5129d3f8e71717074 0\tbackends/switch/source/nn/os/os_light_event_types.hpp",
+    "100644 92036cf73323d874da9f272c6a0d0fb1ea1ddca8 0\tbackends/switch/source/nn/os/os_message_queue_api.hpp",
+    "100644 6b7dcf57d9f8d3368806efe478a2d7ea86c38ea8 0\tbackends/switch/source/nn/os/os_message_queue_common.hpp",
+    "100644 0d68603a76fe573bdd1672876b8ed2e53a31d939 0\tbackends/switch/source/nn/os/os_message_queue_types.hpp",
+    "100644 18c40d4ba69f0ea85f47d7faea2685f1917fb0fc 0\tbackends/switch/source/nn/os/os_mutex.hpp",
+    "100644 4b71bbf2035e4fee090dded03b1f053438321711 0\tbackends/switch/source/nn/os/os_mutex_api.hpp",
+    "100644 74420b160217cb94fda34423572053ca8c654254 0\tbackends/switch/source/nn/os/os_mutex_common.hpp",
+    "100644 92631a765626d9bec5a019a87d76f62180403145 0\tbackends/switch/source/nn/os/os_mutex_type.hpp",
+    "100644 d5011b563632a432ebc51d13576c139730dfdbae 0\tbackends/switch/source/nn/os/os_native_handle.hpp",
+    "100644 88385dc2deea8964379cc18a5639515cd5e330d4 0\tbackends/switch/source/nn/os/os_native_handle_api.hpp",
+    "100644 bc1b8c6acec81c3590d6cc1229662108c50ad4e0 0\tbackends/switch/source/nn/os/os_native_handle_types.hpp",
+    "100644 be9986187f0d08759245fc3af63e666c324baa32 0\tbackends/switch/source/nn/os/os_semaphore_type.hpp",
+    "100644 a4d47ddc984f7d1c0a0f1e52c87b67c6aab2a2db 0\tbackends/switch/source/nn/os/os_system_event.hpp",
+    "100644 ea7689dd129bddefc5a79cff835c31f56347412e 0\tbackends/switch/source/nn/os/os_system_event_api.hpp",
+    "100644 810762f46f02df671ff8d4f17cd0b4646d07e8fa 0\tbackends/switch/source/nn/os/os_system_event_types.hpp",
+    "100644 8c0a8f3bf95d85f83d3f72c82d034bbc82ef6ee3 0\tbackends/switch/source/nn/os/os_thread_api.hpp",
+    "100644 20eea178ba4fdbd46841c9e81a31de210327dcb2 0\tbackends/switch/source/nn/os/os_thread_common.hpp",
+    "100644 cba8f1259a8519543f0dcebd5340cee968fdeb10 0\tbackends/switch/source/nn/os/os_thread_local_storage.hpp",
+    "100644 f8cba61dfd40d0fa8b346051c2d5a66c9196b22a 0\tbackends/switch/source/nn/os/os_thread_local_storage_api.hpp",
+    "100644 064f64d2480a9ad000e6dbf7c7b5d0a442e4d2a1 0\tbackends/switch/source/nn/os/os_thread_local_storage_common.hpp",
+    "100644 4fbc4b3d2e5348fcf63b04566ca9fff71b47cc63 0\tbackends/switch/source/nn/os/os_thread_type.hpp",
+    "100644 46ced2eba3599369935f93e1640749a69c99baa6 0\tbackends/switch/source/nn/os/os_tick.hpp",
+    "100644 49176a6c55e1b54085e7b2bc46632c6fbdc1d1f8 0\tbackends/switch/source/nn/os/os_types.hpp",
+    "100644 47405d9d624686abc030b22187c217b66522fda9 0\tbackends/switch/source/nn/svc.hpp",
+    "100644 b0eeb913ace33805a78e41d9c7edd969223262ca 0\tbackends/switch/source/nn/svc/svc_common.hpp",
+    "100644 e8f16283957a799ab951118835b954b930435dc8 0\tbackends/switch/source/nn/time.hpp",
+    "100644 dfcc674ffc6e9a0cd7a873cd8434a56f6fb02d24 0\tbackends/switch/source/nn/time/time_timespan.hpp",
+    "100644 40a0c4d60fbb411c3972a1280e4e3bd2cff55a9e 0\tbackends/switch/source/nn/util/util_aligned_storage.hpp",
+    "100644 28a7b70d9ab2f5dfae2c4bb5bd4abdabe3ecae66 0\tbackends/switch/source/nn/util/util_typed_storage.hpp",
+    "100644 0bf474f60154f250d25b69b53699d5689e40784f 0\tbackends/switch/source/program/entry.cpp",
+    "100644 a218480a1e37f37591f4747267dd53d867c662ec 0\tbackends/switch/source/program/loggers.hpp",
+    "100644 d3c46e607d514fb318bcb268a331cf49c7d2f722 0\tbackends/switch/source/program/offsets.hpp",
+    "100644 0d037ecbd429402bbcdf1e381e3442d85e7bae30 0\tbackends/switch/source/program/setting.hpp",
+    "100644 cc5126cd4edf7874d610256c3d03a8a4e1c7bdbf 0\tbackends/switch/source/program/version.hpp",
+    "100644 42ff1b975761fe2b3fb4e2396955ae43c20176c9 0\tbackends/switch/source/rtld.hpp",
+    "100644 4ac696266a8a7923252fa3a874ae7b5c952ec034 0\tbackends/switch/source/rtld/LICENSE.txt",
+    "100644 48ddaa42f3c3a45a84f503a3df4ad9b79b1c55c2 0\tbackends/switch/source/rtld/ModuleHeader.hpp",
+    "100644 f84a7c38482622c5846772fbd0cb8478778504b8 0\tbackends/switch/source/rtld/ModuleList.hpp",
+    "100644 f7af1be6e16295814870f4867e3e36e030988620 0\tbackends/switch/source/rtld/ModuleObject.cpp",
+    "100644 ad3bb05d1f5868f7534cab3936aaa13bcd5df912 0\tbackends/switch/source/rtld/ModuleObject.hpp",
+    "100644 f57de9e4f7d54d496af7b49cfc59cd310a010393 0\tbackends/switch/source/rtld/dl_trampoline.s",
+    "100644 6501e62270d09286eb9ec806b7f71d237ff33c98 0\tbackends/switch/source/rtld/ld.cpp",
+    "100644 59a782ba4931d9007440fbda2ddb5a0f8e16e04f 0\tbackends/switch/source/rtld/relocation.cpp",
+    "100644 365f849a0338c3b6bbc9591e6c1229b410c8b879 0\tbackends/switch/source/rtld/utils.cpp",
+    "100644 ac16dba7fabb33ed4e6d952f0f17b727392a3a59 0\tbackends/switch/source/rtld/utils.hpp",
+    "100644 decfe8c7d03cfa667e5e7e5e7ec9d603f9bc52f5 0\tbackends/switch/source/types.h",
+    "100644 e723778c957b63d03afc4479e122b161e135fa47 0\tbackends/switch/system/modrelay_switch_keyboard.cpp",
+    "100644 88e10f69b5a0a46dffb0c9d61a0edcd4d184d0a2 0\tbackends/switch/system/modrelay_switch_storage.cpp",
+    "100644 656e9f7c68f8fa9ad73e68b9896b40e27ab1bcd9 0\tbackends/switch/system/sdk_symbol.hpp",
+    "100644 92adec2624905b230bef9c2618f7ab084ca974b1 0\tbackends/switch/verify.ps1",
+    "100644 cb4a0c82fe96f0302ff207dbf43df34382049e43 0\tdocs/linux.md",
+    "100644 d585f304cc7f610a202c57a2b61feb711e3b846b 0\tdocs/sdk.md",
+    "100644 b383e462e6a2a6ddf59362df52612c51e32abfe7 0\thost/CMakeLists.txt",
+    "100644 b2a37109ff036e153230772749f4ad3c0140d037 0\thost/assets/Cinzel.ttf",
+    "100644 50c9b8bb42f466e7a3f3c8e534ee15aaf5f0848e 0\thost/assets/Icon.ico",
+    "100644 afdfd1412be934fe7cc40a5a2c5e06e354c44dcf 0\thost/assets/LICENSE-Cinzel.txt",
+    "100644 e271172a9ed0cddc895aabb6509f1c7d880b492d 0\thost/assets/LICENSE-Manrope.txt",
+    "100644 41da746aaf06f43473337af161bb7a985bdbfb3a 0\thost/assets/Manrope.ttf",
+    "100644 5479839b01ca324e65258b16890fa5042ff3bcc1 0\thost/assets/README.md",
+    "100644 4606c0e742309dbb141a3f7d7d28d5a7b1df473a 0\thost/assets/Steam.png",
+    "100644 2e839c5d1509e595993da616399f0104e289cc21 0\thost/assets/Steam.svg",
+    "100644 87f6592a1b173211b02ef2d0fca4dc0bf272dcab 0\thost/assets/ui.rc",
+    "100644 d80522b750c3ba292a69b8da4401b877e33ed359 0\thost/guest_memory.cpp",
+    "100644 866088379cc8875c66747ba70e57d48c23553e1f 0\thost/guest_memory.hpp",
+    "100644 edef42681b0361c6b00a01a49a8758ca0d6f0d51 0\thost/hub.cpp",
+    "100644 69637390af4ad5ba44de7d3927cb14ab2151b7fb 0\thost/hub_api.h",
+    "100644 0185cb1214328b565bd74588eda6bbd403345178 0\thost/hub_settings.cpp",
+    "100644 bc4f455bf294511c89942e152e9a88f15576e6d2 0\thost/hub_settings.hpp",
+    "100644 470853c0d0d4c1a85c9f424b34526da1ed3d5b3c 0\thost/launcher.cpp",
+    "100644 1fd1b7e62b8f0346073a1296230921268b953db7 0\thost/launcher_linux.cpp",
+    "100644 faca3ad27b97e7fa73ea6f2db0979a05aa06fefe 0\thost/launcher_picker.cpp",
+    "100644 1ec846f94c69e74198ba1decd1eb8f3f4314100d 0\thost/launcher_picker.hpp",
+    "100644 5ea0e926a3cc3d1e176fe60879355dcc19b8f3fb 0\thost/loopback.cpp",
+    "100644 74f6f57f962e3a85e80bf63b76592d50ea921c7a 0\thost/process_linux.cpp",
+    "100644 102f43397e8667667586402181cee3d2e4ac6a68 0\thost/process_linux.hpp",
+    "100644 da99533933528a4f3277250e952f92294e9df3d9 0\thost/relay_wire.hpp",
+    "100644 8a6adb0022b81fd22a4294a3128fd4e9459b58dd 0\thost/remote.cpp",
+    "100644 9ccc4420397be8fe6bbcef504b9976d236d56b52 0\thost/remote_control.cpp",
+    "100644 2c315a1b0a7d85b17a382d5325c39eddf0281d6c 0\thost/remote_control.hpp",
+    "100644 fef1778a2066ffbe895bbe271b4f6e169731f4ff 0\thost/server.cpp",
+    "100644 20a14e1aeb236945d6f14a5feda36b84f14e44c8 0\thost/session.cpp",
+    "100644 3b91a60091a0d20afc5c9081fe5a833c620a4bff 0\thost/session.hpp",
+    "100644 22afafc7e99135b994744c2c37927c38470e171f 0\thost/social.cpp",
+    "100644 a66103f8072d4c9e6cc58b3e1b2324c1f1985de8 0\thost/social.hpp",
+    "100644 09223745788bc0c67faa60823dc27efbd31b4e3c 0\thost/socket_platform.hpp",
+    "100644 f84d6b207dd02bc1695a2dd8eb2e707bd1a5c916 0\thost/steam_link.cpp",
+    "100644 c7006c2477fc830da315ffe68a6836fb2886e701 0\thost/steam_link.hpp",
+    "100644 9d07a19461378105b5d437400ea6d2b0da068050 0\thost/tcp_link.cpp",
+    "100644 ba7e91852c1c32582ce333a1f500085eb431954d 0\thost/tcp_link.hpp",
+    "100644 568a885c86643ef345ad804e1ed4364cf9ba6727 0\thost/tests/arena.c",
+    "100644 1ec5cf7877a57d732e0d071e50e243157f99aba8 0\thost/tests/chat.c",
+    "100644 f56d89a3c63c54ad3d95b5a89ac39ca1a3e1d84f 0\thost/tests/game_hub.cpp",
+    "100644 0aee81ce1902297ecba229f29bc7f5abea694504 0\thost/tests/game_owned.cpp",
+    "100644 b4fc19624653835d183df71ee47a6bbcc064f0df 0\thost/tests/game_style.cpp",
+    "100644 014d77f9c17a248e0ab3be210787f2ca3ffca5c4 0\thost/tests/guest_memory.cpp",
+    "100644 553221cfbfa3580a742ad1668ac630b4d45da8f3 0\thost/tests/hub_edit.cpp",
+    "100644 dae719b8d9a327c135fddd6939faed4c7464c510 0\thost/tests/hub_fixture.cpp",
+    "100644 196029164d5133d2898f724f4384454792b16074 0\thost/tests/imgui_atlas.cpp",
+    "100644 b42d500da5fdd1e75952c260009c86fbc3dc90ef 0\thost/tests/imgui_raster.cpp",
+    "100644 c7be6bbbabb2c17a04cf074c608b0777afbe1db1 0\thost/tests/link.c",
+    "100644 8c068a3342ab4d9f2802679a4c7d5880de36f097 0\thost/tests/linux_memory.cpp",
+    "100644 40b57614acc65ff66c20947a899cba5e0c881112 0\thost/tests/linux_ui.py",
+    "100644 90fd989d9a4a39e8bbaa33bce7fa9c5caebe2acb 0\thost/tests/options.c",
+    "100644 67beb4b78c6b1fcfa19b95c2e84f2301be3d29d4 0\thost/tests/platform_memory.hpp",
+    "100644 7a1b37382496aab12debcfc27edc142ee01064de 0\thost/tests/remote.cpp",
+    "100644 f6f8c6c44b77d61552243a865b5f0d56c1964e70 0\thost/tests/remote_hub.cpp",
+    "100644 edc66d173d0ce9f60806aed19b0275bacce742f7 0\thost/tests/remote_hub_linux.cpp",
+    "100644 b9b03cc51b0ac54e6eff7f321aa0d6f1f9a387d7 0\thost/tests/resend.c",
+    "100644 550e4d03f0672c464a6da51515998ff70efd8326 0\thost/tests/server.py",
+    "100644 5143b7462b8301abc6627faf29563ed6c0fda2e5 0\thost/tests/settings.c",
+    "100644 1256296d0b9e7cb9501b00147dddea4a2ae55221 0\thost/tests/text.c",
+    "100644 dd070af8fad4c5801dc296f342da3ffad26caabe 0\thost/tests/transport.c",
+    "100644 297e429eca6fbe484d42f5246034c92a21466cbd 0\thost/tests/ui_options.cpp",
+    "100644 d5ba3155f0f438ba765551a5e2419bf3eaa8be64 0\thost/third_party/imgui/LICENSE.txt",
+    "100644 4bb84416919ef37851e3354754efd7e6a1944941 0\thost/third_party/imgui/backends/Linux-backends-source.txt",
+    "100644 f16a31d6d08803bcfeffded9a67b2e544e51e7f0 0\thost/third_party/imgui/backends/imgui_impl_dx11.cpp",
+    "100644 c75652e10b8b316e1c06c80ffdda200f8f3f024f 0\thost/third_party/imgui/backends/imgui_impl_dx11.h",
+    "100644 10d512a2637d060fab09bd24021385f85962beed 0\thost/third_party/imgui/backends/imgui_impl_opengl3.cpp",
+    "100644 17a49cd51fe98edd919a6ddccdb27f191d6d079a 0\thost/third_party/imgui/backends/imgui_impl_opengl3.h",
+    "100644 47f9fb3647020425440fdb1a0686c65c84eb08a8 0\thost/third_party/imgui/backends/imgui_impl_opengl3_loader.h",
+    "100644 a93bcc29eeb0b222b83b7bb9e8af510a959ae8d1 0\thost/third_party/imgui/backends/imgui_impl_sdl2.cpp",
+    "100644 63ef7071a5ab7a50f6b4472cede92d903e786044 0\thost/third_party/imgui/backends/imgui_impl_sdl2.h",
+    "100644 eb38c31dac5b7cdea92c23bd24af1e4c1363c21c 0\thost/third_party/imgui/backends/imgui_impl_win32.cpp",
+    "100644 0f1b9b29cb44f61236ff020a03b7b2794729c950 0\thost/third_party/imgui/backends/imgui_impl_win32.h",
+    "100644 0d843be26dcaa78eb59365dd2577099e095ab36c 0\thost/third_party/imgui/imconfig.h",
+    "100644 f2e01f5d4e970f04c36afd2cac89172733bfad20 0\thost/third_party/imgui/imgui.cpp",
+    "100644 960d6bd8f93f49c65d5d21ae8a06b3cc14b23e73 0\thost/third_party/imgui/imgui.h",
+    "100644 9c5171d3c4f24630a41a6139599b7b214f355454 0\thost/third_party/imgui/imgui_draw.cpp",
+    "100644 d870ba0b7ddaf0fcd12b128b5faa0f5552f2356b 0\thost/third_party/imgui/imgui_internal.h",
+    "100644 98dd7baad565a8901420452e3f13839d7b2b7154 0\thost/third_party/imgui/imgui_tables.cpp",
+    "100644 50bf2fe6dde69308f5d301b2a84fe5cd3c790d01 0\thost/third_party/imgui/imgui_widgets.cpp",
+    "100644 ad089213096115f070b52e0a3e554f3cbcd30f2d 0\thost/third_party/imgui/imstb_rectpack.h",
+    "100644 583508f0b603d310eed047572df5dfac61351787 0\thost/third_party/imgui/imstb_textedit.h",
+    "100644 ec4d42c7dc55ce71aac39fe20d61dcf724855dfd 0\thost/third_party/imgui/imstb_truetype.h",
+    "100644 4d1a37ad7cb874769d911fc3362d567da3aca291 0\thost/third_party/json.hpp",
+    "100644 f18b1f3abdcb55e82ecdd84f476e7f366b00183b 0\thost/third_party/utf8proc/LICENSE.md",
+    "100644 6e276e41b4fdc8c0c5fc870024ebb56c95dc8fb8 0\thost/third_party/utf8proc/UPSTREAM.md",
+    "100644 0e277e0c27ed0d9cc3d1b254b24d6a4bfc8c9019 0\thost/third_party/utf8proc/utf8proc.c",
+    "100644 d842f6bcdf3a2e4a70de82fda94371851cfd5567 0\thost/third_party/utf8proc/utf8proc.h",
+    "100644 5d6bcc2fd81c335f4dabcca5f3242f29d440cdd8 0\thost/third_party/utf8proc/utf8proc_data.c",
+    "100644 caa703d4051afbcf809575ca004c007dd31286e5 0\thost/ui/game_owned.hpp",
+    "100644 67915b684f7c1be245bc265fc5a5f2194c551d59 0\thost/ui/host_assets.hpp",
+    "100644 d53c2a815b171e77d7f46967a40a2c50f1cddbaa 0\thost/ui/hub_edit.hpp",
+    "100644 9c0e6b1a781c2d0ffaf6e09b412ee283d3691903 0\thost/ui/hub_style.cpp",
+    "100644 4a50b445171738e08eb43a6d686312bd04488506 0\thost/ui/hub_style.hpp",
+    "100644 cb1a2afae683cb75a5a504439c3d71a5cba2b9ac 0\thost/ui/hub_ui.cpp",
+    "100644 82af9c48dea8352c16f99f3c6df54bd283b205a6 0\thost/ui/hub_ui.hpp",
+    "100644 ddf6d47a7494fc57a9a7b68f94b7e8e2fb966580 0\thost/ui/ui_language.hpp",
+    "100644 49912a0c45d6b2e31ebfd63de8b65f02bc652d54 0\thost/ui/ui_theme.hpp",
+    "100644 5cfb7885eb3e79f8e50c06415d5021b77f614f85 0\thost/ui/window.cpp",
+    "100644 719c509db15994b055270fde94a4082469cdff25 0\thost/ui/window.hpp",
+    "100644 68979c75ec50ac43d756060793bcf908d76b620a 0\thost/ui/window_linux.cpp",
+    "100644 b3b817d6c4a35ba3d1b2d692688aa13ed0c20b6a 0\thost/window.cpp",
+    "100644 6c961d0a088296f5b2e2dce406c326c2712ed196 0\thost/window_linux.cpp",
+    "100644 385f560b5b2b09a0be44b8cf4fd6a66b8829f296 0\tinclude/modrelay/arena.h",
+    "100644 aa484249d534c020b54560cfbb36a282557c019a 0\tinclude/modrelay/byte_buffer.hpp",
+    "100644 635f9c7c7d87203863c9c99358966ea0285138c2 0\tinclude/modrelay/chat.h",
+    "100644 19df3b16176b061ee6bbef1fcaf67f4d8a2c8b3e 0\tinclude/modrelay/config.h",
+    "100644 4d2c8660d1e59990e282dd4bfeb714a4d6cd15d4 0\tinclude/modrelay/config.hpp",
+    "100644 b50a20c600bbb7a370991ae7e683099e9c63797e 0\tinclude/modrelay/connection_labels.h",
+    "100644 ac88ce2ac774cb0a1f902b20bcff09b063038a14 0\tinclude/modrelay/diagnostics.hpp",
+    "100644 78652350c9dbd52ac9a7ed1e21f03dfd0fc87018 0\tinclude/modrelay/draw_distance.h",
+    "100644 ef565d9f24fd1770414cbfefbd48c7da84dcf64f 0\tinclude/modrelay/extra_pad.h",
+    "100644 3812fa8bb1dcb96bab10ce3a49a22d7e2b5ccdd0 0\tinclude/modrelay/imgui.hpp",
+    "100644 2759e40592db5404d85202af9772d1afea4bfcef 0\tinclude/modrelay/imgui_3ds.h",
+    "100644 b52c388ea32837261f47e5282ff06ba3d9f67810 0\tinclude/modrelay/language.h",
+    "100644 5f4e9d560f740e9cebf6976825029db8400b4990 0\tinclude/modrelay/link.h",
+    "100644 93d8d3c67200611b4dae8cc552a63c154aa2eb16 0\tinclude/modrelay/matrix_blend.h",
+    "100644 2c1647f0f8113f407e5d80eb26e6bbea9c11404c 0\tinclude/modrelay/memory_bus.h",
+    "100644 9a9c57f110c9a808bdcdcd5679f3bf9846e36646 0\tinclude/modrelay/memory_bus.hpp",
+    "100644 eda78841f52c144445be32593bcbdd264a51e103 0\tinclude/modrelay/multiplayer_label.h",
+    "100644 158e1a1284ae9ce7d7c161691a915097aef1667d 0\tinclude/modrelay/nameplate.h",
+    "100644 905a3a6d0945473a1a7d49b076a23e972ba3b202 0\tinclude/modrelay/native.h",
+    "100644 21fc231200954836b1f05558f8810c52cb5665b4 0\tinclude/modrelay/nickname.h",
+    "100644 85f16ec97abd1666a22a169bbfcd1d57e7577a81 0\tinclude/modrelay/options.h",
+    "100644 0ee016a2d4bb4cf16ffdfde4932c5694bacfca09 0\tinclude/modrelay/pica_texture.h",
+    "100644 fbc374d8f759c295dc6741484a385cd44b9292c5 0\tinclude/modrelay/players.h",
+    "100644 4b819914610c9bae5010d574ca9c5ff77e912f43 0\tinclude/modrelay/playout.h",
+    "100644 a632a332bcfdf48bc09d266341746a2fcd45088e 0\tinclude/modrelay/pose_codec.hpp",
+    "100644 6dcb7ad7d2dee66e8718b58091953bed96026c73 0\tinclude/modrelay/pose_playout.hpp",
+    "100644 40728e71f67f8bca1630b6cb0bf1f6c35c8df75b 0\tinclude/modrelay/profile.h",
+    "100644 83950e986b3187c5f670a2e55c5ee62948e5ece5 0\tinclude/modrelay/readout.hpp",
+    "100644 3877908874e0f323771b0cbcf1e0fe721c9bfbb0 0\tinclude/modrelay/relay_protocol.h",
+    "100644 81fdb7d0fc7c728e0d409085f121addff0f6a626 0\tinclude/modrelay/remote.h",
+    "100644 25cfd3f61f22d2a97347d494151528b554b08605 0\tinclude/modrelay/resend.h",
+    "100644 94124ca6c198db47a3de8a4228cab2a4f7aa4727 0\tinclude/modrelay/scene.h",
+    "100644 c354040d3f965498ee44a6b7fc4951fb4a700374 0\tinclude/modrelay/settings.h",
+    "100644 9bbab61875f90c7d821ff464249fd7df779f886e 0\tinclude/modrelay/storage.h",
+    "100644 5189a980c1922ece908fda64e7ded2eb2ebc8ee8 0\tinclude/modrelay/switch.hpp",
+    "100644 5d2e5d670c72606b648c9b94882e3e59802a522b 0\tinclude/modrelay/text.h",
+    "100644 91747815dda71cf3f2feab6d50cd6a17bc2664c6 0\tinclude/modrelay/transport.h",
+    "100644 c329264feb6530281832902f45085b47c8d35a72 0\tinclude/modrelay/transport.hpp",
+    "100644 f4bd746e2b9e76683136c8495362688f26b9fed1 0\tinclude/modrelay/ui/document.hpp",
+    "100644 fe2c3d85cb010ff4cdbaa651c1267f637e93f89b 0\tinclude/modrelay/ui/fonts.hpp",
+    "100644 66e95bb694341aa16797bd63b80c20fbfa3c0d1a 0\tinclude/modrelay/ui/game_hub.h",
+    "100644 fb431e26b5f4e0ea6a4c5c603da9c9bfa14915b6 0\tinclude/modrelay/ui/game_hub.hpp",
+    "100644 3d5774088ffa5e3982449d238c258dae8841b18e 0\tinclude/modrelay/ui/game_style.hpp",
+    "100644 8e74a99c3bb31b825e3074bb1a4f163f40efcb50 0\tinclude/modrelay/ui/options.hpp",
+    "100644 a8378a2d989bd4d630263a961cf2e46fdbf754be 0\tinclude/modrelay/words.h",
+    "100644 1c2727efd78abbff8afc8f82af2f98f45a9d67b7 0\tlicenses/And64InlineHook-MIT.txt",
+    "100644 9d41bedf0a34112e8bf84abf44123dadf0ab7ad4 0\tlicenses/Atmosphere-NOTICE.txt",
+    "100644 afdfd1412be934fe7cc40a5a2c5e06e354c44dcf 0\tlicenses/Cinzel-OFL-1.1.txt",
+    "100644 d5ba3155f0f438ba765551a5e2419bf3eaa8be64 0\tlicenses/DearImGui-MIT.txt",
+    "100644 e271172a9ed0cddc895aabb6509f1c7d880b492d 0\tlicenses/Manrope-OFL-1.1.txt",
+    "100644 a48653de31dcdbbc5059b4c13fc142da52caa458 0\tlicenses/README.md",
+    "100644 ea885681b7eb20fd2f02f674558d15899dfb7e84 0\tlicenses/Steamworks.txt",
+    "100644 d159169d1050894d3ea3b98e1c965c4058208fe1 0\tlicenses/exlaunch-GPL-2.0.txt",
+    "100644 17c947eb3cd6ecdab58c15a646e2ffc4750eedcb 0\tlicenses/libctru-zlib.txt",
+    "100644 4070533b29c817bc67b3d75e511c707ee52e3081 0\tlicenses/libnx-ISC.txt",
+    "100644 3ebe16ff3f0d6296db69eee9e5704491e91d4aa3 0\tlicenses/nlohmann-json-MIT.txt",
+    "100644 b0f8e6c74a1734bd1fbbaa9f5de8222220b9b147 0\tlicenses/nvn-headers-MIT.txt",
+    "100644 4ac696266a8a7923252fa3a874ae7b5c952ec034 0\tlicenses/rtld-ISC.txt",
+    "100644 f18b1f3abdcb55e82ecdd84f476e7f366b00183b 0\tlicenses/utf8proc.md",
+    "100644 e599095f060df76a3554280a93de3ab483c1348a 0\tsrc/chat.c",
+    "100644 07d97c43e60c1016749f8dab148f040978692392 0\tsrc/imgui/context.cpp",
+    "100644 a0b4262c3f45c15e84837b44d215252ed690d703 0\tsrc/imgui/context.hpp",
+    "100644 2c51f2bef68702787a289073dea894fd8b54b846 0\tsrc/imgui/input.cpp",
+    "100644 4821518dba22db6944c9e75d25bf9f4f73bb544f 0\tsrc/imgui/input.hpp",
+    "100644 ebc2a3834c0d3d092a531a47659432f37dad2141 0\tsrc/imgui/memory.cpp",
+    "100644 478cb4c2eec89fdfebd5f51c8036c3d6d09e0d89 0\tsrc/imgui/memory.hpp",
+    "100644 7d8e95c5a906436fb166a784498e4f7b874d646d 0\tsrc/imgui/raster.cpp",
+    "100644 38ce4ac1405e8457d19ad0465501975573a9988e 0\tsrc/imgui/raster.hpp",
+    "100644 075dcc34396d64b1b646dd26d889d084b6f45b2d 0\tsrc/imgui/test_window.cpp",
+    "100644 7cf327f508ca56f1e8a5ac7c7b54169bc1c2a7dd 0\tsrc/link.c",
+    "100644 ee27f770ae3b251affa5046a5b14a5a36f64ebf4 0\tsrc/options.c",
+    "100644 0ee6a0894b22fac171c567dd0cf980b76f101d95 0\tsrc/remote.c",
+    "100644 6b2e25622741ce720b17082be2c9327f82e4e93f 0\tsrc/settings.c",
+    "100644 5ea67b8d33f6da1bd2bdce0ed4308d70edc57d53 0\tsrc/transport.c",
+    "100644 ad815449f06b56fc4d1bcdc4415f31f425c4835b 0\tsrc/ui/document.cpp",
+    "100644 b1d50e6a15224d1187497514ba07c7e0fa3f9bcc 0\tsrc/ui/game_hub.cpp",
+    "100644 789cab864b8216305ba965bc6625f7e053c3f88b 0\tsrc/ui/game_hub_c.cpp",
+    "100644 2992f4eed3896c21dc729b3590d15bb3486aecb7 0\tsrc/ui/game_style.cpp",
+    "100644 da1e1eb8db1b36b6bd901e9b85c4d3440c971d65 0\tsrc/ui/options_view.cpp",
+    "100644 6e21265dc61765fe952a3b7520b6778b54b6a659 0\tsrc/words.c",
+    "100644 6195e3896c9e6e625fc7e11429cb02e14f485487 0\tthird_party/libctru/README.md",
+    "100644 02cea772fe5d65afc041fb20169d3300a01c6169 0\tthird_party/libctru/gpu.c",
+    "100644 8a6735c66ff50f77b83720ce84dc88d598922816 0\tthird_party/libctru/shaderProgram.c",
+    "100644 8647a8e147ca37184036a29231483b5a6918252c 0\tthird_party/libctru/shbin.c",
+    "100644 0e587760a589bca6867aa6a47ce1248dfa1fe2ac 0\tthird_party/nvn/nvn.h",
+    "100644 1c4a4bcad515a07aacea810afcadbc073d9f8248 0\ttools/bake_multiplayer_label.py",
+    "100644 d44fbc08b4545cc909c868413aefec45aa86aca2 0\ttools/bake_nameplate_font.py",
+    "100644 eaf5d44bf4fd696410b746669180e34ea947681a 0\ttools/contract_keys.py",
+    "100644 281ad7b3d4563be33bc4620a32981e7a877f77ff 0\ttools/embed_host_assets.py",
+    "100644 cd89699be7eb18404521fd3eca6aa8edbfc6a11e 0\ttools/embed_profile.py",
+    "100644 23f13550394d221d42ed21551e092e0530381b70 0\ttools/licenses.py",
+    "100644 e7a2a8890b1e388b965fb82963c97580dccb82fe 0\ttools/subset_hub_font.py",
+    "100644 791c1c00aa03cf190a52d506f2924a9981b71bc6 0\tupdate-release.bat",
+    "100644 c726c27ec2007f417e077243df8b3c6a4eff7e2e 0\tupdate-release.sh"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size": 17,
+      "sha256": "1d5d71dcc6ccd28ab46a335349ecc74742ca4b81f4fcad212f8d134f70f1f13e"
+    },
+    {
+      "path": ".gitignore",
+      "size": 235,
+      "sha256": "9782e1069db7dc969a4b7649e7c54bf67c450ea06c0af273491e2289ae84ff6f"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "size": 724,
+      "sha256": "57b052795ac5adee6f8f4742a1362750e72f98180765b9a2592cb9c35eb9d339"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1363,
+      "sha256": "93cdd49e8877a4663dfc67e80490df979f8683fdc9062325703298a7e3c62e48"
+    },
+    {
+      "path": "README.md",
+      "size": 8140,
+      "sha256": "4dd4ab11ca6800c579a7b7b5d15052f2ea0c2f2a6a766cb690060d00d4ed2ca2"
+    },
+    {
+      "path": "assets/nameplate_font.S",
+      "size": 357,
+      "sha256": "ec648a340d8e26ed2bdaacb2a7f81569d6f284d27fab1cd9125b38e252ca264b"
+    },
+    {
+      "path": "assets/nameplate_glyphs.bin",
+      "size": 350314,
+      "sha256": "0848a71d8f0fbca16d7b2d175b0076c75f755f2fff25e96200e0bf5c83d44763"
+    },
+    {
+      "path": "backends/3ds/exheader.py",
+      "size": 3404,
+      "sha256": "38d717330dc8ce707de4d128e71fad996dcfcc9ec77fa345760f4b3e32c958c5"
+    },
+    {
+      "path": "backends/3ds/extra_pad.c",
+      "size": 1837,
+      "sha256": "f877a43c848d918e6fe98355de012e0aac30deaa7ef83180fd12241b44246c7b"
+    },
+    {
+      "path": "backends/3ds/imgui/Manrope-subset.ttf",
+      "size": 23464,
+      "sha256": "3c9c47bd18f43dde8e29f6113f0ba296e7257c5ee87a3a69fdf5e9e5a1e3227e"
+    },
+    {
+      "path": "backends/3ds/imgui/fonts.S",
+      "size": 447,
+      "sha256": "1e3d488c8437ecbc22d13618c1e0279145d914e83c6ca727a44593f9bfe2fafc"
+    },
+    {
+      "path": "backends/3ds/imgui/imgui.v.pica",
+      "size": 725,
+      "sha256": "b35b0a8118e39cf4abe5d2187e65cb874f661cdc3fe1c680075385dfd3ec089d"
+    },
+    {
+      "path": "backends/3ds/imgui/imgui_3ds.cpp",
+      "size": 27211,
+      "sha256": "666070831c7cb1ded17c34a3961ae08ac98cd1864ea37939f1d69aef09a88fde"
+    },
+    {
+      "path": "backends/3ds/imgui/newlib.c",
+      "size": 2283,
+      "sha256": "7a0c0268d7b115102bce74564a35769aeb0df027e7e98c3d6d6263e9bd7fcb36"
+    },
+    {
+      "path": "backends/3ds/imgui_build.py",
+      "size": 7360,
+      "sha256": "50d3808be745c1007a4357bd0cbc92750b0a6d7d9a3bab85700e4039da2e9811"
+    },
+    {
+      "path": "backends/3ds/link_thread.c",
+      "size": 1019,
+      "sha256": "df0adb4dda12c2ff48ebf12f1226c7acfb35736ef726987586067c3f85b3c0df"
+    },
+    {
+      "path": "backends/3ds/luma.S",
+      "size": 1626,
+      "sha256": "4a0604b7f6fba61a7c971ff4e5117d7dd2782cc8be63cb37a66a330a4078a229"
+    },
+    {
+      "path": "backends/3ds/memory.c",
+      "size": 303,
+      "sha256": "e7609b6870488c7ba9e7583c29bdd2c05ce928dcfa7d4381ea382511191df6bc"
+    },
+    {
+      "path": "backends/3ds/native.c",
+      "size": 32186,
+      "sha256": "2079a650fd4d701b3493d5223170b2cd320f3c554501a15f1901ba7ecd691bc0"
+    },
+    {
+      "path": "backends/3ds/nickname.c",
+      "size": 437,
+      "sha256": "f2adfb069aedc3dd5538a16b5b7ee5b5850f2ca43550397dcce720c3620a3e24"
+    },
+    {
+      "path": "backends/3ds/patch.py",
+      "size": 2731,
+      "sha256": "8e055cd2bdf0123d67176b909ed4bc1f1019fff454fc8259ad9e15207de40f2e"
+    },
+    {
+      "path": "backends/3ds/profile.c",
+      "size": 2873,
+      "sha256": "72d6eff2685a2275312ca2d5a6b8b69f1120dd8ee9459895bc195aaace68e2c9"
+    },
+    {
+      "path": "backends/3ds/service.h",
+      "size": 462,
+      "sha256": "ab1d74504e5b3b53c45ead4e6d99fc191b22e7aa3aab4ec592af2593e54b6644"
+    },
+    {
+      "path": "backends/3ds/startup.c",
+      "size": 1532,
+      "sha256": "b219e147855f6cb43be40c8164f8e1e35aa224efbc7be965cb7564653c91a5ba"
+    },
+    {
+      "path": "backends/3ds/storage.c",
+      "size": 5152,
+      "sha256": "5930ff06af72d57d9d7419956a64b03bc7b57b5e33546cd84f1e236875ee2569"
+    },
+    {
+      "path": "backends/recomp/README.md",
+      "size": 8261,
+      "sha256": "1d6c476e3b4b3fbab4225fcc2913bd3984098006042f4645792bdc8d1129adf7"
+    },
+    {
+      "path": "backends/recomp/modrelay-recomp.py",
+      "size": 250,
+      "sha256": "eef682b9ccac8e40ffd124d4e4df5be82a5849d500c80e612999dbbf40e9f02b"
+    },
+    {
+      "path": "backends/recomp/modrelay_recomp/__init__.py",
+      "size": 811,
+      "sha256": "f8644a6d1cd1ea507f1a5edeefce9a87fe2c3d145abdd997e1deb66d1523117f"
+    },
+    {
+      "path": "backends/recomp/modrelay_recomp/__main__.py",
+      "size": 5250,
+      "sha256": "60cc7f3d1bb1108e5283d2817c546d7663527ec4c56c2e42bff28416bcb90bdb"
+    },
+    {
+      "path": "backends/recomp/modrelay_recomp/arm64.py",
+      "size": 5934,
+      "sha256": "c96c8a15200c2880e09010b7495cded116102f306f48164b9efacd6a5bbd4af9"
+    },
+    {
+      "path": "backends/recomp/modrelay_recomp/ctr.py",
+      "size": 4780,
+      "sha256": "a2aa25d7c0ecd46bfa88a8f55c8d844e83c865bf1ed8d6fa27d19eb09e6cbba7"
+    },
+    {
+      "path": "backends/recomp/modrelay_recomp/formats.py",
+      "size": 6472,
+      "sha256": "41fac3d5cb88583018136fdc48ef83533b3a6f41fa90d2c5d21e363452338fef"
+    },
+    {
+      "path": "backends/recomp/modrelay_recomp/integration.py",
+      "size": 1176,
+      "sha256": "d4d537b915666e6ba9470d80d0f3c20f92d405fb32e85ce9b423c459e12231cf"
+    },
+    {
+      "path": "backends/recomp/modrelay_recomp/patchfile.py",
+      "size": 2256,
+      "sha256": "a3bbbe59856a1c242869238e476651c77a633580785d756a3ed473caaa136523"
+    },
+    {
+      "path": "backends/recomp/modrelay_recomp/switch.py",
+      "size": 17766,
+      "sha256": "85f08a5d027d74a3752c12a5d9a0ebbdd62145ca81a156365d6cfe4f33717759"
+    },
+    {
+      "path": "backends/recomp/modrelay_recomp/verify.py",
+      "size": 7189,
+      "sha256": "a46bbcfd34f187d3fe37f0d39b5319670d05cc1a5572d41d61c83a89da78f35c"
+    },
+    {
+      "path": "backends/recomp/tests/test_arm64.py",
+      "size": 4974,
+      "sha256": "46b60aa9a7aa80936ba8a90d448d2448e0ea3502f985e13ceecc2d0efea143ff"
+    },
+    {
+      "path": "backends/recomp/tests/test_ctr.py",
+      "size": 2109,
+      "sha256": "c59f948562f2ba0bca59a43e847eb815b86f66cc139fc1339c1c0ca1c146d298"
+    },
+    {
+      "path": "backends/recomp/tests/test_extenddftf2.py",
+      "size": 3912,
+      "sha256": "a31baa21548c48d4135f1d94cbbdd6967c7c1462755fcc266bccad638a2ba386"
+    },
+    {
+      "path": "backends/recomp/tests/test_switch.py",
+      "size": 8961,
+      "sha256": "2b1b61c7c2d0ef09586938417ac5ea7531e2a456b202f1018eb1ccd3a69168dc"
+    },
+    {
+      "path": "backends/switch/LICENSE",
+      "size": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "backends/switch/check-main.ps1",
+      "size": 520,
+      "sha256": "b8483e57af2208ca3c4de45eb07fbd8f1859434374b3d4caec8221c69a51a916"
+    },
+    {
+      "path": "backends/switch/imgui/fonts.s",
+      "size": 582,
+      "sha256": "6d55b1bcca526262ebb12ff00588d0de883ff145edd640be82062aa5816592b9"
+    },
+    {
+      "path": "backends/switch/imgui/imgui_input.cpp",
+      "size": 8366,
+      "sha256": "e5a64885d9ade503f066d26103f6e6440c228202cf032d0eab22eba421717fcb"
+    },
+    {
+      "path": "backends/switch/imgui/imgui_input.hpp",
+      "size": 254,
+      "sha256": "308f8c828bd8896e3a9b527d3f49816c3fb0f96f14d3e91e7e9774b2a9998ff0"
+    },
+    {
+      "path": "backends/switch/imgui/imgui_nvn.cpp",
+      "size": 34489,
+      "sha256": "324f39cf9c28ff6b69568d4fc541223dffdac4b8c453eb3eb35a4d3e25bba6a4"
+    },
+    {
+      "path": "backends/switch/imgui/imgui_shader.inc",
+      "size": 77194,
+      "sha256": "3318dbcbe4fc1aaac3247502f66e0701fc630525634cc7ce35777c7019eeade0"
+    },
+    {
+      "path": "backends/switch/imgui/symbols.hpp",
+      "size": 1002,
+      "sha256": "d5f00832e0486f8f909c22b416e2c9bab382e09a68479037cdfbe5c26d57981b"
+    },
+    {
+      "path": "backends/switch/make.ps1",
+      "size": 2424,
+      "sha256": "4944c4b770787cf375dee70abf3a1c14dd7db57826578888c973cf423a206d75"
+    },
+    {
+      "path": "backends/switch/misc/link.ld",
+      "size": 4525,
+      "sha256": "87ae5b8834c261905ed3527fa89dc449525c1e677c49e3df4fdd502c7d4c0003"
+    },
+    {
+      "path": "backends/switch/misc/module.ver",
+      "size": 342,
+      "sha256": "1081fe27dcfde86b59a02700a24467983b32a2eeb78420e575713983b658257b"
+    },
+    {
+      "path": "backends/switch/misc/specs/module.specs",
+      "size": 234,
+      "sha256": "aa372d3999e7b9d1e7de7b2613fc004af48af75c959291f4a3956f8ffc2c5ed6"
+    },
+    {
+      "path": "backends/switch/module.mk",
+      "size": 1036,
+      "sha256": "f61de7293d3da336ab769759458abfa1a1e1b5e9d6e7782e90d5b372080ec6e1"
+    },
+    {
+      "path": "backends/switch/native/modrelay_switch_link.cpp",
+      "size": 4510,
+      "sha256": "9fab9aeb6a4fc72608a3dfa9084d8ad7156c0314c7e8d88ab5e1c39c3dacb16f"
+    },
+    {
+      "path": "backends/switch/native/modrelay_switch_native.cpp",
+      "size": 5754,
+      "sha256": "5beac88155c241ea500524e0873d4341ebff1d55af35c1f5d72780f9d8934914"
+    },
+    {
+      "path": "backends/switch/profile.s",
+      "size": 188,
+      "sha256": "12ebd25527414286f45e05cea4dc3a8c1dc5ef8787323b1924f0e441a4f423f3"
+    },
+    {
+      "path": "backends/switch/recomp.ps1",
+      "size": 1003,
+      "sha256": "a9a6da1014c75ca3d7a8db6e68cb20fc463978cce9f3f152d737405b6c283cb8"
+    },
+    {
+      "path": "backends/switch/recomp/extenddftf2.s",
+      "size": 1542,
+      "sha256": "cdebf0bd2c665af9ca8331f8546f9629d3b12223bd52252008b5ad6b98477c09"
+    },
+    {
+      "path": "backends/switch/recomp/hooks.hpp",
+      "size": 7006,
+      "sha256": "daa0bba91f17c43bb7828df9179529fb856681b0788443befbba2b2142b023c8"
+    },
+    {
+      "path": "backends/switch/recomp/inline_entry.s",
+      "size": 3473,
+      "sha256": "99d50387207be971348b269fe6c354c4667fb71645873018d456cc029a4481e3"
+    },
+    {
+      "path": "backends/switch/recomp/layout.cpp",
+      "size": 5589,
+      "sha256": "2285a5e990b1cf8e9be2f4fcd827a9d29d368f6a14fe8cbe78c44ee50c9c6680"
+    },
+    {
+      "path": "backends/switch/rules.mk",
+      "size": 11211,
+      "sha256": "dca97b1feea64d5232ec61b6c2ed179fd7a42c59c81f1178de17d205db8e4d01"
+    },
+    {
+      "path": "backends/switch/source/common.hpp",
+      "size": 2489,
+      "sha256": "15c10015368d801b586d6c4b28c9a1351de998e5076093ad519fad333dc2b86a"
+    },
+    {
+      "path": "backends/switch/source/lib.hpp",
+      "size": 1161,
+      "sha256": "df8ee8450f3da55a6d162b227d40f2b9b454f1d48f2f2c3031b50ca013ec1d91"
+    },
+    {
+      "path": "backends/switch/source/lib/alloc.hpp",
+      "size": 275,
+      "sha256": "7cd414f58c8c77439b1c32582f936b22b8118dcfafd9019b7d2f262464ac0f99"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8.hpp",
+      "size": 318,
+      "sha256": "b56fb8190d38aec8bca0c5512eb6985f71100b0791734a3b9f9f7a2c89b4754a"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions.hpp",
+      "size": 1223,
+      "sha256": "e39ccd40bbe680d13bc0b4eaf0f164670082855ab1f582eb3928d6b2f913301c"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/base.hpp",
+      "size": 1062,
+      "sha256": "48021a903dba362f42edd8db9e2e5990c7e18e4903a39de56e69e1400da3a881"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/add_immediate.hpp",
+      "size": 912,
+      "sha256": "ee040d2ffd09a6545880a1f8cd0105e964392ec60c5fdc930c98abc762f765fa"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/adds_immediate.hpp",
+      "size": 918,
+      "sha256": "cbf53325f3fb8b80e349253841551dbf5fec86228a86d458a4af331a23a622b5"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/base.hpp",
+      "size": 1184,
+      "sha256": "72b3fb790d01f151c0fca143512df5603e8b4bf6aa7b4439d507eaaeb8c383de"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/cmn_immediate.hpp",
+      "size": 787,
+      "sha256": "2c2ffe45191ce137dececca4affe9c13c3565352898fb878c0225a3b5650195c"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/cmp_immediate.hpp",
+      "size": 787,
+      "sha256": "5e87127204a94efdeda91dbeba1193ff1df86f3884ce98dc30ff31d723797172"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/sub_immediate.hpp",
+      "size": 912,
+      "sha256": "f714aca45a798c6bcb4626d0ff32c34f2c66c475e167bb374f38eadbbe23210c"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/add_subtract_immediate/subs_immediate.hpp",
+      "size": 918,
+      "sha256": "ee23948c2c71f9986cce0edc37666602ed3322051df32fb0e288477e07a89c70"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/base.hpp",
+      "size": 432,
+      "sha256": "35014c4ae835fde11ac4924353ca7a60e962e4df70fd5f54e0bae1aceb1725d6"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/logical_immediate/base.hpp",
+      "size": 618,
+      "sha256": "e84cb864e04401426f8f0cf0ef6d178a4a591a2a33768943a2893a05c0bb5d91"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/logical_immediate/orr_immediate.hpp",
+      "size": 3207,
+      "sha256": "ddd5ae129512343347faa55454b7a80c44f02d18333820cb13585013555cc778"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/move_wide_immediate/base.hpp",
+      "size": 668,
+      "sha256": "6ac55add7a6de5d1998b680bb2b7aebc72d17870d78fdc27ecc1d67cbf82ed7f"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/move_wide_immediate/movk.hpp",
+      "size": 1153,
+      "sha256": "22d2a1817815b2d9348f30954b992350724e2e1cceb4b8dd28b084bac44bb08f"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/move_wide_immediate/movn.hpp",
+      "size": 1153,
+      "sha256": "5639f405c8d3bee1b7c4638ce9a50730900e43fc453f074f11b33500b4055613"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/move_wide_immediate/movz.hpp",
+      "size": 305,
+      "sha256": "c3ed38793957178d2e356683b2c8c382beaa558deb346dbcdf7ff5c11773c8a4"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/pc_rel_addressing/adr.hpp",
+      "size": 525,
+      "sha256": "6a2e9564eeb2377965eaf267f670530e3e484854f4a198f4c21e95bd4929e4d4"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/pc_rel_addressing/adrp.hpp",
+      "size": 534,
+      "sha256": "783d8b06004e50dd849364255930e34063655992ef4e6639fd1911574f4fd324"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op100x/pc_rel_addressing/base.hpp",
+      "size": 751,
+      "sha256": "2bf837f1c0df8a73c1a48f6c6c5b9671bdcafc07a5705ae8f8e3108e1c5e89af"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op101x/base.hpp",
+      "size": 460,
+      "sha256": "2d9fd84de85ce4c9b41a61b83b0df5ea17d5f27b0c5ade5bed06a9a33e6affc1"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op101x/hints/base.hpp",
+      "size": 484,
+      "sha256": "7620f7763c51587b51d0631c436276ef40b05b9ce97f0d61c7c076e0ed16066b"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op101x/hints/nop.hpp",
+      "size": 368,
+      "sha256": "48a6ebed1363f490701e67ddc74637baf3313e8299875a16c9a258e5b4e07015"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_immediate/b.hpp",
+      "size": 531,
+      "sha256": "85a1c8c226bfd8b40580372fc8e6383e3cbc8aa0a3b0e09262184a2c7cec2cb8"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_immediate/base.hpp",
+      "size": 552,
+      "sha256": "ab55fcb272deff7b399b1738daa4d0b60c26cd51089a57f4470f1e12a501e60f"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_immediate/bl.hpp",
+      "size": 548,
+      "sha256": "40a41e1fbe55dd32c109cc0309083fb6c7fb4c1b827e5bd8676c05b10b173b2b"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_register/base.hpp",
+      "size": 636,
+      "sha256": "6472281fb60b61d06aca076daeb02f439651ba9f54f8ec89228d9f3e1a3161ba"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_register/br.hpp",
+      "size": 864,
+      "sha256": "71572530907ff872fa426e3b9c8bf8dc492f880fb458d39c062fdbcd404a43a8"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/op101x/unconditional_branch_register/ret.hpp",
+      "size": 873,
+      "sha256": "eb40bcd7193e9b96243d99a9655b91a146c59b30bd5771c56246a0cb67d11513"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx101/base.hpp",
+      "size": 502,
+      "sha256": "fd7a856afa1326fa424802015c815754ce5613927e69da29c2c1ae56759f2b4a"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx101/logical_shifted_register/base.hpp",
+      "size": 736,
+      "sha256": "710d439f07b3cd2d1b5b847ee091fd07b3b5c397d8720e6ddc9bb280cc33c7d2"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx101/logical_shifted_register/mov_register.hpp",
+      "size": 801,
+      "sha256": "9cc29d359138909918e84ab64cd5c4cfbec6aad7130bae6d889d7ccc1c5743b4"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx101/logical_shifted_register/orr_shifted_register.hpp",
+      "size": 2769,
+      "sha256": "a0ca439167eb49ca3eda0926e90c8e36b757a0ed72434c083ced5d3e0a60f185"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/base.hpp",
+      "size": 600,
+      "sha256": "f6163cca786cd031acaad7ff9e1306d444abfa25236412992660402b0595e5de"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_register_literal/base.hpp",
+      "size": 754,
+      "sha256": "64d3b8ee8fc36c5bb5d9e8509c38ca52ff83adc82384f2a641a27a77c3ea9735"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_register_literal/ldr_literal.hpp",
+      "size": 997,
+      "sha256": "3007e4f929ab41a6b8ebeacc1cdd6ec4d1d116c88f1821abbf046d2c858c5169"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_offset/base.hpp",
+      "size": 998,
+      "sha256": "d74ceeb685ca1739a379cc2c9778ea008b139664979d7c25b6f428aa737fc694"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_offset/ldr_register_offset.hpp",
+      "size": 3297,
+      "sha256": "b2c4947c06fdfb0ca6614613b46db080b7441caf13f14826211047bb76ce8de0"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_offset/str_register_offset.hpp",
+      "size": 3313,
+      "sha256": "09e64522865b259b1e8789c7f709feb6cd49a3cc50af56298ad774f3b56b6838"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unscaled_immediate/base.hpp",
+      "size": 1101,
+      "sha256": "e0d702489713b7eff2a80d8b58e30b7308f617fdb371351e657b5436fe5dd0b2"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unscaled_immediate/ldur_unscaled_immediate.hpp",
+      "size": 2171,
+      "sha256": "31b5c9e1ff22c412c151495a31bb0f0476af8d19f7bd61a8df57cb801a360704"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unscaled_immediate/stur_unscaled_immediate.hpp",
+      "size": 2173,
+      "sha256": "324b5b192764d8e00cdf772720daaf664c1b191c60605f4918dadad5b17dc7e7"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unsigned_immediate/base.hpp",
+      "size": 932,
+      "sha256": "1e5e5b8c1202547de5759ad431029dcb8c8186ca56abbee5e68cca72fe9b1012"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unsigned_immediate/ldr_register_immediate.hpp",
+      "size": 2103,
+      "sha256": "5b86cfa7de0ee093c232e8486fe7bca084fb381eacd0c2126406c030129b5db2"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/instructions/opx1x0/load_store_register_unsigned_immediate/str_register_immediate.hpp",
+      "size": 2102,
+      "sha256": "44633474c03998f99d5afd885fb29ef60e946f0961d17585640afe86e253b2b9"
+    },
+    {
+      "path": "backends/switch/source/lib/armv8/register.hpp",
+      "size": 1367,
+      "sha256": "920e1aca3d5bfa1f69c7e4bcc14df2a116bee631214857979c469e8c694d11e4"
+    },
+    {
+      "path": "backends/switch/source/lib/diag/abort.hpp",
+      "size": 796,
+      "sha256": "8999e10101dec95b28a498ed212c8d68b40c5e1cbb05c3c6a375590a958be1f9"
+    },
+    {
+      "path": "backends/switch/source/lib/diag/assert.cpp",
+      "size": 7509,
+      "sha256": "763a67b359044c39ec7a4c2ff0b08033fd7b7e1e7a4fd740fcff86e9b9a7cb0f"
+    },
+    {
+      "path": "backends/switch/source/lib/diag/assert.hpp",
+      "size": 5843,
+      "sha256": "a2d66fe53cccb18e0694b81b403d21a0ad47ab7acc4341f12ef57c1edfb64081"
+    },
+    {
+      "path": "backends/switch/source/lib/diag/log_types.hpp",
+      "size": 777,
+      "sha256": "e25e467fd076b61a9f08260c5aee6a481f47b07bbd5769c1bb2c85c5e5d2568c"
+    },
+    {
+      "path": "backends/switch/source/lib/diag/reboot_to_payload.cpp",
+      "size": 4180,
+      "sha256": "d8266a3412dd4d43c79503385a170fafeec33ee49533de90065ea7a55ad20776"
+    },
+    {
+      "path": "backends/switch/source/lib/diag/reboot_to_payload.hpp",
+      "size": 111,
+      "sha256": "9c53cdc65674b2c78d5f42f4ac213964382458b7a350cf510dcdfedb653f798a"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/base.hpp",
+      "size": 2479,
+      "sha256": "38c355e20d5d9b6e1a7ac405cbae016f559a94a2d5c25ea8fba181199c7922b4"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/class.hpp",
+      "size": 1698,
+      "sha256": "fad104415539f580ead632b17b7b62e46dc8b4adea2284937ecb288c68f8925d"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/deprecated.hpp",
+      "size": 1036,
+      "sha256": "899631e947799339aecab57bc7aa433888bc7152c5cc9cc43e4bfc0b2a9ff98f"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/inline.hpp",
+      "size": 850,
+      "sha256": "c92b6eb9a15e21a11f7c49bdbe79c59edbc4367944559b8299cb12e8f413b8c0"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/nx64/hook_impl.cpp",
+      "size": 30562,
+      "sha256": "1fc827c1e84e99c81d7d307a24792976852653b0cf3877833682babacc1f8beb"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/nx64/impl.hpp",
+      "size": 280,
+      "sha256": "125dfd419ad83d796cf9171464307fd83824a6e79241cb9ce68f77fc823e9f3b"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/nx64/inline_asm.s",
+      "size": 3539,
+      "sha256": "fb8efc2d491a62c474e3679695f74ae6523c7e9d18480a0265eb8105589fe2f5"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/nx64/inline_impl.cpp",
+      "size": 3528,
+      "sha256": "99de275cdffda6e922508acd5c951f61a86e1cbaf5a74f6e96896318deb2a1e5"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/nx64/inline_impl.hpp",
+      "size": 5771,
+      "sha256": "789146d965f706248d5e3f1b2b913ec83f000b61c80d938b6473f968a0a51c06"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/replace.hpp",
+      "size": 1252,
+      "sha256": "452e4ac1165ade74a0219f4cdb2f094d99ddc6561b3fdf14b692a69acafeee65"
+    },
+    {
+      "path": "backends/switch/source/lib/hook/trampoline.hpp",
+      "size": 1737,
+      "sha256": "243dd5fad9d40ef43d1be1b58ddbceeb4059ba14d66249f987f4daa3de9a6e34"
+    },
+    {
+      "path": "backends/switch/source/lib/init/crt0.s",
+      "size": 2452,
+      "sha256": "3a44760f7a2dd964e90cf42c95ba721eea3b3164a185a1a7634908052fdbf26a"
+    },
+    {
+      "path": "backends/switch/source/lib/init/header.s",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backends/switch/source/lib/init/init.cpp",
+      "size": 2883,
+      "sha256": "b87e6169fa6bdab46d79ecc7bc07a5bcca1ef6f557f8e90287a5ea9f5c0339e5"
+    },
+    {
+      "path": "backends/switch/source/lib/libsetting.hpp",
+      "size": 967,
+      "sha256": "8fc9cad15df9fb985904b3f8fe0b85201b15c2bbe3dea9e87f1cc4921f9fbdb9"
+    },
+    {
+      "path": "backends/switch/source/lib/log/ilogger.hpp",
+      "size": 145,
+      "sha256": "dc534992a61c3ff16a293bf48fe59cb2374b8a0a16bd86ea600b3506ce00653f"
+    },
+    {
+      "path": "backends/switch/source/lib/log/logger_mgr.hpp",
+      "size": 2264,
+      "sha256": "aee7f31c2e3408442a1e81bb98366a9a8d3f87595bf8f96a78cd1846c97e4fcb"
+    },
+    {
+      "path": "backends/switch/source/lib/log/svc_logger.cpp",
+      "size": 193,
+      "sha256": "cd355c97898b6756db7cb3196e48311922e0f5048f42190a8c02000141b1f735"
+    },
+    {
+      "path": "backends/switch/source/lib/log/svc_logger.hpp",
+      "size": 250,
+      "sha256": "2f2d17e03522f54587ebbc6a609a4575e6daf6d1d0c7642d411dfc4fb4ab43e6"
+    },
+    {
+      "path": "backends/switch/source/lib/modrelay_nickname.cpp",
+      "size": 2825,
+      "sha256": "ae3b5eebd34cbd917975d57c2b753650180418ee67cc669ddf05470a52067b6f"
+    },
+    {
+      "path": "backends/switch/source/lib/module.cpp",
+      "size": 411,
+      "sha256": "3323ceb2cf09e6a18065cf010bd9bb5cb60d5bba554b5d87d899605b42c5d64c"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/abort.h",
+      "size": 384,
+      "sha256": "ce0f7c64233ef6ad2a03c438930b704ea1224fe305708a29f98ad01328588a47"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/arm/cache.h",
+      "size": 1577,
+      "sha256": "8d6d006a6c447087e9a98440ec956630650ef9aa1d880a9d9bcec1b9ec1ea03b"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/arm/cache.s",
+      "size": 1303,
+      "sha256": "a09f30fab7f48262e90855cadb586f0b570437285421b3154edcb2b656740ed6"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/arm/thread_context.h",
+      "size": 4801,
+      "sha256": "2bdabc3e11a09be11ecbccd71db2cb33d2e740f1697cc5e57ec31b936fa8d9fb"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/arm/tls.h",
+      "size": 378,
+      "sha256": "2a489de0ee7d1531172d676afccc5e6ba7fdf8d3b42d05737a546181569c8b52"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/kernel/svc.h",
+      "size": 43998,
+      "sha256": "febac575090fbfe7fc616e04a597ce42a782cbdfdf85fe017d99d78eb561fb19"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/kernel/svc.s",
+      "size": 8193,
+      "sha256": "1097a98e65f420082b0631da0be6cf18a11e584376499f344b6b8c9f1d9bd238"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/kernel/virtmem.c",
+      "size": 8334,
+      "sha256": "49aefa87d47ff08733b5c308b12143de7aa3aeb407bdf0aa7590812828885ec9"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/kernel/virtmem.h",
+      "size": 2844,
+      "sha256": "92fb0975801cb60d0103af0ef88e6c3b3aaac5d26d5e6b2086c7cfd9994b0619"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/nx.h",
+      "size": 236,
+      "sha256": "f801b98f7199048706d12d4b6317279f31f20706920b94ddde1375acdc14293b"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/result.h",
+      "size": 6705,
+      "sha256": "c0417f1a2810f86ac17c58bb777e0e2e294ff795b0ccc0f3b255d5fd1cf5637e"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/smc.c",
+      "size": 3872,
+      "sha256": "11587d8ba8d4fb1e65059174cc0da0266c2e498f2fb86fca74cc87010de40b21"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/smc.h",
+      "size": 1749,
+      "sha256": "c68dc54b2dbb04efda52d9a832fbb6fc5e5685f12e8dcb4a324e0fe5758dbf09"
+    },
+    {
+      "path": "backends/switch/source/lib/nx/types.h",
+      "size": 1708,
+      "sha256": "50f4383dda3b907f9e278bd7ddaaaa8a5dcc61bc5e9debba87973dedbe9abc09"
+    },
+    {
+      "path": "backends/switch/source/lib/patch/code_patcher.hpp",
+      "size": 1329,
+      "sha256": "242a58f78c609bbb460cea624bd6d13c78116962901c34123df1088d8b93b472"
+    },
+    {
+      "path": "backends/switch/source/lib/patch/patcher_impl.hpp",
+      "size": 1693,
+      "sha256": "e48751f5b3a9aa1673f4e89b43531a188520f7d0e28317187cd3aa39b82b2aea"
+    },
+    {
+      "path": "backends/switch/source/lib/patch/random_access_patcher.hpp",
+      "size": 1716,
+      "sha256": "8cf78845d3a8f6bc1ce43a677db41f3247b7238b4b019a5e3614265f58787f71"
+    },
+    {
+      "path": "backends/switch/source/lib/patch/stream_patcher.hpp",
+      "size": 2295,
+      "sha256": "897db3572f3dfe5f9c18d35bfa3f9aee1bf3d31ce3ba18777fa5b4d6900f48d2"
+    },
+    {
+      "path": "backends/switch/source/lib/reloc/reloc.cpp",
+      "size": 1185,
+      "sha256": "7ab91e2c1a6d9f1892be493709332ea6d810b1db789bc6c0ec22b053f8dd7a91"
+    },
+    {
+      "path": "backends/switch/source/lib/reloc/reloc.hpp",
+      "size": 2932,
+      "sha256": "9d3bb0dfdc0c88e1bc9e40474b568eb204b4037d54323417f0339460f58859b1"
+    },
+    {
+      "path": "backends/switch/source/lib/reloc/table/lookup.cpp",
+      "size": 5637,
+      "sha256": "e5d554a8ea6f16bba090702e21010ede62d790fca4dfdd8b8d61fb4ad37a446d"
+    },
+    {
+      "path": "backends/switch/source/lib/reloc/table/lookup.hpp",
+      "size": 1076,
+      "sha256": "85519fa528efaa9b5055ba726a32263ec67b530a55dec8acb4e72f2475668899"
+    },
+    {
+      "path": "backends/switch/source/lib/reloc/table/lookup_entry.hpp",
+      "size": 1719,
+      "sha256": "018da75af13b10cf95854ef87301231ec086d31143956a08aaf8f5c7b6cc020f"
+    },
+    {
+      "path": "backends/switch/source/lib/reloc/table/table.hpp",
+      "size": 1534,
+      "sha256": "1c25cddba390e6af4013c56404712e3b854c5284822466a3916c539e1d91e4e2"
+    },
+    {
+      "path": "backends/switch/source/lib/reloc/table/table_set.hpp",
+      "size": 2694,
+      "sha256": "3d5db63bc32556e7689a213e54619d0cf430fbf22857914e65305ac8ac0df717"
+    },
+    {
+      "path": "backends/switch/source/lib/result.hpp",
+      "size": 2330,
+      "sha256": "0a3d170fa6531af9a3517cb992fc4a0ab783545924ca7d84b1ed2b4013579dc5"
+    },
+    {
+      "path": "backends/switch/source/lib/util/aligned_storage.hpp",
+      "size": 226,
+      "sha256": "989c4234b7dbd274f7027699650c7653f0fe96a0da5a7a5df6b8373464037201"
+    },
+    {
+      "path": "backends/switch/source/lib/util/crc32.hpp",
+      "size": 2128,
+      "sha256": "02521031916fc92f7c0468b1014ee7c861ab33f84207e22c1b086e0ae486b91d"
+    },
+    {
+      "path": "backends/switch/source/lib/util/func_ptrs.hpp",
+      "size": 3026,
+      "sha256": "9e1b44382c7ad12d90b24b0ce73cb25a9a5a77db02fa75488f3ef1c9a88ffd8f"
+    },
+    {
+      "path": "backends/switch/source/lib/util/math/bitset.hpp",
+      "size": 1989,
+      "sha256": "541fc2ea998e4b0406c11529e611242dd2919cd95ff0783179438ce6de1ebe52"
+    },
+    {
+      "path": "backends/switch/source/lib/util/math/sign_extend.hpp",
+      "size": 427,
+      "sha256": "f3e310a5655c2ef0e978f52dd78586ae0d85216cfe4baa0d9c2be1711211c62d"
+    },
+    {
+      "path": "backends/switch/source/lib/util/module_index.hpp",
+      "size": 551,
+      "sha256": "980043c0bae9ae09129d0bb46c5ab0b500174db54e44c2a6e7f3c01a4c575080"
+    },
+    {
+      "path": "backends/switch/source/lib/util/modules.hpp",
+      "size": 412,
+      "sha256": "738f7f1a946edde512f827cf8ec1745392c41826cd2de269dfda61be605a1713"
+    },
+    {
+      "path": "backends/switch/source/lib/util/murmur3.hpp",
+      "size": 3304,
+      "sha256": "4c4b1fff4bf35ff76326c2d416c2818395c682424d3cbea2100fe2402c8a53d1"
+    },
+    {
+      "path": "backends/switch/source/lib/util/neon.hpp",
+      "size": 1430,
+      "sha256": "ff5cd8acba4666693da69ae705e54ffdb22d24b1b7f488ef3c3a90e2ab5da8fe"
+    },
+    {
+      "path": "backends/switch/source/lib/util/ptr_path.hpp",
+      "size": 3539,
+      "sha256": "cc50dce7411199ba0f9f893c30d835aa805f918840363b02b0086d997a2abb37"
+    },
+    {
+      "path": "backends/switch/source/lib/util/random.cpp",
+      "size": 249,
+      "sha256": "352833873a6a911b006337d9d509758d1bda71a5248c0d6f997ba45c99a05628"
+    },
+    {
+      "path": "backends/switch/source/lib/util/random.hpp",
+      "size": 160,
+      "sha256": "c02373078af2ff2d34869aed5cc4285f5227de67f5892d84d2184657d0114423"
+    },
+    {
+      "path": "backends/switch/source/lib/util/stack_trace.hpp",
+      "size": 3516,
+      "sha256": "4ce9a2b23b6ef02093c9d27f6643ec89b6930dd9b59cfba128914db7ac365d9f"
+    },
+    {
+      "path": "backends/switch/source/lib/util/strings.hpp",
+      "size": 331,
+      "sha256": "ba4166fb188c1ffa239030f826bd8d72a46be524f45b583a22732786d4ad8517"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/cur_proc_handle.cpp",
+      "size": 2831,
+      "sha256": "9c85b72315901b6a9fba98d816435a5ee05b60fef7811d77d71d857bdadb5070"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/cur_proc_handle.hpp",
+      "size": 91,
+      "sha256": "cf72202e3d969cb7e3599b76f2f553063628740120d3a1dc180a3115d5515615"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/jit.hpp",
+      "size": 1273,
+      "sha256": "66a05eac46f7fe5d4287eba119582e3e4c8ba93f38c53a49b7bc7b23075d80cc"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/mem_layout.cpp",
+      "size": 10371,
+      "sha256": "c4c15ca6322c9521bf39a1396687807c4cae8f20759a7cf3edf8663b1f7ec4e1"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/mem_layout.hpp",
+      "size": 954,
+      "sha256": "a37699e3c8758226893895fe87998a8c8bed41be510bf131c7ded9b613785dae"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/mod0.hpp",
+      "size": 1609,
+      "sha256": "baaa6297cc0bd47612cac865ece4930426097652e30e336df40d249ce36b1894"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/module_info.hpp",
+      "size": 1321,
+      "sha256": "0ab17328e8ac3d9cc3dfed78e42e10290ef0d7f48ec1e0c99d551786faca2863"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/modules.hpp",
+      "size": 1478,
+      "sha256": "e8cc4be673ea84c3dcd3454397711a81f38ac63cab53dbab24f7e90e9adcb7e1"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/range.hpp",
+      "size": 472,
+      "sha256": "3ea0854fef99e04fa72d85d248b0aea377403ba963ec4d07770dde60a25171ca"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/rw_pages.cpp",
+      "size": 3796,
+      "sha256": "a4b50c72c20b46537c37e77e2d8a076b2c7230e3f7c259b2a01199644e03015e"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/rw_pages.hpp",
+      "size": 3195,
+      "sha256": "3a905e36869d0b5e929bb8041c2b1d93275fccde4721dfbdb67702e760328079"
+    },
+    {
+      "path": "backends/switch/source/lib/util/sys/soc.hpp",
+      "size": 1162,
+      "sha256": "53bd85d603d434618e20ae9f4cab193793ac176808aa0cb83527373b1b8ee874"
+    },
+    {
+      "path": "backends/switch/source/lib/util/type_traits.hpp",
+      "size": 2706,
+      "sha256": "d666e51411c8c19394974d304e56520c56e719d84e1c3c0643d15f8c1624e3d4"
+    },
+    {
+      "path": "backends/switch/source/lib/util/typed_storage.hpp",
+      "size": 2180,
+      "sha256": "fbe41d6061882234c2601f8ed6bffca9055d9c023c851f7e2fbb8c4f76e0b44d"
+    },
+    {
+      "path": "backends/switch/source/lib/util/version.cpp",
+      "size": 438,
+      "sha256": "4140f4c8a2b1cae31be5fca5113232d6040e259f5d09b0988e453d86811bda82"
+    },
+    {
+      "path": "backends/switch/source/lib/util/version.hpp",
+      "size": 240,
+      "sha256": "da3a2b6566a25671955916b9291174f5d86a95bbf8846c7a6413ecad4760ce87"
+    },
+    {
+      "path": "backends/switch/source/nn.hpp",
+      "size": 211,
+      "sha256": "b2a7f31ef13a74af3873fdabd967d3dcd7c7eebb215e9bae29b275f0d971430b"
+    },
+    {
+      "path": "backends/switch/source/nn/fs.hpp",
+      "size": 139,
+      "sha256": "c4645e4311856f74f655b60a841ff8eea287e9f1deb68b17f09406984b6c8715"
+    },
+    {
+      "path": "backends/switch/source/nn/fs/fs_directories.hpp",
+      "size": 1876,
+      "sha256": "db230aece1e615dec52219cadedaf290de0b3260073f8a558aa21b888dbd965a"
+    },
+    {
+      "path": "backends/switch/source/nn/fs/fs_files.hpp",
+      "size": 2994,
+      "sha256": "efb372ea212105a51093d85f41c8d245edcc83c82d014c033b9433a11e16b932"
+    },
+    {
+      "path": "backends/switch/source/nn/fs/fs_mount.hpp",
+      "size": 214,
+      "sha256": "ef591463e15519ec5ea6fa2dc2a4cbb5eeaf67d72c13c2429bd0e3bd2189ecc9"
+    },
+    {
+      "path": "backends/switch/source/nn/fs/fs_types.hpp",
+      "size": 1825,
+      "sha256": "b74f28ab7cc848375ddf6742c00b8f8389d41a2aa101f82f384be1aa0e0b2848"
+    },
+    {
+      "path": "backends/switch/source/nn/nn_common.hpp",
+      "size": 214,
+      "sha256": "ea230b493ef52a2aa11621e75d208a5ef701cc44f2320d12bf06f15e3cbb14e7"
+    },
+    {
+      "path": "backends/switch/source/nn/nnmusl.hpp",
+      "size": 148,
+      "sha256": "59723d7747fe025eea8515fe9f1207f0526ff6ff431f4a5fb42d2671445162a1"
+    },
+    {
+      "path": "backends/switch/source/nn/os.hpp",
+      "size": 922,
+      "sha256": "ac1e837edc5258af163ab300100d8eed59e190bfc19a19a70cbb39335fc94de1"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_internal_condition_variable.hpp",
+      "size": 1685,
+      "sha256": "78ea01a0bd6a5892974ea2f254ea0b3e28f0aa62df95bed4f16b9b9141301ba1"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_internal_condition_variable_impl.os.horizon.hpp",
+      "size": 1284,
+      "sha256": "de8726015d58103f0a59e0dbf24427d54d5ef140fcbccbc127c6a560dee096db"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_internal_critical_section.hpp",
+      "size": 2158,
+      "sha256": "a4a58c5e63875921f61cdf755b3a17ef0767ab3ea306bde02b2b363e58baedc8"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_internal_critical_section_impl.os.horizon.hpp",
+      "size": 1750,
+      "sha256": "170a6650b841bc407be8ee57e28de3d550c372c77b92b9a29a9eff7f279798cf"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_internal_light_event.hpp",
+      "size": 2012,
+      "sha256": "0236aa799e20bd50a00ed2be6f0532d30642dea8c7f61ec6fc0e2c1afd6b4a5d"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_internal_light_event_impl.os.horizon.hpp",
+      "size": 1552,
+      "sha256": "297acc09843703f576a429c1de6cfe65f316d5a5c2baac8e284f96f412ffe2dd"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_resource_manager.hpp",
+      "size": 1878,
+      "sha256": "0dfc51f687a128b936773308beff01cf7e024d1a814aba6b1c434db4dd0d5e2a"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_tick_manager_impl.hpp",
+      "size": 1855,
+      "sha256": "ddac16690c6239fcbe5ca3e5617921096160983f92ad05c325989bbfa1d6bf3e"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_tick_manager_impl.os.horizon.hpp",
+      "size": 2378,
+      "sha256": "23e4b2237cb5b2c1751ac6be29948660d9d44423d370174ab1060df516d66355"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_timeout_helper.hpp",
+      "size": 2124,
+      "sha256": "dc8a245a061e12973b29add2855eab02b9c3942ff2e1fcdfa1e44ae44c46e2eb"
+    },
+    {
+      "path": "backends/switch/source/nn/os/impl/os_timeout_helper_impl.os.horizon.hpp",
+      "size": 1002,
+      "sha256": "828eeb2b74f958248b1bde35014719a4fdb82204da8122ed53e7591dfac18db6"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_condition_variable_common.hpp",
+      "size": 791,
+      "sha256": "b5c3bd6871142180a5ec05acdfc72a848f24796137622e7fee5141c9846a643d"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_event_api.hpp",
+      "size": 1224,
+      "sha256": "239da44b6352bca6f40924366120a7f98db4b49b82fc5189db49890d944532ee"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_event_common.hpp",
+      "size": 810,
+      "sha256": "9d897494b8aa0c171bb194ec621ae122334e54744eff3a5e16becbe42d13aad2"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_event_types.hpp",
+      "size": 1366,
+      "sha256": "843af024d25f1d5e838dc3992cd3df61d5adfd87ca9dc048952535ec44e7b469"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_light_event.hpp",
+      "size": 2029,
+      "sha256": "0b0cc74b483f24c8f3c5978d21238b03df5c6be295199fc14e6e5e86adafa40e"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_light_event_api.hpp",
+      "size": 1202,
+      "sha256": "d2973295a2fb5038f83cae88619afcf78b23297a33a4249531dace7a22f05a6b"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_light_event_types.hpp",
+      "size": 1084,
+      "sha256": "44e1cadf11d1b3c1490896ef8f6c3b3d6612a22263e2258d2065c82377e9e702"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_message_queue_api.hpp",
+      "size": 2128,
+      "sha256": "84bf9423f741370c34e0b3041dc564f780a205f5625d4b438c1d17a452391085"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_message_queue_common.hpp",
+      "size": 794,
+      "sha256": "55f8b600594acb6b02b47a6f16ccfefc5e88554f4a693e28acfe1320a6cd7003"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_message_queue_types.hpp",
+      "size": 1554,
+      "sha256": "1d6816e0957e7bb364bc0ec47af67abc23a3592c422aa373a0bb1dbee5f967ca"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_mutex.hpp",
+      "size": 2245,
+      "sha256": "818655cdaddacc309f2b5e2fa49faec11d04f84a8d63b4c6ff96f921fdc2642a"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_mutex_api.hpp",
+      "size": 1026,
+      "sha256": "2f96ea270acc2c6fa488cfda1238c803502d1f4c1275cd82d3125f2bc4bfc535"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_mutex_common.hpp",
+      "size": 956,
+      "sha256": "37880ac68221d954efdef8da23709ebca8d20ef8b3435eebeaf3b6f4965e2c0d"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_mutex_type.hpp",
+      "size": 1112,
+      "sha256": "66d0899346a2ace28e58b389840c37c23dc1cd7c29710066304adea67b29ac78"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_native_handle.hpp",
+      "size": 723,
+      "sha256": "4162ad4df2ea816cc76c4e2a33420a239cdb790259b89d9a534c30d85e54af6f"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_native_handle_api.hpp",
+      "size": 834,
+      "sha256": "cc0895104b0c903668ab3d1600df713556b3d1489f41cb2e3090e3eea3d884a6"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_native_handle_types.hpp",
+      "size": 874,
+      "sha256": "68c81c6903c7a6a12d5bd9a027abe59a55c669c2f686c15bfd392747c70c9368"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_semaphore_type.hpp",
+      "size": 393,
+      "sha256": "cd3aa41a08464224098595c8170eb58b176241d972681fd0eb22138ab25b067f"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_system_event.hpp",
+      "size": 4553,
+      "sha256": "798b843b967e287242cf219bd7204ae9827dd0c537bd9c0e6233badaf095762b"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_system_event_api.hpp",
+      "size": 2153,
+      "sha256": "3b8694f6d0d1165d5725e82856a48f5e617b08619b4eac9b56c1da18835a3abc"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_system_event_types.hpp",
+      "size": 1867,
+      "sha256": "79bcd2fe1117b2d1e7454f1f7c92b70682abce66ff378cb216f16f76208e4656"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_thread_api.hpp",
+      "size": 2408,
+      "sha256": "970280869d65cd72c6869b5f2e9fdf315dc1bc831e66f58c9284a7b5889338c5"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_thread_common.hpp",
+      "size": 1448,
+      "sha256": "fcb8a1ce18c4e2a1c26f22f4d68c94d3d485b311fb70184a93ef97b0a83234b6"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_thread_local_storage.hpp",
+      "size": 1645,
+      "sha256": "16ded704fb732076f86eb1663817139cdccdae7d3552133088005c9ca8b6f4c2"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_thread_local_storage_api.hpp",
+      "size": 948,
+      "sha256": "28e79ce6a77afb55e7c0ff6d822bf73b26b66472cf31927d93f6e35816027885"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_thread_local_storage_common.hpp",
+      "size": 909,
+      "sha256": "a327bc3cb528da95e29539c1761c4e6ac8a606bdea5f9acad5b05255bd40518b"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_thread_type.hpp",
+      "size": 1959,
+      "sha256": "64a2a402f1a6b58f2f6e0ac4156ac0d14a6ab3edb4ae88a4328df84b4fa647f5"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_tick.hpp",
+      "size": 2445,
+      "sha256": "d5566d9499c314dafa536facfad04e10cb874dd2b119d994839ff57de509d34f"
+    },
+    {
+      "path": "backends/switch/source/nn/os/os_types.hpp",
+      "size": 703,
+      "sha256": "5d876a847ca67c43fb89a7a04855d926e5326498e2397a9b86e6347b370e6911"
+    },
+    {
+      "path": "backends/switch/source/nn/svc.hpp",
+      "size": 43,
+      "sha256": "9498125434979d92da4186aaae58f2c4c233912880410f77a5a223eb04c91c7f"
+    },
+    {
+      "path": "backends/switch/source/nn/svc/svc_common.hpp",
+      "size": 2087,
+      "sha256": "9ca4cd980e97fdc242a16489c044dfca29100b11525ddf8a515b6c911fca6d5b"
+    },
+    {
+      "path": "backends/switch/source/nn/time.hpp",
+      "size": 47,
+      "sha256": "b2f9e48bd9f62a38f32f0aa89b0bbf165dedc33f6b2ada3fd67c3a5884a5ca70"
+    },
+    {
+      "path": "backends/switch/source/nn/time/time_timespan.hpp",
+      "size": 7180,
+      "sha256": "1a804a88ea5aa2ecd1f52f4233c92ef1a7c25c1d6cba19beb4d3ed80c5e390f5"
+    },
+    {
+      "path": "backends/switch/source/nn/util/util_aligned_storage.hpp",
+      "size": 244,
+      "sha256": "96c70d411674562e49e6357e37be3f6afccfc4ff741d621327de56ec3dfbd1e4"
+    },
+    {
+      "path": "backends/switch/source/nn/util/util_typed_storage.hpp",
+      "size": 2190,
+      "sha256": "6b8cd7766f8d1bc026ea59a8a4ec7886295fdec601f7d778a5a24d417c8c264c"
+    },
+    {
+      "path": "backends/switch/source/program/entry.cpp",
+      "size": 304,
+      "sha256": "52121b0087c9a918c11b98586e6b9047de4052b4619d35e59823b03846069ad5"
+    },
+    {
+      "path": "backends/switch/source/program/loggers.hpp",
+      "size": 235,
+      "sha256": "d327827a2759f7e1500afb2f13582f2e417f7bf896a5e1163ad5b90621e797f7"
+    },
+    {
+      "path": "backends/switch/source/program/offsets.hpp",
+      "size": 1707,
+      "sha256": "631bb4092990503e0f0bb9fe88974668c3b9323d7256c54b52391cf15054ee6f"
+    },
+    {
+      "path": "backends/switch/source/program/setting.hpp",
+      "size": 317,
+      "sha256": "314f4e19f53a60f38d3ec7e6a131a6893e9167fa0ea6eeefd96d2e5d38569b63"
+    },
+    {
+      "path": "backends/switch/source/program/version.hpp",
+      "size": 874,
+      "sha256": "cd96c3ed7759d1a61b4cade30871f313278513e26216480a1be33e8a80c99fd7"
+    },
+    {
+      "path": "backends/switch/source/rtld.hpp",
+      "size": 1256,
+      "sha256": "e48558fe9c4ea63a7a7426864e8083e1a93528e2deb1bd1f3e461da1e07837c7"
+    },
+    {
+      "path": "backends/switch/source/rtld/LICENSE.txt",
+      "size": 718,
+      "sha256": "eb1c73d4c766c20a23b511730beaf2ba9fde866894ff0fbbd3840806584a806f"
+    },
+    {
+      "path": "backends/switch/source/rtld/ModuleHeader.hpp",
+      "size": 365,
+      "sha256": "ae5101ef1bd0f28ec38fe6b2797782e61051f11ec47991e2e4764c7a543594a6"
+    },
+    {
+      "path": "backends/switch/source/rtld/ModuleList.hpp",
+      "size": 1451,
+      "sha256": "c439f10fd89da1f8cf5c238578546ccca20e33d664343e25e57c70045d8d850d"
+    },
+    {
+      "path": "backends/switch/source/rtld/ModuleObject.cpp",
+      "size": 12008,
+      "sha256": "8dd070b2c5f1244fd9e60b9069fff666046ec214f4692138ad2747b7efe5ac7c"
+    },
+    {
+      "path": "backends/switch/source/rtld/ModuleObject.hpp",
+      "size": 2049,
+      "sha256": "06eb6dd95cfb1ca254443b8be5f4ac081415bbdec54f9ce37016283e5f0da90c"
+    },
+    {
+      "path": "backends/switch/source/rtld/dl_trampoline.s",
+      "size": 1192,
+      "sha256": "79796061e914da5d004e2ce66102f084f66b7eafc7e7d8c2fb7513c44e349de7"
+    },
+    {
+      "path": "backends/switch/source/rtld/ld.cpp",
+      "size": 1540,
+      "sha256": "7054dc30dcb82925f11ecddece26910bff4819871c0c15a6c69f9e9e1457ff9a"
+    },
+    {
+      "path": "backends/switch/source/rtld/relocation.cpp",
+      "size": 3427,
+      "sha256": "ffaef9c9aaefe4ae5192fcc112ade39782cfb3738846733b1eaf5f87aa97591c"
+    },
+    {
+      "path": "backends/switch/source/rtld/utils.cpp",
+      "size": 268,
+      "sha256": "4b8645d3a46e67d720c8adde088f35bb35a34f1c54696cd420fbd01bfcf34bd6"
+    },
+    {
+      "path": "backends/switch/source/rtld/utils.hpp",
+      "size": 148,
+      "sha256": "6cc445ec237bf7883444c3f92dee0bab8117f1fec27f170926c9c6eec24c04ed"
+    },
+    {
+      "path": "backends/switch/source/types.h",
+      "size": 2149,
+      "sha256": "416dc823b4dea96dc2d54b797413c6b7075422eae5890552b6eadc6cb4e44e4f"
+    },
+    {
+      "path": "backends/switch/system/modrelay_switch_keyboard.cpp",
+      "size": 5275,
+      "sha256": "e0a83880e4c48e32bcb77f66aa084d010890abe588a5ca6c5cf7f307a78db6e1"
+    },
+    {
+      "path": "backends/switch/system/modrelay_switch_storage.cpp",
+      "size": 5350,
+      "sha256": "3d2c8b428412fd5e0b0d9a3bfe64a13abaa1c25da11dd50e7f2e67f9e17d76ed"
+    },
+    {
+      "path": "backends/switch/system/sdk_symbol.hpp",
+      "size": 2059,
+      "sha256": "cd8adea7d71cd295e37c347f0b8eccb3b4f4514ed5b4826f5c38bc0070aced82"
+    },
+    {
+      "path": "backends/switch/verify.ps1",
+      "size": 2822,
+      "sha256": "b1fe060c9af2aa667bf4aeb1ab46b14030273f2a26104821c233031390fa60a4"
+    },
+    {
+      "path": "docs/linux.md",
+      "size": 4603,
+      "sha256": "49fb87ec3cc361828eb042c7900894adbeb7decec366c3ff5205b378fa66223d"
+    },
+    {
+      "path": "docs/sdk.md",
+      "size": 13138,
+      "sha256": "0b6c225f9267f1ccaf20dfb342f893c11c3df666e8f544ce38ba8b5cfc4833c7"
+    },
+    {
+      "path": "host/CMakeLists.txt",
+      "size": 17592,
+      "sha256": "b6ff004332ce7607e031778fe2ecfff4a45e16ec0ef79270de1ca8bf6b3dc612"
+    },
+    {
+      "path": "host/assets/Cinzel.ttf",
+      "size": 77160,
+      "sha256": "87be3c12a46561e60ded5508aab9224b7c4c52e3a9a74657bb8a61ce9a9582d2"
+    },
+    {
+      "path": "host/assets/Icon.ico",
+      "size": 23472,
+      "sha256": "b7daf289237074968630a6e9c75c3280e8dcaf7873578a727d0d86b83cfc6c9b"
+    },
+    {
+      "path": "host/assets/LICENSE-Cinzel.txt",
+      "size": 4383,
+      "sha256": "f2b3029aba64c378bf0963b62945eee15e564fe4330b934c8f2eb058282b5e83"
+    },
+    {
+      "path": "host/assets/LICENSE-Manrope.txt",
+      "size": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "path": "host/assets/Manrope.ttf",
+      "size": 97520,
+      "sha256": "66738aeaba235af87770d0f5134d5e0d2c881f13af51e372a4f15fbb77e10ec1"
+    },
+    {
+      "path": "host/assets/README.md",
+      "size": 1702,
+      "sha256": "2ebce039592b97a04aa823d6fae4a39146d393b78dc4261d4e47b4b30a569fef"
+    },
+    {
+      "path": "host/assets/Steam.png",
+      "size": 15300,
+      "sha256": "6ce47c2609c5506dfe4610b1f0112b4a8c3452355e3ba10cd6b3d50b446e45f6"
+    },
+    {
+      "path": "host/assets/Steam.svg",
+      "size": 1589,
+      "sha256": "f9dfd02f603715cb12a8b0530e0c4dec21ecf4104c053bf62dd8139f19ea47af"
+    },
+    {
+      "path": "host/assets/ui.rc",
+      "size": 205,
+      "sha256": "e081845820b41bbe5da18e973067f553933f6a231fffd96184e783143f57ee07"
+    },
+    {
+      "path": "host/guest_memory.cpp",
+      "size": 26177,
+      "sha256": "e3b2877628c52ca9b1a319802be570ed692c664595503e6e059d9b1959a2f2b4"
+    },
+    {
+      "path": "host/guest_memory.hpp",
+      "size": 2624,
+      "sha256": "2398a62e405df1dc3a4fac7530d5bb2171408bc24ae24bd2d327cde1005357c7"
+    },
+    {
+      "path": "host/hub.cpp",
+      "size": 15337,
+      "sha256": "95cf15b442574bb06092d31a2b113e24d148f1621aa748ccf013782843661a4c"
+    },
+    {
+      "path": "host/hub_api.h",
+      "size": 1958,
+      "sha256": "54cdf037348d12eb1afc9c5308ed94ed0d85345f9fc1d2438f8df9a8105ff42e"
+    },
+    {
+      "path": "host/hub_settings.cpp",
+      "size": 2018,
+      "sha256": "29a6719513c8e1e0c33e50c4d9cca9b6311c8151da9bdcdc73fd2f9c3a46a8c2"
+    },
+    {
+      "path": "host/hub_settings.hpp",
+      "size": 618,
+      "sha256": "c6e3bd2afbaea3056719cfaf1174b5ec2cf3e11c4a0345eae8ef89c585e51fc3"
+    },
+    {
+      "path": "host/launcher.cpp",
+      "size": 11552,
+      "sha256": "147d1e570031f363078947c252e9ee430b972b03957fd16a5a2a843da36f2b5d"
+    },
+    {
+      "path": "host/launcher_linux.cpp",
+      "size": 8781,
+      "sha256": "5faee26082523309a5240f8b7051611c86e628cf9cb417caf0de05938f14dbe8"
+    },
+    {
+      "path": "host/launcher_picker.cpp",
+      "size": 5720,
+      "sha256": "f32422e72f406dab7fe7f7e8e0816c0ebead7d4697dc1cf64094e795526bbc78"
+    },
+    {
+      "path": "host/launcher_picker.hpp",
+      "size": 662,
+      "sha256": "a72fc3261e8173fd944ea68bf54bbfa5321327000958812202a674dea73aebd5"
+    },
+    {
+      "path": "host/loopback.cpp",
+      "size": 11407,
+      "sha256": "1006c85706cd3698f65ab1d3cc4fa9fdd02f6223d33565cf39500145304340cb"
+    },
+    {
+      "path": "host/process_linux.cpp",
+      "size": 3269,
+      "sha256": "fcc114c67424e80e7bed6af79a04fb22e208789f45274d7185e73420a3c65faf"
+    },
+    {
+      "path": "host/process_linux.hpp",
+      "size": 533,
+      "sha256": "a4b28b02c349c7b1852cdde8a3873620f8b21c2e1b513de7762f13e284ed7df2"
+    },
+    {
+      "path": "host/relay_wire.hpp",
+      "size": 2396,
+      "sha256": "2f48a11f37eea877aaa4af7ecf5e759e04b79cebfab61028e78408f1629afdd0"
+    },
+    {
+      "path": "host/remote.cpp",
+      "size": 7717,
+      "sha256": "386df25362917b068f16c3211584a21a52e8b23932456ef07afa6c0c8c7bd255"
+    },
+    {
+      "path": "host/remote_control.cpp",
+      "size": 6985,
+      "sha256": "d744fecc26190e9448f5f40c908350a31f40ac30672364f937040a4de65cfa8c"
+    },
+    {
+      "path": "host/remote_control.hpp",
+      "size": 2098,
+      "sha256": "bad76ca24d4a8b40361912702c65ef22d3d35e5f8c57f448fdfa34af5db7eca7"
+    },
+    {
+      "path": "host/server.cpp",
+      "size": 14808,
+      "sha256": "c61815b9c7a31a7af5bb37d7cbb6862cf278949443e58ec0ebe85ad2ad5368d1"
+    },
+    {
+      "path": "host/session.cpp",
+      "size": 4957,
+      "sha256": "10993f3f035f0a4c43a257642fa4a2410aebf746c98cf5596fcd9b5e65a71dbd"
+    },
+    {
+      "path": "host/session.hpp",
+      "size": 2094,
+      "sha256": "8d8a05444c1737c13cd860bf99431b7ac6e1e335fe93509134357abfa076fd3d"
+    },
+    {
+      "path": "host/social.cpp",
+      "size": 5515,
+      "sha256": "8f6e6b5625a4db163230be292fbcf05fff7b0a7ce023957b445db0372233fbfe"
+    },
+    {
+      "path": "host/social.hpp",
+      "size": 1622,
+      "sha256": "59b79d38b299dd8388140ad0868b2a23697f54201329c48400f6f58b858ace5e"
+    },
+    {
+      "path": "host/socket_platform.hpp",
+      "size": 897,
+      "sha256": "627eec26cfe8a8db87ded1f33ff365fc71ed95be8a36af7171d9bafef81a9d39"
+    },
+    {
+      "path": "host/steam_link.cpp",
+      "size": 21676,
+      "sha256": "cf059c2c3e4346b8d972ccc0105de7f606a56abca2a46349d19363fb7aaf58c2"
+    },
+    {
+      "path": "host/steam_link.hpp",
+      "size": 819,
+      "sha256": "d5733bdb095ee7b9e41e2505a6b5963b861fe833e21aca0f736654e88d8b231b"
+    },
+    {
+      "path": "host/tcp_link.cpp",
+      "size": 9740,
+      "sha256": "0cac42e749ad7cf318b7b9dcde3931e8edf6951bccd55e1c1f0091a74499c14e"
+    },
+    {
+      "path": "host/tcp_link.hpp",
+      "size": 698,
+      "sha256": "6d44e9b3083aefa8d41fddcd8304af02cb56f745d1f689918ce9d52e4e84cdce"
+    },
+    {
+      "path": "host/tests/arena.c",
+      "size": 3426,
+      "sha256": "21bf517f5053633258275b4a033daf754e47cb3af67feaa91df2bee1dac08c8b"
+    },
+    {
+      "path": "host/tests/chat.c",
+      "size": 8893,
+      "sha256": "3c824fef43dca943674e40674e7e11f5b2f3b2803acf6c16a218440f9084b596"
+    },
+    {
+      "path": "host/tests/game_hub.cpp",
+      "size": 10506,
+      "sha256": "0135e0f102227e77b643e25fb34e24efd7bdadc1cb09be4242a1739cd51f7298"
+    },
+    {
+      "path": "host/tests/game_owned.cpp",
+      "size": 1479,
+      "sha256": "926ccb228aec697e4fad33fdc23dd39891ee164685ffe586f27c592b77768805"
+    },
+    {
+      "path": "host/tests/game_style.cpp",
+      "size": 6162,
+      "sha256": "78bb24701ea9d2348cd1e44af4340cff57d7bcac0e817a0231a4f1e401437f3a"
+    },
+    {
+      "path": "host/tests/guest_memory.cpp",
+      "size": 9134,
+      "sha256": "d0854f21e776af7a56d884e2589b225e44c55b1d935a7d881f87ea59be103294"
+    },
+    {
+      "path": "host/tests/hub_edit.cpp",
+      "size": 2584,
+      "sha256": "d06f21b18be61c03823d613277f74c4de9f5ba4ee4acf54447da73d2ac629a3a"
+    },
+    {
+      "path": "host/tests/hub_fixture.cpp",
+      "size": 4498,
+      "sha256": "b09802122f9d0937c3047a6ac0a9ebcd49fd4320d071b28c38660c3490fa5dd5"
+    },
+    {
+      "path": "host/tests/imgui_atlas.cpp",
+      "size": 3783,
+      "sha256": "6c6569ed5473b5a08ce77e855491736d61836c4522a36bbe6382120129b6f8a7"
+    },
+    {
+      "path": "host/tests/imgui_raster.cpp",
+      "size": 5065,
+      "sha256": "fffb7450be8729d85189eec714b14c1712c5e6161bea451fc652f92f27eb2115"
+    },
+    {
+      "path": "host/tests/link.c",
+      "size": 8446,
+      "sha256": "3d0bb432e5cccf5339a67ff31f4b75099750e5e32d6437534b9f1654635e4a9d"
+    },
+    {
+      "path": "host/tests/linux_memory.cpp",
+      "size": 4964,
+      "sha256": "4b5521d283fcbb042c43126e42298b53902d146f0f6d083b7c3b8d311835915a"
+    },
+    {
+      "path": "host/tests/linux_ui.py",
+      "size": 2169,
+      "sha256": "9fcb152e53b7adea728946c8ac85ae4e8f74861a7b7b5cc93befe955a742baa9"
+    },
+    {
+      "path": "host/tests/options.c",
+      "size": 3717,
+      "sha256": "0db959b358d281f1a2b70eef6d8c7ab0a90c70e4cd272c22149bf3bc2e56677f"
+    },
+    {
+      "path": "host/tests/platform_memory.hpp",
+      "size": 892,
+      "sha256": "b1554dca9b8c3fae528bcf056391a99f10c34e15d607e2db8f3985570f5399a4"
+    },
+    {
+      "path": "host/tests/remote.cpp",
+      "size": 12605,
+      "sha256": "c1c3087d6d5245d1029f37822931d0e4615b54f7f68e74c43b2e1b2919057725"
+    },
+    {
+      "path": "host/tests/remote_hub.cpp",
+      "size": 4425,
+      "sha256": "16992b72411f73bac3f2c82f8f89807b7ed0d50387d0d88be5bd60d3e244718b"
+    },
+    {
+      "path": "host/tests/remote_hub_linux.cpp",
+      "size": 7463,
+      "sha256": "e3db46ecb45e296883270cc58d7f66606d965b70dffbe90174b79d1063400f7f"
+    },
+    {
+      "path": "host/tests/resend.c",
+      "size": 1810,
+      "sha256": "f026a30dbb78d2a58785d4a33533d3e0aefdcc5146ed5f7c2b9505b7587cd5f4"
+    },
+    {
+      "path": "host/tests/server.py",
+      "size": 7741,
+      "sha256": "6efeff9affa66f1eb1d49e4d30fb54d28ebae65f9d2903c92756f5f1c92997f4"
+    },
+    {
+      "path": "host/tests/settings.c",
+      "size": 12791,
+      "sha256": "57aff6dd325ddd988b2702ef99f28e9c902483af8f807601dde96434414a708c"
+    },
+    {
+      "path": "host/tests/text.c",
+      "size": 2413,
+      "sha256": "aee98a6d68c0589b73591e15a0c4b9f82dca60b4963ff0fc8903ac7afc39cb03"
+    },
+    {
+      "path": "host/tests/transport.c",
+      "size": 12552,
+      "sha256": "9e948bcf10e72e12b0d38a9fa0dccbec0bc75960a2c1a7d450e9884fe3cf2c43"
+    },
+    {
+      "path": "host/tests/ui_options.cpp",
+      "size": 15679,
+      "sha256": "c53b69f5b8d0704f19bc4492c4896cf8a1a00c3f432546b1273ff077ee66c237"
+    },
+    {
+      "path": "host/third_party/imgui/LICENSE.txt",
+      "size": 1083,
+      "sha256": "173506a2d6f7fb67990d257fb2507f188690eca39060c39469ae7bef43aae2a3"
+    },
+    {
+      "path": "host/third_party/imgui/backends/Linux-backends-source.txt",
+      "size": 257,
+      "sha256": "4aaf48247e6521709a6f8e0f5381a68e28f4a485d92889f8bcef9c6552e0b884"
+    },
+    {
+      "path": "host/third_party/imgui/backends/imgui_impl_dx11.cpp",
+      "size": 43827,
+      "sha256": "245cfb794f725f16bb3a9026d422b324f84f1c63a379bcfad38de0542a5df8bc"
+    },
+    {
+      "path": "host/third_party/imgui/backends/imgui_impl_dx11.h",
+      "size": 3072,
+      "sha256": "05801209595c1a9e6e47a885106a6e0aebcf477cf389833a87ccf67aa1ba4caa"
+    },
+    {
+      "path": "host/third_party/imgui/backends/imgui_impl_opengl3.cpp",
+      "size": 62820,
+      "sha256": "54f1bb7c545de94ed94df051d57f689b516036a0d8c06d1ddd1fba4146e899d9"
+    },
+    {
+      "path": "host/third_party/imgui/backends/imgui_impl_opengl3.h",
+      "size": 4803,
+      "sha256": "ff9510fb5d13f4c13b8ae4b980777c9a01d65d60c3a5449b0f1f92c635c5469b"
+    },
+    {
+      "path": "host/third_party/imgui/backends/imgui_impl_opengl3_loader.h",
+      "size": 41217,
+      "sha256": "e83374501bb912b5216a1b191c620a78a4ff0824af1664061fc42c5d76cc9367"
+    },
+    {
+      "path": "host/third_party/imgui/backends/imgui_impl_sdl2.cpp",
+      "size": 52350,
+      "sha256": "5f2319b0deebad511975517ac6e0b92a0c7dc0878f0213b50b368375310f2736"
+    },
+    {
+      "path": "host/third_party/imgui/backends/imgui_impl_sdl2.h",
+      "size": 4140,
+      "sha256": "d1d31f18c3375f6208a039c57a590b885e71f6af3565acbc990095fc5a08fb4e"
+    },
+    {
+      "path": "host/third_party/imgui/backends/imgui_impl_win32.cpp",
+      "size": 81078,
+      "sha256": "240ff80171fd4b699422a277bd2c7c8c7c3b40df1754c9b798e6ae989f9794e4"
+    },
+    {
+      "path": "host/third_party/imgui/backends/imgui_impl_win32.h",
+      "size": 3618,
+      "sha256": "2aaac5531d6b24e2408689203f2eb4a03fcf9f2094bc00794b31e17ce7ca0ad0"
+    },
+    {
+      "path": "host/third_party/imgui/imconfig.h",
+      "size": 12173,
+      "sha256": "1353bfa59da16eec481723fd4e5d910356f0406b79e3c4142e0c9867bafffab5"
+    },
+    {
+      "path": "host/third_party/imgui/imgui.cpp",
+      "size": 1281237,
+      "sha256": "ea4d0558d544a1fa5ede203a054ecb7c63b76657b521fb2cc94d2b2199faf02a"
+    },
+    {
+      "path": "host/third_party/imgui/imgui.h",
+      "size": 461058,
+      "sha256": "b75d2a3b4d164aff205a5b8b6a7eed14a7205201e1d279b2fbfce37ad61e31f6"
+    },
+    {
+      "path": "host/third_party/imgui/imgui_draw.cpp",
+      "size": 380919,
+      "sha256": "710efc631df6a84c3553421e3a3464f698e63fd7acaa3259a9c077336eec80c9"
+    },
+    {
+      "path": "host/third_party/imgui/imgui_internal.h",
+      "size": 329809,
+      "sha256": "cc644ccb4d8f158d23e611a1cd8f5fdb12a7018c0348075624a0b8c9f33d32db"
+    },
+    {
+      "path": "host/third_party/imgui/imgui_tables.cpp",
+      "size": 257062,
+      "sha256": "af259a05d1e788b9c94fd9a21cc81ed0107a06f24a4629c9f23949ef57b3c9dc"
+    },
+    {
+      "path": "host/third_party/imgui/imgui_widgets.cpp",
+      "size": 559210,
+      "sha256": "3b244ef6efdc08ed24c3d7b818809329789f66912fd7e76e635f106c9f15d6a0"
+    },
+    {
+      "path": "host/third_party/imgui/imstb_rectpack.h",
+      "size": 20346,
+      "sha256": "889b396795202d1457560a797a7242e96f6f132d4b88ca2d69be58bf05e1771f"
+    },
+    {
+      "path": "host/third_party/imgui/imstb_textedit.h",
+      "size": 60111,
+      "sha256": "a985f5fa0ed97353d493b497961e9eef52082edcd045cf6954b69990ec9d0741"
+    },
+    {
+      "path": "host/third_party/imgui/imstb_truetype.h",
+      "size": 199503,
+      "sha256": "c51a0f7e7ea760f2366bd3752635ec58e21fccfec4a832501639990ba6ce0528"
+    },
+    {
+      "path": "host/third_party/json.hpp",
+      "size": 907858,
+      "sha256": "665fa14b8af3837966949e8eb0052d583e2ac105d3438baba9951785512cf921"
+    },
+    {
+      "path": "host/third_party/utf8proc/LICENSE.md",
+      "size": 5125,
+      "sha256": "3b510150d34f248a221bb88e1d811238d6c6c18b51231822c42974c39bb07256"
+    },
+    {
+      "path": "host/third_party/utf8proc/UPSTREAM.md",
+      "size": 258,
+      "sha256": "7eedf4f074e91613caf0d9a4ba7e0423267f73d6666ba8b5441d9f8bacf16b85"
+    },
+    {
+      "path": "host/third_party/utf8proc/utf8proc.c",
+      "size": 33831,
+      "sha256": "f38438eb986ba7eedad0f2e820a70fae1aaf05197364ba0381a5e84775099ef8"
+    },
+    {
+      "path": "host/third_party/utf8proc/utf8proc.h",
+      "size": 34834,
+      "sha256": "08da85e820efaa3613500946c26b2dc427a07f76001ed7c16bc90f298b814c35"
+    },
+    {
+      "path": "host/third_party/utf8proc/utf8proc_data.c",
+      "size": 2409012,
+      "sha256": "b4911d4162d216afa612317a9b981851e15d672f4d93b25f3a1eb986f8c0aedb"
+    },
+    {
+      "path": "host/ui/game_owned.hpp",
+      "size": 906,
+      "sha256": "3271d94a2c37f939ca191f9b619e184459e184dc58169aaa8a0ee8151beb1be8"
+    },
+    {
+      "path": "host/ui/host_assets.hpp",
+      "size": 150,
+      "sha256": "2edcf499a37db5f48a127baf002d6fe3567cf1d4df5d993c4ce9515c8659ba8d"
+    },
+    {
+      "path": "host/ui/hub_edit.hpp",
+      "size": 1710,
+      "sha256": "e72cf3b4733fffdd8810986e85e7ad8a8b704f1f521188d3fb0b9bde4569e5ce"
+    },
+    {
+      "path": "host/ui/hub_style.cpp",
+      "size": 10079,
+      "sha256": "99ea307620cce15a001502aeebb08c3d3614d9873f251e168b0bdbb5839dfa1f"
+    },
+    {
+      "path": "host/ui/hub_style.hpp",
+      "size": 1815,
+      "sha256": "657727bc30097f8b74803c5bd465430ffb5fd03519077c54630fb6771930b2c1"
+    },
+    {
+      "path": "host/ui/hub_ui.cpp",
+      "size": 38466,
+      "sha256": "ed87b8bb9aaa50f6ad9d5491de943a0ec44e0456c5ff70623d0dea8c6bf1afce"
+    },
+    {
+      "path": "host/ui/hub_ui.hpp",
+      "size": 234,
+      "sha256": "706626d27ddbec9f82d615608b3b0e7058ef053aff2e64e071a759ea861866ad"
+    },
+    {
+      "path": "host/ui/ui_language.hpp",
+      "size": 5041,
+      "sha256": "4017811ae159e0bc6d9f53e11a668621c12b6d3be820b2f25537a204204c49e2"
+    },
+    {
+      "path": "host/ui/ui_theme.hpp",
+      "size": 19132,
+      "sha256": "282790a4444b24e5ab241ff573675b5ee8817e5aee20cf24828dfb8f5598812a"
+    },
+    {
+      "path": "host/ui/window.cpp",
+      "size": 6063,
+      "sha256": "4367a65ae93343098cb58367068616569ea7b10a0271ed2181d567c91766993d"
+    },
+    {
+      "path": "host/ui/window.hpp",
+      "size": 538,
+      "sha256": "6d338bcf688b27715ebd47b6756a26f163443eaa2f9959321976c65ba155fc4b"
+    },
+    {
+      "path": "host/ui/window_linux.cpp",
+      "size": 4397,
+      "sha256": "ee61d1f057f8158a4811574a88f5f8fdb08fca3a3792e911f94a6154f12787d8"
+    },
+    {
+      "path": "host/window.cpp",
+      "size": 1765,
+      "sha256": "88880cd88eb840409a6184bf31c9997b2d9bfe793e9edd1c98dbcf4705c261e4"
+    },
+    {
+      "path": "host/window_linux.cpp",
+      "size": 895,
+      "sha256": "b691609091323d3e6a7faca9575ffdce55aa344337c499097c77782d58cf8d2e"
+    },
+    {
+      "path": "include/modrelay/arena.h",
+      "size": 3541,
+      "sha256": "b89b94facf3fcdb7cf4676fe69b5c8c01fd3f179519bde074f4ea1d82a0749fa"
+    },
+    {
+      "path": "include/modrelay/byte_buffer.hpp",
+      "size": 1169,
+      "sha256": "b2540efa5c4a3b59960426f72912100d5509c519bcd4542fb5db7931f1c830f3"
+    },
+    {
+      "path": "include/modrelay/chat.h",
+      "size": 3679,
+      "sha256": "9ea86536f1a327400c5709a94fcdfb9989a0912c81847dc296560fec947f2890"
+    },
+    {
+      "path": "include/modrelay/config.h",
+      "size": 7579,
+      "sha256": "2c44ed7f557ea4f39ea6dec02d8794d253553bd393aaf4d70199ce1999ae30f4"
+    },
+    {
+      "path": "include/modrelay/config.hpp",
+      "size": 197,
+      "sha256": "dc8b747e959b4c734d74f4f89c31f497fa5f828dcefabe4e890d960a537a6f1e"
+    },
+    {
+      "path": "include/modrelay/connection_labels.h",
+      "size": 9440,
+      "sha256": "d8da5d821968bb464b5941be1ef2748cb3b7b46e0c1484e65b0f78bb3c31deff"
+    },
+    {
+      "path": "include/modrelay/diagnostics.hpp",
+      "size": 1756,
+      "sha256": "9d39c4ebe28628a3c61842edebd457a4652259d8eb21c6c8b31e1b568a1135bc"
+    },
+    {
+      "path": "include/modrelay/draw_distance.h",
+      "size": 2185,
+      "sha256": "f343126091114cc339baf12e43154dffa48456b261ecb86535b27b8061631183"
+    },
+    {
+      "path": "include/modrelay/extra_pad.h",
+      "size": 1085,
+      "sha256": "84022f1c2136e751cb54c96b462c61d249faae116e7fb81fc25816e25e2295d9"
+    },
+    {
+      "path": "include/modrelay/imgui.hpp",
+      "size": 3574,
+      "sha256": "6eefd904c05a07b2361f1e5c83cb10b16ce09d448e8361aadb040bd8abc7c312"
+    },
+    {
+      "path": "include/modrelay/imgui_3ds.h",
+      "size": 3542,
+      "sha256": "1048638e281b69ee33acdd1384c9618c38b60a486d73709006d8184ad1b72c9d"
+    },
+    {
+      "path": "include/modrelay/language.h",
+      "size": 1044,
+      "sha256": "9cb392f860a93cf7bf06e32b3a2e7b9b60b25f6b4aabc3e44c3270b309cb9296"
+    },
+    {
+      "path": "include/modrelay/link.h",
+      "size": 3008,
+      "sha256": "cfef988cf08fbc92609bb41f22686b1295cfd66e914081840e1203ce2ca229bc"
+    },
+    {
+      "path": "include/modrelay/matrix_blend.h",
+      "size": 6562,
+      "sha256": "93f3ebc7ff4c6643270f78cd155d95e74b1725bcafbb299e80925f6301d185b5"
+    },
+    {
+      "path": "include/modrelay/memory_bus.h",
+      "size": 6915,
+      "sha256": "cc04629e197cd7994fa36d3d27701558959ab7b474ce55362c0475ea789a9a81"
+    },
+    {
+      "path": "include/modrelay/memory_bus.hpp",
+      "size": 2832,
+      "sha256": "a5e24dbb07b3b895a668de41f82199893d1dd4fe3bfd2673e0234ae3b25284e9"
+    },
+    {
+      "path": "include/modrelay/multiplayer_label.h",
+      "size": 4975,
+      "sha256": "713fbf890c6930ad43aeb339f041e2fc6809cc6fb314e8f32eecbdd801d40c46"
+    },
+    {
+      "path": "include/modrelay/nameplate.h",
+      "size": 6983,
+      "sha256": "d46a707597442f945dd065ae0447d2bef97d0805b1fd47554f7bc97512196189"
+    },
+    {
+      "path": "include/modrelay/native.h",
+      "size": 5172,
+      "sha256": "800d6c5f8a745f15862241b759b05befffb4ab4953ec213eeb4b9609f1cd2948"
+    },
+    {
+      "path": "include/modrelay/nickname.h",
+      "size": 4176,
+      "sha256": "2ef65309659281ffec1694cb1f0a8d9027d48b71fa594085d0ac2a886540d8ae"
+    },
+    {
+      "path": "include/modrelay/options.h",
+      "size": 1299,
+      "sha256": "5cf1ba7a12e7ef9441c3ca0bf0a31e13d790a3c85dccf03960e2d12a3e23bf9b"
+    },
+    {
+      "path": "include/modrelay/pica_texture.h",
+      "size": 2687,
+      "sha256": "faf6bb475711a6bd000a979a63dc656d05003a4da95fab6c78e7df93c3a64d77"
+    },
+    {
+      "path": "include/modrelay/players.h",
+      "size": 196,
+      "sha256": "ad9f461fb2cc97711866e5a3ea365de81f6721a00f8cc73c0e56bf8c9bde8123"
+    },
+    {
+      "path": "include/modrelay/playout.h",
+      "size": 4847,
+      "sha256": "ee43e8b7fd9c8be9e0865991297a07d97900cd82205f7ac8cbe17783827e5ada"
+    },
+    {
+      "path": "include/modrelay/pose_codec.hpp",
+      "size": 1578,
+      "sha256": "673efe65edd1a854fc1c41daff28d9ce83650f875b7ae61f2a7a25a894acb292"
+    },
+    {
+      "path": "include/modrelay/pose_playout.hpp",
+      "size": 7534,
+      "sha256": "885d228349b6129663ec73e3e30d8470ebcac74f9bfb880f38677bd1c4bf8ca8"
+    },
+    {
+      "path": "include/modrelay/profile.h",
+      "size": 330,
+      "sha256": "9f75b603e88a4213c88e4b71b2dee7c4e6cbdafc28c089b23072741c72f4086e"
+    },
+    {
+      "path": "include/modrelay/readout.hpp",
+      "size": 1130,
+      "sha256": "4cd39908f7ea8accfc1c06bac5050d4aecd717953d7d7c63e6d1a09180068341"
+    },
+    {
+      "path": "include/modrelay/relay_protocol.h",
+      "size": 5275,
+      "sha256": "dcf4557631f8c189386560da4d8512207a6b0bcf4a674e92a827b069e073deb4"
+    },
+    {
+      "path": "include/modrelay/remote.h",
+      "size": 5164,
+      "sha256": "03d82c644eb051c8f3fea6798a136aa4e7916e686d1f53f9b6a7edb08842d73f"
+    },
+    {
+      "path": "include/modrelay/resend.h",
+      "size": 1294,
+      "sha256": "6bdeceee6f74083fbafaa51d802fc00fcb8525262d173deca19e7e8e93a5f5ac"
+    },
+    {
+      "path": "include/modrelay/scene.h",
+      "size": 978,
+      "sha256": "9caace7b3bd37768934e03914da4d063a7ffed6f6751a3db9828d2945ab3e2fe"
+    },
+    {
+      "path": "include/modrelay/settings.h",
+      "size": 2136,
+      "sha256": "3fd63a49aef9dbcdf53a142aafec2cf010f33da3c03dd641e5ec128fef8c232c"
+    },
+    {
+      "path": "include/modrelay/storage.h",
+      "size": 1095,
+      "sha256": "be1d4ec120e23081ba64cdfa3bfc00cdebc74635455f24034e742f26eb6554b7"
+    },
+    {
+      "path": "include/modrelay/switch.hpp",
+      "size": 3682,
+      "sha256": "6e9533d95b824b7d9a0d15bb5076e5ae1bd692c405227d23b781f2076c29c2a9"
+    },
+    {
+      "path": "include/modrelay/text.h",
+      "size": 2986,
+      "sha256": "8723e5c39213ef5e856b7d69de9d94fa6a082091cbb05b2bfcb84ade26c08eea"
+    },
+    {
+      "path": "include/modrelay/transport.h",
+      "size": 4603,
+      "sha256": "33dcb565026495544ad865bf7a56a433702bd0d888fe1ec6ec3a967045f39020"
+    },
+    {
+      "path": "include/modrelay/transport.hpp",
+      "size": 843,
+      "sha256": "885733aae0c7c4afa8dec850d72742ac41bd7a7b8ed8d6bcf471522f22c3eee1"
+    },
+    {
+      "path": "include/modrelay/ui/document.hpp",
+      "size": 3560,
+      "sha256": "ee30fb859c05c0e91128a6679e3105439956770cf77cfe9c60e618804b3e7406"
+    },
+    {
+      "path": "include/modrelay/ui/fonts.hpp",
+      "size": 818,
+      "sha256": "956d11fe2fb038511a13b8e7b9210411187f5b6ffe38644d5ac9f9dd55823304"
+    },
+    {
+      "path": "include/modrelay/ui/game_hub.h",
+      "size": 1360,
+      "sha256": "c7dde8f2000e61051fd73405e47bbdf7ac200f7c0b4d6e01b4244c3e373e58d9"
+    },
+    {
+      "path": "include/modrelay/ui/game_hub.hpp",
+      "size": 3152,
+      "sha256": "bec398f88276f68d48398d1e8d767f44e15489436ae923e12e5bf1afd9044c85"
+    },
+    {
+      "path": "include/modrelay/ui/game_style.hpp",
+      "size": 2727,
+      "sha256": "4634bb915bf7be11ae6bf76a775a73e3ba4ea3d071c91d0794ccccf895b806d5"
+    },
+    {
+      "path": "include/modrelay/ui/options.hpp",
+      "size": 6263,
+      "sha256": "a8969a8841308703eab6a17c4fec01e40dc38595361a85af921fe4467dbfba70"
+    },
+    {
+      "path": "include/modrelay/words.h",
+      "size": 573,
+      "sha256": "9e67a7d529399f6699a6c3a7ca894959f251ad4d3e24c9a48660cd4abe792e7c"
+    },
+    {
+      "path": "licenses/And64InlineHook-MIT.txt",
+      "size": 1194,
+      "sha256": "6e0a00c2fb83d06f361857ce667d60a309d755e516178cd322cef2b9b42297a2"
+    },
+    {
+      "path": "licenses/Atmosphere-NOTICE.txt",
+      "size": 711,
+      "sha256": "58ec9bf9081979fde085ac735f5ec4c2126271f433c782f704db8889e677719c"
+    },
+    {
+      "path": "licenses/Cinzel-OFL-1.1.txt",
+      "size": 4383,
+      "sha256": "f2b3029aba64c378bf0963b62945eee15e564fe4330b934c8f2eb058282b5e83"
+    },
+    {
+      "path": "licenses/DearImGui-MIT.txt",
+      "size": 1083,
+      "sha256": "173506a2d6f7fb67990d257fb2507f188690eca39060c39469ae7bef43aae2a3"
+    },
+    {
+      "path": "licenses/Manrope-OFL-1.1.txt",
+      "size": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "path": "licenses/README.md",
+      "size": 1445,
+      "sha256": "f762e354b4fc7b2f827819074c924392c32428006fe834a9d449817583855309"
+    },
+    {
+      "path": "licenses/Steamworks.txt",
+      "size": 330,
+      "sha256": "6ea2a17c9812aa2e24788ffc9f5f32e31b0be5da99d52cb14345b598aa016f4a"
+    },
+    {
+      "path": "licenses/exlaunch-GPL-2.0.txt",
+      "size": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "licenses/libctru-zlib.txt",
+      "size": 951,
+      "sha256": "62a9f570e8a7bcc423e8ad99027d042fb0c32d67801ee0093ad3849f9e75d777"
+    },
+    {
+      "path": "licenses/libnx-ISC.txt",
+      "size": 789,
+      "sha256": "cb1132911cf39df1053ed12d834c5d7af63807e80fc662bfbc836b4ff6018380"
+    },
+    {
+      "path": "licenses/nlohmann-json-MIT.txt",
+      "size": 1137,
+      "sha256": "0a117e042175fb20c813a8dc8674cbbe3c6323aa057a2f9d8e3680bdee53d36c"
+    },
+    {
+      "path": "licenses/nvn-headers-MIT.txt",
+      "size": 1050,
+      "sha256": "b97374a9b71c5e8ea1e0adf1bf4c5566832bafec50ac72a5cf3b067d77813db2"
+    },
+    {
+      "path": "licenses/rtld-ISC.txt",
+      "size": 718,
+      "sha256": "eb1c73d4c766c20a23b511730beaf2ba9fde866894ff0fbbd3840806584a806f"
+    },
+    {
+      "path": "licenses/utf8proc.md",
+      "size": 5125,
+      "sha256": "3b510150d34f248a221bb88e1d811238d6c6c18b51231822c42974c39bb07256"
+    },
+    {
+      "path": "src/chat.c",
+      "size": 5251,
+      "sha256": "b7aec9cdc871ca634a1344820e795c8b0bd4fc5d5060e0fd768f62beaeb02a7e"
+    },
+    {
+      "path": "src/imgui/context.cpp",
+      "size": 3006,
+      "sha256": "5f9ecffb8cf39f404a43a996fc315601f302728d890cb00d7e5867ad98a14055"
+    },
+    {
+      "path": "src/imgui/context.hpp",
+      "size": 1285,
+      "sha256": "5089280f01ff67b482fe68144a7b2b1485814849487731c741c574969fe9df84"
+    },
+    {
+      "path": "src/imgui/input.cpp",
+      "size": 5433,
+      "sha256": "c7eed1c5ee445cfe1cb3b4d67f35c42e441910f83d6d0b80b4f801a5a5b96914"
+    },
+    {
+      "path": "src/imgui/input.hpp",
+      "size": 815,
+      "sha256": "94432e51f40e80a0a8318d15d8ba1661244dd5bff395da6aeb279b9f271843d0"
+    },
+    {
+      "path": "src/imgui/memory.cpp",
+      "size": 1804,
+      "sha256": "501b026321c92b1e20f4b6cad7e8b0dfc4f121f165b0f34dfe41e32c6f62b59d"
+    },
+    {
+      "path": "src/imgui/memory.hpp",
+      "size": 546,
+      "sha256": "07b11f40e1050f87e2150e858860e6dbd09f495b18730815943657cb8b33eef4"
+    },
+    {
+      "path": "src/imgui/raster.cpp",
+      "size": 13024,
+      "sha256": "e06a66c2aea5881db4a47ff3e40d51b9e7e95bf33a6b41dc28fb04551e948b68"
+    },
+    {
+      "path": "src/imgui/raster.hpp",
+      "size": 1279,
+      "sha256": "4e99aa0bac555c61269552c776f596aac33bd247d519315d47549fe295141a69"
+    },
+    {
+      "path": "src/imgui/test_window.cpp",
+      "size": 9719,
+      "sha256": "1da679516384dcc407134063ba652aa6dfc84dc7d7fe818437c4993a6ef59255"
+    },
+    {
+      "path": "src/link.c",
+      "size": 4323,
+      "sha256": "0c3458a14bb7b7151c982a873886d9a6fe7de8d079fcfba5fd63664744ddbf53"
+    },
+    {
+      "path": "src/options.c",
+      "size": 2644,
+      "sha256": "b4e6b2cb2e19535662627caf926ad579bc98f0174f150e2bac4e185856b7b4db"
+    },
+    {
+      "path": "src/remote.c",
+      "size": 2808,
+      "sha256": "c904746aeafc7e81a81a91103935ecdc3b4bbd359113bd615fdbbb94dfd79a95"
+    },
+    {
+      "path": "src/settings.c",
+      "size": 11514,
+      "sha256": "5cb89e46fdf0cff2452c0a842b5a7e53946096c1f5554f6e700bb8a3ef9c61d7"
+    },
+    {
+      "path": "src/transport.c",
+      "size": 22875,
+      "sha256": "0495accbaa19bf8ab08ec62c60d98752cf5f90b5b64231c46e8ed3569b1aab9c"
+    },
+    {
+      "path": "src/ui/document.cpp",
+      "size": 11186,
+      "sha256": "adbdd973afae9106f51e8d72a8c134ac59a8d896267492bbb0c1b6e0639f668c"
+    },
+    {
+      "path": "src/ui/game_hub.cpp",
+      "size": 35239,
+      "sha256": "b6fee83a9dedfb310cffdb38e07be01b7981f67c8ba87d9c1d106bd86ba26918"
+    },
+    {
+      "path": "src/ui/game_hub_c.cpp",
+      "size": 1038,
+      "sha256": "25457d0d27ae29f06da8dff34f7c164fb7741eb47f21e98f5cd5e467d6e56c95"
+    },
+    {
+      "path": "src/ui/game_style.cpp",
+      "size": 5784,
+      "sha256": "32322a0b6c51828020f6cedf3cde291e04c475765d854e87a2a338a5ebd6a0c1"
+    },
+    {
+      "path": "src/ui/options_view.cpp",
+      "size": 8510,
+      "sha256": "f123a84a4279b0c9730a1669f22a288e82c09e1701196aa58d57dd57f6ce7cc6"
+    },
+    {
+      "path": "src/words.c",
+      "size": 1615,
+      "sha256": "981ea46cacbc615de6acf6cffe150de3d689387e1f349f5d957099c6b69ef651"
+    },
+    {
+      "path": "third_party/libctru/README.md",
+      "size": 411,
+      "sha256": "8e4a26ad0331aedb66661629bb2d1aebc0229d711a204898bca0058d15062747"
+    },
+    {
+      "path": "third_party/libctru/gpu.c",
+      "size": 3964,
+      "sha256": "1304ff01fbf657d74696e4b06d92c5773ff226c2fdca6c0dcf829c1e599ec74e"
+    },
+    {
+      "path": "third_party/libctru/shaderProgram.c",
+      "size": 10818,
+      "sha256": "32363e3f6588a115027f59422ed0e854068738fb5e26869ee3e1908981103730"
+    },
+    {
+      "path": "third_party/libctru/shbin.c",
+      "size": 4082,
+      "sha256": "2f039d7f5a6c4b6e62a54cb8a34c0cc764425a3437521cfd89050f3b7972eba1"
+    },
+    {
+      "path": "third_party/nvn/nvn.h",
+      "size": 88769,
+      "sha256": "4c2f96bd866dc914b43c7a2e3169d395473d91785946d76fa8ede6c56bca6091"
+    },
+    {
+      "path": "tools/bake_multiplayer_label.py",
+      "size": 2095,
+      "sha256": "e4129926ad94420ebff1b5f47e6cece36cd9a96eb799f8cf23d115dcb6b70997"
+    },
+    {
+      "path": "tools/bake_nameplate_font.py",
+      "size": 6059,
+      "sha256": "07cbf30a9f1827b056454643fc527e60c9dfbed737cc78358ba8400651723062"
+    },
+    {
+      "path": "tools/contract_keys.py",
+      "size": 305,
+      "sha256": "4c1b68461ce74ffde6c84462731c2248851b478093d1cf735822a73a833909b6"
+    },
+    {
+      "path": "tools/embed_host_assets.py",
+      "size": 778,
+      "sha256": "8bf1c69eb7b9c17816b9b7525424803ca6a790c18acc893020fe5836bbbe033b"
+    },
+    {
+      "path": "tools/embed_profile.py",
+      "size": 1164,
+      "sha256": "c4163b8e4829ed3e05a625d33d52b2e97088b119265b34d6951a953b9f220079"
+    },
+    {
+      "path": "tools/licenses.py",
+      "size": 939,
+      "sha256": "491486dbf9ba02b38ee05d07886bcbce7309ab9bb8d4c7f064539a3411f75af6"
+    },
+    {
+      "path": "tools/subset_hub_font.py",
+      "size": 3034,
+      "sha256": "c69e4d7d8954cd826ae24ed0cd1034e3913a72578c34808b6c94c22c738b2049"
+    },
+    {
+      "path": "update-release.bat",
+      "size": 1197,
+      "sha256": "b2daac7c42c680640121826f764d29c3523a704dad286564e1effd6f337105af"
+    },
+    {
+      "path": "update-release.sh",
+      "size": 445,
+      "sha256": "190535be3718ace198eda1e6911217e08ad479982ff6aa234f9b6d2ea31c2d89"
+    }
+  ]
+}

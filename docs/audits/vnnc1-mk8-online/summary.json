@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/Vnnc1/MK8-online.git",
+  "commit_sha": "f172e90574ca645b6b8182b13addd86fcb48dbec",
+  "tree_sha256": "2c50739a936292e7bfe28e5211ca5e32046abd0c25da15316159204bb04b0196",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 4,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 18,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "passed",
+      "version": "1.172.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "findings",
+      "version": "0.72.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/vnnc1-mk8-online/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "trivy",
+      "rule_id": "GHSA-wrw7-89jp-8q8g",
+      "severity": "warning",
+      "file": "Cargo.lock",
+      "line": 1163,
+      "message": "Package: glib\nInstalled Version: 0.18.5\nVulnerability GHSA-wrw7-89jp-8q8g\nSeverity: MEDIUM\nFixed Version: 0.20.0\nLink: [GHSA-wrw7-89jp-8q8g](https://github.com/advisories/GHSA-wrw7-89jp-8q8g)"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "apps/launcher/web/menu-themes/glacier.webp",
+      "line": 591,
+      "message": "Trojan Source BiDi control character(s) detected: U+202B RIGHT-TO-LEFT EMBEDDING.",
+      "snippet": "'\\x19\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\x06\\ufffd\\x7f\\x12\\x18\\u202b\\ufffdg\\ufffd\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "apps/launcher/web/service-icons/infinity.png",
+      "line": 2074,
+      "message": "Trojan Source BiDi control character(s) detected: U+202B RIGHT-TO-LEFT EMBEDDING.",
+      "snippet": "'S\\x031\\ufffdg\\ufffd\\ufffd\\ufffdj\\x14\\ufffd\\ufffd\\u202b+\\ufffd\\ufffd+\\x077\\ufffd\\x16r\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "docs/en/reports/RADV-MLFI-CRASH.md",
+      "line": 342,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/docs/en/reports/RADV-MLFI-CRASH.md.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/tag-ratone-tend.png",
+      "line": 397,
+      "message": "Trojan Source BiDi control character(s) detected: U+2066 LEFT-TO-RIGHT ISOLATE.",
+      "snippet": "'j\\xb5\\x05\\ufffd\\ufffd>\\x18X\\x0e\\ufffdl\\u0781\\ufffd\\ufffdi\\ufffdX\\ufffd\\u2066\\x10o\\x05\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "games/mk8d/profiles/4.0.1-files.sha256.gz",
+      "line": 7447,
+      "message": "Trojan Source BiDi control character(s) detected: U+202C POP DIRECTIONAL FORMATTING.",
+      "snippet": "'\\ufffd\\ufffd\\ufffd\\ufffdu@\\x04F\\u202ck\\ufffd(\\ufffd:s2\\ufffd\\ufffdL\\ufffdJ\\x04-\\ufffdM\\ufffd\\ufffdK\\ufffd\\ufffd\\ufffd\\x12\\ufffdA\\ufffdd\\x17.5\\ufffd0\\ufffd)'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/mk8/support/hang_snapshot.h",
+      "line": 58,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/runtime/mk8/support/hang_snapshot.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/mk8/ui/settings_controls.inc",
+      "line": 33,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/runtime/mk8/ui/settings_controls.inc.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/mk8/ui/settings_controls.inc",
+      "line": 35,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/runtime/mk8/ui/settings_controls.inc.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/mk8/ui/settings_controls.inc",
+      "line": 49,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/runtime/mk8/ui/settings_controls.inc.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/mk8/ui/settings_controls.inc",
+      "line": 53,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/runtime/mk8/ui/settings_controls.inc.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/mk8/ui/settings_controls.inc",
+      "line": 58,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/runtime/mk8/ui/settings_controls.inc.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/mk8/ui/settings_controls.inc",
+      "line": 61,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/runtime/mk8/ui/settings_controls.inc.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-build-hooks",
+      "rule_id": "cmake-execute-process",
+      "severity": "error",
+      "file": "tools/fsr4-linux/third_party/fsr4-vk/CMakeLists.txt",
+      "line": 106,
+      "message": "CMake execute_process() executes arbitrary commands at configure time.",
+      "snippet": "execute_process(COMMAND \"${Python3_EXECUTABLE}\" \"${CMAKE_SOURCE_DIR}/tools/assets/${asset_generator}\" \"${FSR4_ASSET_ROOT}\" \"${FSR4_GENERATED}\" ${asset_generator_args} RESULT_VARIABLE asset_result)"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/fsr4-linux/third_party/fsr4-vk/third_party/zstd/zstddeclib.c",
+      "line": 12349,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/tools/fsr4-linux/third_party/fsr4-vk/third_party/zstd/zstddeclib.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/fsr4-linux/third_party/fsr4-vk/third_party/zstd/zstddeclib.c",
+      "line": 12398,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/tools/fsr4-linux/third_party/fsr4-vk/third_party/zstd/zstddeclib.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/radv-mlfi/README.md",
+      "line": 39,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/tools/radv-mlfi/README.md.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "upstream/manifests/smm2recomp.json",
+      "line": 152,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/upstream/manifests/smm2recomp.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "upstream/manifests/smm2recomp.json",
+      "line": 153,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/upstream/manifests/smm2recomp.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "upstream/manifests/smm2recomp.json",
+      "line": 331,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/upstream/manifests/smm2recomp.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "upstream/manifests/smm2recomp.json",
+      "line": 358,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/upstream/manifests/smm2recomp.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "upstream/manifests/smm2recomp.json",
+      "line": 364,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/upstream/manifests/smm2recomp.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "upstream/manifests/smm2recomp.json",
+      "line": 531,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/upstream/manifests/smm2recomp.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "upstream/manifests/smm2recomp.json",
+      "line": 532,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/vnnc1-mk8-online/staging/upstream/manifests/smm2recomp.json.",
+      "snippet": "REDACTED"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

@@ -1,0 +1,7 @@
+101 RCDATA "Cinzel.ttf"
+102 RCDATA "Manrope.ttf"
+103 RCDATA "LICENSE-Cinzel.txt"
+104 RCDATA "LICENSE-Manrope.txt"
+105 RCDATA "Steam.png"
+106 ICON "Icon.ico"
+108 RCDATA "../third_party/utf8proc/LICENSE.md"

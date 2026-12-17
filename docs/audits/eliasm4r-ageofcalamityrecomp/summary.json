@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/eliasm4r/AgeOfCalamityRecomp.git",
+  "commit_sha": "dde5b8a34864fa19af8b45ac1ede1399cb3805ea",
+  "tree_sha256": "d7415e071f7173b8ba993cdd9a6d54d8e2d9627bed5dfab8d59f6234ad7a9dcc",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 1,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 1,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "passed",
+      "version": "0.72.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-winexec-shellexecute",
+      "severity": "error",
+      "file": "runtime/platform/win32.c",
+      "line": 1397,
+      "message": "C/C++ invokes WinExec or ShellExecute.",
+      "snippet": "ShellExecuteW(NULL, L\"open\", arg, NULL, NULL, SW_SHOWNORMAL);"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/third_party/imgui/imgui.cpp",
+      "line": 4162,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/eliasm4r-ageofcalamityrecomp/staging/runtime/third_party/imgui/imgui.cpp.",
+      "snippet": "REDACTED"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

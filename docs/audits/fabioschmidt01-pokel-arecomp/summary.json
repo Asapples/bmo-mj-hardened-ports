@@ -1,0 +1,901 @@
+{
+  "schema_version": 1,
+  "security_gate_version": "1.0.0",
+  "repo_url": "https://github.com/fabioschmidt01/PokeL-ARecomp.git",
+  "commit_sha": "77283ea721d0435c6e2df89fad5a4ca240ab900e",
+  "tree_sha256": "9aa2f39fd09dcf8a92a7edf5b79efda82e5a90b4d4cf50a8298b1b575e8e8e39",
+  "stage1_manifest_path": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/stage1_manifest.json",
+  "submodules": [],
+  "external_urls": [],
+  "scanners": {
+    "builtin-binary-scripts": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 12,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/builtin_binary_scripts.sarif"
+    },
+    "builtin-build-hooks": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/builtin_build_hooks.sarif"
+    },
+    "builtin-trojan-prompt": {
+      "status": "findings",
+      "version": "1.0.0",
+      "finding_count": 25,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/builtin_trojan_prompt.sarif"
+    },
+    "gitleaks": {
+      "status": "findings",
+      "version": "8.30.1",
+      "finding_count": 35,
+      "exit_code": 1,
+      "sarif_path": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/gitleaks.sarif"
+    },
+    "semgrep": {
+      "status": "findings",
+      "version": "1.172.0",
+      "finding_count": 15,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/semgrep.sarif"
+    },
+    "stage1-git": {
+      "status": "passed",
+      "version": "1.0.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/stage1_git.sarif"
+    },
+    "trivy": {
+      "status": "findings",
+      "version": "0.72.0",
+      "finding_count": 2,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/trivy.sarif"
+    },
+    "yara-x": {
+      "status": "passed",
+      "version": "yara-x-cli 1.25.0",
+      "finding_count": 0,
+      "exit_code": 0,
+      "sarif_path": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/yara.sarif"
+    }
+  },
+  "sarif_files": {
+    "builtin-binary-scripts": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/builtin_binary_scripts.sarif",
+    "builtin-build-hooks": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/builtin_build_hooks.sarif",
+    "builtin-trojan-prompt": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/builtin_trojan_prompt.sarif",
+    "gitleaks": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/gitleaks.sarif",
+    "semgrep": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/semgrep.sarif",
+    "stage1-git": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/stage1_git.sarif",
+    "trivy": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/trivy.sarif",
+    "yara-x": "/private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/audit/yara.sarif"
+  },
+  "findings": [
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/icon/icon.icns",
+      "line": 102,
+      "message": "Trojan Source BiDi control character(s) detected: U+202D LEFT-TO-RIGHT OVERRIDE.",
+      "snippet": "'+\\u0234\\x00\\u075c\\ufffd\\ufffdK\\u202d\\ufffd:'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/icon/icon_1024.png",
+      "line": 15973,
+      "message": "Trojan Source BiDi control character(s) detected: U+2067 RIGHT-TO-LEFT ISOLATE.",
+      "snippet": "'\\u206719m\\ufffdLH\\ufffd\\ufffd\\ufffd\\ufffd}\\ufffd\\ufffd\\ufffdCQ\\ufffd\\ufffdS2\\ufffd\\ufffd=.\\ufffd\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/start_screen.jpg",
+      "line": 5796,
+      "message": "Trojan Source BiDi control character(s) detected: U+2067 RIGHT-TO-LEFT ISOLATE.",
+      "snippet": "'\"\\ufffd\\ufffd\\ufffd}\\ufffd>$x\\ufffd\\ufffdE\\ufffd.l\\ufffd\\ufffdc\\x18\\ufffd\\x00B\\ufffd\\ufffdv\\tGa\\ufffd\\ufffd\\ufffd\\ufffdR\\ufffd|\\u05bc[\\u2067kO'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "docs/ultrawide.jpg",
+      "line": 7913,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "'\\ufffd\\ufffd\\ufffd\\x0f\\x06\\ufffd\\ufffd\\ufffd\\ue116\\ufffdp\\ufffd\\ufffd\\ufffds\\ufffd!`\\x06\\u200f\\ufffd\\ufffd\\ufffd`\\ufffd\\x06q\\ufffd}\\ufffdO\\ufffd\\ufffd\\ufffd+\\ufffd\\u0675=/Q\\ufffdn2\\ufffd>\\ufffd\\ufffd<x'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "runtime/crash_report.c",
+      "line": 56,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "static const char *const keys[] = {\"[system]\", \"[vk] using\", \"[vk] gpu \", \"[settings] recommended\", \"[settings] loaded\","
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/hle/escape.c",
+      "line": 36,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/hle/escape.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "runtime/main.c",
+      "line": 66,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "LOG(\"[system] PokeL-ARecomp %s | %s | CPU: %s (%d threads%s) | RAM %d GB\\n\", rt_version(), os, cpu,"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "runtime/nvn/vulkan/device.c",
+      "line": 267,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "{   // (with the [system] line, runtime/main.c: kind, video memory, driver - what a report needs)"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/nvn/vulkan/exec.c",
+      "line": 1970,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/nvn/vulkan/exec.c.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "runtime/platform/windows.c",
+      "line": 1107,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "int n = snprintf(out, sizeof out, \"[system] the last run (process %lu) ended without a report; Windows \""
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "llm-prompt-injection",
+      "severity": "error",
+      "file": "runtime/platform/windows.c",
+      "line": 1125,
+      "message": "Potential LLM prompt-injection directive (hidden-system-tag).",
+      "snippet": "fprintf(stderr, \"[system] the last run (process %lu) ended without a report: closed from the Task Manager, a \""
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/ui/warp_data.h",
+      "line": 288,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/ui/warp_data.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/ui/warp_data.h",
+      "line": 290,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/ui/warp_data.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/ui/warp_data.h",
+      "line": 291,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/ui/warp_data.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/ui/warp_data.h",
+      "line": 293,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/ui/warp_data.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/ui/warp_data.h",
+      "line": 294,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/ui/warp_data.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/ui/warp_data.h",
+      "line": 295,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/ui/warp_data.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/ui/warp_data.h",
+      "line": 296,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/ui/warp_data.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "runtime/ui/warp_data.h",
+      "line": 297,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/runtime/ui/warp_data.h.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/playstation/romfs/bin/appli/wazaremember/bin/wazaremember_00.arc",
+      "line": 1728,
+      "message": "Trojan Source BiDi control character(s) detected: U+202A LEFT-TO-RIGHT EMBEDDING.",
+      "snippet": "'\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffds\\ufffd\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffds\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\ufffdU\\ufffd\\x00(\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd+\\ufffd(\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd,\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd83\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\ufffd#\\ufffd\\x00\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd\\x00\\ufffd\\x08\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\u202a\\x03\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd\\u02e28\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffdY\\ufffd3\\ufffd\\x0f,\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\x0e\\u0320'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/playstation/romfs/bin/appli/wazaremember/bin/wazaremember_01.arc",
+      "line": 1887,
+      "message": "Trojan Source BiDi control character(s) detected: U+202A LEFT-TO-RIGHT EMBEDDING.",
+      "snippet": "'\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffds\\ufffd\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffds\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\ufffdU\\ufffd\\x00(\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd+\\ufffd(\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd,\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd83\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\ufffd#\\ufffd\\x00\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd\\x00\\ufffd\\x08\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\u202a\\x03\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd\\u02e28\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffdY\\ufffd3\\ufffd\\x0f,\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\x0e\\u0320'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/playstation/romfs/bin/archive/ai/ai.gfpak",
+      "line": 6931,
+      "message": "Trojan Source BiDi control character(s) detected: U+202D LEFT-TO-RIGHT OVERRIDE.",
+      "snippet": "\"\\x1a\\ufffdb\\x15+\\ufffd\\x11g-\\ufffd\\ufffdt \\ufffdp\\ufffd\\x1b\\x07\\ufffdc\\u202d\\ufffd\\x00\\ufffd,\\ufffd\\ufffd\\x16\\ufffd\\ufffd'\\ufffdx\\x06\\ufffd\\u025c\\x1a\\x15D\\x13\\x17\\ufffd[\\x06 \\ufffd\\ufffd\\x00\\ufffd\\ufffdzvO\\ufffd\\ufffdF\\x10\"",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/playstation/romfs/bin/archive/ai/ai.gfpak",
+      "line": 6994,
+      "message": "Trojan Source BiDi control character(s) detected: U+202D LEFT-TO-RIGHT OVERRIDE.",
+      "snippet": "\"\\x1a\\ufffdb\\x15+\\ufffd\\x11g-\\ufffd\\ufffdt \\ufffdp\\ufffd\\x1b\\x07\\ufffdc\\u202d\\ufffd\\x00\\ufffd,\\ufffd\\ufffd\\x16\\ufffd\\ufffd'\\ufffdx\\x06\\ufffd\\u025c\\x1a\\x15D\\x13\\x17\\ufffd[\\x06 \\ufffd\\ufffd\\x00\\ufffd\\ufffdzvO\\ufffd\\ufffdF\\x10\"",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-tag-invisible",
+      "severity": "error",
+      "file": "textures/prompts/playstation/romfs/bin/archive/ai/ai.gfpak",
+      "line": 14649,
+      "message": "Invisible Unicode Tag block characters (U+E0000-U+E007F) detected (count=1, decoded_ascii='6').",
+      "snippet": "6",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/playstation/romfs/bin/archive/appli/battle_resident.gfpak",
+      "line": 3957,
+      "message": "Trojan Source BiDi control character(s) detected: U+2068 FIRST STRONG ISOLATE.",
+      "snippet": "'Ylu\\ufffdI|/\\ufffdoF\\ufffdH\\ufffdH\\ufffd\\x16\\ufffds\\x04\\u722a\\ufffd\\ufffdQc\\u20680\\ufffd./\\x1f\\x10/G\\ufffd\\ufffdd\\ufffdP\\ufffd\\ufffd<\\ufffd\\ufffdc@4\\ufffd\\ufffd\\ufffd\\x18q\\u02aa\\ufffd\\u0342\\x14>\\x00\\x16\\ufffd\\u01c55\\u07dd\\x1f\\ufffd\\x08%\\ufffd8Qr\\ufffd\\ufffd3\\u0626\\ufffd\\ufffd[\\ufffd1\\ufffd\\ufffdD\\ufffd\\ufffdi\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/playstation/romfs/bin/archive/appli/map.gfpak",
+      "line": 40121,
+      "message": "Trojan Source BiDi control character(s) detected: U+2066 LEFT-TO-RIGHT ISOLATE.",
+      "snippet": "\"\\ufffdzu\\x18\\ufffd\\x06h\\ufffdN\\ufffd\\ufffdI\\ufffd\\ufffd(\\ufffd\\u2066KJ\\ufffd\\x03'z\\ufffd2\\ufffd\\x19\\ufffd\"",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/playstation/romfs/bin/archive/appli/poke_dex.gfpak",
+      "line": 3100,
+      "message": "Trojan Source BiDi control character(s) detected: U+202E RIGHT-TO-LEFT OVERRIDE.",
+      "snippet": "'\\ufffd\\ufffd/e\\ufffd\\ufffd\\ufffd\\ufffd\\u202e\\ufffd\\x05\\ufffdNg\\ufffd\\x07\\ufffd\\ufffd\\ufffdy\\ufffd\\ufffd\\ufffdy|\\x17\\ufffd('",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/playstation/romfs/bin/archive/appli/resident_hud_arc01_sch.gfpak",
+      "line": 4986,
+      "message": "Trojan Source BiDi control character(s) detected: U+2068 FIRST STRONG ISOLATE.",
+      "snippet": "'\\ufffd&\\x7f\\ufffd\\x7f\\x03]\\ufffd@\\ufffd\\ufffd\\ufffd\\ufffd@T\\x1f\\x00\\ufffd\\x03\\x00\\ufffd`\\u2068d~1\\ufffd\\t@\\x03\\x15g\\ufffd$\\x13\\ufffd?\\ufffd\\ufffd\\ufffd&Y^\\ufffd\\x03+p\\ufffd\\x01'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/xbox/romfs/bin/appli/wazaremember/bin/wazaremember_00.arc",
+      "line": 1724,
+      "message": "Trojan Source BiDi control character(s) detected: U+202A LEFT-TO-RIGHT EMBEDDING.",
+      "snippet": "'\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffds\\ufffd\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffds\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\ufffdU\\ufffd\\x00(\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd+\\ufffd(\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd,\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd83\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\ufffd#\\ufffd\\x00\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd\\x00\\ufffd\\x08\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\u202a\\x03\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd\\u02e28\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffdY\\ufffd3\\ufffd\\x0f,\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\x0e\\u0320'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/xbox/romfs/bin/appli/wazaremember/bin/wazaremember_01.arc",
+      "line": 1896,
+      "message": "Trojan Source BiDi control character(s) detected: U+202A LEFT-TO-RIGHT EMBEDDING.",
+      "snippet": "'\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffds\\ufffd\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffds\\ufffd\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd\\ufffd\\ufffdU\\ufffd\\x00(\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd+\\ufffd(\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd,\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd83\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\ufffd#\\ufffd\\x00\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd\\x00\\ufffd\\x08\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\u202a\\x03\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffd9\\ufffd\\u02e28\\ufffd\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00z\\ufffdY\\ufffd3\\ufffd\\x0f,\\ufffd\\ufffd\\x00\\x00\\x00\\x00\\x00\\x00\\ufffd\\ufffdY\\ufffd\\x0e\\u0320'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/xbox/romfs/bin/archive/appli/battle_menu.gfpak",
+      "line": 395,
+      "message": "Trojan Source BiDi control character(s) detected: U+200F RIGHT-TO-LEFT MARK.",
+      "snippet": "'<\\u200f\\ufffd\\x16\\ufffdCf='",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/xbox/romfs/bin/archive/appli/battle_resident.gfpak",
+      "line": 3947,
+      "message": "Trojan Source BiDi control character(s) detected: U+2068 FIRST STRONG ISOLATE.",
+      "snippet": "'Ylu\\ufffdI|/\\ufffdoF\\ufffdH\\ufffdH\\ufffd\\x16\\ufffds\\x04\\u722a\\ufffd\\ufffdQc\\u20680\\ufffd./\\x1f\\x10/G\\ufffd\\ufffdd\\ufffdP\\ufffd\\ufffd<\\ufffd\\ufffdc@4\\ufffd\\ufffd\\ufffd\\x18q\\u02aa\\ufffd\\u0342\\x14>\\x00\\x16\\ufffd\\u01c55\\u07dd\\x1f\\ufffd\\x08%\\ufffd8Qr\\ufffd\\ufffd3\\u0626\\ufffd\\ufffd[\\ufffd1\\ufffd\\ufffdD\\ufffd\\ufffdi\\ufffd'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/xbox/romfs/bin/archive/appli/map.gfpak",
+      "line": 40231,
+      "message": "Trojan Source BiDi control character(s) detected: U+2066 LEFT-TO-RIGHT ISOLATE.",
+      "snippet": "\"\\ufffdzu\\x18\\ufffd\\x06h\\ufffdN\\ufffd\\ufffdI\\ufffd\\ufffd(\\ufffd\\u2066KJ\\ufffd\\x03'z\\ufffd2\\ufffd\\x19\\ufffd\"",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/xbox/romfs/bin/archive/appli/poke_dex.gfpak",
+      "line": 3105,
+      "message": "Trojan Source BiDi control character(s) detected: U+202E RIGHT-TO-LEFT OVERRIDE.",
+      "snippet": "'\\ufffd\\ufffd/e\\ufffd\\ufffd\\ufffd\\ufffd\\u202e\\ufffd\\x05\\ufffdNg\\ufffd\\x07\\ufffd\\ufffd\\ufffdy\\ufffd\\ufffd\\ufffdy|\\x17\\ufffd('",
+      "allowlistable": false
+    },
+    {
+      "scanner": "builtin-trojan-prompt",
+      "rule_id": "unicode-bidi-control",
+      "severity": "error",
+      "file": "textures/prompts/xbox/romfs/bin/archive/appli/resident_hud_arc01_sch.gfpak",
+      "line": 5079,
+      "message": "Trojan Source BiDi control character(s) detected: U+2068 FIRST STRONG ISOLATE.",
+      "snippet": "'\\ufffd&\\x7f\\ufffd\\x7f\\x03]\\ufffd@\\ufffd\\ufffd\\ufffd\\ufffd@T\\x1f\\x00\\ufffd\\x03\\x00\\ufffd`\\u2068d~1\\ufffd\\t@\\x03\\x15g\\ufffd$\\x13\\ufffd?\\ufffd\\ufffd\\ufffd&Y^\\ufffd\\x03+p\\ufffd\\x01'",
+      "allowlistable": false
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "third_party/LAS-Randomizer/RandomizerCore/Randomizers/data.py",
+      "line": 250,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/third_party/LAS-Randomizer/RandomizerCore/Randomizers/data.py.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "third_party/LAS-Randomizer/RandomizerCore/shuffler.py",
+      "line": 319,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "if param and eval(self.parseCondition(node['condition-'+param.group(1)])):"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "third_party/LAS-Randomizer/RandomizerCore/shuffler.py",
+      "line": 321,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "if eval(self.parseCondition(node['condition-basic'])):"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "third_party/LAS-Randomizer/RandomizerCore/shuffler.py",
+      "line": 325,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "if 'condition-' + lv in node and logic in allowed and eval(self.parseCondition(node['condition-' + lv])):"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "third_party/LAS-Randomizer/RandomizerCore/shuffler.py",
+      "line": 331,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "basic        = eval(self.parseCondition(self.logic_defs[newCheck]['condition-basic']))    if ('condition-basic' in self.logic_defs[newCheck]) else True"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "third_party/LAS-Randomizer/RandomizerCore/shuffler.py",
+      "line": 332,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "advanced     = eval(self.parseCondition(self.logic_defs[newCheck]['condition-advanced'])) if (('condition-advanced' in self.logic_defs[newCheck]) and (logic in ('advanced', 'glitched', 'hell'))) else False"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "third_party/LAS-Randomizer/RandomizerCore/shuffler.py",
+      "line": 333,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "glitched     = eval(self.parseCondition(self.logic_defs[newCheck]['condition-glitched'])) if (('condition-glitched' in self.logic_defs[newCheck]) and logic in ('glitched', 'hell')) else False"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "third_party/LAS-Randomizer/RandomizerCore/shuffler.py",
+      "line": 334,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "hell        = eval(self.parseCondition(self.logic_defs[newCheck]['condition-hell']))    if (('condition-hell' in self.logic_defs[newCheck]) and logic == 'hell') else False"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "third_party/imgui/docs/CHANGELOG.txt",
+      "line": 1645,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/third_party/imgui/docs/CHANGELOG.txt.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "third_party/imgui/imgui.cpp",
+      "line": 4162,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/third_party/imgui/imgui.cpp.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/xess/lib/libxell.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/xess/lib/libxell.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/xess/lib/libxell.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/xess/lib/libxess.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/xess/lib/libxess.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/xess/lib/libxess.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/xess/lib/libxess_dx11.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/xess/lib/libxess_dx11.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/xess/lib/libxess_dx11.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-extension-disallowed",
+      "severity": "error",
+      "file": "third_party/xess/lib/libxess_fg.lib",
+      "line": 1,
+      "message": "Disallowed compiled binary extension '.lib' found in source tree.",
+      "snippet": "third_party/xess/lib/libxess_fg.lib"
+    },
+    {
+      "scanner": "builtin-binary-scripts",
+      "rule_id": "binary-magic-archive",
+      "severity": "error",
+      "file": "third_party/xess/lib/libxess_fg.lib",
+      "line": 1,
+      "message": "Detected static archive (.a/.lib) magic header (!<arch>).",
+      "snippet": "213c617263683e0a2f20202020202020"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "DS-0002",
+      "severity": "error",
+      "file": "tools/linux/Containerfile",
+      "line": 1,
+      "message": "Artifact: tools/linux/Containerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+    },
+    {
+      "scanner": "trivy",
+      "rule_id": "DS-0026",
+      "severity": "note",
+      "file": "tools/linux/Containerfile",
+      "line": 1,
+      "message": "Artifact: tools/linux/Containerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/linux/smoketest.sh",
+      "line": 95,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/linux/smoketest.sh.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/dungeon_gen.py",
+      "line": 837,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/dungeon_gen.py.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "tools/rando/entrance_logic.py",
+      "line": 320,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "return eval(c, {'h': lambda k, n: acc.get(k, 0) >= n})"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "tools/rando/las_headless.py",
+      "line": 425,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "if param and eval(compiled(node['condition-' + param.group(1)]), env):"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "tools/rando/las_headless.py",
+      "line": 427,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "if eval(compiled(node['condition-basic']), env):"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "tools/rando/las_headless.py",
+      "line": 434,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "if 'condition-basic' in node and eval(compiled(node['condition-basic']), env):"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "tools/rando/las_headless.py",
+      "line": 439,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "if 'condition-' + lv in node and logic in allowed and eval(compiled(node['condition-' + lv]), env):"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/loading_zones.json",
+      "line": 3024,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/loading_zones.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 3647,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 3744,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 3848,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 3930,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4038,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4129,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4131,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4221,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4223,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4318,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4320,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4405,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4507,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4509,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4613,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4615,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 4833,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/room_catalog.json",
+      "line": 5218,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/room_catalog.json.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "gitleaks",
+      "rule_id": "generic-api-key",
+      "severity": "error",
+      "file": "tools/rando/rooms.py",
+      "line": 34,
+      "message": "generic-api-key has detected secret for file /private/tmp/sg-audit-runs/fabioschmidt01-pokel-arecomp/staging/tools/rando/rooms.py.",
+      "snippet": "REDACTED"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-python-dynamic-eval",
+      "severity": "error",
+      "file": "tools/rando/seed_sweep.py",
+      "line": 188,
+      "message": "Python invokes eval() or exec().",
+      "snippet": "return eval(c, {}, {'a': a})"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "tools/test_delete_guard.c",
+      "line": 54,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "return system(cmd) == 0 && there(link);"
+    },
+    {
+      "scanner": "semgrep",
+      "rule_id": "sg-c-system-call",
+      "severity": "error",
+      "file": "tools/test_shaders.c",
+      "line": 24,
+      "message": "C/C++ calls system() or popen() which executes shell commands.",
+      "snippet": "if (system(cmd) == 0) ok++; else { bad++; printf(\"%s: METAL COMPILE FAIL (see %s.err)\\n\", argv[i], out); }"
+    }
+  ],
+  "allowlisted": [],
+  "verdict": "FAIL"
+}

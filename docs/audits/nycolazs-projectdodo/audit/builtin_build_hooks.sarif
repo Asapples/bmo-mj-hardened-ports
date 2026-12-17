@@ -1,0 +1,695 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecurityGate-BuildHooks",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "build-external-url",
+              "shortDescription": {
+                "text": "build-external-url"
+              }
+            },
+            {
+              "id": "cmake-execute-process",
+              "shortDescription": {
+                "text": "cmake-execute-process"
+              }
+            },
+            {
+              "id": "cmake-fetchcontent",
+              "shortDescription": {
+                "text": "cmake-fetchcontent"
+              }
+            },
+            {
+              "id": "msbuild-exec-task",
+              "shortDescription": {
+                "text": "msbuild-exec-task"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 154,
+                  "snippet": {
+                    "text": "FetchContent_Declare(zstd URL https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz URL_HASH SHA256=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3 SOURCE_SUBDIR build/cmake EXCLUDE_FROM_ALL)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "build-external-url",
+          "level": "error",
+          "message": {
+            "text": "External URL in CMake build file (github.com): https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 155,
+                  "snippet": {
+                    "text": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 159,
+                  "snippet": {
+                    "text": "FetchContent_MakeAvailable(zstd)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "build-external-url",
+          "level": "error",
+          "message": {
+            "text": "External URL in CMake build file (github.com): https://github.com/KhronosGroup/SPIRV-Cross.git"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 409,
+                  "snippet": {
+                    "text": "https://github.com/KhronosGroup/SPIRV-Cross.git"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/KhronosGroup/SPIRV-Cross.git"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 409,
+                  "snippet": {
+                    "text": "FetchContent_Declare(spirv_cross GIT_REPOSITORY https://github.com/KhronosGroup/SPIRV-Cross.git GIT_TAG vulkan-sdk-1.4.309.0 GIT_SHALLOW TRUE EXCLUDE_FROM_ALL)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/KhronosGroup/SPIRV-Cross.git"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 411,
+                  "snippet": {
+                    "text": "FetchContent_MakeAvailable(spirv_cross)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "build-external-url",
+          "level": "error",
+          "message": {
+            "text": "External URL in CMake build file (github.com): https://github.com/bylaws/libadrenotools.git"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 709,
+                  "snippet": {
+                    "text": "https://github.com/bylaws/libadrenotools.git"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/bylaws/libadrenotools.git"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 709,
+                  "snippet": {
+                    "text": "FetchContent_Declare(adrenotools GIT_REPOSITORY https://github.com/bylaws/libadrenotools.git GIT_TAG 8fae8ce254dfc1344527e05301e43f37dea2df80 GIT_SUBMODULES_RECURSE TRUE)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/bylaws/libadrenotools.git"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 711,
+                  "snippet": {
+                    "text": "FetchContent_MakeAvailable(adrenotools)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 943,
+                  "snippet": {
+                    "text": "FetchContent_Declare(mbedtls URL https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2 URL_HASH SHA256=a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6 EXCLUDE_FROM_ALL)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "build-external-url",
+          "level": "error",
+          "message": {
+            "text": "External URL in CMake build file (github.com): https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 944,
+                  "snippet": {
+                    "text": "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 947,
+                  "snippet": {
+                    "text": "FetchContent_MakeAvailable(mbedtls)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 973,
+                  "snippet": {
+                    "text": "execute_process(COMMAND git describe --always --dirty WORKING_DIRECTORY ${CMAKE_SOURCE_DIR} OUTPUT_VARIABLE NX_GIT_DESCRIBE OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "build-external-url",
+          "level": "error",
+          "message": {
+            "text": "External URL in CMake build file (github.com): https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "launcher/launcher.cmake"
+                },
+                "region": {
+                  "startLine": 14,
+                  "snippet": {
+                    "text": "https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "launcher/launcher.cmake"
+                },
+                "region": {
+                  "startLine": 14,
+                  "snippet": {
+                    "text": "FetchContent_Declare(nx_imgui URL https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/ocornut/imgui/archive/refs/tags/v1.91.9.tar.gz"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "launcher/launcher.cmake"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "FetchContent_MakeAvailable(nx_imgui)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-execute-process",
+          "level": "error",
+          "message": {
+            "text": "CMake execute_process() executes arbitrary commands at configure time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "launcher/launcher.cmake"
+                },
+                "region": {
+                  "startLine": 66,
+                  "snippet": {
+                    "text": "execute_process(COMMAND git describe --always --dirty WORKING_DIRECTORY ${CMAKE_SOURCE_DIR} OUTPUT_VARIABLE NX_LAUNCHER_DESCRIBE OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modkit/CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 12,
+                  "snippet": {
+                    "text": "FetchContent_Declare(luau URL https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz URL_HASH SHA256=810b13d1480a7a2efa66fe356d7e551d2ba3548823a69a4df5a6597f2beb35e5 DOWNLOAD_EXTRACT_TIMESTAMP OFF EXCLUDE_FROM_ALL)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "build-external-url",
+          "level": "error",
+          "message": {
+            "text": "External URL in CMake build file (github.com): https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modkit/CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 13,
+                  "snippet": {
+                    "text": "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz"
+            ],
+            "domains": [
+              "github.com"
+            ]
+          }
+        },
+        {
+          "ruleId": "cmake-fetchcontent",
+          "level": "error",
+          "message": {
+            "text": "CMake FetchContent hook fetches or populates external dependencies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modkit/CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 17,
+                  "snippet": {
+                    "text": "FetchContent_MakeAvailable(luau)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "build-external-url",
+          "level": "error",
+          "message": {
+            "text": "External URL in CMake build file (rustup.rs): https://rustup.rs"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rust/rust.cmake"
+                },
+                "region": {
+                  "startLine": 50,
+                  "snippet": {
+                    "text": "https://rustup.rs"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks",
+            "urls": [
+              "https://rustup.rs"
+            ],
+            "domains": [
+              "rustup.rs"
+            ]
+          }
+        },
+        {
+          "ruleId": "msbuild-exec-task",
+          "level": "error",
+          "message": {
+            "text": "MSBuild <Exec> task runs an arbitrary command during evaluation/build."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj"
+                },
+                "region": {
+                  "startLine": 46,
+                  "snippet": {
+                    "text": "<Exec Command=\"\"$(PatchPython)\" \"$(MSBuildThisFileDirectory)../../apply_patch.py\" --quiet --forward -o \"$(PatchedDir)%(ShaderPatch.File)\" \"$(ShaderSrc)%(ShaderPatch.File)\" \"%(ShaderPatch.FullPath)\"\" />"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        },
+        {
+          "ruleId": "msbuild-exec-task",
+          "level": "error",
+          "message": {
+            "text": "MSBuild <Exec> task runs an arbitrary command during evaluation/build."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj"
+                },
+                "region": {
+                  "startLine": 46,
+                  "snippet": {
+                    "text": "<Exec Command=\"patch --quiet --forward -o \"$(PatchedDir)%(ShaderPatch.File)\" \"$(ShaderSrc)%(ShaderPatch.File)\" \"%(ShaderPatch.FullPath)\"\" />"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "scanner": "builtin-build-hooks"
+          }
+        }
+      ]
+    }
+  ]
+}
